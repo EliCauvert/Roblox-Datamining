@@ -704,10 +704,6 @@
     color: var(--inverse-content-emphasis)
 }
 
-.content-\[var\(--inverse-surface-0\)\] {
-    color: var(--inverse-surface-0)
-}
-
 .\!bg-\[var\(--color-content-emphasis\)\] {
     background-color: var(--color-content-emphasis) !important
 }

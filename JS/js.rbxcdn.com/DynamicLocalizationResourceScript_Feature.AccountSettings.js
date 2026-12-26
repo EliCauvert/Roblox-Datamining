@@ -2095,7 +2095,6 @@ Roblox.LangDynamic["Feature.AccountSettings"] = {
     "ScopeType.GroupRole": "Community Roles",
     "ScopeType.GroupSetting": "Community Settings",
     "ScopeType.GroupSocialLink": "Community Social Links",
-    "Description.ChildSide.RobuxTransferApprovals": "Your parent chooses which Robux transfers need their approval",
-    "Consumer.TestKey": "A consumer test key"
+    "Description.ChildSide.RobuxTransferApprovals": "Your parent chooses which Robux transfers need their approval"
 };
 window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Feature.AccountSettings");
