@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
 local Object = LuauPolyfillModule.Object
-local Module = {}
+local MapSchemaModule = {}
 local GraphQLModule = require(Parent.GraphQL)
 local GraphQLObjectType = GraphQLModule.GraphQLObjectType
 local GraphQLSchema = GraphQLModule.GraphQLSchema
@@ -48,7 +45,7 @@ local Callback11 = nil
 local Callback9 = nil
 local Callback8 = nil
 
-function Module.mapSchema(p1, p2)
+function MapSchemaModule.mapSchema(p1, p2)
 	-- upvalues: Callback (ref), Callback1 (ref), Callback2 (ref), Callback3 (ref), Callback4 (ref), SerializeInputValue (copy), IsLeafTypeFunction (copy), ParseInputValue (copy), Boolean (copy), Callback5 (ref), RewireTypesFunction (copy), GraphQLSchema (copy), Object (copy), GetObjectTypeFromTypeMapFunction (copy)
 	local T = if p2 == nil then {} else p2
 	local CallbackResult = Callback(Callback1(Callback2(Callback3(Callback4(Callback2(Callback3(p1:getTypeMap(), p1, SerializeInputValue), p1, T, function(p3)
@@ -77,8 +74,8 @@ Callback2 = function(List, p1, p2, p3)
 	end else p3
 	local NewMap = Map.new()
 	
-	for _, Value in List do
-		local Unpacked = table.unpack(Value)
+	for _, value in List do
+		local Unpacked = table.unpack(value)
 		
 		if not String.startsWith(Unpacked, "__") then
 			local GetResult = List:get(Unpacked)
@@ -109,37 +106,33 @@ Callback4 = function(p4, p5, p6)
 	-- upvalues: Callback7 (ref), Boolean (copy), Callback2 (ref), MapperKind (copy), Map (copy), Array (copy), Object (copy), Callback8 (ref), GraphQLEnumType (copy), IsEnumTypeFunction (copy)
 	local CallbackResult = Callback7(p6)
 	
-	if Boolean.toJSBoolean(CallbackResult) then
-		return Callback2(p4, p5, {
-			[tostring(MapperKind.ENUM_TYPE)] = function(p7)
-				-- upvalues: Map (upval), CallbackResult (copy), p5 (copy), Boolean (upval), Array (upval), Object (upval), Callback8 (upval), GraphQLEnumType (upval)
-				local Config = p7:toConfig()
-				local Values = Config.values
-				local NewMap = Map.new()
+	return if Boolean.toJSBoolean(CallbackResult) then Callback2(p4, p5, {
+		[tostring(MapperKind.ENUM_TYPE)] = function(p7)
+			-- upvalues: Map (upval), CallbackResult (copy), p5 (copy), Boolean (upval), Array (upval), Object (upval), Callback8 (upval), GraphQLEnumType (upval)
+			local Config = p7:toConfig()
+			local Values = Config.values
+			local NewMap = Map.new()
+			
+			for _, value in Values do
+				local Unpacked = table.unpack(value)
+				local GetResult = Values:get(Unpacked)
+				local CallbackResultResult = CallbackResult(GetResult, p7.name, p5, Unpacked)
 				
-				for _, Value in Values do
-					local Unpacked = table.unpack(Value)
-					local GetResult = Values:get(Unpacked)
-					local CallbackResultResult = CallbackResult(GetResult, p7.name, p5, Unpacked)
-					
-					if CallbackResultResult == nil then
-						NewMap:set(Unpacked, GetResult)
-					elseif Boolean.toJSBoolean(Array.isArray(CallbackResultResult)) then
-						local Unpacked1, Unpacked2 = table.unpack(CallbackResultResult, 1, 2)
-						NewMap:set(Unpacked1, if Unpacked2 == nil then GetResult else Unpacked2)
-					elseif CallbackResultResult ~= Object.None then
-						NewMap:set(Unpacked, CallbackResultResult)
-					end
+				if CallbackResultResult == nil then
+					NewMap:set(Unpacked, GetResult)
+				elseif Boolean.toJSBoolean(Array.isArray(CallbackResultResult)) then
+					local Unpacked1, Unpacked2 = table.unpack(CallbackResultResult, 1, 2)
+					NewMap:set(Unpacked1, if Unpacked2 == nil then GetResult else Unpacked2)
+				elseif CallbackResultResult ~= Object.None then
+					NewMap:set(Unpacked, CallbackResultResult)
 				end
-				return (Callback8(GraphQLEnumType.new(Object.assign({}, Config, { values = NewMap }))))
 			end
-		}, function(p8)
-			-- upvalues: IsEnumTypeFunction (upval)
-			return IsEnumTypeFunction(p8)
-		end)
-	else
-		return p4
-	end
+			return (Callback8(GraphQLEnumType.new(Object.assign({}, Config, { values = NewMap }))))
+		end
+	}, function(p8)
+		-- upvalues: IsEnumTypeFunction (upval)
+		return IsEnumTypeFunction(p8)
+	end) else p4
 end
 
 Callback3 = function(TypeMap, p7, Callback2)
@@ -149,13 +142,10 @@ Callback3 = function(TypeMap, p7, Callback2)
 			-- upvalues: Callback9 (upval), TypeMap (copy), Object (upval), Callback2 (copy)
 			if p8.defaultValue == nil then
 				return p8
-			end
-			local CallbackResult = Callback9(TypeMap, p8.type)
-			
-			if CallbackResult == nil then
-				return nil
 			else
-				return Object.assign({}, p8, {
+				local CallbackResult = Callback9(TypeMap, p8.type)
+				
+				return if CallbackResult == nil then nil else Object.assign({}, p8, {
 					defaultValue = Callback2(CallbackResult, p8.defaultValue)
 				})
 			end
@@ -167,13 +157,10 @@ Callback3 = function(TypeMap, p7, Callback2)
 			-- upvalues: Callback9 (upval), CallbackResult (copy), Object (upval), Callback2 (copy)
 			if p8.defaultValue == nil then
 				return p8
-			end
-			local CallbackResult1 = Callback9(CallbackResult, p8.type)
-			
-			if CallbackResult1 == nil then
-				return nil
 			else
-				return Object.assign({}, p8, {
+				local CallbackResult1 = Callback9(CallbackResult, p8.type)
+				
+				return if CallbackResult1 == nil then nil else Object.assign({}, p8, {
 					defaultValue = Callback2(CallbackResult1, p8.defaultValue)
 				})
 			end
@@ -204,8 +191,8 @@ Callback1 = function(List, p7, p8)
 	-- upvalues: Map (copy), String (copy), Boolean (copy), IsObjectTypeFunction (copy), IsInterfaceTypeFunction (copy), IsInputObjectTypeFunction (copy), Callback10 (ref), Object (copy), Array (copy), Callback8 (ref), GraphQLObjectType (copy), GraphQLInterfaceType (copy), GraphQLInputObjectType (copy)
 	local NewMap = Map.new()
 	
-	for _, Value in List do
-		local Unpacked = table.unpack(Value)
+	for _, value in List do
+		local Unpacked = table.unpack(value)
 		
 		if not String.startsWith(Unpacked, "__") then
 			local GetResult = List:get(Unpacked)
@@ -221,8 +208,8 @@ Callback1 = function(List, p7, p8)
 				local Fields = Config.fields
 				local NewMap1 = Map.new()
 				
-				for _, Field in Fields do
-					local Unpacked1 = table.unpack(Field)
+				for _, field in Fields do
+					local Unpacked1 = table.unpack(field)
 					local GetResult1 = Fields:get(Unpacked1)
 					local CallbackResultResult = CallbackResult(GetResult1, Unpacked1, Unpacked, p7)
 					
@@ -260,8 +247,8 @@ Callback = function(List, p9, p10)
 	-- upvalues: Map (copy), String (copy), Boolean (copy), IsObjectTypeFunction (copy), IsInterfaceTypeFunction (copy), Callback11 (ref), Object (copy), Array (copy), GraphQLObjectType (copy), GraphQLInterfaceType (copy), GraphQLInputObjectType (copy)
 	local NewMap = Map.new()
 	
-	for _, Value in List do
-		local Unpacked = table.unpack(Value)
+	for _, value in List do
+		local Unpacked = table.unpack(value)
 		
 		if not String.startsWith(Unpacked, "__") then
 			local GetResult = List:get(Unpacked)
@@ -276,8 +263,8 @@ Callback = function(List, p9, p10)
 					local Fields = Config.fields
 					local NewMap1 = Map.new()
 					
-					for _, Field in Fields do
-						local Unpacked1 = table.unpack(Field)
+					for _, field in Fields do
+						local Unpacked1 = table.unpack(field)
 						local GetResult1 = Fields:get(Unpacked1)
 						local Args = GetResult1.args
 						
@@ -292,17 +279,17 @@ Callback = function(List, p9, p10)
 							end
 							local NewMap2 = Map.new()
 							
-							for _, Value1 in KeysResult do
-								local GetResult2 = Args:get(Value1)
+							for _, value1 in KeysResult do
+								local GetResult2 = Args:get(value1)
 								local CallbackResultResult = CallbackResult(GetResult2, Unpacked1, Unpacked, p9)
 								
 								if CallbackResultResult == nil then
-									NewMap2:set(Value1, GetResult2)
+									NewMap2:set(value1, GetResult2)
 								elseif Boolean.toJSBoolean(Array.isArray(CallbackResultResult)) then
 									local Unpacked2, Unpacked2_1 = table.unpack(CallbackResultResult, 1, 2)
 									NewMap2:set(Unpacked2, Unpacked2_1)
 								elseif CallbackResultResult ~= Object.None then
-									NewMap2:set(Value1, CallbackResultResult)
+									NewMap2:set(value1, CallbackResultResult)
 								end
 							end
 							NewMap1:set(Unpacked1, Object.assign({}, GetResult1, { args = NewMap2 }))
@@ -333,11 +320,11 @@ Callback5 = function(Directives, p11, p12)
 	end
 	local List = {}
 	
-	for _, Directive in Directives do
-		local CallbackResultResult = CallbackResult(Directive, p11)
+	for _, directive in Directives do
+		local CallbackResultResult = CallbackResult(directive, p11)
 		
 		if CallbackResultResult == nil then
-			table.insert(List, Directive)
+			table.insert(List, directive)
 		elseif CallbackResultResult ~= Object.None then
 			table.insert(List, CallbackResultResult)
 		end
@@ -488,8 +475,8 @@ Callback8 = function(NewResult)
 		if Config.astNode ~= nil then
 			local Fields = {}
 			
-			for _, Field in Config.fields do
-				local GetResult = Config.fields:get((table.unpack(Field)))
+			for _, field in Config.fields do
+				local GetResult = Config.fields:get((table.unpack(field)))
 				
 				if GetResult.astNode ~= nil then
 					table.insert(Fields, GetResult.astNode)
@@ -510,8 +497,8 @@ Callback8 = function(NewResult)
 		if Config.astNode ~= nil then
 			local Fields = {}
 			
-			for _, Field1 in Config.fields do
-				local GetResult = Config.fields:get((table.unpack(Field1)))
+			for _, field1 in Config.fields do
+				local GetResult = Config.fields:get((table.unpack(field1)))
 				
 				if GetResult.astNode ~= nil then
 					table.insert(Fields, GetResult.astNode)
@@ -535,8 +522,8 @@ Callback8 = function(NewResult)
 		if Config.astNode ~= nil then
 			local Fields = {}
 			
-			for _, Field2 in Config.fields do
-				local GetResult1 = Config.fields:get((table.unpack(Field2)))
+			for _, field2 in Config.fields do
+				local GetResult1 = Config.fields:get((table.unpack(field2)))
 				
 				if GetResult1.astNode ~= nil then
 					table.insert(Fields, GetResult1.astNode)
@@ -566,8 +553,8 @@ Callback8 = function(NewResult)
 		if Config.astNode ~= nil then
 			local Values = {}
 			
-			for _, Value in Config.values do
-				local GetResult = Config.values:get((table.unpack(Value)))
+			for _, value in Config.values do
+				local GetResult = Config.values:get((table.unpack(value)))
 				
 				if GetResult.astNode ~= nil then
 					table.insert(Values, GetResult.astNode)
@@ -585,6 +572,6 @@ Callback8 = function(NewResult)
 	end
 end
 
-Module.correctASTNodes = Callback8
+MapSchemaModule.correctASTNodes = Callback8
 
-return Module
+return MapSchemaModule

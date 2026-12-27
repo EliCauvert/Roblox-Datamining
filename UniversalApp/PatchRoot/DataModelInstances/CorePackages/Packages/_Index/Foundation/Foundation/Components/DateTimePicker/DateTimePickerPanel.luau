@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DateTimeCalendarConstantsModule = require(script.Parent.Utilities.DateTimeCalendarConstants)
 local DateTimeLayoutUtilitiesModule = require(script.Parent.Utilities.DateTimeLayoutUtilities)
@@ -16,9 +13,6 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 return function(p1)
 	-- upvalues: UseTokensModule (copy), UseScaledValueModule (copy), DateTimeLayoutUtilitiesModule (copy), ReactModule (copy), ButtonModule (copy), TranslatorModule (copy), ButtonVariantModule (copy), ViewModule (copy), DateTimeCalendarConstantsModule (copy), DividerModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
-	local UseScaledValueModuleResult: number = UseScaledValueModule(DateTimeLayoutUtilitiesModule.PANE_WIDTH)
-	local UseScaledValueModuleResult1 = UseScaledValueModule(DateTimeLayoutUtilitiesModule.CALENDAR_WIDTH)
-	local UseScaledValueModuleResult2 = UseScaledValueModule(DateTimeLayoutUtilitiesModule.TIME_LIST_WIDTH)
 	local Element = ReactModule.createElement(ButtonModule, {
 		LayoutOrder = 2,
 		isDisabled = p1.isApplyButtonDisabled,
@@ -55,8 +49,8 @@ return function(p1)
 		LayoutOrder = 3,
 		tag = `row flex-fill gap-small size-full-0 auto-y {PaddingXLargePaddingYLarge}`
 	}, { ApplyButton = Element, CancelButton = Element1 })
-	local NewUseScaledValueModuleResult = 2 * UseScaledValueModuleResult + 3 * UseTokensModuleResult.Padding.Large
-	local ContentWidth = DateTimeLayoutUtilitiesModule.computeSingleWithTimeLayout(UseScaledValueModuleResult1, UseScaledValueModuleResult2, UseTokensModuleResult, DateTimeCalendarConstantsModule.NUM_CALENDAR_GRID_ROWS).contentWidth
+	local NewUseScaledValueModuleResult = 2 * UseScaledValueModule(DateTimeLayoutUtilitiesModule.PANE_WIDTH) + 3 * UseTokensModuleResult.Padding.Large
+	local ContentWidth = DateTimeLayoutUtilitiesModule.computeSingleWithTimeLayout(UseScaledValueModule(DateTimeLayoutUtilitiesModule.CALENDAR_WIDTH), UseScaledValueModule(DateTimeLayoutUtilitiesModule.TIME_LIST_WIDTH), UseTokensModuleResult, DateTimeCalendarConstantsModule.NUM_CALENDAR_GRID_ROWS).contentWidth
 	local XOffset = if p1.sectionedLayout == "dual" then NewUseScaledValueModuleResult elseif p1.sectionedLayout == "singleWithTime" then ContentWidth else nil
 	local IsIsSectioned = p1.isSectioned == true
 	local HasSectionedLayout: boolean = IsIsSectioned and p1.sectionedLayout ~= nil

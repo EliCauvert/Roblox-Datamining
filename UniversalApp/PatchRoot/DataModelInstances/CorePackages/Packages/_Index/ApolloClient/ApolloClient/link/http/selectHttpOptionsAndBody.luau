@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -9,7 +6,7 @@ local Object = LuauPolyfillModule.Object
 local PrintFunction = require(Parent.GraphQL).print
 local _ = require(script.Parent.Parent.core.types)
 local Callback = nil
-local Module = {
+local SelectHttpOptionsAndBodyModule = {
 	fallbackHttpConfig = {
 		http = { includeQuery = true, includeExtensions = false },
 		headers = { accept = "*/*", ["content-type"] = "application/json" },
@@ -53,14 +50,14 @@ Callback = function(Headers)
 	if Headers == nil then
 		return Headers
 	else
-		local T = {}
+		local t = {}
 		Array.forEach(Object.keys(Headers), function(Text: string)
-			-- upvalues: T (copy), Headers (copy)
-			T[string.lower(Text)] = Headers[Text]
+			-- upvalues: t (copy), Headers (copy)
+			t[string.lower(Text)] = Headers[Text]
 		end)
 		
-		return T
+		return t
 	end
 end
 
-return Module
+return SelectHttpOptionsAndBodyModule

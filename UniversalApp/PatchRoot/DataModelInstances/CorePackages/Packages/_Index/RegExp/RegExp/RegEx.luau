@@ -1,10 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 197.2ms ]]
-
-local Meta = setmetatable({}, { __mode = "k" })
-local T = {}
-local T1 = {}
-local T2 = {}
+﻿local self = setmetatable({}, { __mode = "k" })
+local t = {}
+local t1 = {}
+local t2 = {}
 local I = nil
 
 local function to_str_arr(Text: string, p1)
@@ -16,12 +13,12 @@ local function to_str_arr(Text: string, p1)
 	if Length <= 1999 then
 		return { n = Length, s = Text, utf8.codepoint(Text, 1, #Text) }
 	end
-	local CeiledLength = math.ceil(Length / 1999)
+	local Ceiled = math.ceil(Length / 1999)
 	local Buffer = table.create(Length)
 	local NewN = 1
 	
-	for i = 1, CeiledLength do
-		local Packed = table.pack(utf8.codepoint(Text, utf8.offset(Text, i * 1999 - 1998), utf8.offset(Text, i * 1999 - (i == CeiledLength and 1998 - ((Length - 1) % 1999 + 1) or -1)) - 1))
+	for i = 1, Ceiled do
+		local Packed = table.pack(utf8.codepoint(Text, utf8.offset(Text, i * 1999 - 1998), utf8.offset(Text, i * 1999 - (i == Ceiled and 1998 - ((Length - 1) % 1999 + 1) or -1)) - 1))
 		table.move(Packed, 1, Packed.n, NewN, Buffer)
 		NewN += Packed.n
 	end
@@ -46,13 +43,13 @@ local function from_str_arr(p2): string
 	return table.concat(Buffer)
 end
 
-local function utf8_sub(Text: string, FoundIndex, FoundIndex1): string --[[ Line: 101 | Recovered 24 calls inlined by the compiler ]]
-	local OffsetResult = utf8.offset(Text, FoundIndex1)
+local function _(Text: string, p3, p4): string
+	local OffsetResult = utf8.offset(Text, p4)
 	
-	return (string.sub(Text, utf8.offset(Text, FoundIndex), OffsetResult and OffsetResult - 1))
+	return (string.sub(Text, utf8.offset(Text, p3), OffsetResult and OffsetResult - 1))
 end
 
-local Config = {
+local config = {
 	a = "anchored",
 	i = "caseless",
 	m = "multiline",
@@ -61,7 +58,7 @@ local Config = {
 	U = "ungreedy",
 	x = "extended"
 }
-local Set = {
+local config1 = {
 	alnum = true,
 	alpha = true,
 	ascii = true,
@@ -77,7 +74,7 @@ local Set = {
 	word = true,
 	xdigit = true
 }
-local Map = {
+local config2 = {
 	[68] = { "class", "digit", true },
 	[83] = { "class", "space", true },
 	[87] = { "class", "word", true },
@@ -95,7 +92,7 @@ local Map = {
 	[114] = 13,
 	[116] = 9
 }
-local Map1 = {
+local config3 = {
 	[98] = { 98, { "class", "word", false } },
 	[66] = { 66, { "class", "word", false } },
 	[75] = { 75 },
@@ -104,7 +101,7 @@ local Map1 = {
 	[90] = { 90 },
 	[122] = { 122 }
 }
-local Set1 = {
+local config4 = {
 	[33] = true,
 	[34] = true,
 	[35] = true,
@@ -138,31 +135,31 @@ local Set1 = {
 	[125] = true,
 	[126] = true
 }
-local List = { 36 }
-local List1 = { 46 }
-local List2 = { 94 }
-local List3 = { 124 }
+local list = { 36 }
+local list1 = { 46 }
+local list2 = { 94 }
+local list3 = { 124 }
 
-local function check_re(p3, p4, Callback)
-	-- upvalues: Meta (copy), T (copy)
+local _ = function(p3, p4, Callback)
+	-- upvalues: self (copy), t (copy)
 	return if p3 == "Match" then function(...)
-		-- upvalues: Meta (upval), p4 (copy), Callback (copy)
+		-- upvalues: self (upval), p4 (copy), Callback (copy)
 		if select("#", ...) < 1 then
 			error("missing argument #1 (Match expected)", 2)
 		end
-		local v1, A = ...
+		local v1, v2 = ...
 		
-		if Meta[v1] and Meta[v1].name == "Match" then
-			v1 = Meta[v1]
+		if self[v1] and self[v1].name == "Match" then
+			v1 = self[v1]
 		else
 			error(string.format("invalid argument #1 to %q (Match expected, got %s)", p4, (typeof(v1))), 2)
 		end
-		if (p4 == "group" or p4 == "span") and A == nil then
-			A = 0
+		if (p4 == "group" or p4 == "span") and v2 == nil then
+			v2 = 0
 		end
-		return Callback(v1, A)
+		return Callback(v1, v2)
 	end else function(...)
-		-- upvalues: Meta (upval), p4 (copy), T (upval), Callback (copy)
+		-- upvalues: self (upval), p4 (copy), t (upval), Callback (copy)
 		local Selected: number = select("#", ...)
 		
 		if Selected < 1 then
@@ -170,25 +167,25 @@ local function check_re(p3, p4, Callback)
 		elseif Selected < 2 then
 			error("missing argument #2 (string expected)", 2)
 		end
-		local v1, Str, Largest, v2, v3, v4 = ...
+		local v1, v2, Largest, v3, v4, v5 = ...
 		
-		if Meta[v1] and Meta[v1].name == "RegEx" then
+		if self[v1] and self[v1].name == "RegEx" then
 			if p4 == "sub" then
 				if type(Largest) == "number" then
 					Largest ..= ""
 				elseif type(Largest) ~= "string" then
 					error(string.format("invalid argument #3 to 'sub' (string expected, got %s)", (typeof(Largest))), 2)
 				end
-			elseif type(Str) == "number" then
-				Str ..= ""
-			elseif type(Str) ~= "string" then
-				error(string.format("invalid argument #2 to %q (string expected, got %s)", p4, (typeof(Str))), 2)
+			elseif type(v2) == "number" then
+				v2 ..= ""
+			elseif type(v2) ~= "string" then
+				error(string.format("invalid argument #2 to %q (string expected, got %s)", p4, (typeof(v2))), 2)
 			end
 		else
 			if type(v1) ~= "string" and type(v1) ~= "number" then
 				error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", p4, (typeof(v1))), 2)
 			end
-			v1 = T.fromstring(v1)
+			v1 = t.fromstring(v1)
 		end
 		if p4 ~= "sub" and p4 ~= "split" then
 			local ValueType = typeof(Largest)
@@ -198,7 +195,7 @@ local function check_re(p3, p4, Callback)
 				
 				if Largest then
 					if Largest < 0 then
-						Largest = #Str + math.floor(Largest + 0.5) + 1
+						Largest = #v2 + math.floor(Largest + 0.5) + 1
 					else
 						Largest = math.max(math.floor(Largest + 0.5), 1)
 					end
@@ -207,20 +204,20 @@ local function check_re(p3, p4, Callback)
 				end
 			end
 		end
-		local Entry = Meta[v1]
+		local SelfEntry = self[v1]
 		
 		if p4 == "match" or p4 == "matchiter" then
-			v2 = (...)
+			v3 = (...)
 		elseif p4 == "sub" then
-			v4 = (...)
+			v5 = (...)
 		end
-		return Callback(Entry, Str, Largest, v2, v3, v4)
+		return Callback(SelfEntry, v2, Largest, v3, v4, v5)
 	end
 end
 
 local function match_tostr(p3): string
-	-- upvalues: Meta (copy), utf8_sub (copy)
-	local Spans = Meta[p3].spans
+	-- upvalues: self (copy)
+	local Spans = self[p3].spans
 	local SpanEntry = Spans[0][1]
 	local SpanEntry1: number = Spans[0][2]
 	
@@ -228,57 +225,57 @@ local function match_tostr(p3): string
 		return string.format("Match (%d..%d, empty)", SpanEntry, SpanEntry1 - 1)
 	else
 		local Input: string = Spans.input
+		local OffsetResult = utf8.offset(Input, SpanEntry1)
 		
-		return string.format("Match (%d..%d): %s", SpanEntry, SpanEntry1 - 1, utf8_sub(Input, SpanEntry, SpanEntry1))
+		return string.format("Match (%d..%d): %s", SpanEntry, SpanEntry1 - 1, (string.sub(Input, utf8.offset(Input, SpanEntry), OffsetResult and OffsetResult - 1)))
 	end
 end
 
 local function new_match(Spans, GroupId, Source, Input)
-	-- upvalues: I (ref), T2 (ref), match_tostr (copy), Meta (copy)
+	-- upvalues: I (ref), t2 (ref), match_tostr (copy), self (copy)
 	Spans.source = Source
 	Spans.input = Input
 	local Proxy = newproxy(true)
-	local Meta1 = getmetatable(Proxy)
-	Meta1.__metatable = I
-	Meta1.__index = setmetatable(Spans, T2)
-	Meta1.__tostring = match_tostr
-	Meta[Proxy] = { name = "Match", spans = Spans, group_id = GroupId }
+	local Meta = getmetatable(Proxy)
+	Meta.__metatable = I
+	Meta.__index = setmetatable(Spans, t2)
+	Meta.__tostring = match_tostr
+	self[Proxy] = { name = "Match", spans = Spans, group_id = GroupId }
 	
 	return Proxy
 end
 
 local function v20(p3, p4): string?
-	-- upvalues: utf8_sub (copy)
 	local Span = p3.spans[type(p4) == "number" and p4 or p3.group_id[p4]]
 	
 	if Span then
 		local Input: string = p3.spans.input
-		local SpanEntry = Span[1]
+		local OffsetResult = utf8.offset(Input, Span[2])
 		
-		return utf8_sub(Input, SpanEntry, Span[2])
+		return (string.sub(Input, utf8.offset(Input, Span[1]), OffsetResult and OffsetResult - 1))
 	else
 		return nil
 	end
 end
 
-local Str = "group"
+local v1 = "group"
 
-function T2.group(...)
-	-- upvalues: Meta (copy), Str (copy), v20 (copy)
+function t2.group(...)
+	-- upvalues: self (copy), v1 (copy), v20 (copy)
 	if select("#", ...) < 1 then
 		error("missing argument #1 (Match expected)", 2)
 	end
-	local v1, A = ...
+	local v2, v3 = ...
 	
-	if Meta[v1] and Meta[v1].name == "Match" then
-		v1 = Meta[v1]
+	if self[v2] and self[v2].name == "Match" then
+		v2 = self[v2]
 	else
-		error(string.format("invalid argument #1 to %q (Match expected, got %s)", Str, (typeof(v1))), 2)
+		error(string.format("invalid argument #1 to %q (Match expected, got %s)", v1, (typeof(v2))), 2)
 	end
-	if (Str == "group" or Str == "span") and A == nil then
-		A = 0
+	if (v1 == "group" or v1 == "span") and v3 == nil then
+		v3 = 0
 	end
-	return v20(v1, A)
+	return v20(v2, v3)
 end
 
 local function v22(p3, p4)
@@ -291,110 +288,106 @@ local function v22(p3, p4)
 	end
 end
 
-local Str1 = "span"
+local v2 = "span"
 
-function T2.span(...)
-	-- upvalues: Meta (copy), Str1 (copy), v22 (copy)
+function t2.span(...)
+	-- upvalues: self (copy), v2 (copy), v22 (copy)
 	if select("#", ...) < 1 then
 		error("missing argument #1 (Match expected)", 2)
 	end
-	local v1, A = ...
+	local v3, v4 = ...
 	
-	if Meta[v1] and Meta[v1].name == "Match" then
-		v1 = Meta[v1]
+	if self[v3] and self[v3].name == "Match" then
+		v3 = self[v3]
 	else
-		error(string.format("invalid argument #1 to %q (Match expected, got %s)", Str1, (typeof(v1))), 2)
+		error(string.format("invalid argument #1 to %q (Match expected, got %s)", v2, (typeof(v3))), 2)
 	end
-	if (Str1 == "group" or Str1 == "span") and A == nil then
-		A = 0
+	if (v2 == "group" or v2 == "span") and v4 == nil then
+		v4 = 0
 	end
-	return v22(v1, A)
+	return v22(v3, v4)
 end
 
 local function v24(p3)
-	-- upvalues: utf8_sub (copy)
 	local Spans = p3.spans
 	
-	if Spans.n > 0 then
-		local Buffer = table.create(Spans.n)
-		
-		for i = 0, Spans.n do
-			local Span = Spans[i]
-			
-			if Span then
-				local Input: string = Spans.input
-				local SpanEntry = Span[1]
-				Buffer[i] = utf8_sub(Input, SpanEntry, Span[2])
-			end
-		end
-		return table.unpack(Buffer, 1, Spans.n)
-	else
+	if Spans.n <= 0 then
 		local Input: string = Spans.input
-		local SpanEntry = Spans[0][1]
+		local OffsetResult = utf8.offset(Input, Spans[0][2])
 		
-		return utf8_sub(Input, SpanEntry, Spans[0][2])
+		return (string.sub(Input, utf8.offset(Input, Spans[0][1]), OffsetResult and OffsetResult - 1))
 	end
-end
-
-local Str2 = "groups"
-
-function T2.groups(...)
-	-- upvalues: Meta (copy), Str2 (copy), v24 (copy)
-	if select("#", ...) < 1 then
-		error("missing argument #1 (Match expected)", 2)
-	end
-	local v1, A = ...
+	local Buffer = table.create(Spans.n)
 	
-	if Meta[v1] and Meta[v1].name == "Match" then
-		v1 = Meta[v1]
-	else
-		error(string.format("invalid argument #1 to %q (Match expected, got %s)", Str2, (typeof(v1))), 2)
-	end
-	if (Str2 == "group" or Str2 == "span") and A == nil then
-		A = 0
-	end
-	return v24(v1, A)
-end
-
-local function v26(p4)
-	-- upvalues: utf8_sub (copy)
-	local Spans = p4.spans
-	local T = {}
-	
-	for i, Value in pairs(p4.group_id) do
-		local Span = Spans[Value]
+	for i = 0, Spans.n do
+		local Span = Spans[i]
 		
 		if Span then
 			local Input: string = Spans.input
-			local SpanEntry = Span[1]
-			T[i] = utf8_sub(Input, SpanEntry, Span[2])
+			local OffsetResult = utf8.offset(Input, Span[2])
+			Buffer[i] = string.sub(Input, utf8.offset(Input, Span[1]), OffsetResult and OffsetResult - 1)
 		end
 	end
-	return T
+	return table.unpack(Buffer, 1, Spans.n)
 end
 
-local Str3 = "groupdict"
+local v3 = "groups"
 
-function T2.groupdict(...)
-	-- upvalues: Meta (copy), Str3 (copy), v26 (copy)
+function t2.groups(...)
+	-- upvalues: self (copy), v3 (copy), v24 (copy)
 	if select("#", ...) < 1 then
 		error("missing argument #1 (Match expected)", 2)
 	end
-	local v1, A = ...
+	local v4, v5 = ...
 	
-	if Meta[v1] and Meta[v1].name == "Match" then
-		v1 = Meta[v1]
+	if self[v4] and self[v4].name == "Match" then
+		v4 = self[v4]
 	else
-		error(string.format("invalid argument #1 to %q (Match expected, got %s)", Str3, (typeof(v1))), 2)
+		error(string.format("invalid argument #1 to %q (Match expected, got %s)", v3, (typeof(v4))), 2)
 	end
-	if (Str3 == "group" or Str3 == "span") and A == nil then
-		A = 0
+	if (v3 == "group" or v3 == "span") and v5 == nil then
+		v5 = 0
 	end
-	return v26(v1, A)
+	return v24(v4, v5)
+end
+
+local function v26(p4)
+	local Spans = p4.spans
+	local Segments = {}
+	
+	for i, value in pairs(p4.group_id) do
+		local Span = Spans[value]
+		
+		if Span then
+			local Input: string = Spans.input
+			local OffsetResult = utf8.offset(Input, Span[2])
+			Segments[i] = string.sub(Input, utf8.offset(Input, Span[1]), OffsetResult and OffsetResult - 1)
+		end
+	end
+	return Segments
+end
+
+local v4 = "groupdict"
+
+function t2.groupdict(...)
+	-- upvalues: self (copy), v4 (copy), v26 (copy)
+	if select("#", ...) < 1 then
+		error("missing argument #1 (Match expected)", 2)
+	end
+	local v5, v6 = ...
+	
+	if self[v5] and self[v5].name == "Match" then
+		v5 = self[v5]
+	else
+		error(string.format("invalid argument #1 to %q (Match expected, got %s)", v4, (typeof(v5))), 2)
+	end
+	if (v4 == "group" or v4 == "span") and v6 == nil then
+		v6 = 0
+	end
+	return v26(v5, v6)
 end
 
 local function v28(p5)
-	-- upvalues: utf8_sub (copy)
 	local Spans = p5.spans
 	local Buffer = table.create(Spans.n)
 	
@@ -403,8 +396,8 @@ local function v28(p5)
 		
 		if Span then
 			local Input: string = Spans.input
-			local SpanEntry = Span[1]
-			Buffer[i] = utf8_sub(Input, SpanEntry, Span[2])
+			local OffsetResult = utf8.offset(Input, Span[2])
+			Buffer[i] = string.sub(Input, utf8.offset(Input, Span[1]), OffsetResult and OffsetResult - 1)
 		end
 	end
 	Buffer.n = Spans.n
@@ -412,27 +405,27 @@ local function v28(p5)
 	return Buffer
 end
 
-local Str4 = "groupdict"
+local v5 = "groupdict"
 
-function T2.grouparr(...)
-	-- upvalues: Meta (copy), Str4 (copy), v28 (copy)
+function t2.grouparr(...)
+	-- upvalues: self (copy), v5 (copy), v28 (copy)
 	if select("#", ...) < 1 then
 		error("missing argument #1 (Match expected)", 2)
 	end
-	local v1, A = ...
+	local v6, v7 = ...
 	
-	if Meta[v1] and Meta[v1].name == "Match" then
-		v1 = Meta[v1]
+	if self[v6] and self[v6].name == "Match" then
+		v6 = self[v6]
 	else
-		error(string.format("invalid argument #1 to %q (Match expected, got %s)", Str4, (typeof(v1))), 2)
+		error(string.format("invalid argument #1 to %q (Match expected, got %s)", v5, (typeof(v6))), 2)
 	end
-	if (Str4 == "group" or Str4 == "span") and A == nil then
-		A = 0
+	if (v5 == "group" or v5 == "span") and v7 == nil then
+		v7 = 0
 	end
-	return v28(v1, A)
+	return v28(v6, v7)
 end
 
-local Config1 = {
+local config5 = {
 	CR = 0,
 	LF = 1,
 	CRLF = 2,
@@ -443,34 +436,34 @@ local Config1 = {
 
 local function is_newline(p6, Total: number, p7): boolean
 	local Newline = p7.newline
-	local v1 = p6[Total]
+	local v6 = p6[Total]
 	
-	return if Newline == 0 then v1 == 13 elseif Newline == 2 then v1 == 10 and p6[Total - 1] == 32 elseif Newline == 3 then v1 == 10 or v1 == 13 elseif Newline == 4 then v1 == 10 or (v1 == 11 or (v1 == 12 or (v1 == 13 or (v1 == 133 or (v1 == 8232 or v1 == 8233))))) elseif Newline == 5 then v1 == 0 else v1 == 10
+	return if Newline == 0 then v6 == 13 elseif Newline == 2 then v6 == 10 and p6[Total - 1] == 32 elseif Newline == 3 then v6 == 10 or v6 == 13 elseif Newline == 4 then v6 == 10 or (v6 == 11 or (v6 == 12 or (v6 == 13 or (v6 == 133 or (v6 == 8232 or v6 == 8233))))) elseif Newline == 5 then v6 == 0 else v6 == 10
 end
 
 local function tkn_char_match(Entry, p6, Total, p7, p8)
-	-- upvalues: tkn_char_match (copy), Set1 (copy), is_newline (copy)
-	local v1 = p6[Total]
+	-- upvalues: tkn_char_match (copy), config4 (copy), is_newline (copy)
+	local Count = p6[Total]
 	
-	if not v1 then
+	if not Count then
 		return false
 	end
-	if p7.ignoreCase and v1 >= 97 and v1 <= 122 then
-		v1 -= 32
+	if p7.ignoreCase and Count >= 97 and Count <= 122 then
+		Count -= 32
 	end
 	if type(Entry) == "number" then
-		return Entry == v1
+		return Entry == Count
 	end
 	if Entry[1] == "charset" then
-		for _, Value in ipairs(Entry[3]) do
-			if tkn_char_match(Value, p6, Total, p7, p8) then
+		for _, value in ipairs(Entry[3]) do
+			if tkn_char_match(value, p6, Total, p7, p8) then
 				return not Entry[2]
 			end
 		end
 		return Entry[2]
 	else
 		if Entry[1] == "range" then
-			return Entry[2] <= v1 and v1 <= Entry[3] or p7.ignoreCase and (v1 >= 65 and (v1 <= 90 and Entry[2] <= v1 + 32) and v1 + 32 <= Entry[3])
+			return Entry[2] <= Count and Count <= Entry[3] or p7.ignoreCase and (Count >= 65 and (Count <= 90 and Entry[2] <= Count + 32) and Count + 32 <= Entry[3])
 		end
 		if Entry[1] == "class" then
 			local Entry1 = Entry[2]
@@ -478,13 +471,13 @@ local function tkn_char_match(Entry, p6, Total, p7, p8)
 			local IsL = false
 			
 			if Entry1 == "xdigit" then
-				IsL = v1 >= 48 and v1 <= 57 or (v1 >= 65 and v1 <= 70 or v1 >= 97 and v1 <= 102)
+				IsL = Count >= 48 and Count <= 57 or (Count >= 65 and Count <= 70 or Count >= 97 and Count <= 102)
 			elseif Entry1 == "ascii" then
-				IsL = v1 <= 127
+				IsL = Count <= 127
 			elseif Entry1 == "vertical_tab" then
-				IsL = v1 >= 10 and v1 <= 13 or (v1 == 8232 or v1 == 8233)
+				IsL = Count >= 10 and Count <= 13 or (Count == 8232 or Count == 8233)
 			elseif p7.unicode then
-				local Text = (false)[v1] or "Cn"
+				local Text = (false)[Count] or "Cn"
 				local Segment = Text:sub(1, 1)
 				
 				if Entry1 == "alnum" then
@@ -492,7 +485,7 @@ local function tkn_char_match(Entry, p6, Total, p7, p8)
 				elseif Entry1 == "alpha" then
 					IsL = Segment == "L" or Text == "Nl"
 				elseif Entry1 == "blank" then
-					IsL = Text == "Zs" or v1 == 9
+					IsL = Text == "Zs" or Count == 9
 				elseif Entry1 == "cntrl" then
 					IsL = Text == "Cc"
 				elseif Entry1 == "digit" then
@@ -506,49 +499,49 @@ local function tkn_char_match(Entry, p6, Total, p7, p8)
 				elseif Entry1 == "punct" then
 					IsL = Segment == "P"
 				elseif Entry1 == "space" then
-					IsL = Segment == "Z" or v1 >= 9 and v1 <= 13
+					IsL = Segment == "Z" or Count >= 9 and Count <= 13
 				elseif Entry1 == "upper" then
 					IsL = Text == "Lu"
 				elseif Entry1 == "word" then
 					IsL = Segment == "L" or (Text == "Nl" or (Text == "Nd" or Text == "Pc"))
 				end
 			elseif Entry1 == "alnum" then
-				IsL = v1 >= 48 and v1 <= 57 or (v1 >= 65 and v1 <= 90 or v1 >= 97 and v1 <= 122)
+				IsL = Count >= 48 and Count <= 57 or (Count >= 65 and Count <= 90 or Count >= 97 and Count <= 122)
 			elseif Entry1 == "alpha" then
-				IsL = v1 >= 65 and v1 <= 90 or v1 >= 97 and v1 <= 122
+				IsL = Count >= 65 and Count <= 90 or Count >= 97 and Count <= 122
 			elseif Entry1 == "blank" then
-				IsL = v1 == 9 or v1 == 32
+				IsL = Count == 9 or Count == 32
 			elseif Entry1 == "cntrl" then
-				IsL = v1 <= 31 or v1 == 127
+				IsL = Count <= 31 or Count == 127
 			elseif Entry1 == "digit" then
-				IsL = v1 >= 48 and v1 <= 57
+				IsL = Count >= 48 and Count <= 57
 			elseif Entry1 == "graph" then
-				IsL = v1 >= 33 and v1 <= 126
+				IsL = Count >= 33 and Count <= 126
 			elseif Entry1 == "lower" then
-				IsL = v1 >= 97 and v1 <= 122
+				IsL = Count >= 97 and Count <= 122
 			elseif Entry1 == "print" then
-				IsL = v1 >= 32 and v1 <= 126
+				IsL = Count >= 32 and Count <= 126
 			elseif Entry1 == "punct" then
-				IsL = Set1[v1]
+				IsL = config4[Count]
 			elseif Entry1 == "space" then
-				IsL = v1 >= 9 and v1 <= 13 or v1 == 32
+				IsL = Count >= 9 and Count <= 13 or Count == 32
 			elseif Entry1 == "upper" then
-				IsL = v1 >= 65 and v1 <= 90
+				IsL = Count >= 65 and Count <= 90
 			elseif Entry1 == "word" then
-				IsL = v1 >= 48 and v1 <= 57 or (v1 >= 65 and v1 <= 90 or (v1 >= 97 and v1 <= 122 or v1 == 95))
+				IsL = Count >= 48 and Count <= 57 or (Count >= 65 and Count <= 90 or (Count >= 97 and Count <= 122 or Count == 95))
 			end
 			return if Entry2 then not IsL else IsL
 		elseif Entry[1] ~= "category" then
-			return if Entry[1] == 46 then p7.dotAll or not is_newline(p6, Total, p8) elseif Entry[1] == 78 then not is_newline(p6, Total, p8) else Entry[1] == 82 and (if p8.newline_seq == 0 then v1 == 10 or v1 == 13 else v1 == 10 or (v1 == 11 or (v1 == 12 or (v1 == 13 or (v1 == 133 or (v1 == 8232 or v1 == 8233))))))
+			return if Entry[1] == 46 then p7.dotAll or not is_newline(p6, Total, p8) elseif Entry[1] == 78 then not is_newline(p6, Total, p8) else Entry[1] == 82 and (if p8.newline_seq == 0 then Count == 10 or Count == 13 else Count == 10 or (Count == 11 or (Count == 12 or (Count == 13 or (Count == 133 or (Count == 8232 or Count == 8233))))))
 		else
-			local Text = (false)[v1] or "Cn"
+			local Text = (false)[Count] or "Cn"
 			local Entry3 = Entry[3]
 			local CountEntry3 = #Entry3
 			
 			if CountEntry3 == 3 then
-				local Ln = if Entry3 == "Xan" or Entry3 == "Xwd" then Text:find("^[LN]") or Entry3 == "Xwd" and v1 == 95 elseif Entry3 == "Xps" or Entry3 == "Xsp" then Text:sub(1, 1) == "Z" or v1 >= 9 and v1 <= 13 else Entry3 == "Xuc" and tkn_char_match(false, p6, Total, p7, p8)
+				local LN = if Entry3 == "Xan" or Entry3 == "Xwd" then Text:find("^[LN]") or Entry3 == "Xwd" and Count == 95 elseif Entry3 == "Xps" or Entry3 == "Xsp" then Text:sub(1, 1) == "Z" or Count >= 9 and Count <= 13 else Entry3 == "Xuc" and tkn_char_match(false, p6, Total, p7, p8)
 				
-				return if Entry[2] then not Ln else Ln
+				return if Entry[2] then not LN else LN
 			else
 				return if Text:sub(1, CountEntry3) == Entry3 then not Entry[2] else Entry[2]
 			end
@@ -556,77 +549,80 @@ local function tkn_char_match(Entry, p6, Total, p7, p8)
 	end
 end
 
-local function find_alternation(p9, Jmp, NewCount: number)
-	-- upvalues: List3 (copy)
+local function find_alternation(p9, Count, NewCount: number)
+	-- upvalues: list3 (copy)
 	while true do
-		local v2 = p9[Jmp]
-		local IsTable = type(v2) == "table"
-		if v2 == List3 then
-			return Jmp, NewCount
-		elseif IsTable and v2[1] == 40 then
+		local v6 = p9[Count]
+		local IsTable = type(v6) == "table"
+		if v6 == list3 then
+			return Count, NewCount
+		elseif IsTable and v6[1] == 40 then
 			if NewCount then
-				NewCount += v2.count
+				NewCount += v6.count
 			end
-			Jmp = v2[3]
-		elseif IsTable and v2[1] == "quantifier" and type(v2[5]) == "table" and v2[5][1] == 40 then
+			Count = v6[3]
+		elseif IsTable and v6[1] == "quantifier" and type(v6[5]) == "table" and v6[5][1] == 40 then
 			if NewCount then
-				NewCount += v2[5].count
+				NewCount += v6[5].count
 			end
-			Jmp = v2[5][3]
+			Count = v6[5][3]
 		else
-			if not v2 or IsTable and v2[1] == 41 then
+			if not v6 or IsTable and v6[1] == 41 then
 				return nil, NewCount
 			elseif NewCount then
-				if IsTable and v2[1] == "quantifier" then
-					NewCount += v2[3]
+				if IsTable and v6[1] == "quantifier" then
+					NewCount += v6[3]
 				else
 					NewCount += 1
 				end
 			end
 		end
-		Jmp += 1
+		Count += 1
 	end
 end
 
-local function re_rawfind(Token, Str_arr, Total, p10, VerbFlags, p11)
-	-- upvalues: find_alternation (copy), tkn_char_match (copy), is_newline (copy), utf8_sub (copy)
-	local Jmp = 0
+local function re_rawfind(Token, Str_arr, Total, Flags, VerbFlags, p10)
+	-- upvalues: find_alternation (copy), tkn_char_match (copy), is_newline (copy)
+	local Count = 0
 	local Total1 = Total
 	local Total2 = Total
 	local List = {}
-	local Jmp1 = nil
-	local v3 = nil
-	local v4 = nil
-	local v5 = nil
+	local Count1 = nil
 	local Flag = nil
-	local v6 = nil
-	local B = nil
 	local v7 = nil
-	while Jmp do
-		if Jmp == 0 then
-			Jmp += 1
-			local Alternation = find_alternation(Token, Jmp)
+	local v8 = nil
+	local Entry1 = nil
+	local Entry = nil
+	local Alternation2_1 = nil
+	local v9 = nil
+	local v10 = nil
+	local v11 = nil
+	local Amount = nil
+	while Count do
+		if Count == 0 then
+			Count += 1
+			local Alternation = find_alternation(Token, Count)
 			
 			if Alternation then
 				table.insert(List, 1, { "alternation", Alternation, Total1 })
 			end
 		else
-			local TokenEntry = Token[Jmp]
+			local TokenEntry = Token[Count]
 			local TokenEntry1 = type(TokenEntry) == "table" and TokenEntry[1]
 			
 			if not TokenEntry then break end
 			if TokenEntry == "ACCEPT" then
 				Flag = true
-				Jmp1 = Jmp
+				Count1 = Count
 				repeat
-					Jmp1 += 1
-					local IsTable = type(Token[Jmp1]) == "table"
-					local TokenEntry2 = Token[Jmp1]
+					Count1 += 1
+					local IsTable = type(Token[Count1]) == "table"
+					local TokenEntry2 = Token[Count1]
 					if IsTable and (TokenEntry2[1] == 40 or TokenEntry2[1] == "quantifier" and type(TokenEntry2[5]) == "table" and TokenEntry2[5][1] == 40) then
-						Jmp1 = TokenEntry2[1] == "quantifier" and TokenEntry2[5][3] or TokenEntry2[3]
+						Count1 = TokenEntry2[1] == "quantifier" and TokenEntry2[5][3] or TokenEntry2[3]
 					elseif IsTable and TokenEntry2[1] == 41 and (TokenEntry2[4] == 33 or TokenEntry2[4] == 61) then
 						Flag = false
-						Jmp = Jmp1
+						Count = Count1
 						break
 					end
 				until not TokenEntry2
@@ -634,13 +630,13 @@ local function re_rawfind(Token, Str_arr, Total, p10, VerbFlags, p11)
 			else
 				if TokenEntry == "PRUNE" or TokenEntry == "SKIP" then
 					table.insert(List, 1, { TokenEntry, Total1 })
-					Jmp += 1
+					Count += 1
 				elseif TokenEntry1 == 40 then
 					table.insert(List, 1, {
-						"group", Jmp, Total1, nil, TokenEntry[2], TokenEntry[3], TokenEntry[4]
+						"group", Count, Total1, nil, TokenEntry[2], TokenEntry[3], TokenEntry[4]
 					})
-					Jmp += 1
-					local Alternation, Alternation2 = find_alternation(Token, Jmp, if TokenEntry[4] == 33 then TokenEntry[5] and 0 else TokenEntry[4] == 61 and (TokenEntry[5] and 0))
+					Count += 1
+					local Alternation, Alternation2 = find_alternation(Token, Count, if TokenEntry[4] == 33 then TokenEntry[5] and 0 else TokenEntry[4] == 61 and (TokenEntry[5] and 0))
 					
 					if Alternation then
 						table.insert(List, 1, { "alternation", Alternation, Total1 })
@@ -652,14 +648,14 @@ local function re_rawfind(Token, Str_arr, Total, p10, VerbFlags, p11)
 					local Removed = nil
 					if TokenEntry[4] == 33 or TokenEntry[4] == 61 then
 						while true do
-							v4 = nil
+							v10 = nil
 							Removed = table.remove(List, 1)
-							if Removed[1] ~= "group" or Removed[2] ~= TokenEntry[3] then continue end
+							if (Removed[1] ~= "group" or Removed[2] ~= TokenEntry[3]) and (Removed[1] ~= "matchStart" or v10 or TokenEntry[4] ~= 61 or true) then continue end
 							if (TokenEntry[4] == 33 or TokenEntry[4] == 61) and not TokenEntry[5] then
 								Total1 = Removed[3]
 							end
-							if not v4 then break end
-							table.insert(List, 1, v4)
+							if not v10 then break end
+							table.insert(List, 1, v10)
 							break
 						end
 					elseif TokenEntry[4] == 62 then
@@ -667,54 +663,54 @@ local function re_rawfind(Token, Str_arr, Total, p10, VerbFlags, p11)
 							local Removed1 = table.remove(List, 1)
 						until not Removed1 or Removed1[1] == "group" and Removed1[2] == TokenEntry[3]
 					else
-						for _, Value in ipairs(List) do
-							if Value[1] == "group" and Value[2] == TokenEntry[3] then
-								if Value.jmp then
-									Jmp = Value.jmp
+						for _, value in ipairs(List) do
+							if value[1] == "group" and value[2] == TokenEntry[3] then
+								if value.jmp then
+									Count = value.jmp
 								end
-								Value[4] = Total1
+								value[4] = Total1
 								
-								if not (Value[7] == "quantifier" and Value[10] + 1 < Value[9]) then break end
-								if Token[TokenEntry[3]][4] ~= "lazy" or Value[10] + 1 < Value[8] then
-									Jmp = TokenEntry[3]
+								if value[7] ~= "quantifier" or value[10] + 1 >= value[9] then break end
+								if Token[TokenEntry[3]][4] ~= "lazy" or value[10] + 1 < value[8] then
+									Count = TokenEntry[3]
 								end
 								local TokenEntry3 = Token[TokenEntry[3]]
 								table.insert(List, 1, {
-									"group", Value[2], Total1, nil, TokenEntry3[5][2], TokenEntry3[5][3],
-									"quantifier", TokenEntry3[2], TokenEntry3[3], Value[10] + 1, Value[11],
+									"group", value[2], Total1, nil, TokenEntry3[5][2], TokenEntry3[5][3],
+									"quantifier", TokenEntry3[2], TokenEntry3[3], value[10] + 1, value[11],
 									TokenEntry3[4]
 								})
 								
-								if not Value[11] then break end
-								table.insert(List, 1, { "alternation", Value[11], Total1 })
+								if not value[11] then break end
+								table.insert(List, 1, { "alternation", value[11], Total1 })
 								break
 							end
 						end
 					end
-					Jmp += 1
+					Count += 1
 					continue
 				elseif TokenEntry1 == 75 then
 					table.insert(List, 1, { "matchStart", Total1 })
-					Jmp += 1
+					Count += 1
 				elseif TokenEntry1 == 124 then
-					local Jmp2 = Jmp
+					local Count3 = Count
 					repeat
-						Jmp2 += 1
-						local IsTable = type(Token[Jmp2]) == "table"
-						local TokenEntry4 = Token[Jmp2]
+						Count3 += 1
+						local IsTable = type(Token[Count3]) == "table"
+						local TokenEntry4 = Token[Count3]
 						if IsTable and (TokenEntry4[1] == 40 or TokenEntry4[1] == "quantifier" and type(TokenEntry4[5]) == "table" and TokenEntry4[5][1] == 40) then
-							Jmp2 = TokenEntry4[1] == "quantifier" and TokenEntry4[5][3] or TokenEntry4[3]
+							Count3 = TokenEntry4[1] == "quantifier" and TokenEntry4[5][3] or TokenEntry4[3]
 						end
 					until IsTable and TokenEntry4[1] == 41 or not TokenEntry4
-					if Token[Jmp2] then
-						for _, Value in ipairs(List) do
-							if Value[1] == "group" and Value[6] == Jmp2 then
-								Jmp = Value[6]
+					if Token[Count3] then
+						for _, value2 in ipairs(List) do
+							if value2[1] == "group" and value2[6] == Count3 then
+								Count = value2[6]
 								break
 							end
 						end
 					else
-						Jmp = Jmp2
+						Count = Count3
 					end
 				elseif TokenEntry1 == "recurmatch" then
 					table.insert(List, 1, {
@@ -725,10 +721,10 @@ local function re_rawfind(Token, Str_arr, Total, p10, VerbFlags, p11)
 						nil,
 						Token[TokenEntry[3]][3],
 						nil,
-						jmp = Jmp
+						jmp = Count
 					})
-					Jmp = TokenEntry[3] + 1
-					local Alternation1, _ = find_alternation(Token, Jmp)
+					Count = TokenEntry[3] + 1
+					local Alternation1, _ = find_alternation(Token, Count)
 					
 					if Alternation1 then
 						table.insert(List, 1, { "alternation", Alternation1, Total1 })
@@ -744,132 +740,133 @@ local function re_rawfind(Token, Str_arr, Total, p10, VerbFlags, p11)
 						until Removed1[1] == "group" and Removed1[2] == TokenEntry[3]
 					elseif TokenEntry1 == "quantifier" then
 						if type(TokenEntry[5]) == "table" and TokenEntry[5][1] == 40 then
-							local Alternation3 = find_alternation(Token, Jmp + 1)
+							local Alternation3 = find_alternation(Token, Count + 1)
 							
 							if Alternation3 then
 								table.insert(List, 1, { "alternation", Alternation3, Total1 })
 							end
 							table.insert(List, if Alternation3 then 2 else 1, {
-								"group", Jmp, Total1, nil, TokenEntry[5][2], TokenEntry[5][3], "quantifier",
+								"group", Count, Total1, nil, TokenEntry[5][2], TokenEntry[5][3], "quantifier",
 								TokenEntry[2], TokenEntry[3], 0, Alternation3, TokenEntry[4]
 							})
 							
 							if TokenEntry[4] == "lazy" and TokenEntry[2] == 0 then
-								Jmp = TokenEntry[5][3]
+								Count = TokenEntry[5][3]
 							end
 							Inverted = true
 						else
-							v6 = nil
-							v3 = nil
-							B = 1
+							v7 = nil
+							v9 = nil
+							Amount = 1
 							local IsBackref: boolean = type(TokenEntry[5]) == "table" and TokenEntry[5][1] == "backref"
 							
 							if IsBackref then
-								B = 0
+								Amount = 0
 								local TokenEntry6 = TokenEntry[5][2]
 								
-								for _, Value in ipairs(List) do
-									if Value[1] == "group" and Value[5] == TokenEntry6 then
-										v6 = Value[3]
-										v3 = Value[4]
-										B = v3 - v6
+								for _, value3 in ipairs(List) do
+									if value3[1] == "group" and value3[5] == TokenEntry6 then
+										v7 = value3[3]
+										v9 = value3[4]
+										Amount = v9 - v7
 										break
 									end
 								end
 							end
-							local Total3 = Total1 + TokenEntry[2] * B
-							local A = 0
-							while A < TokenEntry[3] do
+							local Total4 = Total1 + TokenEntry[2] * Amount
+							local Count2 = 0
+							while Count2 < TokenEntry[3] do
 								if IsBackref then
-									if not v6 or not v3 then break end
+									if not v7 or not v9 then break end
 									local S: string = Str_arr.s
-									local Utf8_subResult: string = utf8_sub(S, v6, v3)
+									local OffsetResult = utf8.offset(S, v9)
+									local Segment = string.sub(S, utf8.offset(S, v7), OffsetResult and OffsetResult - 1)
 									local S1: string = Str_arr.s
+									local OffsetResult1 = utf8.offset(S1, Total1 + Amount)
 									
-									if Utf8_subResult ~= utf8_sub(S1, Total1, Total1 + B) then break end
-								elseif not tkn_char_match(TokenEntry[5], Str_arr, Total1, p10, VerbFlags) then
-									break
-								end
-								Total1 += B
-								A += 1
+									if Segment ~= string.sub(S1, utf8.offset(S1, Total1), OffsetResult1 and OffsetResult1 - 1) then break end
+								elseif not tkn_char_match(TokenEntry[5], Str_arr, Total1, Flags, VerbFlags) then break end
+								Total1 += Amount
+								Count2 += 1
 							end
-							Inverted = A >= TokenEntry[2]
+							Inverted = Count2 >= TokenEntry[2]
 							
 							if Inverted and TokenEntry[4] ~= "possessive" then
 								if TokenEntry[4] == "lazy" then
-									local Temp: number = Total1
-									Total1 = Total3
-									Total3 = Temp
+									local Total3: number = Total1
+									Total1 = Total4
+									Total4 = Total3
 								end
 								table.insert(List, 1, {
 									"quantifier",
-									Jmp,
+									Count,
 									Total1,
-									math.min(Total3, Str_arr.n + 1),
-									(if TokenEntry[4] == "lazy" then 1 else -1) * B
+									math.min(Total4, Str_arr.n + 1),
+									(if TokenEntry[4] == "lazy" then 1 else -1) * Amount
 								})
 							end
 						end
 					elseif TokenEntry1 == "backref" then
-						v5 = nil
-						v7 = nil
+						v8 = nil
+						v11 = nil
 						local TokenEntry5 = TokenEntry[2]
 						
-						for _, Value in ipairs(List) do
-							if Value[1] == "group" and Value[5] == TokenEntry5 then
-								v5 = Value[3]
-								v7 = Value[4]
+						for _, value4 in ipairs(List) do
+							if value4[1] == "group" and value4[5] == TokenEntry5 then
+								v8 = value4[3]
+								v11 = value4[4]
 								break
 							end
 						end
-						if v5 and v7 then
-							local Total4: number = Total1
-							Total1 += v7 - v5
+						if v8 and v11 then
+							local Total5: number = Total1
+							Total1 += v11 - v8
 							local S: string = Str_arr.s
-							local Utf8_subResult: string = utf8_sub(S, v5, v7)
+							local OffsetResult = utf8.offset(S, v11)
+							local Segment = string.sub(S, utf8.offset(S, v8), OffsetResult and OffsetResult - 1)
 							local S2: string = Str_arr.s
-							Inverted = Utf8_subResult == utf8_sub(S2, Total4, Total1)
+							local OffsetResult2 = utf8.offset(S2, Total1)
+							Inverted = Segment == string.sub(S2, utf8.offset(S2, Total5), OffsetResult2 and OffsetResult2 - 1)
 						end
 					else
 						local Str_arrEntry = Str_arr[Total1]
 						
 						if TokenEntry1 == 36 or (TokenEntry1 == 90 or TokenEntry1 == 122) then
-							Inverted = Total1 == Str_arr.n + 1 or (TokenEntry1 == 36 and p10.multiline and is_newline(Str_arr, Total1 + 1, VerbFlags) or TokenEntry1 == 90 and Total1 == Str_arr.n and is_newline(Str_arr, Total1, VerbFlags))
+							Inverted = Total1 == Str_arr.n + 1 or (TokenEntry1 == 36 and Flags.multiline and is_newline(Str_arr, Total1 + 1, VerbFlags) or TokenEntry1 == 90 and Total1 == Str_arr.n and is_newline(Str_arr, Total1, VerbFlags))
 						elseif TokenEntry1 == 94 or TokenEntry1 == 65 or TokenEntry1 == 71 then
-							Inverted = Total1 == 1 or (TokenEntry1 == 94 and p10.multiline and is_newline(Str_arr, Total1 - 1, VerbFlags) or TokenEntry1 == 71 and Total1 == Total)
+							Inverted = Total1 == 1 or (TokenEntry1 == 94 and Flags.multiline and is_newline(Str_arr, Total1 - 1, VerbFlags) or TokenEntry1 == 71 and Total1 == Total)
 						elseif TokenEntry1 == 66 or TokenEntry1 == 98 then
-							local IsTotalMatch = Total1 == 1 or p10.multiline and is_newline(Str_arr, Total1 - 1, VerbFlags)
-							local IsTotalMatch1 = Total1 == Str_arr.n + 1 or p10.multiline and is_newline(Str_arr, Total1, VerbFlags)
-							local v8 = if tkn_char_match(TokenEntry[2], Str_arr[Total1 - 1], p10) then 0 else tkn_char_match(TokenEntry[2], Str_arrEntry, p10) and 1
+							local IsTotalMatch = Total1 == 1 or Flags.multiline and is_newline(Str_arr, Total1 - 1, VerbFlags)
+							local IsTotalMatch1 = Total1 == Str_arr.n + 1 or Flags.multiline and is_newline(Str_arr, Total1, VerbFlags)
+							local v12 = if tkn_char_match(TokenEntry[2], Str_arr[Total1 - 1], Flags) then 0 else tkn_char_match(TokenEntry[2], Str_arrEntry, Flags) and 1
 							
-							if v8 == 0 then
-								Inverted = IsTotalMatch1 or not tkn_char_match(TokenEntry[2], Str_arrEntry, p10)
-							elseif v8 then
-								Inverted = IsTotalMatch or not tkn_char_match(TokenEntry[2], Str_arr[Total1 - 1], p10)
+							if v12 == 0 then
+								Inverted = IsTotalMatch1 or not tkn_char_match(TokenEntry[2], Str_arrEntry, Flags)
+							elseif v12 then
+								Inverted = IsTotalMatch or not tkn_char_match(TokenEntry[2], Str_arr[Total1 - 1], Flags)
 							end
 							if TokenEntry1 == 66 then
 								Inverted = not Inverted
 							end
 						else
-							Inverted = tkn_char_match(TokenEntry, Str_arr, Total1, p10, VerbFlags)
+							Inverted = tkn_char_match(TokenEntry, Str_arr, Total1, Flags, VerbFlags)
 							Total1 += 1
 						end
 					end
-					local Item = nil
-					local ItemEntry = nil
 					repeat
 						if Inverted then break end
 						while true do
-							ItemEntry = List[1] and List[1][1]
-							Item = List[1]
-							if ItemEntry and ItemEntry ~= "PRUNE" and ItemEntry ~= "SKIP" then
-								if ItemEntry == "alternation" then
-									Jmp = Item[2]
-									Total1 = Item[3]
-									local Alternation4, Alternation2_1 = find_alternation(Token, Jmp + 1)
+							Entry = List[1] and List[1][1]
+							Entry1 = List[1]
+							if Entry and Entry ~= "PRUNE" and Entry ~= "SKIP" then
+								if Entry == "alternation" then
+									Count = Entry1[2]
+									Total1 = Entry1[3]
+									local Alternation4
+									Alternation4, Alternation2_1 = find_alternation(Token, Count + 1)
 									
 									if Alternation4 then
-										Item[2] = Alternation4
+										Entry1[2] = Alternation4
 									else
 										table.remove(List, 1)
 									end
@@ -877,83 +874,82 @@ local function re_rawfind(Token, Str_arr, Total, p10, VerbFlags, p11)
 									Total1 -= Alternation2_1
 									break
 								end
-								if ItemEntry == "group" then
-									if Item[7] == "quantifier" then
-										if Item[12] == "greedy" and Item[8] <= Item[10] or Item[12] == "lazy" and Item[10] < Item[9] and not Item[13] then
-											Jmp = Item[12] == "greedy" and Item[6] or Item[2]
-											Total1 = Item[3]
+								if Entry == "group" then
+									if Entry1[7] == "quantifier" then
+										if Entry1[12] == "greedy" and Entry1[8] <= Entry1[10] or Entry1[12] == "lazy" and Entry1[10] < Entry1[9] and not Entry1[13] then
+											Count = Entry1[12] == "greedy" and Entry1[6] or Entry1[2]
+											Total1 = Entry1[3]
 											
-											if Item[12] == "greedy" then
+											if Entry1[12] == "greedy" then
 												table.remove(List, 1)
 												break
 											end
-											if Item[8] <= Item[10] then
-												Item[13] = true
+											if Entry1[8] <= Entry1[10] then
+												Entry1[13] = true
 												break
 											end
 										end
-									elseif Item[7] == 33 then
+									elseif Entry1[7] == 33 then
 										table.remove(List, 1)
-										Jmp = Item[6]
-										Total1 = Item[3]
+										Count = Entry1[6]
+										Total1 = Entry1[3]
 										break
 									end
-								elseif ItemEntry == "quantifier" and math.sign(Item[4] - Item[3]) == math.sign(Item[5]) then
-									Item[3] += Item[5]
-									Jmp = Item[2]
-									Total1 = Item[3]
+								elseif Entry == "quantifier" and math.sign(Entry1[4] - Entry1[3]) == math.sign(Entry1[5]) then
+									Entry1[3] += Entry1[5]
+									Count = Entry1[2]
+									Total1 = Entry1[3]
 									break
 								end
 								table.remove(List, 1)
 							else
-								if ItemEntry then
+								if Entry then
 									table.clear(List)
 								end
 								if Str_arr.n < Total2 then
-									return not p11 and nil
+									return not p10 and nil
 								end
-								Total2 = ItemEntry == "SKIP" and Item[2] or Total2 + 1
-								Jmp = 0
+								Total2 = Entry == "SKIP" and Entry1[2] or Total2 + 1
+								Count = 0
 								Total1 = Total2
 								break
 							end
 						end
 					until true
-					Jmp += 1
+					Count += 1
 					continue
 				end
 			end
 		end
 	end
-	if p11 then
+	if p10 then
 		return true
 	end
 	local Flag1 = false
 	local Buffer = table.create(Token.group_n)
-	local GroupN = Token.group_n
 	Buffer[0] = { Total2, Total1 }
-	Buffer.n = GroupN
+	Buffer.n = Token.group_n
 	
-	for _, Value1 in ipairs(List) do
-		if Value1[1] == "matchStart" and not Flag1 then
+	for _, value1 in ipairs(List) do
+		if value1[1] == "matchStart" and not Flag1 then
 			Flag1 = true
-			Buffer[0][1] = Value1[2]
-		elseif Value1[1] == "group" and (Value1[5] and not Buffer[Value1[5]]) then
-			Buffer[Value1[5]] = { Value1[3], Value1[4] }
+			Buffer[0][1] = value1[2]
+		elseif value1[1] == "group" and (value1[5] and not Buffer[value1[5]]) then
+			Buffer[value1[5]] = { value1[3], value1[4] }
 		end
 	end
 	return Buffer
 end
 
-local function v35(p12, p13, p14)
+local function v35(p11, p12, p13)
 	-- upvalues: re_rawfind (copy), to_str_arr (copy)
-	return (re_rawfind(p12.token, to_str_arr(p13, p14), 1, p12.flags, p12.verb_flags, true))
+	return (re_rawfind(p11.token, to_str_arr(p12, p13), 1, p11.flags, p11.verb_flags, true))
 end
 
-local Str5 = "test"
+local v13 = "test"
 
-function T1.test(...)
-	-- upvalues: Meta (copy), Str5 (copy), T (copy), v35 (copy)
+function t1.test(...)
+	-- upvalues: self (copy), v13 (copy), t (copy), v35 (copy)
 	local Selected: number = select("#", ...)
 	
 	if Selected < 1 then
@@ -961,27 +957,27 @@ function T1.test(...)
 	elseif Selected < 2 then
 		error("missing argument #2 (string expected)", 2)
 	end
-	local v9, Str, Largest, v10, v11, v12 = ...
+	local v14, v15, Largest, v16, v17, v18 = ...
 	
-	if Meta[v9] and Meta[v9].name == "RegEx" then
-		if Str5 == "sub" then
+	if self[v14] and self[v14].name == "RegEx" then
+		if v13 == "sub" then
 			if type(Largest) == "number" then
 				Largest ..= ""
 			elseif type(Largest) ~= "string" then
 				error(string.format("invalid argument #3 to 'sub' (string expected, got %s)", (typeof(Largest))), 2)
 			end
-		elseif type(Str) == "number" then
-			Str ..= ""
-		elseif type(Str) ~= "string" then
-			error(string.format("invalid argument #2 to %q (string expected, got %s)", Str5, (typeof(Str))), 2)
+		elseif type(v15) == "number" then
+			v15 ..= ""
+		elseif type(v15) ~= "string" then
+			error(string.format("invalid argument #2 to %q (string expected, got %s)", v13, (typeof(v15))), 2)
 		end
 	else
-		if type(v9) ~= "string" and type(v9) ~= "number" then
-			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", Str5, (typeof(v9))), 2)
+		if type(v14) ~= "string" and type(v14) ~= "number" then
+			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", v13, (typeof(v14))), 2)
 		end
-		v9 = T.fromstring(v9)
+		v14 = t.fromstring(v14)
 	end
-	if Str5 ~= "sub" and Str5 ~= "split" then
+	if v13 ~= "sub" and v13 ~= "split" then
 		local ValueType = typeof(Largest)
 		
 		if ValueType ~= "nil" then
@@ -989,36 +985,36 @@ function T1.test(...)
 			
 			if Largest then
 				if Largest < 0 then
-					Largest = #Str + math.floor(Largest + 0.5) + 1
+					Largest = #v15 + math.floor(Largest + 0.5) + 1
 				else
 					Largest = math.max(math.floor(Largest + 0.5), 1)
 				end
 			else
-				error(string.format("invalid argument #3 to %q (number expected, got %s)", Str5, ValueType), 2)
+				error(string.format("invalid argument #3 to %q (number expected, got %s)", v13, ValueType), 2)
 			end
 		end
 	end
-	local Entry = Meta[v9]
+	local SelfEntry = self[v14]
 	
-	if Str5 == "match" or Str5 == "matchiter" then
-		v10 = (...)
-	elseif Str5 == "sub" then
-		v12 = (...)
+	if v13 == "match" or v13 == "matchiter" then
+		v16 = (...)
+	elseif v13 == "sub" then
+		v18 = (...)
 	end
-	return v35(Entry, Str, Largest, v10, v11, v12)
+	return v35(SelfEntry, v15, Largest, v16, v17, v18)
 end
 
-local function v37(p12, Input, p13, Source)
+local function v37(p11, Input, p12, Source)
 	-- upvalues: re_rawfind (copy), to_str_arr (copy), new_match (copy)
-	local Re_rawfindResult = re_rawfind(p12.token, to_str_arr(Input, p13), 1, p12.flags, p12.verb_flags, false)
+	local Re_rawfindResult = re_rawfind(p11.token, to_str_arr(Input, p12), 1, p11.flags, p11.verb_flags, false)
 	
-	return if Re_rawfindResult then new_match(Re_rawfindResult, p12.group_id, Source, Input) else nil
+	return if Re_rawfindResult then new_match(Re_rawfindResult, p11.group_id, Source, Input) else nil
 end
 
-local Str6 = "match"
+local v14 = "match"
 
-function T1.match(...)
-	-- upvalues: Meta (copy), Str6 (copy), T (copy), v37 (copy)
+function t1.match(...)
+	-- upvalues: self (copy), v14 (copy), t (copy), v37 (copy)
 	local Selected: number = select("#", ...)
 	
 	if Selected < 1 then
@@ -1026,27 +1022,27 @@ function T1.match(...)
 	elseif Selected < 2 then
 		error("missing argument #2 (string expected)", 2)
 	end
-	local v9, Str, Largest, v10, v11, v12 = ...
+	local v15, v16, Largest, v17, v18, v19 = ...
 	
-	if Meta[v9] and Meta[v9].name == "RegEx" then
-		if Str6 == "sub" then
+	if self[v15] and self[v15].name == "RegEx" then
+		if v14 == "sub" then
 			if type(Largest) == "number" then
 				Largest ..= ""
 			elseif type(Largest) ~= "string" then
 				error(string.format("invalid argument #3 to 'sub' (string expected, got %s)", (typeof(Largest))), 2)
 			end
-		elseif type(Str) == "number" then
-			Str ..= ""
-		elseif type(Str) ~= "string" then
-			error(string.format("invalid argument #2 to %q (string expected, got %s)", Str6, (typeof(Str))), 2)
+		elseif type(v16) == "number" then
+			v16 ..= ""
+		elseif type(v16) ~= "string" then
+			error(string.format("invalid argument #2 to %q (string expected, got %s)", v14, (typeof(v16))), 2)
 		end
 	else
-		if type(v9) ~= "string" and type(v9) ~= "number" then
-			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", Str6, (typeof(v9))), 2)
+		if type(v15) ~= "string" and type(v15) ~= "number" then
+			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", v14, (typeof(v15))), 2)
 		end
-		v9 = T.fromstring(v9)
+		v15 = t.fromstring(v15)
 	end
-	if Str6 ~= "sub" and Str6 ~= "split" then
+	if v14 ~= "sub" and v14 ~= "split" then
 		local ValueType = typeof(Largest)
 		
 		if ValueType ~= "nil" then
@@ -1054,48 +1050,48 @@ function T1.match(...)
 			
 			if Largest then
 				if Largest < 0 then
-					Largest = #Str + math.floor(Largest + 0.5) + 1
+					Largest = #v16 + math.floor(Largest + 0.5) + 1
 				else
 					Largest = math.max(math.floor(Largest + 0.5), 1)
 				end
 			else
-				error(string.format("invalid argument #3 to %q (number expected, got %s)", Str6, ValueType), 2)
+				error(string.format("invalid argument #3 to %q (number expected, got %s)", v14, ValueType), 2)
 			end
 		end
 	end
-	local Entry = Meta[v9]
+	local SelfEntry = self[v15]
 	
-	if Str6 == "match" or Str6 == "matchiter" then
-		v10 = (...)
-	elseif Str6 == "sub" then
-		v12 = (...)
+	if v14 == "match" or v14 == "matchiter" then
+		v17 = (...)
+	elseif v14 == "sub" then
+		v19 = (...)
 	end
-	return v37(Entry, Str, Largest, v10, v11, v12)
+	return v37(SelfEntry, v16, Largest, v17, v18, v19)
 end
 
-local function v39(p12, p13, p14, Source)
+local function v39(p11, p12, p13, Source)
 	-- upvalues: to_str_arr (copy), re_rawfind (copy), new_match (copy)
-	local Str_arr = to_str_arr(p13, p14)
+	local Str_arr = to_str_arr(p12, p13)
 	local Total = 1
 	
 	return function()
-		-- upvalues: Total (ref), Str_arr (ref), re_rawfind (upval), p12 (copy), new_match (upval), Source (copy)
-		local Re_rawfindResult = Total <= Str_arr.n + 1 and re_rawfind(p12.token, Str_arr, Total, p12.flags, p12.verb_flags, false)
+		-- upvalues: Total (ref), Str_arr (ref), re_rawfind (upval), p11 (copy), new_match (upval), Source (copy)
+		local Re_rawfindResult = Total <= Str_arr.n + 1 and re_rawfind(p11.token, Str_arr, Total, p11.flags, p11.verb_flags, false)
 		
 		if Re_rawfindResult then
 			Total = Re_rawfindResult[0][2] + (if Re_rawfindResult[0][2] <= Re_rawfindResult[0][1] then 1 else 0)
 			
-			return (new_match(Re_rawfindResult, p12.group_id, Source, Str_arr.s))
+			return (new_match(Re_rawfindResult, p11.group_id, Source, Str_arr.s))
 		else
 			return nil
 		end
 	end
 end
 
-local Str7 = "matchall"
+local v15 = "matchall"
 
-function T1.matchall(...)
-	-- upvalues: Meta (copy), Str7 (copy), T (copy), v39 (copy)
+function t1.matchall(...)
+	-- upvalues: self (copy), v15 (copy), t (copy), v39 (copy)
 	local Selected: number = select("#", ...)
 	
 	if Selected < 1 then
@@ -1103,27 +1099,27 @@ function T1.matchall(...)
 	elseif Selected < 2 then
 		error("missing argument #2 (string expected)", 2)
 	end
-	local v9, Str, Largest, v10, v11, v12 = ...
+	local v16, v17, Largest, v18, v19, v20 = ...
 	
-	if Meta[v9] and Meta[v9].name == "RegEx" then
-		if Str7 == "sub" then
+	if self[v16] and self[v16].name == "RegEx" then
+		if v15 == "sub" then
 			if type(Largest) == "number" then
 				Largest ..= ""
 			elseif type(Largest) ~= "string" then
 				error(string.format("invalid argument #3 to 'sub' (string expected, got %s)", (typeof(Largest))), 2)
 			end
-		elseif type(Str) == "number" then
-			Str ..= ""
-		elseif type(Str) ~= "string" then
-			error(string.format("invalid argument #2 to %q (string expected, got %s)", Str7, (typeof(Str))), 2)
+		elseif type(v17) == "number" then
+			v17 ..= ""
+		elseif type(v17) ~= "string" then
+			error(string.format("invalid argument #2 to %q (string expected, got %s)", v15, (typeof(v17))), 2)
 		end
 	else
-		if type(v9) ~= "string" and type(v9) ~= "number" then
-			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", Str7, (typeof(v9))), 2)
+		if type(v16) ~= "string" and type(v16) ~= "number" then
+			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", v15, (typeof(v16))), 2)
 		end
-		v9 = T.fromstring(v9)
+		v16 = t.fromstring(v16)
 	end
-	if Str7 ~= "sub" and Str7 ~= "split" then
+	if v15 ~= "sub" and v15 ~= "split" then
 		local ValueType = typeof(Largest)
 		
 		if ValueType ~= "nil" then
@@ -1131,122 +1127,123 @@ function T1.matchall(...)
 			
 			if Largest then
 				if Largest < 0 then
-					Largest = #Str + math.floor(Largest + 0.5) + 1
+					Largest = #v17 + math.floor(Largest + 0.5) + 1
 				else
 					Largest = math.max(math.floor(Largest + 0.5), 1)
 				end
 			else
-				error(string.format("invalid argument #3 to %q (number expected, got %s)", Str7, ValueType), 2)
+				error(string.format("invalid argument #3 to %q (number expected, got %s)", v15, ValueType), 2)
 			end
 		end
 	end
-	local Entry = Meta[v9]
+	local SelfEntry = self[v16]
 	
-	if Str7 == "match" or Str7 == "matchiter" then
-		v10 = (...)
-	elseif Str7 == "sub" then
-		v12 = (...)
+	if v15 == "match" or v15 == "matchiter" then
+		v18 = (...)
+	elseif v15 == "sub" then
+		v20 = (...)
 	end
-	return v39(Entry, Str, Largest, v10, v11, v12)
+	return v39(SelfEntry, v17, Largest, v18, v19, v20)
 end
 
-local function insert_tokenized_sub(p12, p13, Spans, List)
+local function insert_tokenized_sub(p11, p12, Spans, List)
 	-- upvalues: insert_tokenized_sub (copy)
-	for _, Value in ipairs(List) do
-		if type(Value) ~= "table" then
-			if Spans[Value] then
-				table.move(p13, Spans[Value][1], Spans[Value][2] - 1, #p12 + 1, p12)
+	for _, value in ipairs(List) do
+		if type(value) ~= "table" then
+			if Spans[value] then
+				table.move(p12, Spans[value][1], Spans[value][2] - 1, #p11 + 1, p11)
+				continue
 			end
 			continue
 		end
-		if Value[1] ~= "condition" then
-			table.move(Value, 1, #Value, #p12 + 1, p12)
-		elseif Spans[Value[2]] then
-			if Value[3] then
-				insert_tokenized_sub(p12, p13, Spans, Value[3])
+		if value[1] ~= "condition" then
+			table.move(value, 1, #value, #p11 + 1, p11)
+		elseif Spans[value[2]] then
+			if value[3] then
+				insert_tokenized_sub(p11, p12, Spans, value[3])
 			else
-				table.move(p13, Spans[Value[2]][1], Spans[Value[2]][2] - 1, #p12 + 1, p12)
+				table.move(p12, Spans[value[2]][1], Spans[value[2]][2] - 1, #p11 + 1, p11)
 			end
-		elseif Value[4] then
-			insert_tokenized_sub(p12, p13, Spans, Value[4])
+		elseif value[4] then
+			insert_tokenized_sub(p11, p12, Spans, value[4])
 		end
 	end
-	p12.n = #p12
+	p11.n = #p11
 	
-	return p12
+	return p11
 end
 
-local function v42(p14, Callback, p15, p16: number?, p17, Source)
-	-- upvalues: to_str_arr (copy), Map (copy), re_rawfind (copy), insert_tokenized_sub (copy), new_match (copy), from_str_arr (copy), utf8_sub (copy)
-	if p17 ~= nil and type(p17) ~= "number" and type(p17) ~= "string" then
-		error(string.format("invalid argument #5 to 'sub' (string expected, got %s)", (typeof(p17))), 3)
+local function v42(p13, Callback, p14, p15: number?, p16, Source)
+	-- upvalues: to_str_arr (copy), config2 (copy), re_rawfind (copy), insert_tokenized_sub (copy), new_match (copy), from_str_arr (copy)
+	if p16 ~= nil and type(p16) ~= "number" and type(p16) ~= "string" then
+		error(string.format("invalid argument #5 to 'sub' (string expected, got %s)", (typeof(p16))), 3)
 	end
-	local Flags = { l = false, o = false, u = false }
+	local config = { l = false, o = false, u = false }
 	
-	for i in string.gmatch(p17 or "", utf8.charpattern) do
-		if Flags[i] ~= false then
+	for i in string.gmatch(p16 or "", utf8.charpattern) do
+		if config[i] ~= false then
 			error("invalid regular expression substitution flag " .. i, 3)
 		end
-		Flags[i] = true
+		config[i] = true
 	end
 	local ValueType = type(Callback)
 	
 	if ValueType == "number" then
 		Callback ..= ""
-	elseif ValueType ~= "string" and ValueType ~= "function" and (not Flags.o or ValueType ~= "table") then
-		error(string.format("invalid argument #2 to 'sub' (string/function%s expected, got %s)", if Flags.o then "/table" else "", (typeof(Callback))), 3)
+	elseif ValueType ~= "string" and ValueType ~= "function" and (not config.o or ValueType ~= "table") then
+		error(string.format("invalid argument #2 to 'sub' (string/function%s expected, got %s)", if config.o then "/table" else "", (typeof(Callback))), 3)
 	end
-	if tonumber(p16) then
-		p16 = tonumber(p16)
+	if tonumber(p15) then
+		p15 = tonumber(p15)
 		
-		if p16 <= -1 or p16 ~= p16 then
-			p16 = math.huge
+		if p15 <= -1 or p15 ~= p15 then
+			p15 = 1e999
 		end
-	elseif p16 == nil then
-		p16 = math.huge
+	elseif p15 == nil then
+		p15 = 1e999
 	else
-		error(string.format("invalid argument #4 to 'sub' (number expected, got %s)", (typeof(p16))), 3)
+		error(string.format("invalid argument #4 to 'sub' (number expected, got %s)", (typeof(p15))), 3)
 	end
-	if p16 < 1 then
-		return p15, 0
+	if p15 < 1 then
+		return p14, 0
 	end
-	local Total = 0
+	local Count = 0
 	
 	if ValueType == "string" then
 		Callback = to_str_arr(Callback)
 		
-		if not Flags.l then
-			local A = 0
+		if not config.l then
+			local v16 = 0
 			local Buffer = table.create(3)
-			local GroupN = p14.token.group_n
+			local GroupN = p13.token.group_n
 			local List4 = {}
-			while A < Callback.n do
-				local C: number = A
+			while v16 < Callback.n do
+				local Count4: number = v16
 				repeat
-					C += 1
-				until not Callback[C] or (Callback[C] == 36 or Callback[C] == 92) or (Callback[C] == 58 or Callback[C] == 125) and List4[1]
-				Total += C - A - 1
+					Count4 += 1
+				until not Callback[Count4] or (Callback[Count4] == 36 or Callback[Count4] == 92) or (Callback[Count4] == 58 or Callback[Count4] == 125) and List4[1]
+				Count += Count4 - v16 - 1
 				
-				if C - A > 1 then
-					table.insert(Buffer, table.move(Callback, A + 1, C - 1, 1, table.create(C - A - 1)))
+				if Count4 - v16 > 1 then
+					table.insert(Buffer, table.move(Callback, v16 + 1, Count4 - 1, 1, table.create(Count4 - v16 - 1)))
 				end
-				if Callback[C] == 58 then
-					local Item = List4[1]
+				if Callback[Count4] == 58 then
+					local Entry = List4[1]
 					
-					if Item[2] then
+					if Entry[2] then
 						error("malformed substitution pattern", 3)
 					end
-					Item[2] = table.move(Buffer, Item[3], #Buffer, 1, table.create(#Buffer + 1 - Item[3]))
+					Entry[2] = table.move(Buffer, Entry[3], #Buffer, 1, table.create(#Buffer + 1 - Entry[3]))
 					
-					for i1 = #Buffer, Item[3], -1 do
-						Buffer[i1] = nil
+					for i2 = #Buffer, Entry[3], -1 do
+						Buffer[i2] = nil
 					end
-				elseif Callback[C] == 125 then
+				elseif Callback[Count4] == 125 then
 					local Removed = table.remove(List4, 1)
 					local MoveResult = table.move(Buffer, Removed[3], #Buffer, 1, table.create(#Buffer + 1 - Removed[3]))
 					
-					for i2 = #Buffer, Removed[3], -1 do
-						Buffer[i2] = nil
+					for i3 = #Buffer, Removed[3], -1 do
+						Buffer[i3] = nil
 					end
 					table.insert(Buffer, {
 						"condition",
@@ -1254,12 +1251,12 @@ local function v42(p14, Callback, p15, p16: number?, p17, Source)
 						Removed[2] ~= true and (Removed[2] or MoveResult),
 						Removed[2] and MoveResult
 					})
-				elseif Callback[C] then
-					C += 1
-					local CallbackEntry: number = Callback[C]
+				elseif Callback[Count4] then
+					Count4 += 1
+					local CallbackEntry: number = Callback[Count4]
 					
 					if CallbackEntry then
-						if CallbackEntry == 92 and Callback[C - 1] == 36 then
+						if CallbackEntry == 92 and Callback[Count4 - 1] == 36 then
 							local List1 = Buffer[#Buffer]
 							
 							if type(List1) == "table" then
@@ -1267,49 +1264,50 @@ local function v42(p14, Callback, p15, p16: number?, p17, Source)
 							else
 								table.insert(Buffer, { 36 })
 							end
-							C -= 1
-							Total += 1
+							Count4 -= 1
+							Count += 1
 						elseif CallbackEntry == 48 then
 							table.insert(Buffer, 0)
 						elseif CallbackEntry > 48 and CallbackEntry <= 57 then
 							local CallbackEntryDelta = CallbackEntry - 48
-							while Callback[C + 1] and (Callback[C + 1] >= 48 and Callback[C + 1] <= 57) do
-								CallbackEntryDelta ..= Callback[C + 1] - 48
-								C += 1
+							while Callback[Count4 + 1] and (Callback[Count4 + 1] >= 48 and Callback[Count4 + 1] <= 57) do
+								CallbackEntryDelta ..= Callback[Count4 + 1] - 48
+								Count4 += 1
 							end
 							local Number1: number? = tonumber(CallbackEntryDelta)
 							
-							if not Flags.u and GroupN < Number1 then
+							if not config.u and GroupN < Number1 then
 								error("reference to non-existent subpattern", 3)
 							end
 							table.insert(Buffer, Number1)
-						elseif CallbackEntry == 123 and Callback[C - 1] == 36 then
-							C += 1
-							local D: number = C
-							while Callback[C] and (Callback[C] >= 48 and Callback[C] <= 57 or Callback[C] >= 65 and Callback[C] <= 90 or Callback[C] >= 97 and Callback[C] <= 122 or Callback[C] == 95) do
-								C += 1
+						elseif CallbackEntry == 123 and Callback[Count4 - 1] == 36 then
+							Count4 += 1
+							local Count5: number = Count4
+							while Callback[Count4] and (Callback[Count4] >= 48 and Callback[Count4] <= 57 or Callback[Count4] >= 65 and Callback[Count4] <= 90 or Callback[Count4] >= 97 and Callback[Count4] <= 122 or Callback[Count4] == 95) do
+								Count4 += 1
 							end
-							if (Callback[C] == 125 or Callback[C] == 58 and (Callback[C + 1] == 43 or Callback[C + 1] == 45)) and C ~= D then
+							if (Callback[Count4] == 125 or Callback[Count4] == 58 and (Callback[Count4 + 1] == 43 or Callback[Count4 + 1] == 45)) and Count4 ~= Count5 then
 								local S: string = Callback.s
-								local Utf8_subResult: string = utf8_sub(S, D, C)
+								local OffsetResult = utf8.offset(S, Count4)
+								local Segment = string.sub(S, utf8.offset(S, Count5), OffsetResult and OffsetResult - 1)
 								local Number = nil
 								
-								if Callback[D] >= 48 and Callback[D] <= 57 then
-									Number = tonumber(Utf8_subResult)
+								if Callback[Count5] >= 48 and Callback[Count5] <= 57 then
+									Number = tonumber(Segment)
 									
-									if not Flags.u and GroupN < Number then
+									if not config.u and GroupN < Number then
 										error("reference to non-existent subpattern", 3)
 									end
 								else
-									Number = p14.group_id[Utf8_subResult]
+									Number = p13.group_id[Segment]
 									
-									if not Flags.u and (not Number or GroupN < Number) then
+									if not config.u and (not Number or GroupN < Number) then
 										error("reference to non-existent subpattern", 3)
 									end
 								end
-								if Callback[C] == 58 then
-									C += 1
-									table.insert(List4, { Number, Callback[C] == 45, #Buffer + 1 })
+								if Callback[Count4] == 58 then
+									Count4 += 1
+									table.insert(List4, { Number, Callback[Count4] == 45, #Buffer + 1 })
 								else
 									table.insert(Buffer, Number)
 								end
@@ -1317,9 +1315,9 @@ local function v42(p14, Callback, p15, p16: number?, p17, Source)
 								error("malformed substitution pattern", 3)
 							end
 						else
-							local v9 = nil
+							local v17 = nil
 							
-							if Callback[C - 1] == 36 then
+							if Callback[Count4 - 1] == 36 then
 								if CallbackEntry ~= 36 then
 									local List2 = Buffer[#Buffer]
 									
@@ -1330,35 +1328,35 @@ local function v42(p14, Callback, p15, p16: number?, p17, Source)
 									end
 								end
 							else
-								v9 = Map[Callback[C]]
+								v17 = config2[Callback[Count4]]
 								
-								if type(v9) ~= "number" then
-									v9 = nil
+								if type(v17) ~= "number" then
+									v17 = nil
 								end
 							end
 							local List3 = Buffer[#Buffer]
 							
 							if type(List3) == "table" then
-								table.insert(List3, v9 or Callback[C])
+								table.insert(List3, v17 or Callback[Count4])
 							else
-								table.insert(Buffer, { v9 or Callback[C] })
+								table.insert(Buffer, { v17 or Callback[Count4] })
 							end
-							Total += 1
+							Count += 1
 						end
 					else
-						if Callback[C - 1] == 92 then
+						if Callback[Count4 - 1] == 92 then
 							error("replacement string must not end with a trailing backslash", 3)
 						end
 						local List = Buffer[#Buffer]
 						
 						if type(List) == "table" then
-							table.insert(List, Callback[C - 1])
+							table.insert(List, Callback[Count4 - 1])
 						else
-							table.insert(Buffer, { Callback[C - 1] })
+							table.insert(Buffer, { Callback[Count4 - 1] })
 						end
 					end
 				end
-				A = C
+				v16 = Count4
 			end
 			if List4[1] then
 				error("malformed substitution pattern", 3)
@@ -1373,12 +1371,12 @@ local function v42(p14, Callback, p15, p16: number?, p17, Source)
 			end
 		end
 	end
-	local Str_arr = to_str_arr(p15)
-	local Count = 0
-	local Total1 = 1
+	local Str_arr = to_str_arr(p14)
 	local Count1 = 0
-	while Total1 <= Str_arr.n + Count + 1 do
-		local Re_rawfindResult = re_rawfind(p14.token, Str_arr, Total1, p14.flags, p14.verb_flags, false)
+	local Count2 = 1
+	local Count3 = 0
+	while Count2 <= Str_arr.n + Count1 + 1 do
+		local Re_rawfindResult = re_rawfind(p13.token, Str_arr, Count2, p13.flags, p13.verb_flags, false)
 		
 		if not Re_rawfindResult then break end
 		local MoveResult = nil
@@ -1386,20 +1384,20 @@ local function v42(p14, Callback, p15, p16: number?, p17, Source)
 		if ValueType == "string" then
 			MoveResult = Callback
 		elseif ValueType == "subst_string" then
-			MoveResult = insert_tokenized_sub(table.create(Total), Str_arr, Re_rawfindResult, Callback)
+			MoveResult = insert_tokenized_sub(table.create(Count), Str_arr, Re_rawfindResult, Callback)
 		else
 			local CallbackResult = nil
 			local Match = nil
 			if ValueType == "table" then
 				local S: string = Str_arr.s
-				local Re_rawfindResultEntry = Re_rawfindResult[0][1]
-				Match = utf8_sub(S, Re_rawfindResultEntry, Re_rawfindResult[0][2])
+				local OffsetResult = utf8.offset(S, Re_rawfindResult[0][2])
+				Match = string.sub(S, utf8.offset(S, Re_rawfindResult[0][1]), OffsetResult and OffsetResult - 1)
 				CallbackResult = Callback[Match]
 			else
-				Match = new_match(Re_rawfindResult, p14.group_id, Source, Str_arr.s)
+				Match = new_match(Re_rawfindResult, p13.group_id, Source, Str_arr.s)
 				CallbackResult = Callback(Match)
 			end
-			if CallbackResult == Match or Flags.o and not CallbackResult then
+			if CallbackResult == Match or config.o and not CallbackResult then
 				local Re_rawfindResultEntryDelta = Re_rawfindResult[0][2] - Re_rawfindResult[0][1]
 				MoveResult = table.move(Str_arr, Re_rawfindResult[0][1], Re_rawfindResult[0][2] - 1, 1, table.create(Re_rawfindResultEntryDelta))
 				MoveResult.n = Re_rawfindResultEntryDelta
@@ -1407,48 +1405,48 @@ local function v42(p14, Callback, p15, p16: number?, p17, Source)
 				MoveResult = to_str_arr(CallbackResult)
 			elseif type(CallbackResult) == "number" then
 				MoveResult = to_str_arr(CallbackResult .. "")
-			elseif Flags.o then
+			elseif config.o then
 				error(string.format("invalid replacement value (a %s)", (type(CallbackResult))), 3)
 			else
 				MoveResult = { n = 0 }
 			end
 		end
-		local B = Re_rawfindResult[0][2] - Re_rawfindResult[0][1]
-		local Smallest = math.min(MoveResult.n, B)
+		local v18 = Re_rawfindResult[0][2] - Re_rawfindResult[0][1]
+		local Smallest = math.min(MoveResult.n, v18)
 		
-		for i = 0, Smallest - 1 do
-			Str_arr[Re_rawfindResult[0][1] + i] = MoveResult[i + 1]
+		for i1 = 0, Smallest - 1 do
+			Str_arr[Re_rawfindResult[0][1] + i1] = MoveResult[i1 + 1]
 		end
 		local Index = Re_rawfindResult[0][1] + Smallest
-		Total1 = Re_rawfindResult[0][2]
+		Count2 = Re_rawfindResult[0][2]
 		
-		if MoveResult.n < B then
-			for _ = 1, B - MoveResult.n do
+		if MoveResult.n < v18 then
+			for _ = 1, v18 - MoveResult.n do
 				table.remove(Str_arr, Index)
-				Count -= 1
-				Total1 -= 1
+				Count1 -= 1
+				Count2 -= 1
 			end
-		elseif B < MoveResult.n then
-			for i = 1, MoveResult.n - B do
-				table.insert(Str_arr, Index + i - 1, MoveResult[Smallest + i])
-				Count += 1
-				Total1 += 1
+		elseif v18 < MoveResult.n then
+			for i4 = 1, MoveResult.n - v18 do
+				table.insert(Str_arr, Index + i4 - 1, MoveResult[Smallest + i4])
+				Count1 += 1
+				Count2 += 1
 			end
 		end
-		if B <= 0 then
-			Total1 += 1
+		if v18 <= 0 then
+			Count2 += 1
 		end
-		Count1 += 1
+		Count3 += 1
 		
-		if p16 < Count1 + 1 then break end
+		if p15 < Count3 + 1 then break end
 	end
-	return from_str_arr(Str_arr), Count1
+	return from_str_arr(Str_arr), Count3
 end
 
-local Str8 = "sub"
+local v19 = "sub"
 
-function T1.sub(...)
-	-- upvalues: Meta (copy), Str8 (copy), T (copy), v42 (copy)
+function t1.sub(...)
+	-- upvalues: self (copy), v19 (copy), t (copy), v42 (copy)
 	local Selected: number = select("#", ...)
 	
 	if Selected < 1 then
@@ -1456,27 +1454,27 @@ function T1.sub(...)
 	elseif Selected < 2 then
 		error("missing argument #2 (string expected)", 2)
 	end
-	local v10, Str, Largest, v11, v12, v13 = ...
+	local v20, v21, Largest, v22, v23, v24 = ...
 	
-	if Meta[v10] and Meta[v10].name == "RegEx" then
-		if Str8 == "sub" then
+	if self[v20] and self[v20].name == "RegEx" then
+		if v19 == "sub" then
 			if type(Largest) == "number" then
 				Largest ..= ""
 			elseif type(Largest) ~= "string" then
 				error(string.format("invalid argument #3 to 'sub' (string expected, got %s)", (typeof(Largest))), 2)
 			end
-		elseif type(Str) == "number" then
-			Str ..= ""
-		elseif type(Str) ~= "string" then
-			error(string.format("invalid argument #2 to %q (string expected, got %s)", Str8, (typeof(Str))), 2)
+		elseif type(v21) == "number" then
+			v21 ..= ""
+		elseif type(v21) ~= "string" then
+			error(string.format("invalid argument #2 to %q (string expected, got %s)", v19, (typeof(v21))), 2)
 		end
 	else
-		if type(v10) ~= "string" and type(v10) ~= "number" then
-			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", Str8, (typeof(v10))), 2)
+		if type(v20) ~= "string" and type(v20) ~= "number" then
+			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", v19, (typeof(v20))), 2)
 		end
-		v10 = T.fromstring(v10)
+		v20 = t.fromstring(v20)
 	end
-	if Str8 ~= "sub" and Str8 ~= "split" then
+	if v19 ~= "sub" and v19 ~= "split" then
 		local ValueType = typeof(Largest)
 		
 		if ValueType ~= "nil" then
@@ -1484,62 +1482,63 @@ function T1.sub(...)
 			
 			if Largest then
 				if Largest < 0 then
-					Largest = #Str + math.floor(Largest + 0.5) + 1
+					Largest = #v21 + math.floor(Largest + 0.5) + 1
 				else
 					Largest = math.max(math.floor(Largest + 0.5), 1)
 				end
 			else
-				error(string.format("invalid argument #3 to %q (number expected, got %s)", Str8, ValueType), 2)
+				error(string.format("invalid argument #3 to %q (number expected, got %s)", v19, ValueType), 2)
 			end
 		end
 	end
-	local Entry = Meta[v10]
+	local SelfEntry = self[v20]
 	
-	if Str8 == "match" or Str8 == "matchiter" then
-		v11 = (...)
-	elseif Str8 == "sub" then
-		v13 = (...)
+	if v19 == "match" or v19 == "matchiter" then
+		v22 = (...)
+	elseif v19 == "sub" then
+		v24 = (...)
 	end
-	return v42(Entry, Str, Largest, v11, v12, v13)
+	return v42(SelfEntry, v21, Largest, v22, v23, v24)
 end
 
-local function v44(p18, p19, p20: number?)
-	-- upvalues: to_str_arr (copy), re_rawfind (copy), utf8_sub (copy)
-	if tonumber(p20) then
-		p20 = tonumber(p20)
+local function v44(p17, p18, p19: number?)
+	-- upvalues: to_str_arr (copy), re_rawfind (copy)
+	if tonumber(p19) then
+		p19 = tonumber(p19)
 		
-		if p20 <= -1 or p20 ~= p20 then
-			p20 = math.huge
+		if p19 <= -1 or p19 ~= p19 then
+			p19 = 1e999
 		end
-	elseif p20 == nil then
-		p20 = math.huge
+	elseif p19 == nil then
+		p19 = 1e999
 	else
-		error(string.format("invalid argument #3 to 'split' (number expected, got %s)", (typeof(p20))), 3)
+		error(string.format("invalid argument #3 to 'split' (number expected, got %s)", (typeof(p19))), 3)
 	end
-	local Str_arr = to_str_arr(p19)
+	local Str_arr = to_str_arr(p18)
 	local Total = 1
 	local Count = 0
 	local List = {}
-	local A = 0
+	local v20 = 0
 	while Total <= Str_arr.n + 1 do
 		Count += 1
-		local Re_rawfindResult = Count <= p20 and re_rawfind(p18.token, Str_arr, Total, p18.flags, p18.verb_flags, false)
+		local Re_rawfindResult = Count <= p19 and re_rawfind(p17.token, Str_arr, Total, p17.flags, p17.verb_flags, false)
 		
 		if not Re_rawfindResult then break end
 		local S: string = Str_arr.s
-		table.insert(List, utf8_sub(S, Total - A, Re_rawfindResult[0][1]))
-		A = if Re_rawfindResult[0][2] <= Re_rawfindResult[0][1] then 1 else 0
-		Total = Re_rawfindResult[0][2] + A
+		local OffsetResult = utf8.offset(S, Re_rawfindResult[0][1])
+		table.insert(List, (string.sub(S, utf8.offset(S, Total - v20), OffsetResult and OffsetResult - 1)))
+		v20 = if Re_rawfindResult[0][2] <= Re_rawfindResult[0][1] then 1 else 0
+		Total = Re_rawfindResult[0][2] + v20
 	end
-	table.insert(List, (string.sub(Str_arr.s, utf8.offset(Str_arr.s, Total - A))))
+	table.insert(List, (string.sub(Str_arr.s, utf8.offset(Str_arr.s, Total - v20))))
 	
 	return List
 end
 
-local Str9 = "split"
+local v21 = "split"
 
-function T1.split(...)
-	-- upvalues: Meta (copy), Str9 (copy), T (copy), v44 (copy)
+function t1.split(...)
+	-- upvalues: self (copy), v21 (copy), t (copy), v44 (copy)
 	local Selected: number = select("#", ...)
 	
 	if Selected < 1 then
@@ -1547,27 +1546,27 @@ function T1.split(...)
 	elseif Selected < 2 then
 		error("missing argument #2 (string expected)", 2)
 	end
-	local v10, Str, Largest, v11, v12, v13 = ...
+	local v22, v23, Largest, v24, v25, v26 = ...
 	
-	if Meta[v10] and Meta[v10].name == "RegEx" then
-		if Str9 == "sub" then
+	if self[v22] and self[v22].name == "RegEx" then
+		if v21 == "sub" then
 			if type(Largest) == "number" then
 				Largest ..= ""
 			elseif type(Largest) ~= "string" then
 				error(string.format("invalid argument #3 to 'sub' (string expected, got %s)", (typeof(Largest))), 2)
 			end
-		elseif type(Str) == "number" then
-			Str ..= ""
-		elseif type(Str) ~= "string" then
-			error(string.format("invalid argument #2 to %q (string expected, got %s)", Str9, (typeof(Str))), 2)
+		elseif type(v23) == "number" then
+			v23 ..= ""
+		elseif type(v23) ~= "string" then
+			error(string.format("invalid argument #2 to %q (string expected, got %s)", v21, (typeof(v23))), 2)
 		end
 	else
-		if type(v10) ~= "string" and type(v10) ~= "number" then
-			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", Str9, (typeof(v10))), 2)
+		if type(v22) ~= "string" and type(v22) ~= "number" then
+			error(string.format("invalid argument #1 to %q (RegEx expected, got %s)", v21, (typeof(v22))), 2)
 		end
-		v10 = T.fromstring(v10)
+		v22 = t.fromstring(v22)
 	end
-	if Str9 ~= "sub" and Str9 ~= "split" then
+	if v21 ~= "sub" and v21 ~= "split" then
 		local ValueType = typeof(Largest)
 		
 		if ValueType ~= "nil" then
@@ -1575,36 +1574,36 @@ function T1.split(...)
 			
 			if Largest then
 				if Largest < 0 then
-					Largest = #Str + math.floor(Largest + 0.5) + 1
+					Largest = #v23 + math.floor(Largest + 0.5) + 1
 				else
 					Largest = math.max(math.floor(Largest + 0.5), 1)
 				end
 			else
-				error(string.format("invalid argument #3 to %q (number expected, got %s)", Str9, ValueType), 2)
+				error(string.format("invalid argument #3 to %q (number expected, got %s)", v21, ValueType), 2)
 			end
 		end
 	end
-	local Entry = Meta[v10]
+	local SelfEntry = self[v22]
 	
-	if Str9 == "match" or Str9 == "matchiter" then
-		v11 = (...)
-	elseif Str9 == "sub" then
-		v13 = (...)
+	if v21 == "match" or v21 == "matchiter" then
+		v24 = (...)
+	elseif v21 == "sub" then
+		v26 = (...)
 	end
-	return v44(Entry, Str, Largest, v11, v12, v13)
+	return v44(SelfEntry, v23, Largest, v24, v25, v26)
 end
 
-local function re_index(p21, p22)
-	-- upvalues: T1 (ref), Meta (copy)
-	return T1[p22] or Meta[p21].flags[p22]
+local _ = function(p20, p21)
+	-- upvalues: t1 (ref), self (copy)
+	return t1[p21] or self[p20].flags[p21]
 end
 
-local function re_tostr(p21): string
-	-- upvalues: Meta (copy)
-	return Meta[p21].pattern_repr .. Meta[p21].flag_repr
+local function re_tostr(p20): string
+	-- upvalues: self (copy)
+	return self[p20].pattern_repr .. self[p20].flag_repr
 end
 
-local Set2 = {
+local config6 = {
 	[58] = true,
 	[33] = true,
 	[61] = true,
@@ -1612,42 +1611,42 @@ local Set2 = {
 	[124] = true
 }
 
-local function tokenize_ptn(List4, p21)
-	-- upvalues: Config1 (copy), Set2 (copy), List3 (copy), List1 (copy), Map (copy), Set (copy), Map1 (copy), List2 (copy), List (copy), utf8_sub (copy)
-	if p21.unicode then
+local function tokenize_ptn(List, Flags)
+	-- upvalues: config5 (copy), config6 (copy), list3 (copy), list1 (copy), config2 (copy), config1 (copy), config3 (copy), list2 (copy), list (copy)
+	if Flags.unicode then
 		return "USE_UNICODE_DATA has always been false, so you cannot also use the unicode flag"
 	end
-	local FoundIndex: number? = 1
-	local N = List4.n
-	local NewLargest = 0
-	local List5 = {}
-	local NewLargests = {}
-	local Config = { newline = 1, newline_seq = 1, not_empty = 0 }
-	local Count = nil
-	local Item3 = nil
-	local NewCount = nil
-	local Largest = nil
+	local Count: number? = 1
+	local N = List.n
+	local Count1 = 0
+	local List1 = {}
+	local t = {}
+	local config = { newline = 1, newline_seq = 1, not_empty = 0 }
+	local Count5 = nil
+	local Entry6 = nil
+	local Count4 = nil
+	local Largest1 = nil
 	local Entry1 = nil
-	local v10 = nil
-	local Item7 = nil
-	while FoundIndex <= N do
-		local Item: number = List4[FoundIndex]
+	local v22 = nil
+	local Entry10 = nil
+	while Count <= N do
+		local Entry2: number = List[Count]
 		
-		if Item == 40 then
+		if Entry2 == 40 then
 			local Entry = nil
 			
-			if List4[FoundIndex + 1] == 42 then
-				FoundIndex += 2
-				local FoundIndex1: number = FoundIndex
-				while List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 or (List4[FoundIndex] == 95 or List4[FoundIndex] == 58)) do
-					FoundIndex += 1
+			if List[Count + 1] == 42 then
+				Count += 2
+				local Count2: number = Count
+				while List[Count] and (List[Count] >= 48 and List[Count] <= 57 or List[Count] >= 65 and List[Count] <= 90 or List[Count] >= 97 and List[Count] <= 122 or (List[Count] == 95 or List[Count] == 58)) do
+					Count += 1
 				end
-				if List4[FoundIndex] ~= 41 and List4[FoundIndex - 1] ~= 58 then
+				if List[Count] ~= 41 and List[Count - 1] ~= 58 then
 					return "quantifier doesn't follow a repeatable pattern"
 				end
-				local S = List4.s
-				local OffsetResult = utf8.offset(S, FoundIndex)
-				local OffsetResult1 = utf8.offset(S, FoundIndex1)
+				local S = List.s
+				local OffsetResult = utf8.offset(S, Count)
+				local OffsetResult1 = utf8.offset(S, Count2)
 				local Segment = string.sub(S, OffsetResult1, OffsetResult and OffsetResult - 1)
 				
 				if Segment == "positive_lookahead:" or Segment == "negative_lookhead:" or Segment == "positive_lookbehind:" or Segment == "negative_lookbehind:" or Segment:find("^[pn]l[ab]:$") then
@@ -1673,774 +1672,788 @@ local function tokenize_ptn(List4, p21)
 					S = if Segment == "F" then "FAIL" else Segment
 					Entry = S
 				else
-					if Config1[Segment] then
-						Config.newline = Segment
+					if config5[Segment] then
+						config.newline = Segment
 					elseif Segment == "BSR_ANYCRLF" or Segment == "BSR_UNICODE" then
 						S = if Segment == "BSR_UNICODE" then 1 else 0
-						Config.newline_seq = S
+						config.newline_seq = S
 					else
 						if Segment ~= "NOTEMPTY" and Segment ~= "NOTEMPTY_ATSTART" then
 							return "unknown or malformed verb"
 						end
 						S = if Segment == "NOTEMPTY" then 1 else 2
-						Config.not_empty = S
+						config.not_empty = S
 					end
-					if List5[1] then
+					if List1[1] then
 						return "this verb must be placed at the beginning of the regex"
 					end
 				end
-			elseif List4[FoundIndex + 1] == 63 then
-				FoundIndex += 2
+			elseif List[Count + 1] == 63 then
+				Count += 2
 				
-				if List4[FoundIndex] == 35 then
-					FoundIndex = table.find(List4, 41, FoundIndex)
+				if List[Count] == 35 then
+					Count = table.find(List, 41, Count)
 					
-					if not FoundIndex then
+					if not Count then
 						return "unterminated parenthetical"
 					end
-					FoundIndex += 1
+					Count += 1
 					continue
 				else
-					if not List4[FoundIndex] then
+					if not List[Count] then
 						return "unterminated parenthetical"
 					end
 					Entry = {
 						40,
 						nil,
 						nil,
-						List4[FoundIndex],
+						List[Count],
 						nil
 					}
 					
-					if List4[FoundIndex] == 48 and List4[FoundIndex + 1] == 41 then
+					if List[Count] == 48 and List[Count + 1] == 41 then
 						Entry[1] = "recurmatch"
 						Entry[2] = 0
 						Entry[3] = 0
 						Entry[5] = nil
-					elseif List4[FoundIndex] > 48 and List4[FoundIndex] <= 57 then
-						local FoundIndex2: number = FoundIndex
-						FoundIndex += 1
-						while List4[FoundIndex] >= 48 and List4[FoundIndex] <= 48 do
-							FoundIndex += 1
+					elseif List[Count] > 48 and List[Count] <= 57 then
+						local Count3: number = Count
+						Count += 1
+						while List[Count] >= 48 and List[Count] <= 48 do
+							Count += 1
 						end
-						if List4[FoundIndex] ~= 41 then
+						if List[Count] ~= 41 then
 							return "invalid group structure"
 						end
-						local S: string = List4.s
-						local OffsetResult = utf8.offset(S, FoundIndex)
+						local S: string = List.s
+						local OffsetResult = utf8.offset(S, Count)
 						Entry[1] = "recurmatch"
-						Entry[2] = tonumber((string.sub(S, utf8.offset(S, FoundIndex2), OffsetResult and OffsetResult - 1)))
+						Entry[2] = tonumber((string.sub(S, utf8.offset(S, Count3), OffsetResult and OffsetResult - 1)))
 						Entry[4] = nil
-					elseif List4[FoundIndex] == 60 and List4[FoundIndex + 1] == 33 or List4[FoundIndex + 1] == 61 then
-						FoundIndex += 1
-						Entry[4] = List4[FoundIndex]
+					elseif List[Count] == 60 and List[Count + 1] == 33 or List[Count + 1] == 61 then
+						Count += 1
+						Entry[4] = List[Count]
 						Entry[5] = 1
-					elseif List4[FoundIndex] == 124 then
-						Entry[5] = NewLargest
-					elseif List4[FoundIndex] == 80 or List4[FoundIndex] == 60 or List4[FoundIndex] == 39 then
-						if List4[FoundIndex] == 80 then
-							FoundIndex += 1
+					elseif List[Count] == 124 then
+						Entry[5] = Count1
+					elseif List[Count] == 80 or List[Count] == 60 or List[Count] == 39 then
+						if List[Count] == 80 then
+							Count += 1
 						end
-						if List4[FoundIndex] == 61 then
-							local NewFoundIndex1 = FoundIndex + 1
-							while List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 or List4[FoundIndex] == 95) do
-								FoundIndex += 1
+						if List[Count] == 61 then
+							local NewCount1 = Count + 1
+							while List[Count] and (List[Count] >= 48 and List[Count] <= 57 or List[Count] >= 65 and List[Count] <= 90 or List[Count] >= 97 and List[Count] <= 122 or List[Count] == 95) do
+								Count += 1
 							end
-							if not List4[FoundIndex] then
+							if not List[Count] then
 								return "unterminated parenthetical"
 							end
-							if List4[FoundIndex] ~= 41 or FoundIndex == NewFoundIndex1 then
+							if List[Count] ~= 41 or Count == NewCount1 then
 								return "invalid group structure"
 							end
-							local S: string = List4.s
-							Entry = { "backref", utf8_sub(S, NewFoundIndex1, FoundIndex) }
+							local S: string = List.s
+							local OffsetResult = utf8.offset(S, Count)
+							Entry = {
+								"backref",
+								(string.sub(S, utf8.offset(S, NewCount1), OffsetResult and OffsetResult - 1))
+							}
 						else
-							if List4[FoundIndex] ~= 60 and (List4[FoundIndex - 1] == 80 or List4[FoundIndex] ~= 39) then
+							if List[Count] ~= 60 and (List[Count - 1] == 80 or List[Count] ~= 39) then
 								return "invalid group structure"
 							end
-							local B: number = if List4[FoundIndex] == 39 then 39 else 62
-							local NewFoundIndex2 = FoundIndex + 1
-							FoundIndex += 1
+							local v23: number = if List[Count] == 39 then 39 else 62
+							local NewCount2 = Count + 1
+							Count += 1
 							
-							if List4[FoundIndex] == 41 then
+							if List[Count] == 41 then
 								return "missing character in subpattern"
 							end
-							if List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 then
+							if List[Count] >= 48 and List[Count] <= 57 then
 								return "subpattern name must not begin with a digit"
 							end
-							if not (List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 or List4[FoundIndex] == 95) then
+							if (List[Count] < 65 or List[Count] > 90) and (List[Count] < 97 or List[Count] > 122) and List[Count] ~= 95 then
 								return "invalid character in subpattern"
 							end
-							FoundIndex += 1
-							while List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 or List4[FoundIndex] == 95) do
-								FoundIndex += 1
+							Count += 1
+							while List[Count] and (List[Count] >= 48 and List[Count] <= 57 or List[Count] >= 65 and List[Count] <= 90 or List[Count] >= 97 and List[Count] <= 122 or List[Count] == 95) do
+								Count += 1
 							end
-							if not List4[FoundIndex] then
+							if not List[Count] then
 								return "unterminated parenthetical"
 							end
-							if List4[FoundIndex] ~= B then
+							if List[Count] ~= v23 then
 								return "invalid character in subpattern"
 							end
-							local S1: string = List4.s
-							local Utf8_subResult: string = utf8_sub(S1, NewFoundIndex2, FoundIndex)
-							NewLargest += 1
+							local S1: string = List.s
+							local OffsetResult3 = utf8.offset(S1, Count)
+							local Segment = string.sub(S1, utf8.offset(S1, NewCount2), OffsetResult3 and OffsetResult3 - 1)
+							Count1 += 1
 							
-							if (NewLargests[Utf8_subResult] or NewLargest) ~= NewLargest then
+							if (t[Segment] or Count1) ~= Count1 then
 								return "subpattern name already exists"
 							end
-							for i, NewLargest1 in pairs(NewLargests) do
-								if Utf8_subResult ~= i and NewLargest == NewLargest1 then
+							for i, value in pairs(t) do
+								if Segment ~= i and Count1 == value then
 									return "different names for subpatterns of the same number aren't permitted"
 								end
 							end
-							NewLargests[Utf8_subResult] = NewLargest
-							Entry[2] = NewLargest
+							t[Segment] = Count1
+							Entry[2] = Count1
 							Entry[4] = nil
 						end
-					elseif not Set2[List4[FoundIndex]] then
+					elseif not config6[List[Count]] then
 						return "invalid group structure"
 					end
 				end
 			else
-				NewLargest += 1
-				Entry = { 40, NewLargest, nil, nil }
+				Count1 += 1
+				Entry = { 40, Count1, nil, nil }
 			end
 			if Entry then
-				table.insert(List5, Entry)
+				table.insert(List1, Entry)
 			end
-		elseif Item == 41 then
-			local A = #List5 + 1
-			Count = -1
-			NewCount = 0
-			Largest = 0
+		elseif Entry2 == 41 then
+			local v24 = #List1 + 1
+			Count5 = -1
+			Count4 = 0
+			Largest1 = 0
 			Entry1 = 0
 			repeat
-				A -= 1
-				Item3 = List5[A]
-				local IsTable = type(List5[A]) == "table"
-				if IsTable and Item3[1] == 40 then
+				v24 -= 1
+				Entry6 = List1[v24]
+				local IsTable = type(List1[v24]) == "table"
+				if IsTable and Entry6[1] == 40 then
 					Entry1 += 1
 					
-					if NewCount and Item3.count then
-						NewCount += Item3.count
+					if Count4 and Entry6.count then
+						Count4 += Entry6.count
 					end
-					if not Item3[3] then
-						if Item3[4] == 124 then
-							NewLargest = Item3[5] + math.max(Largest, Entry1)
+					if not Entry6[3] then
+						if Entry6[4] == 124 then
+							Count1 = Entry6[5] + math.max(Largest1, Entry1)
 						end
-						if NewCount == Count or Count == -1 then
-							Count = NewCount
+						if Count4 == Count5 or Count5 == -1 then
+							Count5 = Count4
 							break
 						else
-							Count = nil
+							Count5 = nil
 							break
 						end
 					end
-				elseif Item3 == List3 then
-					if NewCount == Count or Count == -1 then
-						Count = NewCount
-						NewCount = 0
+				elseif Entry6 == list3 then
+					if Count4 == Count5 or Count5 == -1 then
+						Count5 = Count4
+						Count4 = 0
 					else
-						Count = nil
-						NewCount = nil
+						Count5 = nil
+						Count4 = nil
 					end
-					Largest = math.max(Largest, Entry1)
+					Largest1 = math.max(Largest1, Entry1)
 					Entry1 = 0
-				elseif NewCount then
-					if IsTable and Item3[1] == "quantifier" then
-						if Item3[2] == Item3[3] then
-							NewCount += Item3[2]
+				elseif Count4 then
+					if IsTable and Entry6[1] == "quantifier" then
+						if Entry6[2] == Entry6[3] then
+							Count4 += Entry6[2]
 						else
-							NewCount = nil
+							Count4 = nil
 						end
 					else
-						NewCount += 1
+						Count4 += 1
 					end
 				end
-			until A < 1
-			if A < 1 then
+			until v24 < 1
+			if v24 < 1 then
 				return "unmatched ) in regular expression"
 			end
-			Entry1 = List5[A]
-			Largest = #List5 + 1
-			NewCount = {
+			Entry1 = List1[v24]
+			Largest1 = #List1 + 1
+			Count4 = {
 				41,
 				Entry1[2],
-				A,
+				v24,
 				Entry1[4],
 				Entry1[5],
-				count = Count
+				count = Count5
 			}
 			
-			if (Entry1[4] == 33 or Entry1[4] == 61) and (Entry1[5] and not Count) then
+			if (Entry1[4] == 33 or Entry1[4] == 61) and (Entry1[5] and not Count5) then
 				return "lookbehind assertion is not fixed width"
 			end
-			Entry1[3] = Largest
-			table.insert(List5, NewCount)
-		elseif Item == 46 then
-			table.insert(List5, List1)
-		elseif Item == 91 then
+			Entry1[3] = Largest1
+			table.insert(List1, Count4)
+		elseif Entry2 == 46 then
+			table.insert(List1, list1)
+		elseif Entry2 == 91 then
 			local Flag1 = false
-			v10 = nil
-			FoundIndex += 1
-			local FoundIndex3: number = FoundIndex
+			v22 = nil
+			Count += 1
+			local Count6: number = Count
 			
-			if List4[FoundIndex] == 94 then
+			if List[Count] == 94 then
 				Flag1 = true
-				FoundIndex += 1
-			elseif List4[FoundIndex] == 46 or List4[FoundIndex] == 58 or List4[FoundIndex] == 61 then
-				v10 = List4[FoundIndex]
+				Count += 1
+			elseif List[Count] == 46 or List[Count] == 58 or List[Count] == 61 then
+				v22 = List[Count]
 			end
-			local List6 = nil
-			if List4[FoundIndex] == 91 or List4[FoundIndex] == 92 then
-				List6 = {}
+			local List2 = nil
+			if List[Count] == 91 or List[Count] == 92 then
+				List2 = {}
 			else
-				List6 = { List4[FoundIndex] }
-				FoundIndex += 1
+				List2 = { List[Count] }
+				Count += 1
 			end
-			while List4[FoundIndex] ~= 93 do
-				if not List4[FoundIndex] then
+			while List[Count] ~= 93 do
+				if not List[Count] then
 					return "unterminated character class"
 				end
-				if List4[FoundIndex] == 45 and List6[1] and type(List6[1]) == "number" then
-					if List4[FoundIndex + 1] == 93 then
-						table.insert(List6, 1, 45)
+				if List[Count] == 45 and List2[1] and type(List2[1]) == "number" then
+					if List[Count + 1] == 93 then
+						table.insert(List2, 1, 45)
 					else
-						FoundIndex += 1
-						local v11 = List4[FoundIndex]
+						Count += 1
+						local v25 = List[Count]
 						
-						if v11 == 91 then
-							if List4[FoundIndex + 1] == 46 or List4[FoundIndex + 1] == 58 or List4[FoundIndex + 1] == 61 then
-								local NewFoundIndex: number? = FoundIndex + 2
+						if v25 == 91 then
+							if List[Count + 1] == 46 or List[Count + 1] == 58 or List[Count + 1] == 61 then
+								local NewCount: number? = Count + 2
 								repeat
-									NewFoundIndex = table.find(List4, 93, NewFoundIndex)
-								until not NewFoundIndex or List4[NewFoundIndex - 1] ~= 92
-								if not NewFoundIndex then
+									NewCount = table.find(List, 93, NewCount)
+								until not NewCount or List[NewCount - 1] ~= 92
+								if not NewCount then
 									return "unterminated character class"
 								end
-								if List4[NewFoundIndex - 1] == List4[FoundIndex + 1] and NewFoundIndex - 1 ~= FoundIndex + 1 then
+								if List[NewCount - 1] == List[Count + 1] and NewCount - 1 ~= Count + 1 then
 									return "invalid range in character class"
 								end
 							end
-							if List6[1] > 91 then
+							if List2[1] > 91 then
 								return "invalid range in character class"
 							end
-						elseif v11 == 92 then
-							FoundIndex += 1
+						elseif v25 == 92 then
+							Count += 1
 							
-							if List4[FoundIndex] == 120 then
-								local ItemDelta: number? = nil
-								local v12 = nil
-								FoundIndex += 1
+							if List[Count] == 120 then
+								local EntryDelta: number? = nil
+								local v26 = nil
+								Count += 1
 								
-								if List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57) or (List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102) then
-									local Item1 = List4[FoundIndex]
-									ItemDelta = Item1 - (if List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 then 55 elseif List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 then 87 else 48)
-									FoundIndex += 1
+								if List[Count] and (List[Count] >= 48 and List[Count] <= 57) or (List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102) then
+									local Entry3 = List[Count]
+									EntryDelta = Entry3 - (if List[Count] >= 65 and List[Count] <= 90 then 55 elseif List[Count] >= 97 and List[Count] <= 122 then 87 else 48)
+									Count += 1
 									
-									if List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57) or (List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102) then
-										Item1 = List4[FoundIndex]
-										v12 = Item1 - (if List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 then 55 elseif List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 then 87 else 48)
+									if List[Count] and (List[Count] >= 48 and List[Count] <= 57) or (List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102) then
+										Entry3 = List[Count]
+										v26 = Entry3 - (if List[Count] >= 65 and List[Count] <= 90 then 55 elseif List[Count] >= 97 and List[Count] <= 122 then 87 else 48)
 									else
-										FoundIndex -= 1
+										Count -= 1
 									end
 								else
-									FoundIndex -= 1
+									Count -= 1
 								end
-								v11 = ItemDelta and (v12 and 16 * ItemDelta + v12 or ItemDelta) or 0
-							elseif List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55 then
-								local ItemDelta3 = List4[FoundIndex] - 48
-								local v13: number? = nil
-								local v14: number? = nil
-								FoundIndex += 1
+								v25 = EntryDelta and (v26 and 16 * EntryDelta + v26 or EntryDelta) or 0
+							elseif List[Count] >= 48 and List[Count] <= 55 then
+								local EntryDelta3 = List[Count] - 48
+								local v27: number? = nil
+								local v28: number? = nil
+								Count += 1
 								
-								if List4[FoundIndex] and List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55 then
-									v13 = List4[FoundIndex] - 48
-									FoundIndex += 1
+								if List[Count] and List[Count] >= 48 and List[Count] <= 55 then
+									v27 = List[Count] - 48
+									Count += 1
 									
-									if List4[FoundIndex] and List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55 then
-										v14 = List4[FoundIndex] - 48
+									if List[Count] and List[Count] >= 48 and List[Count] <= 55 then
+										v28 = List[Count] - 48
 									else
-										FoundIndex -= 1
+										Count -= 1
 									end
 								else
-									FoundIndex -= 1
+									Count -= 1
 								end
-								v11 = v13 and (v14 and 64 * ItemDelta3 + 8 * v13 + v14 or 8 * ItemDelta3 + v13) or ItemDelta3
+								v25 = v27 and (v28 and 64 * EntryDelta3 + 8 * v27 + v28 or 8 * EntryDelta3 + v27) or EntryDelta3
 							else
-								v11 = Map[List4[FoundIndex]] or List4[FoundIndex]
+								v25 = config2[List[Count]] or List[Count]
 								
-								if type(v11) ~= "number" then
+								if type(v25) ~= "number" then
 									return "invalid range in character class"
 								end
 							end
-						elseif v11 < List6[1] then
+						elseif v25 < List2[1] then
 							return "invalid range in character class"
 						end
-						List6[1] = { "range", List6[1], v11 }
+						List2[1] = { "range", List2[1], v25 }
 					end
-				elseif List4[FoundIndex] == 91 then
-					if List4[FoundIndex + 1] == 46 or (List4[FoundIndex + 1] == 58 or List4[FoundIndex + 1] == 61) then
-						local NewFoundIndex3: number? = FoundIndex + 2
+				elseif List[Count] == 91 then
+					if List[Count + 1] == 46 or (List[Count + 1] == 58 or List[Count + 1] == 61) then
+						local NewCount3: number? = Count + 2
 						repeat
-							NewFoundIndex3 = table.find(List4, 93, NewFoundIndex3)
-						until not NewFoundIndex3 or List4[NewFoundIndex3 - 1] ~= 92
-						if not NewFoundIndex3 then
+							NewCount3 = table.find(List, 93, NewCount3)
+						until not NewCount3 or List[NewCount3 - 1] ~= 92
+						if not NewCount3 then
 							return "unterminated character class"
 						end
-						if List4[NewFoundIndex3 - 1] == List4[FoundIndex + 1] and NewFoundIndex3 - 1 ~= FoundIndex + 1 then
-							if List4[NewFoundIndex3 - 1] == 46 or List4[NewFoundIndex3 - 1] == 61 then
+						if List[NewCount3 - 1] == List[Count + 1] and NewCount3 - 1 ~= Count + 1 then
+							if List[NewCount3 - 1] == 46 or List[NewCount3 - 1] == 61 then
 								return "POSIX collating elements aren't supported"
 							end
-							if List4[NewFoundIndex3 - 1] == 58 then
-								local IsItemMatch = List4[FoundIndex + 3] == 94
-								local S6: string = List4.s
-								local Utf8_subResult: string = utf8_sub(S6, FoundIndex + (if IsItemMatch then 3 else 2), NewFoundIndex3 - 1)
+							if List[NewCount3 - 1] == 58 then
+								local IsEntryMatch = List[Count + 3] == 94
+								local S6: string = List.s
+								local OffsetResult8 = utf8.offset(S6, NewCount3 - 1)
+								local Segment = string.sub(S6, utf8.offset(S6, Count + (if IsEntryMatch then 3 else 2)), OffsetResult8 and OffsetResult8 - 1)
 								
-								if not Set[Utf8_subResult] then
+								if not config1[Segment] then
 									return "unknown POSIX class name"
 								end
-								table.insert(List6, 1, { "class", Utf8_subResult, IsItemMatch })
-								FoundIndex = NewFoundIndex3
+								table.insert(List2, 1, { "class", Segment, IsEntryMatch })
+								Count = NewCount3
 							end
 						else
-							table.insert(List6, 1, 91)
+							table.insert(List2, 1, 91)
 						end
 					else
-						table.insert(List6, 1, 91)
+						table.insert(List2, 1, 91)
 					end
-				elseif List4[FoundIndex] == 92 then
-					FoundIndex += 1
+				elseif List[Count] == 92 then
+					Count += 1
 					
-					if List4[FoundIndex] == 120 then
-						local v15: number? = nil
-						local ItemDelta2 = nil
-						FoundIndex += 1
+					if List[Count] == 120 then
+						local v29: number? = nil
+						local EntryDelta2 = nil
+						Count += 1
 						
-						if List4[FoundIndex] == 123 then
-							FoundIndex += 1
-							local FoundIndex5: number = FoundIndex
-							while List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or (List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102)) do
-								FoundIndex += 1
+						if List[Count] == 123 then
+							Count += 1
+							local Count8: number = Count
+							while List[Count] and (List[Count] >= 48 and List[Count] <= 57 or (List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102)) do
+								Count += 1
 							end
-							if List4[FoundIndex] ~= 125 or FoundIndex == FoundIndex5 then
+							if List[Count] ~= 125 or Count == Count8 then
 								return "malformed hexadecimal character"
 							end
-							if FoundIndex - FoundIndex5 > 4 then
+							if Count - Count8 > 4 then
 								return "character offset too large"
 							end
-							local S7: string = List4.s
-							table.insert(List6, 1, (tonumber(utf8_sub(S7, FoundIndex5, FoundIndex), 16)))
+							local S7: string = List.s
+							local OffsetResult9 = utf8.offset(S7, Count)
+							table.insert(List2, 1, (tonumber(string.sub(S7, utf8.offset(S7, Count8), OffsetResult9 and OffsetResult9 - 1), 16)))
 						else
-							if List4[FoundIndex] and List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or (List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102) then
-								local Item2 = List4[FoundIndex]
-								v15 = Item2 - (if List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 then 55 elseif List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 then 87 else 48)
-								FoundIndex += 1
+							if List[Count] and List[Count] >= 48 and List[Count] <= 57 or (List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102) then
+								local Entry5 = List[Count]
+								v29 = Entry5 - (if List[Count] >= 65 and List[Count] <= 90 then 55 elseif List[Count] >= 97 and List[Count] <= 122 then 87 else 48)
+								Count += 1
 								
-								if List4[FoundIndex] and List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or (List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102) then
-									Item2 = List4[FoundIndex]
-									ItemDelta2 = Item2 - (if List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 then 55 elseif List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 then 87 else 48)
+								if List[Count] and List[Count] >= 48 and List[Count] <= 57 or (List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102) then
+									Entry5 = List[Count]
+									EntryDelta2 = Entry5 - (if List[Count] >= 65 and List[Count] <= 90 then 55 elseif List[Count] >= 97 and List[Count] <= 122 then 87 else 48)
 								else
-									FoundIndex -= 1
+									Count -= 1
 								end
 							else
-								FoundIndex -= 1
+								Count -= 1
 							end
-							table.insert(List6, 1, v15 and (ItemDelta2 and 16 * v15 + ItemDelta2 or v15) or 0)
+							table.insert(List2, 1, v29 and (EntryDelta2 and 16 * v29 + EntryDelta2 or v29) or 0)
 						end
-					elseif List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55 then
-						local ItemDelta6 = List4[FoundIndex] - 48
-						local v16: number? = nil
-						local ItemDelta1: number? = nil
-						FoundIndex += 1
+					elseif List[Count] >= 48 and List[Count] <= 55 then
+						local EntryDelta6 = List[Count] - 48
+						local v30: number? = nil
+						local EntryDelta1: number? = nil
+						Count += 1
 						
-						if List4[FoundIndex] and List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55 then
-							v16 = List4[FoundIndex] - 48
-							FoundIndex += 1
+						if List[Count] and List[Count] >= 48 and List[Count] <= 55 then
+							v30 = List[Count] - 48
+							Count += 1
 							
-							if List4[FoundIndex] and List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55 then
-								ItemDelta1 = List4[FoundIndex] - 48
+							if List[Count] and List[Count] >= 48 and List[Count] <= 55 then
+								EntryDelta1 = List[Count] - 48
 							else
-								FoundIndex -= 1
+								Count -= 1
 							end
 						else
-							FoundIndex -= 1
+							Count -= 1
 						end
-						table.insert(List6, 1, v16 and (ItemDelta1 and 64 * ItemDelta6 + 8 * v16 + ItemDelta1 or 8 * ItemDelta6 + v16) or ItemDelta6)
-					elseif List4[FoundIndex] ~= 69 then
-						if List4[FoundIndex] == 81 then
-							local NewFoundIndex = FoundIndex + 1
+						table.insert(List2, 1, v30 and (EntryDelta1 and 64 * EntryDelta6 + 8 * v30 + EntryDelta1 or 8 * EntryDelta6 + v30) or EntryDelta6)
+					elseif List[Count] ~= 69 then
+						if List[Count] == 81 then
+							local NewCount = Count + 1
 							repeat
-								FoundIndex = table.find(List4, 92, FoundIndex + 1)
-							until not FoundIndex or List4[FoundIndex + 1] == 69
-							table.move(List4, NewFoundIndex, FoundIndex and FoundIndex - 1 or #List4, #List5 + 1, List5)
+								Count = table.find(List, 92, Count + 1)
+							until not Count or List[Count + 1] == 69
+							table.move(List, NewCount, Count and Count - 1 or #List, #List1 + 1, List1)
 							
-							if not FoundIndex then break end
-							FoundIndex += 1
-						elseif List4[FoundIndex] == 78 then
-							if List4[FoundIndex + 1] ~= 123 or List4[FoundIndex + 2] ~= 85 or List4[FoundIndex + 3] ~= 43 or not p21.unicode then
+							if not Count then break end
+							Count += 1
+						elseif List[Count] == 78 then
+							if List[Count + 1] ~= 123 or List[Count + 2] ~= 85 or List[Count + 3] ~= 43 or not Flags.unicode then
 								return "invalid escape sequence"
 							end
-							FoundIndex += 4
-							local FoundIndex7: number = FoundIndex
-							while List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102) do
-								FoundIndex += 1
+							Count += 4
+							local Count10: number = Count
+							while List[Count] and (List[Count] >= 48 and List[Count] <= 57 or List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102) do
+								Count += 1
 							end
-							if List4[FoundIndex] ~= 125 or FoundIndex == FoundIndex7 then
+							if List[Count] ~= 125 or Count == Count10 then
 								return "malformed Unicode code point"
 							end
-							local S8: string = List4.s
-							table.insert(List6, 1, (tonumber(utf8_sub(S8, FoundIndex7, FoundIndex))))
+							local S8: string = List.s
+							local OffsetResult10 = utf8.offset(S8, Count)
+							table.insert(List2, 1, (tonumber((string.sub(S8, utf8.offset(S8, Count10), OffsetResult10 and OffsetResult10 - 1)))))
 						else
-							if List4[FoundIndex] == 80 or List4[FoundIndex] == 112 then
+							if List[Count] == 80 or List[Count] == 112 then
 								return "USE_UNICODE_DATA in regexp has always been disabled. Do not use the flag \\p"
 							end
-							if List4[FoundIndex] == 111 then
-								FoundIndex += 1
+							if List[Count] == 111 then
+								Count += 1
 								
-								if List4[FoundIndex] ~= 123 then
+								if List[Count] ~= 123 then
 									return "malformed octal code"
 								end
-								FoundIndex += 1
-								local FoundIndex4: number = FoundIndex
-								while List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55) do
-									FoundIndex += 1
+								Count += 1
+								local Count7: number = Count
+								while List[Count] and (List[Count] >= 48 and List[Count] <= 55) do
+									Count += 1
 								end
-								if List4[FoundIndex] ~= 125 or FoundIndex == FoundIndex4 then
+								if List[Count] ~= 125 or Count == Count7 then
 									return "malformed octal code"
 								end
-								local S3: string = List4.s
-								local Number1: number? = tonumber(utf8_sub(S3, FoundIndex4, FoundIndex), 8)
+								local S3: string = List.s
+								local OffsetResult5 = utf8.offset(S3, Count)
+								local Number1: number? = tonumber(string.sub(S3, utf8.offset(S3, Count7), OffsetResult5 and OffsetResult5 - 1), 8)
 								
 								if Number1 > 65535 then
 									return "character offset too large"
 								end
-								table.insert(List6, 1, Number1)
+								table.insert(List2, 1, Number1)
 							else
-								local Entry2 = Map[List4[FoundIndex]]
-								table.insert(List6, 1, type(Entry2) == "string" and { "class", Entry2, false } or (Entry2 or List4[FoundIndex]))
+								local Entry4 = config2[List[Count]]
+								table.insert(List2, 1, type(Entry4) == "string" and { "class", Entry4, false } or (Entry4 or List[Count]))
 							end
 						end
 					end
-				elseif p21.ignoreCase and List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 then
-					table.insert(List6, 1, List4[FoundIndex] - 32)
+				elseif Flags.ignoreCase and List[Count] >= 97 and List[Count] <= 122 then
+					table.insert(List2, 1, List[Count] - 32)
 				else
-					table.insert(List6, 1, List4[FoundIndex])
+					table.insert(List2, 1, List[Count])
 				end
-				FoundIndex += 1
+				Count += 1
 			end
-			if List4[FoundIndex - 1] == v10 and FoundIndex - 1 ~= FoundIndex3 then
-				return if v10 == 58 then "POSIX named classes are only support within a character set" else "POSIX collating elements aren't supported"
+			if List[Count - 1] == v22 and Count - 1 ~= Count6 then
+				return if v22 == 58 then "POSIX named classes are only support within a character set" else "POSIX collating elements aren't supported"
 			end
-			if List6[2] or Flag1 then
-				table.insert(List5, { "charset", Flag1, List6 })
+			if List2[2] or Flag1 then
+				table.insert(List1, { "charset", Flag1, List2 })
 			else
-				table.insert(List5, List6[1])
+				table.insert(List1, List2[1])
 			end
-		elseif Item == 92 then
-			FoundIndex += 1
-			local Item5: number = List4[FoundIndex]
+		elseif Entry2 == 92 then
+			Count += 1
+			local Entry8: number = List[Count]
 			
-			if not Item5 then
+			if not Entry8 then
 				return "pattern may not end with a trailing backslash"
 			end
-			if Item5 >= 48 and Item5 <= 57 then
-				local FoundIndex8: number = FoundIndex
-				while List4[FoundIndex + 1] and (List4[FoundIndex + 1] >= 48 and List4[FoundIndex + 1] <= 57) do
-					FoundIndex += 1
+			if Entry8 >= 48 and Entry8 <= 57 then
+				local Count11: number = Count
+				while List[Count + 1] and (List[Count + 1] >= 48 and List[Count + 1] <= 57) do
+					Count += 1
 				end
-				local S = List4.s
-				local OffsetResult: number? = utf8.offset(S, FoundIndex + 1)
-				local OffsetResult2 = utf8.offset(S, FoundIndex8)
+				local S = List.s
+				local OffsetResult: number? = utf8.offset(S, Count + 1)
+				local OffsetResult2 = utf8.offset(S, Count11)
 				local Number: number? = tonumber((string.sub(S, OffsetResult2, OffsetResult and OffsetResult - 1)))
 				
-				if NewLargest < Number and FoundIndex ~= FoundIndex8 then
-					FoundIndex = FoundIndex8
-					local v17: number? = nil
+				if Count1 < Number and Count ~= Count11 then
+					Count = Count11
+					local v31: number? = nil
 					S = nil
 					OffsetResult = nil
 					
-					if List4[FoundIndex] <= 55 then
-						v17 = List4[FoundIndex] - 48
-						FoundIndex += 1
+					if List[Count] <= 55 then
+						v31 = List[Count] - 48
+						Count += 1
 						
-						if List4[FoundIndex] and List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55 then
-							S = List4[FoundIndex] - 48
-							FoundIndex += 1
+						if List[Count] and List[Count] >= 48 and List[Count] <= 55 then
+							S = List[Count] - 48
+							Count += 1
 							
-							if List4[FoundIndex] and List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55 then
-								OffsetResult = List4[FoundIndex] - 48
+							if List[Count] and List[Count] >= 48 and List[Count] <= 55 then
+								OffsetResult = List[Count] - 48
 							else
-								FoundIndex -= 1
+								Count -= 1
 							end
 						else
-							FoundIndex -= 1
+							Count -= 1
 						end
 					end
-					OffsetResult2 = v17 and (S and (OffsetResult and 64 * v17 + 8 * S + OffsetResult or 8 * v17 + S) or v17) or List4[FoundIndex8]
-					table.insert(List5, OffsetResult2)
+					OffsetResult2 = v31 and (S and (OffsetResult and 64 * v31 + 8 * S + OffsetResult or 8 * v31 + S) or v31) or List[Count11]
+					table.insert(List1, OffsetResult2)
 				else
-					table.insert(List5, { "backref", Number })
+					table.insert(List1, { "backref", Number })
 				end
-			elseif Item5 ~= 69 then
-				if Item5 == 81 then
-					local NewFoundIndex4 = FoundIndex + 1
+			elseif Entry8 ~= 69 then
+				if Entry8 == 81 then
+					local NewCount4 = Count + 1
 					repeat
-						FoundIndex = table.find(List4, 92, FoundIndex + 1)
-					until not FoundIndex or List4[FoundIndex + 1] == 69
-					table.move(List4, NewFoundIndex4, FoundIndex and FoundIndex - 1 or #List4, #List5 + 1, List5)
+						Count = table.find(List, 92, Count + 1)
+					until not Count or List[Count + 1] == 69
+					table.move(List, NewCount4, Count and Count - 1 or #List, #List1 + 1, List1)
 					
-					if not FoundIndex then break end
-					FoundIndex += 1
-				elseif Item5 == 78 then
-					if List4[FoundIndex + 1] == 123 and (List4[FoundIndex + 2] == 85 and List4[FoundIndex + 3] == 43 and p21.unicode) then
-						FoundIndex += 4
-						local FoundIndex9: number = FoundIndex
-						while List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102) do
-							FoundIndex += 1
+					if not Count then break end
+					Count += 1
+				elseif Entry8 == 78 then
+					if List[Count + 1] == 123 and (List[Count + 2] == 85 and List[Count + 3] == 43 and Flags.unicode) then
+						Count += 4
+						local Count12: number = Count
+						while List[Count] and (List[Count] >= 48 and List[Count] <= 57 or List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102) do
+							Count += 1
 						end
-						if List4[FoundIndex] ~= 125 or FoundIndex == FoundIndex9 then
+						if List[Count] ~= 125 or Count == Count12 then
 							return "malformed Unicode code point"
 						end
-						local S2: string = List4.s
-						table.insert(List5, (tonumber(utf8_sub(S2, FoundIndex9, FoundIndex))))
+						local S2: string = List.s
+						local OffsetResult4 = utf8.offset(S2, Count)
+						table.insert(List1, (tonumber((string.sub(S2, utf8.offset(S2, Count12), OffsetResult4 and OffsetResult4 - 1)))))
 					else
-						table.insert(List5, Map[78])
+						table.insert(List1, config2[78])
 					end
 				else
-					if Item5 == 80 or Item5 == 112 then
+					if Entry8 == 80 or Entry8 == 112 then
 						return "USE_UNICODE_DATA in regexp has always been disabled. Do not use the flag \\p"
 					end
-					if Item5 == 103 and (List4[FoundIndex + 1] == 123 or List4[FoundIndex + 1] >= 48 and List4[FoundIndex + 1] <= 57) then
+					if Entry8 == 103 and (List[Count + 1] == 123 or List[Count + 1] >= 48 and List[Count + 1] <= 57) then
 						local Flag = false
-						FoundIndex += 1
+						Count += 1
 						
-						if List4[FoundIndex] == 123 then
-							FoundIndex += 1
+						if List[Count] == 123 then
+							Count += 1
 							Flag = true
-						elseif List4[FoundIndex] < 48 or List4[FoundIndex] > 57 then
+						elseif List[Count] < 48 or List[Count] > 57 then
 							return "malformed reference code"
 						end
-						local FoundIndex10: number = FoundIndex
-						while List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or (List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102)) do
-							FoundIndex += 1
+						local Count13: number = Count
+						while List[Count] and (List[Count] >= 48 and List[Count] <= 57 or (List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102)) do
+							Count += 1
 						end
-						if Flag and List4[FoundIndex] ~= 125 then
+						if Flag and List[Count] ~= 125 then
 							return "malformed reference code"
 						end
-						local S: string = List4.s
-						table.insert(List5, {
+						local S: string = List.s
+						local OffsetResult = utf8.offset(S, Count + (if Flag then 0 else 1))
+						table.insert(List1, {
 							"backref",
-							(tonumber(utf8_sub(S, FoundIndex10, FoundIndex + (if Flag then 0 else 1))))
+							(tonumber((string.sub(S, utf8.offset(S, Count13), OffsetResult and OffsetResult - 1))))
 						})
 						
 						if not Flag then
-							FoundIndex -= 1
+							Count -= 1
 						end
-					elseif Item5 == 111 then
-						FoundIndex += 1
+					elseif Entry8 == 111 then
+						Count += 1
 						
-						if List4[FoundIndex + 1] ~= 123 then
+						if List[Count + 1] ~= 123 then
 							return "malformed octal code"
 						end
-						FoundIndex += 1
-						local FoundIndex6: number = FoundIndex
-						while List4[FoundIndex] and List4[FoundIndex] >= 48 and List4[FoundIndex] <= 55 do
-							FoundIndex += 1
+						Count += 1
+						local Count9: number = Count
+						while List[Count] and List[Count] >= 48 and List[Count] <= 55 do
+							Count += 1
 						end
-						if List4[FoundIndex] ~= 125 or FoundIndex == FoundIndex6 then
+						if List[Count] ~= 125 or Count == Count9 then
 							return "malformed octal code"
 						end
-						local S: string = List4.s
-						local Number: number? = tonumber(utf8_sub(S, FoundIndex6, FoundIndex), 8)
+						local S: string = List.s
+						local OffsetResult = utf8.offset(S, Count)
+						local Number: number? = tonumber(string.sub(S, utf8.offset(S, Count9), OffsetResult and OffsetResult - 1), 8)
 						
 						if Number > 65535 then
 							return "character offset too large"
 						end
-						table.insert(List5, Number)
-					elseif Item5 == 120 then
-						local ItemDelta5: number? = nil
-						local ItemDelta4 = nil
-						FoundIndex += 1
+						table.insert(List1, Number)
+					elseif Entry8 == 120 then
+						local EntryDelta5: number? = nil
+						local EntryDelta4 = nil
+						Count += 1
 						
-						if List4[FoundIndex] == 123 then
-							FoundIndex += 1
-							local FoundIndex11: number = FoundIndex
-							while List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or (List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102)) do
-								FoundIndex += 1
+						if List[Count] == 123 then
+							Count += 1
+							local Count14: number = Count
+							while List[Count] and (List[Count] >= 48 and List[Count] <= 57 or (List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102)) do
+								Count += 1
 							end
-							if List4[FoundIndex] ~= 125 or FoundIndex == FoundIndex11 then
+							if List[Count] ~= 125 or Count == Count14 then
 								return "malformed hexadecimal code"
 							end
-							if FoundIndex - FoundIndex11 > 4 then
+							if Count - Count14 > 4 then
 								return "character offset too large"
 							end
-							local S: string = List4.s
-							table.insert(List5, (tonumber(utf8_sub(S, FoundIndex11, FoundIndex), 16)))
+							local S: string = List.s
+							local OffsetResult = utf8.offset(S, Count)
+							table.insert(List1, (tonumber(string.sub(S, utf8.offset(S, Count14), OffsetResult and OffsetResult - 1), 16)))
 						else
-							if List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102) then
-								local Item4 = List4[FoundIndex]
-								ItemDelta5 = Item4 - (if List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 then 55 elseif List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 then 87 else 48)
-								FoundIndex += 1
+							if List[Count] and (List[Count] >= 48 and List[Count] <= 57 or List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102) then
+								local Entry7 = List[Count]
+								EntryDelta5 = Entry7 - (if List[Count] >= 65 and List[Count] <= 90 then 55 elseif List[Count] >= 97 and List[Count] <= 122 then 87 else 48)
+								Count += 1
 								
-								if List4[FoundIndex] and (List4[FoundIndex] >= 48 and List4[FoundIndex] <= 57 or List4[FoundIndex] >= 65 and List4[FoundIndex] <= 70 or List4[FoundIndex] >= 97 and List4[FoundIndex] <= 102) then
-									Item4 = List4[FoundIndex]
-									ItemDelta4 = Item4 - (if List4[FoundIndex] >= 65 and List4[FoundIndex] <= 90 then 55 elseif List4[FoundIndex] >= 97 and List4[FoundIndex] <= 122 then 87 else 48)
+								if List[Count] and (List[Count] >= 48 and List[Count] <= 57 or List[Count] >= 65 and List[Count] <= 70 or List[Count] >= 97 and List[Count] <= 102) then
+									Entry7 = List[Count]
+									EntryDelta4 = Entry7 - (if List[Count] >= 65 and List[Count] <= 90 then 55 elseif List[Count] >= 97 and List[Count] <= 122 then 87 else 48)
 								else
-									FoundIndex -= 1
+									Count -= 1
 								end
 							else
-								FoundIndex -= 1
+								Count -= 1
 							end
-							table.insert(List5, ItemDelta5 and (ItemDelta4 and 16 * ItemDelta5 + ItemDelta4 or ItemDelta5) or 0)
+							table.insert(List1, EntryDelta5 and (EntryDelta4 and 16 * EntryDelta5 + EntryDelta4 or EntryDelta5) or 0)
 						end
 					else
-						table.insert(List5, Map1[Item5] or Map[Item5] or Item5)
+						table.insert(List1, config3[Entry8] or config2[Entry8] or Entry8)
 					end
 				end
 			end
-		elseif Item == 42 or Item == 43 or (Item == 63 or Item == 123) then
+		elseif Entry2 == 42 or Entry2 == 43 or (Entry2 == 63 or Entry2 == 123) then
 			local Number2: number? = nil
-			local v18: number? = nil
+			local v32: number? = nil
 			
-			if Item == 123 then
-				local NewFoundIndex = FoundIndex + 1
-				local v19: number? = nil
-				while List4[FoundIndex + 1] and (List4[FoundIndex + 1] >= 48 and List4[FoundIndex + 1] <= 57 or List4[FoundIndex + 1] == 44 and not v19 and FoundIndex + 1 ~= NewFoundIndex) do
-					FoundIndex += 1
+			if Entry2 == 123 then
+				local NewCount = Count + 1
+				local v33: number? = nil
+				while List[Count + 1] and (List[Count + 1] >= 48 and List[Count + 1] <= 57 or List[Count + 1] == 44 and not v33 and Count + 1 ~= NewCount) do
+					Count += 1
 					
-					if List4[FoundIndex] == 44 then
-						v19 = FoundIndex
+					if List[Count] == 44 then
+						v33 = Count
 					end
 				end
-				if List4[FoundIndex + 1] == 125 then
-					FoundIndex += 1
+				if List[Count + 1] == 125 then
+					Count += 1
 					
-					if v19 then
-						local S5 = List4.s
-						local OffsetResult3 = utf8.offset(S5, v19)
-						local EndIndex: number = OffsetResult3 and OffsetResult3 - 1
-						Number2 = tonumber((string.sub(S5, utf8.offset(S5, NewFoundIndex), EndIndex)))
+					if v33 then
+						local S5 = List.s
+						local OffsetResult7 = utf8.offset(S5, v33)
+						local EndIndex: number = OffsetResult7 and OffsetResult7 - 1
+						Number2 = tonumber((string.sub(S5, utf8.offset(S5, NewCount), EndIndex)))
 						local Number = nil
 						
-						if v19 + 1 == FoundIndex then
-							Number = math.huge
+						if v33 + 1 == Count then
+							Number = 1e999
 						else
-							S5 = List4.s
-							local OffsetResult = utf8.offset(S5, FoundIndex)
-							EndIndex = utf8.offset(S5, v19 + 1)
+							S5 = List.s
+							local OffsetResult = utf8.offset(S5, Count)
+							EndIndex = utf8.offset(S5, v33 + 1)
 							Number = tonumber((string.sub(S5, EndIndex, OffsetResult and OffsetResult - 1)))
 						end
-						v18 = Number
+						v32 = Number
 						
-						if v18 < Number2 then
+						if v32 < Number2 then
 							return "numbers out of order in {} quantifier"
 						end
 					else
-						local S4: string = List4.s
-						Number2 = tonumber(utf8_sub(S4, NewFoundIndex, FoundIndex))
-						v18 = Number2
+						local S4: string = List.s
+						local OffsetResult6 = utf8.offset(S4, Count)
+						Number2 = tonumber((string.sub(S4, utf8.offset(S4, NewCount), OffsetResult6 and OffsetResult6 - 1)))
+						v32 = Number2
 					end
 				else
-					table.move(List4, NewFoundIndex - 1, FoundIndex, #List5 + 1, List5)
+					table.move(List, NewCount - 1, Count, #List1 + 1, List1)
 				end
 			else
-				Number2 = if Item == 43 then 1 else 0
-				v18 = if Item == 63 then 1 else math.huge
+				Number2 = if Entry2 == 43 then 1 else 0
+				v32 = if Entry2 == 63 then 1 else 1e999
 			end
 			if Number2 then
-				local Possessive: string = if p21.ungreedy then "lazy" else "greedy"
+				local Possessive: string = if Flags.ungreedy then "lazy" else "greedy"
 				
-				if List4[FoundIndex + 1] == 43 or List4[FoundIndex + 1] == 63 then
-					FoundIndex += 1
-					Possessive = if List4[FoundIndex] == 43 then "possessive" elseif p21.ungreedy then "greedy" else "lazy"
+				if List[Count + 1] == 43 or List[Count + 1] == 63 then
+					Count += 1
+					Possessive = if List[Count] == 43 then "possessive" elseif Flags.ungreedy then "greedy" else "lazy"
 				end
-				local CountList5 = #List5
-				local Item6 = List5[CountList5]
+				local CountList1 = #List1
+				local Entry9 = List1[CountList1]
 				
-				if not Item6 or type(Item6) == "table" and (Item6[1] == "quantifier" or (Item6[1] == 40 or Map1[Item6[1]])) or (Item6 == List3 or type(Item6) == "string") then
+				if not Entry9 or type(Entry9) == "table" and (Entry9[1] == "quantifier" or (Entry9[1] == 40 or config3[Entry9[1]])) or (Entry9 == list3 or type(Entry9) == "string") then
 					return "quantifier doesn't follow a repeatable pattern"
 				end
-				if v18 == 0 then
-					table.remove(List5)
-				elseif Number2 ~= 1 or v18 ~= 1 then
-					if type(Item6) == "table" and Item6[1] == 41 then
-						CountList5 = Item6[3]
+				if v32 == 0 then
+					table.remove(List1)
+				elseif Number2 ~= 1 or v32 ~= 1 then
+					if type(Entry9) == "table" and Entry9[1] == 41 then
+						CountList1 = Entry9[3]
 					end
-					List5[CountList5] = {
+					List1[CountList1] = {
 						"quantifier",
 						Number2,
-						v18,
+						v32,
 						Possessive,
-						List5[CountList5]
+						List1[CountList1]
 					}
 				end
 			end
-		elseif Item == 124 then
-			table.insert(List5, List3)
-			local CountList5 = #List5
+		elseif Entry2 == 124 then
+			table.insert(List1, list3)
+			local CountList1 = #List1
 			repeat
-				CountList5 -= 1
-				Item7 = List5[CountList5]
-				local IsTable = type(List5[CountList5]) == "table"
-				if IsTable and Item7[1] == 41 then
-					CountList5 = List5[CountList5][3]
-				elseif IsTable and Item7[1] == 40 then
-					if Item7[4] ~= 124 then break end
-					NewLargest = Item7[5]
+				CountList1 -= 1
+				Entry10 = List1[CountList1]
+				local IsTable = type(List1[CountList1]) == "table"
+				if IsTable and Entry10[1] == 41 then
+					CountList1 = List1[CountList1][3]
+				elseif IsTable and Entry10[1] == 40 then
+					if Entry10[4] ~= 124 then break end
+					Count1 = Entry10[5]
 					break
 				end
-			until not Item7
-		elseif Item == 36 or Item == 94 then
-			table.insert(List5, Item == 94 and List2 or List)
-		elseif p21.ignoreCase and Item >= 97 and Item <= 122 then
-			table.insert(List5, Item - 32)
-		elseif p21.extended and (Item >= 9 and Item <= 13 or (Item == 32 or Item == 35)) then
-			if Item == 35 then
+			until not Entry10
+		elseif Entry2 == 36 or Entry2 == 94 then
+			table.insert(List1, Entry2 == 94 and list2 or list)
+		elseif Flags.ignoreCase and Entry2 >= 97 and Entry2 <= 122 then
+			table.insert(List1, Entry2 - 32)
+		elseif Flags.extended and (Entry2 >= 9 and Entry2 <= 13 or (Entry2 == 32 or Entry2 == 35)) then
+			if Entry2 == 35 then
 				repeat
-					FoundIndex += 1
-				until not List4[FoundIndex] or (List4[FoundIndex] == 10 or List4[FoundIndex] == 13)
+					Count += 1
+				until not List[Count] or (List[Count] == 10 or List[Count] == 13)
 			end
 		else
-			table.insert(List5, Item)
+			table.insert(List1, Entry2)
 		end
-		FoundIndex += 1
+		Count += 1
 	end
-	N = 0
-	local Value = nil
+	local Largest = 0
+	local value1 = nil
 	
-	for _, Value in ipairs(List5) do
-		if type(Value) ~= "table" or Value[1] ~= 40 and (Value[1] ~= "quantifier" or type(Value[5]) ~= "table" or Value[5][1] ~= 40) then
-			if type(Value) == "table" and (Value[1] == "backref" or Value[1] == "recurmatch") then
-				if not NewLargests[Value[2]] and (type(Value[2]) ~= "number" or NewLargest < Value[2]) then
+	for _, value1 in ipairs(List1) do
+		if type(value1) ~= "table" or value1[1] ~= 40 and (value1[1] ~= "quantifier" or type(value1[5]) ~= "table" or value1[5][1] ~= 40) then
+			if type(value1) == "table" and (value1[1] == "backref" or value1[1] == "recurmatch") then
+				if not t[value1[2]] and (type(value1[2]) ~= "number" or Count1 < value1[2]) then
 					return "reference to a non-existent or invalid subpattern"
 				end
-				if Value[1] == "recurmatch" and Value[2] ~= 0 then
-					for i1, Value1 in ipairs(List5) do
-						if type(Value1) == "table" and (Value1[1] == 40 and Value1[2] == Value[2]) then
-							Value[3] = i1
+				if value1[1] == "recurmatch" and value1[2] ~= 0 then
+					for i1, value2 in ipairs(List1) do
+						if type(value2) == "table" and (value2[1] == 40 and value2[2] == value1[2]) then
+							value1[3] = i1
 							break
 						end
 					end
-				elseif type(Value[2]) == "string" then
-					Value[2] = NewLargests[Value[2]]
+				elseif type(value1[2]) == "string" then
+					value1[2] = t[value1[2]]
 				end
 				continue
 			end
 			continue
 		end
-		if Value[1] == "quantifier" then
-			Value = Value[5]
+		if value1[1] == "quantifier" then
+			value1 = value1[5]
 		end
-		if not Value[3] then
+		if not value1[3] then
 			return "unterminated parenthetical"
-		elseif Value[2] then
-			N = math.max(N, Value[2])
+		elseif value1[2] then
+			Largest = math.max(Largest, value1[2])
 		end
 	end
-	List5.group_n = N
+	List1.group_n = Largest
 	
-	return List5, NewLargests, Config
+	return List1, t, config
 end
 
 if not tonumber(256) then
@@ -2453,7 +2466,7 @@ local Tbl = nil
 if Number then
 	if Number < 0 or Number ~= Number then
 		error("cache size cannot be a negative number or a NaN", 2)
-	elseif Number == math.huge then
+	elseif Number == 1e999 then
 		Tbl1 = { nil }
 		Tbl = { nil }
 	elseif Number >= 4294967296 then
@@ -2464,15 +2477,15 @@ if Number then
 	end
 end
 if Number then
-	function T.pruge()
+	function t.pruge()
 		-- upvalues: Tbl (ref), Tbl1 (ref)
 		table.clear(Tbl)
 		table.clear(Tbl1)
 	end
 end
-local function new_re(p22, Flags, Joined, Pattern_repr)
-	-- upvalues: Number (copy), Tbl1 (ref), Tbl (ref), tokenize_ptn (copy), Meta (copy), T1 (ref), re_tostr (copy), I (ref)
-	local Formatted = Number and string.format("%s|%s", p22.s, Joined)
+local function new_re(p20, Flags, Joined, Pattern_repr)
+	-- upvalues: Number (copy), Tbl1 (ref), Tbl (ref), tokenize_ptn (copy), self (copy), t1 (ref), re_tostr (copy), I (ref)
+	local Formatted = Number and string.format("%s|%s", p20.s, Joined)
 	local Entry = Number and Tbl1[table.find(Tbl, Formatted)]
 	local Unpacked3 = nil
 	local Unpacked = nil
@@ -2481,7 +2494,7 @@ local function new_re(p22, Flags, Joined, Pattern_repr)
 	if Entry then
 		Unpacked, Unpacked2, Unpacked3 = table.unpack(Entry, 1, 3)
 	else
-		Unpacked, Unpacked2, Unpacked3 = tokenize_ptn(p22, Flags)
+		Unpacked, Unpacked2, Unpacked3 = tokenize_ptn(p20, Flags)
 		
 		if type(Unpacked) == "string" then
 			error(Unpacked, 2)
@@ -2490,14 +2503,14 @@ local function new_re(p22, Flags, Joined, Pattern_repr)
 			table.insert(Tbl, 1, Formatted)
 			table.insert(Tbl1, 1, { Unpacked, Unpacked2, Unpacked3 })
 			
-			if Number ~= math.huge then
+			if Number ~= 1e999 then
 				table.remove(Tbl, Number + 1)
 				table.remove(Tbl1, Number + 1)
 			end
 		end
 	end
 	local Proxy = newproxy(true)
-	Meta[Proxy] = {
+	self[Proxy] = {
 		name = "RegEx",
 		flags = Flags,
 		flag_repr = Joined,
@@ -2506,10 +2519,10 @@ local function new_re(p22, Flags, Joined, Pattern_repr)
 		group_id = Unpacked2,
 		verb_flags = Unpacked3
 	}
-	local Meta1 = getmetatable(Proxy)
-	Meta1.__index = setmetatable(Flags, T1)
-	Meta1.__tostring = re_tostr
-	Meta1.__metatable = I
+	local Meta = getmetatable(Proxy)
+	Meta.__index = setmetatable(Flags, t1)
+	Meta.__tostring = re_tostr
+	Meta.__metatable = I
 	
 	return Proxy
 end
@@ -2522,22 +2535,22 @@ local function sort_flag_chr(A: string, B: string): boolean
 	return A:lower() < B:lower()
 end
 
-function T.new(...)
-	-- upvalues: Config (copy), sort_flag_chr (copy), new_re (copy), to_str_arr (copy), escape_fslash (copy)
+function t.new(...)
+	-- upvalues: config (copy), sort_flag_chr (copy), new_re (copy), to_str_arr (copy), escape_fslash (copy)
 	if select("#", ...) == 0 then
 		error("missing argument #1 (string expected)", 2)
 	end
-	local Text, v20 = ...
+	local Text, v34 = ...
 	
 	if type(Text) == "number" then
 		Text ..= ""
 	elseif type(Text) ~= "string" then
 		error(string.format("invalid argument #1 (string expected, got %s)", (typeof(Text))), 2)
 	end
-	if type(v20) ~= "string" and type(v20) ~= "number" and v20 ~= nil then
-		error(string.format("invalid argument #2 (string expected, got %s)", (typeof(v20))), 2)
+	if type(v34) ~= "string" and type(v34) ~= "number" and v34 ~= nil then
+		error(string.format("invalid argument #2 (string expected, got %s)", (typeof(v34))), 2)
 	end
-	local Flags = {
+	local config1 = {
 		anchored = false,
 		caseless = false,
 		multiline = false,
@@ -2548,20 +2561,20 @@ function T.new(...)
 	}
 	local List = {}
 	
-	for i in string.gmatch(v20 or "", utf8.charpattern) do
-		if Flags[Config[i]] ~= false then
+	for i in string.gmatch(v34 or "", utf8.charpattern) do
+		if config1[config[i]] ~= false then
 			error("invalid regular expression flag " .. i, 3)
 		end
-		Flags[Config[i]] = true
+		config1[config[i]] = true
 		table.insert(List, i)
 	end
 	table.sort(List, sort_flag_chr)
 	
-	return (new_re(to_str_arr(Text), Flags, table.concat(List), string.format("/%s/", Text:gsub("(\\*)/", escape_fslash))))
+	return (new_re(to_str_arr(Text), config1, table.concat(List), string.format("/%s/", Text:gsub("(\\*)/", escape_fslash))))
 end
 
-function T.fromstring(...)
-	-- upvalues: to_str_arr (copy), Config (copy), sort_flag_chr (copy), new_re (copy)
+function t.fromstring(...)
+	-- upvalues: to_str_arr (copy), config (copy), sort_flag_chr (copy), new_re (copy)
 	if select("#", ...) == 0 then
 		error("missing argument #1 (string expected)", 2)
 	end
@@ -2593,7 +2606,7 @@ function T.fromstring(...)
 			Count += 1
 		end
 	until Count % 2 == 1
-	local Flags = {
+	local config1 = {
 		anchored = false,
 		caseless = false,
 		multiline = false,
@@ -2607,10 +2620,10 @@ function T.fromstring(...)
 		local Character = utf8.char(table.remove(Str_arr))
 		Str_arr.n -= 1
 		
-		if Flags[Config[Character]] ~= false then
+		if config1[config[Character]] ~= false then
 			error("invalid regular expression flag " .. Character, 3)
 		end
-		Flags[Config[Character]] = true
+		config1[config[Character]] = true
 		table.insert(List, Character)
 	end
 	table.sort(List, sort_flag_chr)
@@ -2620,10 +2633,10 @@ function T.fromstring(...)
 	Str_arr.n -= 2
 	Str_arr.s = string.sub(Str_arr.s, 2, 1 + Str_arr.n)
 	
-	return (new_re(Str_arr, Flags, Joined, (string.sub(Text, 1, 2 + Str_arr.n))))
+	return (new_re(Str_arr, config1, Joined, (string.sub(Text, 1, 2 + Str_arr.n))))
 end
 
-local Map2 = {
+local config7 = {
 	["\0"] = "\\x00",
 	["\n"] = "\\n",
 	["\t"] = "\\t",
@@ -2631,12 +2644,12 @@ local Map2 = {
 	["\f"] = "\\f"
 }
 
-function T.escape(...)
-	-- upvalues: Map2 (copy)
+function t.escape(...)
+	-- upvalues: config7 (copy)
 	if select("#", ...) == 0 then
 		error("missing argument #1 (string expected)", 2)
 	end
-	local Text1, v21, Text = ...
+	local Text1, v35, Text = ...
 	
 	if type(Text1) == "number" then
 		Text1 ..= ""
@@ -2653,37 +2666,37 @@ function T.escape(...)
 	if utf8.len(Text) > 1 or Text:match("^[%a\\]$") then
 		error("delimiter have not be alphanumeric", 2)
 	end
-	return (string.gsub(Text1, "[\0\f\n\r\t]", Map2):gsub(string.format("[\\%s#()%%%%*+.?[%%]^{|%s]", if v21 then "%s" else "", (if Text:find("^[%%%]]$") then "%" else "") .. Text), "\\%1"))
+	return (string.gsub(Text1, "[\0\f\n\r\t]", config7):gsub(string.format("[\\%s#()%%%%*+.?[%%]^{|%s]", if v35 then "%s" else "", (if Text:find("^[%%%]]$") then "%" else "") .. Text), "\\%1"))
 end
 
-function T.type(...)
-	-- upvalues: Meta (copy)
+function t.type(...)
+	-- upvalues: self (copy)
 	if select("#", ...) == 0 then
 		error("missing argument #1", 2)
 	end
-	return Meta[(...)] and Meta[(...)].name
+	return self[(...)] and self[(...)].name
 end
 
-for i, Value in pairs(T1) do
-	T[i] = Value
+for i, value in pairs(t1) do
+	t[i] = value
 end
-T1 = { __index = T1 }
-I = T.fromstring("/The\\s*metatable\\s*is\\s*(?:locked|inaccessible)(?#Nice try :])/i")
+t1 = { __index = t1 }
+I = t.fromstring("/The\\s*metatable\\s*is\\s*(?:locked|inaccessible)(?#Nice try :])/i")
 getmetatable(I).__metatable = I
 
 local function readonly_table()
 	error("Attempt to modify a readonly table", 2)
 end
 
-T2 = {
-	__index = T2,
+t2 = {
+	__index = t2,
 	__metatable = I,
 	__newindex = readonly_table
 }
-T.Match = setmetatable({}, T2)
+t.Match = setmetatable({}, t2)
 
 return (setmetatable({}, {
-	__index = T,
+	__index = t,
 	__metatable = I,
 	__newindex = readonly_table
 }))

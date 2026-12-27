@@ -1,13 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
-local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 
 return {
-	categories = { ValidationEnumsModule.UploadCategory.FULL_BODY },
+	categories = {
+		require(Parent.validationSystem.ValidationEnums).UploadCategory.FULL_BODY
+	},
 	fflag = require(Parent.flags.getFFlagUGCValidateAQRiggingQuality),
 	run = function(p1, p2)
 		-- upvalues: ErrorSourceStringsModule (copy)

@@ -1,25 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local _ = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
+﻿local _ = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
 local FormattingTagModule = require(script.Parent.FormattingTag)
-local Tags = FormattingTagModule.TAGS
-local Module = {}
-Module.__index = Module
+local TAGS = FormattingTagModule.TAGS
+local FormattingTagPostProcessorModule = {}
+FormattingTagPostProcessorModule.__index = FormattingTagPostProcessorModule
 
-function Module.new(_maxNesting)
-	-- upvalues: Module (copy)
-	return (setmetatable({ _maxNesting = _maxNesting }, Module))
+function FormattingTagPostProcessorModule.new(_maxNesting)
+	-- upvalues: FormattingTagPostProcessorModule (copy)
+	return (setmetatable({ _maxNesting = _maxNesting }, FormattingTagPostProcessorModule))
 end
 
-local function tagOf(FirstChild) --[[ Line: 48 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Tags (copy)
-	return if FirstChild.kind == "FormattingTagText" or FirstChild.kind == "HtmlInline" then Tags[FirstChild.literal] else nil
+local function _(p1)
+	-- upvalues: TAGS (copy)
+	return if p1.kind == "FormattingTagText" or p1.kind == "HtmlInline" then TAGS[p1.literal] else nil
 end
 
 local function containersTopDown(p1)
 	local List = {}
-	local Map = { [p1] = 0 }
+	local config = { [p1] = 0 }
 	local List1 = { p1 }
 	while #List1 > 0 do
 		local Removed = table.remove(List1)
@@ -28,12 +25,12 @@ local function containersTopDown(p1)
 		table.insert(List, Removed)
 		local FirstChild = Removed:getFirstChild()
 		while FirstChild do
-			Map[FirstChild] = Map[Removed] + (if FirstChild.isBlock then 0 else 1)
+			config[FirstChild] = config[Removed] + (if FirstChild.isBlock then 0 else 1)
 			table.insert(List1, FirstChild)
 			FirstChild = FirstChild:getNext()
 		end
 	end
-	return List, Map
+	return List, config
 end
 
 local function wrap(p2, Next, MaxNesting, p3, p4): boolean
@@ -63,40 +60,40 @@ local function wrap(p2, Next, MaxNesting, p3, p4): boolean
 end
 
 local function pairChildren(p5, p6, p7)
-	-- upvalues: Tags (copy), wrap (copy), tagOf (copy)
+	-- upvalues: TAGS (copy), wrap (copy)
 	local FirstChilds = {}
-	local Names = {}
-	local Config = { b = {}, i = {}, u = {}, s = {} }
+	local List1 = {}
+	local config = { b = {}, i = {}, u = {}, s = {} }
 	local FirstChild = p5:getFirstChild()
 	while FirstChild ~= nil do
 		local Next = FirstChild:getNext()
-		local TagOfResult = tagOf(FirstChild)
+		local TAG = if FirstChild.kind == "FormattingTagText" or FirstChild.kind == "HtmlInline" then TAGS[FirstChild.literal] else nil
 		
-		if TagOfResult ~= nil then
-			local List = Config[TagOfResult.name]
+		if TAG ~= nil then
+			local List = config[TAG.name]
 			
-			if TagOfResult.closing then
-				local Item = List[#List]
+			if TAG.closing then
+				local Entry = List[#List]
 				
-				if Item ~= nil then
-					local FirstChild1 = FirstChilds[Item]
+				if Entry ~= nil then
+					local FirstChild1 = FirstChilds[Entry]
 					
-					for i = #FirstChilds, Item, -1 do
-						table.remove(Config[Names[i]])
+					for i = #FirstChilds, Entry, -1 do
+						table.remove(config[List1[i]])
 						FirstChilds[i] = nil
-						Names[i] = nil
+						List1[i] = nil
 					end
-					if not wrap(FirstChild1, FirstChild, TagOfResult.name, p6, p7) then
-						for i = #FirstChilds, 1, -1 do
-							table.remove(Config[Names[i]])
-							FirstChilds[i] = nil
-							Names[i] = nil
+					if not wrap(FirstChild1, FirstChild, TAG.name, p6, p7) then
+						for i1 = #FirstChilds, 1, -1 do
+							table.remove(config[List1[i1]])
+							FirstChilds[i1] = nil
+							List1[i1] = nil
 						end
 					end
 				end
 			else
 				table.insert(FirstChilds, FirstChild)
-				table.insert(Names, TagOfResult.name)
+				table.insert(List1, TAG.name)
 				table.insert(List, #FirstChilds)
 			end
 		end
@@ -104,27 +101,27 @@ local function pairChildren(p5, p6, p7)
 	end
 end
 
-function Module:process(p8)
+function FormattingTagPostProcessorModule:process(p8)
 	-- upvalues: containersTopDown (copy), pairChildren (copy)
-	local T = {}
+	local t = {}
 	local ContainersTopDownResult, ContainersTopDownResult2 = containersTopDown(p8)
 	local MaxNesting = self._maxNesting
 	
 	for i = #ContainersTopDownResult, 1, -1 do
 		local ContainersTopDownResultEntry = ContainersTopDownResult[i]
-		pairChildren(ContainersTopDownResultEntry, T, if MaxNesting == nil then nil else MaxNesting - ContainersTopDownResult2[ContainersTopDownResultEntry])
+		pairChildren(ContainersTopDownResultEntry, t, if MaxNesting == nil then nil else MaxNesting - ContainersTopDownResult2[ContainersTopDownResultEntry])
 		
 		if not ContainersTopDownResultEntry.isBlock then
 			local Largest = 0
 			local FirstChild = ContainersTopDownResultEntry:getFirstChild()
 			while FirstChild ~= nil do
-				Largest = math.max(Largest, T[FirstChild] or 0)
+				Largest = math.max(Largest, t[FirstChild] or 0)
 				FirstChild = FirstChild:getNext()
 			end
-			T[ContainersTopDownResultEntry] = Largest + 1
+			t[ContainersTopDownResultEntry] = Largest + 1
 		end
 	end
 	return p8
 end
 
-return Module
+return FormattingTagPostProcessorModule

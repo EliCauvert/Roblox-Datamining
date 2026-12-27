@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local DateTimePickerRangeBandRoleModule = require(Foundation.Enums.DateTimePickerRangeBandRole)
 local DateTimeUtilitiesModule = require(script.Parent.Parent.DateTimeUtilities)
 local LocalizationService = require(Foundation.Utility.Wrappers).Services.LocalizationService
@@ -49,8 +46,8 @@ return {
 		if Id == nil then
 			return nil
 		end
-		for i, Value in List do
-			if Value.id == Id then
+		for i, value in List do
+			if value.id == Id then
 				return i
 			end
 		end
@@ -72,13 +69,7 @@ return {
 		return List, UnixTimestamp
 	end,
 	resolveAnchorDate = function(Entry, p2)
-		if Entry and Entry[1] then
-			return Entry[1]
-		elseif p2 then
-			return p2
-		else
-			return DateTime.now()
-		end
+		return if Entry and Entry[1] then Entry[1] elseif p2 then p2 else DateTime.now()
 	end,
 	roundUpToNearestHalfHour = roundUpToNearestHalfHour,
 	toViewDate = function(p2)

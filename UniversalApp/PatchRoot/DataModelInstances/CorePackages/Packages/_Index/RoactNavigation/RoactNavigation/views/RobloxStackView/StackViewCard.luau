@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.Parent.React)
 local InvariantModule = require(Parent.utils.invariant)
 local StackViewCard = ReactModule.Component:extend("StackViewCard")
 
 function StackViewCard.init(p1)
 	-- upvalues: ReactModule (copy)
-	local Index = p1.props.navigation.state.index
 	p1._isMounted = false
-	p1._positionLastValue = Index
+	p1._positionLastValue = p1.props.navigation.state.index
 	p1._ref = ReactModule.createRef()
 end
 

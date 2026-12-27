@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local Components = Foundation.Components
 local InputFieldModule = require(Components.InputField)
@@ -12,18 +9,17 @@ local UseTextInputVariantsModule = require(Components.TextInput.useTextInputVari
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local InputSizeModule = require(Foundation.Enums.InputSize)
 local _ = require(Foundation.Enums.InputVariant)
 local _ = require(Foundation.Enums.ControlState)
-local Data = {
+local config = {
 	numLines = 3,
 	testId = "--foundation-text-area",
-	size = InputSizeModule.Medium
+	size = require(Foundation.Enums.InputSize).Medium
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseTextInputVariantsModule (copy), ReactModule (copy), InputFieldModule (copy), WithCommonPropsModule (copy), GetInputTextSizeModule (copy), InternalTextInputModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseTextInputVariantsModule (copy), ReactModule (copy), InputFieldModule (copy), WithCommonPropsModule (copy), GetInputTextSizeModule (copy), InternalTextInputModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseTextInputVariantsModuleResult = UseTextInputVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant)
 	

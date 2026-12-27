@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local AvatarModule = require(Foundation.Components.Avatar)
 local BadgeModule = require(Foundation.Components.Badge)
@@ -17,15 +14,14 @@ local NormalizeIconNameFunction = IconMigrationUtilsModule.normalizeIconName
 local PresentationContextModule = require(Foundation.Providers.Style.PresentationContext)
 local _ = require(Foundation.Providers.Style.Tokens)
 local AccessoryTypeModule = require(Foundation.Enums.AccessoryType)
-local ColorNamespaceModule = require(Foundation.Enums.ColorNamespace)
 local _ = require(Foundation.Enums.InputSize)
-local Data = {
+local config = {
 	isIconSize = true,
-	colorNamespace = ColorNamespaceModule.Color
+	colorNamespace = require(Foundation.Enums.ColorNamespace).Color
 }
 
 return function(Frame: Frame)
-	-- upvalues: AccessoryTypeModule (copy), ReactModule (copy), ViewModule (copy), PresentationContextModule (copy), Data (copy), AvatarModule (copy), TextModule (copy), BadgeModule (copy), StatusIndicatorModule (copy), IsBuilderOrMigratedIconFunction (copy), ImageModule (copy), NormalizeIconNameFunction (copy), IconModule (copy)
+	-- upvalues: AccessoryTypeModule (copy), ReactModule (copy), ViewModule (copy), PresentationContextModule (copy), config (copy), AvatarModule (copy), TextModule (copy), BadgeModule (copy), StatusIndicatorModule (copy), IsBuilderOrMigratedIconFunction (copy), ImageModule (copy), NormalizeIconNameFunction (copy), IconModule (copy)
 	local Accessory = Frame.accessory
 	
 	if Accessory == nil then
@@ -39,7 +35,7 @@ return function(Frame: Frame)
 			tag = CenterName,
 			testId = Frame.testId
 		}, {
-			Avatar = ReactModule.createElement(PresentationContextModule.Provider, { value = Data }, {
+			Avatar = ReactModule.createElement(PresentationContextModule.Provider, { value = config }, {
 				Avatar = ReactModule.createElement(AvatarModule, {
 					userId = Accessory.userId,
 					backplateStyle = Frame.tokens.Color.Shift.Shift_200,

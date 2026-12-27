@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 24.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Error1 = LuauPolyfillModule.Error
@@ -254,11 +251,11 @@ Module.__index = Module
 
 function Module.new(OfType)
 	-- upvalues: DevAssertFunction (copy), isType (ref), InspectFunction (copy), Module (ref)
-	local T = {}
+	local t = {}
 	DevAssertFunction(isType(OfType), ("Expected %s to be a GraphQL type."):format(InspectFunction(OfType)))
-	T.ofType = OfType
+	t.ofType = OfType
 	
-	return (setmetatable(T, Module))
+	return (setmetatable(t, Module))
 end
 
 function Module:__tostring()
@@ -278,11 +275,11 @@ Module1.__index = Module1
 
 function Module1.new(OfType)
 	-- upvalues: DevAssertFunction (copy), Callback9 (ref), InspectFunction (copy), Module1 (ref)
-	local T = {}
+	local t = {}
 	DevAssertFunction(Callback9(OfType), ("Expected %s to be a GraphQL nullable type."):format(InspectFunction(OfType)))
-	T.ofType = OfType
+	t.ofType = OfType
 	
-	return (setmetatable(T, Module1))
+	return (setmetatable(t, Module1))
 end
 
 function Module1:__tostring()
@@ -353,18 +350,18 @@ local function getNamedType(OfType)
 	return OfType1
 end
 
-local function resolveThunk(Callback) --[[ Line: 643 | Recovered 4 calls inlined by the compiler ]]
+local function _(Callback)
 	return if typeof(Callback) == "function" then Callback() else Callback
 end
 
-local function undefineIfEmpty(ExtensionASTNodes) --[[ Line: 647 | Recovered 6 calls inlined by the compiler ]]
-	return if ExtensionASTNodes and #ExtensionASTNodes > 0 then ExtensionASTNodes else nil
+local _ = function(p1)
+	return if p1 and #p1 > 0 then p1 else nil
 end
 
 Module2.__index = Module2
 
 function Module2.new(p1)
-	-- upvalues: IdentityFunc (copy), ValueFromASTUntypedFunction (copy), ToObjMapFunction (copy), DevAssertFunction (copy), IsNillishFunction (copy), InspectFunction (copy), Module2 (copy), undefineIfEmpty (copy)
+	-- upvalues: IdentityFunc (copy), ValueFromASTUntypedFunction (copy), ToObjMapFunction (copy), DevAssertFunction (copy), IsNillishFunction (copy), InspectFunction (copy), Module2 (copy)
 	local ParseValue = if p1.parseValue then p1.parseValue else IdentityFunc
 	local Serialize = if p1.serialize then p1.serialize else IdentityFunc
 	local ParseLiteral = if p1.parseLiteral then p1.parseLiteral else function(p2, p3)
@@ -372,7 +369,7 @@ function Module2.new(p1)
 		return ParseValue(ValueFromASTUntypedFunction(p2, p3))
 	end
 	local ExtensionASTNodes = p1.extensionASTNodes
-	local Data = {
+	local config = {
 		name = p1.name,
 		description = p1.description,
 		specifiedByUrl = p1.specifiedByUrl,
@@ -390,16 +387,16 @@ function Module2.new(p1)
 		end,
 		extensions = if p1.extensions then ToObjMapFunction(p1.extensions) else nil,
 		astNode = p1.astNode,
-		extensionASTNodes = undefineIfEmpty(ExtensionASTNodes)
+		extensionASTNodes = if ExtensionASTNodes and #ExtensionASTNodes > 0 then ExtensionASTNodes else nil
 	}
 	DevAssertFunction(typeof(p1.name) == "string", "Must provide name.")
-	DevAssertFunction(IsNillishFunction(p1.specifiedByUrl) or typeof(p1.specifiedByUrl) == "string", ("%s must provide \"specifiedByUrl\" as a string, "):format(Data.name) .. ("but got: %s."):format(InspectFunction(p1.specifiedByUrl)))
-	DevAssertFunction(p1.serialize == nil or typeof(p1.serialize) == "function", ("%s must provide \"serialize\" function. If this custom Scalar is also used as an input type, ensure \"parseValue\" and \"parseLiteral\" functions are also provided."):format(Data.name))
+	DevAssertFunction(IsNillishFunction(p1.specifiedByUrl) or typeof(p1.specifiedByUrl) == "string", ("%s must provide \"specifiedByUrl\" as a string, "):format(config.name) .. ("but got: %s."):format(InspectFunction(p1.specifiedByUrl)))
+	DevAssertFunction(p1.serialize == nil or typeof(p1.serialize) == "function", ("%s must provide \"serialize\" function. If this custom Scalar is also used as an input type, ensure \"parseValue\" and \"parseLiteral\" functions are also provided."):format(config.name))
 	
 	if p1.parseLiteral then
-		DevAssertFunction(typeof(p1.parseValue) == "function" and typeof(p1.parseLiteral) == "function", ("%s must provide both \"parseValue\" and \"parseLiteral\" functions."):format(Data.name))
+		DevAssertFunction(typeof(p1.parseValue) == "function" and typeof(p1.parseLiteral) == "function", ("%s must provide both \"parseValue\" and \"parseLiteral\" functions."):format(config.name))
 	end
-	return (setmetatable(Data, Module2))
+	return (setmetatable(config, Module2))
 end
 
 function Module2:toConfig()
@@ -431,15 +428,15 @@ end
 Module3.__index = Module3
 
 function Module3.new(p1)
-	-- upvalues: ToObjMapFunction (copy), Callback10 (ref), Callback11 (ref), DevAssertFunction (copy), InspectFunction (copy), Module3 (copy), undefineIfEmpty (copy)
+	-- upvalues: ToObjMapFunction (copy), Callback10 (ref), Callback11 (ref), DevAssertFunction (copy), InspectFunction (copy), Module3 (copy)
 	local ExtensionASTNodes = p1.extensionASTNodes
-	local Data = {
+	local config = {
 		name = p1.name,
 		description = p1.description,
 		isTypeOf = p1.isTypeOf,
 		extensions = if p1.extensions then ToObjMapFunction(p1.extensions) else nil,
 		astNode = p1.astNode,
-		extensionASTNodes = undefineIfEmpty(ExtensionASTNodes),
+		extensionASTNodes = if ExtensionASTNodes and #ExtensionASTNodes > 0 then ExtensionASTNodes else nil,
 		_fields = function()
 			-- upvalues: Callback10 (upval), p1 (copy)
 			return Callback10(p1)
@@ -450,9 +447,9 @@ function Module3.new(p1)
 		end
 	}
 	DevAssertFunction(typeof(p1.name) == "string", "Must provide name.")
-	DevAssertFunction(p1.isTypeOf == nil or typeof(p1.isTypeOf) == "function", ("%s must provide \"isTypeOf\" as a function, but got: %s."):format(Data.name, InspectFunction(p1.isTypeOf)))
+	DevAssertFunction(p1.isTypeOf == nil or typeof(p1.isTypeOf) == "function", ("%s must provide \"isTypeOf\" as a function, but got: %s."):format(config.name, InspectFunction(p1.isTypeOf)))
 	
-	return (setmetatable(Data, Module3))
+	return (setmetatable(config, Module3))
 end
 
 function Module3:getFields()
@@ -496,22 +493,22 @@ function Module3:toJSON()
 end
 
 Callback11 = function(p1)
-	-- upvalues: DevAssertFunction (copy), Array (copy), resolveThunk (copy)
-	local Interfaces = p1.interfaces
-	local ResolveThunkResult = resolveThunk(Interfaces)
-	local ResolveThunkResult1 = if ResolveThunkResult then ResolveThunkResult else {}
-	DevAssertFunction(Array.isArray(ResolveThunkResult1), ("%s interfaces must be an Array or a function which returns an Array."):format(p1.name))
+	-- upvalues: DevAssertFunction (copy), Array (copy)
+	local InterfacesFunction = p1.interfaces
+	local InterfacesResult = if typeof(InterfacesFunction) == "function" then InterfacesFunction() else InterfacesFunction
+	local InterfacesResult1 = if InterfacesResult then InterfacesResult else {}
+	DevAssertFunction(Array.isArray(InterfacesResult1), ("%s interfaces must be an Array or a function which returns an Array."):format(p1.name))
 	
-	return ResolveThunkResult1
+	return InterfacesResult1
 end
 
 Callback10 = function(p1)
-	-- upvalues: DevAssertFunction (copy), Callback13 (ref), InstanceOfModule (copy), Map (copy), CoerceToMapFunction (copy), MapValueOrderedFunction (copy), InspectFunction (copy), Array (copy), ToObjMapFunction (copy), resolveThunk (copy)
-	local Fields = p1.fields
-	local ResolveThunkResult = resolveThunk(Fields)
-	DevAssertFunction(Callback13(ResolveThunkResult) or InstanceOfModule(ResolveThunkResult, Map), ("%s fields must be an object with field names as keys or a function which returns such an object."):format(p1.name))
+	-- upvalues: DevAssertFunction (copy), Callback13 (ref), InstanceOfModule (copy), Map (copy), CoerceToMapFunction (copy), MapValueOrderedFunction (copy), InspectFunction (copy), Array (copy), ToObjMapFunction (copy)
+	local FieldsFunction = p1.fields
+	local FieldsResult = if typeof(FieldsFunction) == "function" then FieldsFunction() else FieldsFunction
+	DevAssertFunction(Callback13(FieldsResult) or InstanceOfModule(FieldsResult, Map), ("%s fields must be an object with field names as keys or a function which returns such an object."):format(p1.name))
 	
-	return MapValueOrderedFunction(CoerceToMapFunction(ResolveThunkResult), function(p2, Name)
+	return MapValueOrderedFunction(CoerceToMapFunction(FieldsResult), function(p2, Name)
 		-- upvalues: DevAssertFunction (upval), Callback13 (upval), p1 (copy), InspectFunction (upval), InstanceOfModule (upval), Map (upval), Array (upval), CoerceToMapFunction (upval), ToObjMapFunction (upval)
 		DevAssertFunction(Callback13(p2), ("%s.%s field config must be an object."):format(p1.name, Name))
 		DevAssertFunction(p2.resolve == nil or typeof(p2.resolve) == "function", ("%s.%s field resolver must be a function if "):format(p1.name, Name) .. ("provided, but got: %s."):format(InspectFunction(p2.resolve)))
@@ -591,15 +588,15 @@ end
 Module4.__index = Module4
 
 function Module4.new(p1)
-	-- upvalues: ToObjMapFunction (copy), Callback10 (ref), Callback11 (ref), DevAssertFunction (copy), InspectFunction (copy), Module4 (copy), undefineIfEmpty (copy)
+	-- upvalues: ToObjMapFunction (copy), Callback10 (ref), Callback11 (ref), DevAssertFunction (copy), InspectFunction (copy), Module4 (copy)
 	local ExtensionASTNodes = p1.extensionASTNodes
-	local Data = {
+	local config = {
 		name = p1.name,
 		description = p1.description,
 		resolveType = p1.resolveType,
 		extensions = if p1.extensions then ToObjMapFunction(p1.extensions) else nil,
 		astNode = p1.astNode,
-		extensionASTNodes = undefineIfEmpty(ExtensionASTNodes),
+		extensionASTNodes = if ExtensionASTNodes and #ExtensionASTNodes > 0 then ExtensionASTNodes else nil,
 		_fields = function()
 			-- upvalues: Callback10 (upval), p1 (copy)
 			return Callback10(p1)
@@ -610,9 +607,9 @@ function Module4.new(p1)
 		end
 	}
 	DevAssertFunction(typeof(p1.name) == "string", "Must provide name.")
-	DevAssertFunction(p1.resolveType == nil or typeof(p1.resolveType) == "function", ("%s must provide \"resolveType\" as a function, but got: %s."):format(Data.name, InspectFunction(p1.resolveType)))
+	DevAssertFunction(p1.resolveType == nil or typeof(p1.resolveType) == "function", ("%s must provide \"resolveType\" as a function, but got: %s."):format(config.name, InspectFunction(p1.resolveType)))
 	
-	return (setmetatable(Data, Module4))
+	return (setmetatable(config, Module4))
 end
 
 function Module4:getFields()
@@ -658,24 +655,24 @@ end
 Module5.__index = Module5
 
 function Module5.new(p1)
-	-- upvalues: ToObjMapFunction (copy), Callback15 (ref), DevAssertFunction (copy), InspectFunction (copy), Module5 (copy), undefineIfEmpty (copy)
+	-- upvalues: ToObjMapFunction (copy), Callback15 (ref), DevAssertFunction (copy), InspectFunction (copy), Module5 (copy)
 	local ExtensionASTNodes = p1.extensionASTNodes
-	local Data = {
+	local config = {
 		name = p1.name,
 		description = p1.description,
 		resolveType = p1.resolveType,
 		extensions = if p1.extensions then ToObjMapFunction(p1.extensions) else nil,
 		astNode = p1.astNode,
-		extensionASTNodes = undefineIfEmpty(ExtensionASTNodes),
+		extensionASTNodes = if ExtensionASTNodes and #ExtensionASTNodes > 0 then ExtensionASTNodes else nil,
 		_types = function()
 			-- upvalues: Callback15 (upval), p1 (copy)
 			return Callback15(p1)
 		end
 	}
 	DevAssertFunction(typeof(p1.name) == "string", "Must provide name.")
-	DevAssertFunction(p1.resolveType == nil or typeof(p1.resolveType) == "function", ("%s must provide \"resolveType\" as a function, but got: %s."):format(Data.name, InspectFunction(p1.resolveType)))
+	DevAssertFunction(p1.resolveType == nil or typeof(p1.resolveType) == "function", ("%s must provide \"resolveType\" as a function, but got: %s."):format(config.name, InspectFunction(p1.resolveType)))
 	
-	return (setmetatable(Data, Module5))
+	return (setmetatable(config, Module5))
 end
 
 function Module5:getTypes()
@@ -710,42 +707,44 @@ function Module5:toJSON()
 end
 
 Callback15 = function(p1)
-	-- upvalues: DevAssertFunction (copy), Array (copy), resolveThunk (copy)
-	local Types = p1.types
-	local ResolveThunkResult = resolveThunk(Types)
-	DevAssertFunction(Array.isArray(ResolveThunkResult), ("Must provide Array of types or a function which returns such an array for Union %s."):format(p1.name))
+	-- upvalues: DevAssertFunction (copy), Array (copy)
+	local TypesFunction = p1.types
+	local TypesResult = if typeof(TypesFunction) == "function" then TypesFunction() else TypesFunction
+	DevAssertFunction(Array.isArray(TypesResult), ("Must provide Array of types or a function which returns such an array for Union %s."):format(p1.name))
 	
-	return ResolveThunkResult
+	return TypesResult
 end
 
 Module6.__index = Module6
 
 function Module6.new(p1)
-	-- upvalues: ToObjMapFunction (copy), Callback16 (ref), Array (copy), FreezeResult (copy), KeyMapFunction (copy), DevAssertFunction (copy), Module6 (copy), undefineIfEmpty (copy)
+	-- upvalues: ToObjMapFunction (copy), Callback16 (ref), Array (copy), FreezeResult (copy), KeyMapFunction (copy), DevAssertFunction (copy), Module6 (copy)
 	local ExtensionASTNodes = p1.extensionASTNodes
-	local Data = {
+	local config = {
 		name = p1.name,
 		description = p1.description,
 		extensions = if p1.extensions then ToObjMapFunction(p1.extensions) else nil,
 		astNode = p1.astNode,
-		extensionASTNodes = undefineIfEmpty(ExtensionASTNodes)
+		extensionASTNodes = if ExtensionASTNodes and #ExtensionASTNodes > 0 then ExtensionASTNodes else nil
 	}
-	Data._values = Callback16(Data.name, p1.values)
-	Data._valueLookup = {}
-	Array.forEach(Data._values, function(p2)
-		-- upvalues: Data (copy), FreezeResult (upval)
+	config._values = Callback16(config.name, p1.values)
+	config._valueLookup = {}
+	Array.forEach(config._values, function(p2)
+		-- upvalues: config (copy), FreezeResult (upval)
 		if p2.value == p2.value then
-			Data._valueLookup[p2.value] = p2
+			config._valueLookup[p2.value] = p2
+			
+			return
 		else
-			Data._valueLookup[FreezeResult] = p2
+			config._valueLookup[FreezeResult] = p2
 		end
 	end)
-	Data._nameLookup = KeyMapFunction(Data._values, function(p2)
+	config._nameLookup = KeyMapFunction(config._values, function(p2)
 		return p2.name
 	end)
 	DevAssertFunction(typeof(p1.name) == "string", "Must provide name.")
 	
-	return (setmetatable(Data, Module6))
+	return (setmetatable(config, Module6))
 end
 
 function Module6:getValues()
@@ -860,14 +859,14 @@ end
 Module7.__index = Module7
 
 function Module7.new(p1)
-	-- upvalues: ToObjMapFunction (copy), Callback18 (ref), DevAssertFunction (copy), Module7 (copy), undefineIfEmpty (copy)
+	-- upvalues: ToObjMapFunction (copy), Callback18 (ref), DevAssertFunction (copy), Module7 (copy)
 	local ExtensionASTNodes = p1.extensionASTNodes
-	local Data = {
+	local config = {
 		name = p1.name,
 		description = p1.description,
 		extensions = if p1.extensions then ToObjMapFunction(p1.extensions) else nil,
 		astNode = p1.astNode,
-		extensionASTNodes = undefineIfEmpty(ExtensionASTNodes),
+		extensionASTNodes = if ExtensionASTNodes and #ExtensionASTNodes > 0 then ExtensionASTNodes else nil,
 		_fields = function()
 			-- upvalues: Callback18 (upval), p1 (copy)
 			return Callback18(p1)
@@ -875,7 +874,7 @@ function Module7.new(p1)
 	}
 	DevAssertFunction(typeof(p1.name) == "string", "Must provide name.")
 	
-	return (setmetatable(Data, Module7))
+	return (setmetatable(config, Module7))
 end
 
 function Module7:getFields()
@@ -918,12 +917,12 @@ function Module7:toJSON()
 end
 
 Callback18 = function(p1)
-	-- upvalues: DevAssertFunction (copy), Callback13 (ref), InstanceOfModule (copy), Map (copy), CoerceToMapFunction (copy), MapValueOrderedFunction (copy), ToObjMapFunction (copy), resolveThunk (copy)
-	local Fields = p1.fields
-	local ResolveThunkResult = resolveThunk(Fields)
-	DevAssertFunction(Callback13(ResolveThunkResult) or InstanceOfModule(ResolveThunkResult, Map), ("%s fields must be an object with field names as keys or a function which returns such an object."):format(p1.name))
+	-- upvalues: DevAssertFunction (copy), Callback13 (ref), InstanceOfModule (copy), Map (copy), CoerceToMapFunction (copy), MapValueOrderedFunction (copy), ToObjMapFunction (copy)
+	local FieldsFunction = p1.fields
+	local FieldsResult = if typeof(FieldsFunction) == "function" then FieldsFunction() else FieldsFunction
+	DevAssertFunction(Callback13(FieldsResult) or InstanceOfModule(FieldsResult, Map), ("%s fields must be an object with field names as keys or a function which returns such an object."):format(p1.name))
 	
-	return MapValueOrderedFunction(CoerceToMapFunction(ResolveThunkResult), function(p2, Name)
+	return MapValueOrderedFunction(CoerceToMapFunction(FieldsResult), function(p2, Name)
 		-- upvalues: DevAssertFunction (upval), p1 (copy), ToObjMapFunction (upval)
 		DevAssertFunction(p2.resolve == nil, ("%s.%s field has a resolve property, but Input Types cannot define resolvers."):format(p1.name, Name))
 		
@@ -939,7 +938,7 @@ Callback18 = function(p1)
 	end)
 end
 
-local function new()
+local _ = function()
 	return {}
 end
 

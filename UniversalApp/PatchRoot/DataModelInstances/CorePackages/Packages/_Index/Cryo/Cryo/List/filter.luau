@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-return function(p1, Callback)
-	local T = {}
-	local Index = 1
+﻿return function(p1, Callback)
+	local t = {}
+	local Count = 1
 	
 	for i = 1, #p1 do
 		local v1 = p1[i]
 		
 		if Callback(v1, i) then
-			T[Index] = v1
-			Index += 1
+			t[Count] = v1
+			Count += 1
 		end
 	end
-	return T
+	return t
 end

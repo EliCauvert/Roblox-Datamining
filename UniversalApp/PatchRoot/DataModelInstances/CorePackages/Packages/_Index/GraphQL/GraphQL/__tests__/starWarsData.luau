@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.LuauPolyfill)
 local Array = require(Parent.LuauPolyfill).Array
 local PromiseModule = require(Parent.Promise)
-local HumanInfo = {
+local config = {
 	type = "Human",
 	id = "1000",
 	name = "Luke Skywalker",
@@ -13,7 +10,7 @@ local HumanInfo = {
 	friends = { "1002", "1003", "2000", "2001" },
 	appearsIn = { 4, 5, 6 }
 }
-local HumanInfo1 = {
+local config1 = {
 	type = "Human",
 	id = "1001",
 	name = "Darth Vader",
@@ -21,14 +18,14 @@ local HumanInfo1 = {
 	friends = { "1004" },
 	appearsIn = { 4, 5, 6 }
 }
-local HumanInfo2 = {
+local config2 = {
 	type = "Human",
 	id = "1002",
 	name = "Han Solo",
 	friends = { "1000", "1003", "2001" },
 	appearsIn = { 4, 5, 6 }
 }
-local HumanInfo3 = {
+local config3 = {
 	type = "Human",
 	id = "1003",
 	name = "Leia Organa",
@@ -36,21 +33,21 @@ local HumanInfo3 = {
 	friends = { "1000", "1002", "2000", "2001" },
 	appearsIn = { 4, 5, 6 }
 }
-local HumanInfo4 = {
+local config4 = {
 	type = "Human",
 	id = "1004",
 	name = "Wilhuff Tarkin",
 	friends = { "1001" },
 	appearsIn = { 4 }
 }
-local Map = {
-	[HumanInfo.id] = HumanInfo,
-	[HumanInfo1.id] = HumanInfo1,
-	[HumanInfo2.id] = HumanInfo2,
-	[HumanInfo3.id] = HumanInfo3,
-	[HumanInfo4.id] = HumanInfo4
+local config5 = {
+	[config.id] = config,
+	[config1.id] = config1,
+	[config2.id] = config2,
+	[config3.id] = config3,
+	[config4.id] = config4
 }
-local DroidInfo = {
+local config6 = {
 	type = "Droid",
 	id = "2000",
 	name = "C-3PO",
@@ -58,7 +55,7 @@ local DroidInfo = {
 	friends = { "1000", "1002", "1003", "2001" },
 	appearsIn = { 4, 5, 6 }
 }
-local DroidInfo1 = {
+local config7 = {
 	type = "Droid",
 	id = "2001",
 	name = "R2-D2",
@@ -66,22 +63,22 @@ local DroidInfo1 = {
 	friends = { "1000", "1002", "1003" },
 	appearsIn = { 4, 5, 6 }
 }
-local Map1 = { [DroidInfo.id] = DroidInfo, [DroidInfo1.id] = DroidInfo1 }
+local config8 = { [config6.id] = config6, [config7.id] = config7 }
 
 local function getCharacter(p1)
-	-- upvalues: PromiseModule (copy), Map (copy), Map1 (copy)
-	return PromiseModule.resolve(Map[p1] or Map1[p1])
+	-- upvalues: PromiseModule (copy), config5 (copy), config8 (copy)
+	return PromiseModule.resolve(config5[p1] or config8[p1])
 end
 
 return {
 	getHuman = function(p1)
-		-- upvalues: Map (copy)
-		return Map[p1]
+		-- upvalues: config5 (copy)
+		return config5[p1]
 	end,
 	getCharacter = getCharacter,
 	getDroid = function(p1)
-		-- upvalues: Map1 (copy)
-		return Map1[p1]
+		-- upvalues: config8 (copy)
+		return config8[p1]
 	end,
 	getFriends = function(p1)
 		-- upvalues: Array (copy), getCharacter (copy)
@@ -91,7 +88,7 @@ return {
 		end)
 	end,
 	getHero = function(p1)
-		-- upvalues: HumanInfo (copy), DroidInfo1 (copy)
-		return if p1 == 5 then HumanInfo else DroidInfo1
+		-- upvalues: config (copy), config7 (copy)
+		return if p1 == 5 then config else config7
 	end
 }

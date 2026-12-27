@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -14,11 +11,11 @@ local ControlStateModule = require(Parent1.Core.Control.Enum.ControlState)
 local WithStyleModule = require(Parent1.Core.Style.withStyle)
 local ValidateColorInfoModule = require(Parent1.Core.Style.Validator.validateColorInfo)
 local BaseKnob = RoactModule.Component:extend("BaseKnob")
-local Map = {
+local config = {
 	[ControlStateModule.Default] = { Transparency = 0.7, Color = Color3.fromRGB(0, 0, 0) },
 	[ControlStateModule.Hover] = { Transparency = 0.5, Color = Color3.fromRGB(0, 0, 0) }
 }
-local Map1 = {
+local config1 = {
 	[ControlStateModule.Default] = UDim2.fromOffset(48, 48),
 	[ControlStateModule.Hover] = UDim2.fromOffset(48, 48),
 	[ControlStateModule.Pressed] = UDim2.fromOffset(0, 0),
@@ -26,7 +23,7 @@ local Map1 = {
 	[ControlStateModule.Selected] = UDim2.fromOffset(52, 52),
 	[ControlStateModule.SelectedPressed] = UDim2.fromOffset(42, 42)
 }
-local Map2 = {
+local config2 = {
 	[ControlStateModule.Default] = "component_assets/dropshadow_28",
 	[ControlStateModule.Hover] = "component_assets/dropshadow_28",
 	[ControlStateModule.Selected] = "component_assets/circle_52_stroke_3",
@@ -77,12 +74,12 @@ function BaseKnob.init(p1)
 end
 
 function BaseKnob.render(p1)
-	-- upvalues: WithStyleModule (copy), ControlStateModule (copy), Map1 (copy), Map2 (copy), Map (copy), RoactModule (copy), ImageSetComponentModule (copy), ImagesModule (copy), RoactGamepadModule (copy), InteractableModule (copy)
+	-- upvalues: WithStyleModule (copy), ControlStateModule (copy), config1 (copy), config2 (copy), config (copy), RoactModule (copy), ImageSetComponentModule (copy), ImagesModule (copy), RoactGamepadModule (copy), InteractableModule (copy)
 	return WithStyleModule(function(p2)
-		-- upvalues: p1 (copy), ControlStateModule (upval), Map1 (upval), Map2 (upval), Map (upval), RoactModule (upval), ImageSetComponentModule (upval), ImagesModule (upval), RoactGamepadModule (upval), InteractableModule (upval)
+		-- upvalues: p1 (copy), ControlStateModule (upval), config1 (upval), config2 (upval), config (upval), RoactModule (upval), ImageSetComponentModule (upval), ImagesModule (upval), RoactGamepadModule (upval), InteractableModule (upval)
 		local Color = p1.props.colorMap[p1.state.controlState] or p1.props.colorMap[ControlStateModule.Default]
 		local IsControlStateMatch: boolean = p1.state.controlState == ControlStateModule.Selected or p1.state.controlState == ControlStateModule.SelectedPressed
-		local SelectionCursor = if Map[p1.state.controlState] then if IsControlStateMatch then p2.Theme.SelectionCursor else Map[p1.state.controlState] elseif IsControlStateMatch then p2.Theme.SelectionCursor else Map[ControlStateModule.Default]
+		local SelectionCursor = if config[p1.state.controlState] then if IsControlStateMatch then p2.Theme.SelectionCursor else config[p1.state.controlState] elseif IsControlStateMatch then p2.Theme.SelectionCursor else config[ControlStateModule.Default]
 		
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -94,10 +91,10 @@ function BaseKnob.render(p1)
 			KnobShadow = RoactModule.createElement(ImageSetComponentModule.Label, {
 				Active = true,
 				BackgroundTransparency = 1,
-				Size = Map1[p1.state.controlState] or Map1[ControlStateModule.Default],
+				Size = config1[p1.state.controlState] or config1[ControlStateModule.Default],
 				Position = UDim2.new(0.5, 0, 0.5, if IsControlStateMatch then 0 else 2),
 				AnchorPoint = Vector2.new(0.5, 0.5),
-				Image = ImagesModule[Map2[p1.state.controlState] or Map2[ControlStateModule.Default]],
+				Image = ImagesModule[config2[p1.state.controlState] or config2[ControlStateModule.Default]],
 				ImageColor3 = SelectionCursor.Color,
 				ImageTransparency = SelectionCursor.Transparency
 			}),

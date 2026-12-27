@@ -1,37 +1,34 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
-local function truncatePath(p1, p2) --[[ Line: 36 | Recovered 1 call inlined by the compiler ]]
-	local T = {}
+local function _(p1, p2)
+	local t = {}
 	
 	for i = 1, p2 do
 		if p1[i] then
-			T[i] = p1[i]
+			t[i] = p1[i]
 		end
 	end
-	return T
+	return t
 end
 
-local function buildPath(p3, Key: number, CurrentEntry) --[[ Line: 46 | Recovered 2 calls inlined by the compiler ]]
-	local T = {}
+local _ = function(p3, Key: number, p4)
+	local t = {}
 	
 	for i = 1, Key - 1 do
 		if p3[i] then
-			T[i] = p3[i]
+			t[i] = p3[i]
 		end
 	end
-	T[Key] = CurrentEntry
+	t[Key] = p4
 	
-	return T
+	return t
 end
 
 return function()
-	-- upvalues: UseTokensModule (copy), ReactModule (copy), buildPath (copy), truncatePath (copy)
+	-- upvalues: UseTokensModule (copy), ReactModule (copy)
 	local UseTokensModuleResult = UseTokensModule()
 	local Time100 = UseTokensModuleResult.Time.Time_100
 	local Time300 = UseTokensModuleResult.Time.Time_300
@@ -51,43 +48,72 @@ return function()
 			UseRefResult2.current = nil
 		end
 	end, {})
-	local UseResult1 = ReactModule.useCallback(function(p4, CurrentEntry, p5)
-		-- upvalues: UseResult (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult1 (copy), Time100 (copy), buildPath (upval)
+	local UseResult1 = ReactModule.useCallback(function(p5, CurrentEntry, p6)
+		-- upvalues: UseResult (copy), UseRefResult (copy), UseStateResult2 (copy), UseRefResult1 (copy), Time100 (copy)
 		UseResult()
 		
-		if UseRefResult.current[p4] == CurrentEntry then return end
-		if p5 then
-			UseStateResult2(function(p6)
-				-- upvalues: p4 (copy), CurrentEntry (copy), buildPath (upval)
-				return buildPath(p6, p4, CurrentEntry)
+		if UseRefResult.current[p5] == CurrentEntry then return end
+		if p6 then
+			UseStateResult2(function(p7)
+				-- upvalues: p5 (copy), CurrentEntry (copy)
+				local CurrentEntries = {}
+				
+				for i = 1, p5 - 1 do
+					if p7[i] then
+						CurrentEntries[i] = p7[i]
+					end
+				end
+				CurrentEntries[p5] = CurrentEntry
+				
+				return CurrentEntries
 			end)
+			
+			return
 		else
 			UseRefResult1.current = task.delay(Time100, function()
-				-- upvalues: UseStateResult2 (upval), p4 (copy), CurrentEntry (copy), UseRefResult1 (upval), buildPath (upval)
-				UseStateResult2(function(p6)
-					-- upvalues: p4 (upval), CurrentEntry (upval), buildPath (upval)
-					return buildPath(p6, p4, CurrentEntry)
+				-- upvalues: UseStateResult2 (upval), p5 (copy), CurrentEntry (copy), UseRefResult1 (upval)
+				UseStateResult2(function(p8)
+					-- upvalues: p5 (upval), CurrentEntry (upval)
+					local CurrentEntries = {}
+					
+					for i = 1, p5 - 1 do
+						if p8[i] then
+							CurrentEntries[i] = p8[i]
+						end
+					end
+					CurrentEntries[p5] = CurrentEntry
+					
+					return CurrentEntries
 				end)
 				UseRefResult1.current = nil
 			end)
 		end
 	end, { UseResult, Time100 })
-	local UseResult2 = ReactModule.useCallback(function(p4)
-		-- upvalues: UseResult (copy), UseRefResult (copy), UseRefResult2 (copy), Time300 (copy), UseStateResult2 (copy), truncatePath (upval)
+	local UseResult2 = ReactModule.useCallback(function(p7)
+		-- upvalues: UseResult (copy), UseRefResult (copy), UseRefResult2 (copy), Time300 (copy), UseStateResult2 (copy)
 		UseResult()
 		
-		if #UseRefResult.current >= p4 then
+		if #UseRefResult.current >= p7 then
 			UseRefResult2.current = task.delay(Time300, function()
-				-- upvalues: UseStateResult2 (upval), p4 (copy), UseRefResult2 (upval), truncatePath (upval)
-				UseStateResult2(function(p5)
-					-- upvalues: p4 (upval), truncatePath (upval)
-					if #p5 < p4 then
-						return p5
+				-- upvalues: UseStateResult2 (upval), p7 (copy), UseRefResult2 (upval)
+				UseStateResult2(function(p8)
+					-- upvalues: p7 (upval)
+					if #p8 < p7 then
+						return p8
 					end
-					return truncatePath(p5, p4 - 1)
+					local t = {}
+					
+					for i = 1, p7 - 1 do
+						if p8[i] then
+							t[i] = p8[i]
+						end
+					end
+					return t
 				end)
 				UseRefResult2.current = nil
 			end)
+			
+			return
 		end
 	end, { UseResult, Time300 })
 	local UseResult3 = ReactModule.useCallback(function()

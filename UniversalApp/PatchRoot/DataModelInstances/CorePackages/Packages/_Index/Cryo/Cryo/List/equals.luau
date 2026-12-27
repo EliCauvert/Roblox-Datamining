@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local EqualObjectsModule = require(script.Parent.Parent.equalObjects)
+﻿local EqualObjectsModule = require(script.Parent.Parent.equalObjects)
 
 local function compare(p1, p2): boolean
 	if type(p1) ~= "table" or type(p2) ~= "table" then

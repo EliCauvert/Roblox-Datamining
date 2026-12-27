@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.6ms ]]
-
-local App = script:FindFirstAncestor("App")
+﻿local App = script:FindFirstAncestor("App")
 local Parent = App.Parent
 local Core = Parent.Core
 local Parent1 = Parent.Parent
@@ -23,7 +20,6 @@ local ValidateFontInfoModule = require(Core.Style.Validator.validateFontInfo)
 local ValidateTypographyInfoModule = require(Parent.Core.Style.Validator.validateTypographyInfo)
 local TileModule = require(App.Tile.BaseTile.Tile)
 local PlayerTile = RoactModule.PureComponent:extend("PlayerTile")
-local UnionResult = TModule.union(TModule.string, ValidateImageSetDataModule)
 PlayerTile.validateProps = TModule.strictInterface({
 	title = TModule.optional(TModule.string),
 	subtitle = TModule.optional(TModule.string),
@@ -32,7 +28,7 @@ PlayerTile.validateProps = TModule.strictInterface({
 	Selectable = TModule.optional(TModule.boolean),
 	thumbnail = TModule.optional(TModule.union(TModule.string, TModule.table)),
 	buttons = TModule.optional(TModule.array(TModule.strictInterface({
-		icon = TModule.optional(UnionResult),
+		icon = TModule.optional((TModule.union(TModule.string, ValidateImageSetDataModule))),
 		onActivated = TModule.optional(TModule.callback),
 		isSecondary = TModule.optional(TModule.boolean),
 		isDisabled = TModule.optional(TModule.boolean)
@@ -70,43 +66,40 @@ PlayerTile.defaultProps = {
 	onActivated = function() end
 }
 local SpringOptions = { dampingRatio = 1, frequency = 4 }
-local Map = { [ControlStateModule.Default] = "SystemPrimaryContent" }
+local config = { [ControlStateModule.Default] = "SystemPrimaryContent" }
 local ComponentAssetsVignette246 = ImagesModule["component_assets/vignette_246"]
 
-local function footer(p1)
+local function _(p1)
 	-- upvalues: WithStyleModule (copy), Object (copy), RoactModule (copy), PlayerContextModule (copy)
 	return WithStyleModule(function(p2)
 		-- upvalues: Object (upval), p1 (copy), RoactModule (upval), PlayerContextModule (upval)
 		local Tokens = p2.Tokens
-		local AssignResult = Object.assign({}, {
-			iconPadding = 0,
-			fontStyle = if p1.playerContext.onActivated then Tokens.Typography.CaptionMedium else Tokens.Typography.BodySmall,
-			iconTextSpacing = Tokens.Size.Size_100,
-			iconSize = UDim2.fromOffset(Tokens.Size.Size_300, Tokens.Size.Size_300),
-			textHeight = Tokens.Size.Size_700,
-			horizontalAlignment = p1.horizontalAlignment,
-			textXAlignment = p1.textXAlignment
-		}, p1.playerContext)
 		
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			Size = UDim2.new(1, 0, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y
 		}, {
-			PlayerContext = RoactModule.createElement(PlayerContextModule, AssignResult)
+			PlayerContext = RoactModule.createElement(PlayerContextModule, (Object.assign({}, {
+				iconPadding = 0,
+				fontStyle = if p1.playerContext.onActivated then Tokens.Typography.CaptionMedium else Tokens.Typography.BodySmall,
+				iconTextSpacing = Tokens.Size.Size_100,
+				iconSize = UDim2.fromOffset(Tokens.Size.Size_300, Tokens.Size.Size_300),
+				textHeight = Tokens.Size.Size_700,
+				horizontalAlignment = p1.horizontalAlignment,
+				textXAlignment = p1.textXAlignment
+			}, p1.playerContext)))
 		})
 	end)
 end
 
-local function thumbnailOverlayComponents(DefaultProps)
-	-- upvalues: WithStyleModule (copy), GetContentStyleModule (copy), Map (copy), RoactModule (copy), CryoModule (copy), SpringAnimatedItemModule (copy), SpringOptions (copy), ComponentAssetsVignette246 (copy), List (copy), PlayerTileButtonModule (copy)
+local _ = function(DefaultProps)
+	-- upvalues: WithStyleModule (copy), GetContentStyleModule (copy), config (copy), RoactModule (copy), CryoModule (copy), SpringAnimatedItemModule (copy), SpringOptions (copy), ComponentAssetsVignette246 (copy), List (copy), PlayerTileButtonModule (copy)
 	return WithStyleModule(function(p1)
-		-- upvalues: GetContentStyleModule (upval), Map (upval), DefaultProps (copy), RoactModule (upval), CryoModule (upval), SpringAnimatedItemModule (upval), SpringOptions (upval), ComponentAssetsVignette246 (upval), List (upval), PlayerTileButtonModule (upval)
+		-- upvalues: GetContentStyleModule (upval), config (upval), DefaultProps (copy), RoactModule (upval), CryoModule (upval), SpringAnimatedItemModule (upval), SpringOptions (upval), ComponentAssetsVignette246 (upval), List (upval), PlayerTileButtonModule (upval)
 		local Tokens = p1.Tokens
 		local Size200: number = Tokens.Size.Size_200
-		local Size200_1 = Tokens.Size.Size_200
 		local Size900 = Tokens.Size.Size_900
-		local v1 = GetContentStyleModule(Map, DefaultProps.controlState, p1)
 		
 		return RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
 			ButtonBackgroundGradient = not DefaultProps.isCircular and (not CryoModule.isEmpty(DefaultProps.buttons) and RoactModule.createElement("Frame", {
@@ -142,7 +135,7 @@ local function thumbnailOverlayComponents(DefaultProps)
 					Image = ComponentAssetsVignette246.Image,
 					ImageRectSize = ComponentAssetsVignette246.ImageRectSize,
 					ImageRectOffset = ComponentAssetsVignette246.ImageRectOffset,
-					ImageColor3 = v1.Color,
+					ImageColor3 = GetContentStyleModule(config, DefaultProps.controlState, p1).Color,
 					ImageTransparency = 0,
 					LayoutOrder = 2,
 					[RoactModule.Event.MouseEnter] = DefaultProps.hoverMouseEnter,
@@ -182,7 +175,7 @@ local function thumbnailOverlayComponents(DefaultProps)
 				end), {
 					RoactModule.createElement("UIListLayout", {
 						HorizontalAlignment = Enum.HorizontalAlignment.Right,
-						Padding = UDim.new(0, Size200_1),
+						Padding = UDim.new(0, Tokens.Size.Size_200),
 						FillDirection = Enum.FillDirection.Horizontal
 					})
 				})),
@@ -226,26 +219,16 @@ function PlayerTile.init(p1)
 end
 
 function PlayerTile.render(p1)
-	-- upvalues: WithStyleModule (copy), RoactModule (copy), TileModule (copy), Dictionary (copy), Object (copy), PlayerContextModule (copy), ImagesModule (copy), GetContentStyleModule (copy), Map (copy), CryoModule (copy), SpringAnimatedItemModule (copy), SpringOptions (copy), ComponentAssetsVignette246 (copy), List (copy), PlayerTileButtonModule (copy)
+	-- upvalues: WithStyleModule (copy), RoactModule (copy), TileModule (copy), Dictionary (copy), Object (copy), PlayerContextModule (copy), ImagesModule (copy), GetContentStyleModule (copy), config (copy), CryoModule (copy), SpringAnimatedItemModule (copy), SpringOptions (copy), ComponentAssetsVignette246 (copy), List (copy), PlayerTileButtonModule (copy)
 	local TileSize = p1.props.tileSize
 	local Title = p1.props.title
 	local OnActivated = p1.props.onActivated
 	local Thumbnail = p1.props.thumbnail
 	
 	return WithStyleModule(function(p2)
-		-- upvalues: p1 (copy), RoactModule (upval), TileSize (copy), TileModule (upval), Dictionary (upval), WithStyleModule (upval), Object (upval), PlayerContextModule (upval), Title (copy), OnActivated (copy), Thumbnail (copy), ImagesModule (upval), GetContentStyleModule (upval), Map (upval), CryoModule (upval), SpringAnimatedItemModule (upval), SpringOptions (upval), ComponentAssetsVignette246 (upval), List (upval), PlayerTileButtonModule (upval)
+		-- upvalues: p1 (copy), RoactModule (upval), TileSize (copy), TileModule (upval), Dictionary (upval), WithStyleModule (upval), Object (upval), PlayerContextModule (upval), Title (copy), OnActivated (copy), Thumbnail (copy), ImagesModule (upval), GetContentStyleModule (upval), config (upval), CryoModule (upval), SpringAnimatedItemModule (upval), SpringOptions (upval), ComponentAssetsVignette246 (upval), List (upval), PlayerTileButtonModule (upval)
 		local Tokens = p2.Tokens
-		local SubtitleFontStyle = p1.props.subtitleFontStyle or Tokens.Typography.CaptionMedium
-		local FooterTopPadding = p1.props.footerTopPadding or Tokens.Size.Size_100
-		local CreateElementFunction = RoactModule.createElement
-		local Map1 = {
-			Size = TileSize,
-			BackgroundTransparency = 1,
-			LayoutOrder = 1,
-			[RoactModule.Ref] = p1.props.forwardedRef
-		}
-		local CreateElementFunction1 = RoactModule.createElement
-		local Data = {
+		local config1 = {
 			playerContext = if p1.props.Selectable then Dictionary.join(p1.props.relevancyInfo, { Selectable = false }) else p1.props.relevancyInfo,
 			controlState = p1.state.controlState
 		}
@@ -255,54 +238,56 @@ function PlayerTile.render(p1)
 			mouseEntered = p1.state.mouseEntered
 		})
 		
-		return CreateElementFunction("Frame", Map1, {
-			Tile = CreateElementFunction1(TileModule, {
+		return RoactModule.createElement("Frame", {
+			Size = TileSize,
+			BackgroundTransparency = 1,
+			LayoutOrder = 1,
+			[RoactModule.Ref] = p1.props.forwardedRef
+		}, {
+			Tile = RoactModule.createElement(TileModule, {
 				hasRoundedCorners = true,
 				innerPadding = 0,
 				titleRichText = true,
 				titleTextLineCount = 1,
 				textButtonRef = p1.props.buttonRef,
 				footer = WithStyleModule(function(p3)
-					-- upvalues: Object (upval), Data (copy), RoactModule (upval), PlayerContextModule (upval)
+					-- upvalues: Object (upval), config1 (copy), RoactModule (upval), PlayerContextModule (upval)
 					local Tokens = p3.Tokens
-					local AssignResult = Object.assign({}, {
-						iconPadding = 0,
-						fontStyle = if Data.playerContext.onActivated then Tokens.Typography.CaptionMedium else Tokens.Typography.BodySmall,
-						iconTextSpacing = Tokens.Size.Size_100,
-						iconSize = UDim2.fromOffset(Tokens.Size.Size_300, Tokens.Size.Size_300),
-						textHeight = Tokens.Size.Size_700,
-						horizontalAlignment = Data.horizontalAlignment,
-						textXAlignment = Data.textXAlignment
-					}, Data.playerContext)
 					
 					return RoactModule.createElement("Frame", {
 						BackgroundTransparency = 1,
 						Size = UDim2.new(1, 0, 0, 0),
 						AutomaticSize = Enum.AutomaticSize.Y
 					}, {
-						PlayerContext = RoactModule.createElement(PlayerContextModule, AssignResult)
+						PlayerContext = RoactModule.createElement(PlayerContextModule, (Object.assign({}, {
+							iconPadding = 0,
+							fontStyle = if config1.playerContext.onActivated then Tokens.Typography.CaptionMedium else Tokens.Typography.BodySmall,
+							iconTextSpacing = Tokens.Size.Size_100,
+							iconSize = UDim2.fromOffset(Tokens.Size.Size_300, Tokens.Size.Size_300),
+							textHeight = Tokens.Size.Size_700,
+							horizontalAlignment = config1.horizontalAlignment,
+							textXAlignment = config1.textXAlignment
+						}, config1.playerContext)))
 					})
 				end),
 				Selectable = p1.props.Selectable,
 				titleTopPadding = Tokens.Size.Size_200,
 				subtitleTopPadding = Tokens.Size.Size_50,
-				footerTopPadding = FooterTopPadding,
+				footerTopPadding = p1.props.footerTopPadding or Tokens.Size.Size_100,
 				name = Title,
 				nameTextColor = Tokens.Color.Content.Emphasis.Color3,
 				titleFontStyle = Tokens.Typography.TitleLarge,
 				hasVerifiedBadge = p1.props.hasVerifiedBadge,
 				subtitle = p1.props.subtitle,
-				subtitleFontStyle = SubtitleFontStyle,
+				subtitleFontStyle = p1.props.subtitleFontStyle or Tokens.Typography.CaptionMedium,
 				onActivated = OnActivated,
 				thumbnail = Thumbnail,
 				backgroundImage = ImagesModule[p2.Theme.PlayerBackgroundDefault.Image],
 				thumbnailOverlayComponents = WithStyleModule(function(p3)
-					-- upvalues: GetContentStyleModule (upval), Map (upval), JoinResult (copy), RoactModule (upval), CryoModule (upval), SpringAnimatedItemModule (upval), SpringOptions (upval), ComponentAssetsVignette246 (upval), List (upval), PlayerTileButtonModule (upval)
+					-- upvalues: GetContentStyleModule (upval), config (upval), JoinResult (copy), RoactModule (upval), CryoModule (upval), SpringAnimatedItemModule (upval), SpringOptions (upval), ComponentAssetsVignette246 (upval), List (upval), PlayerTileButtonModule (upval)
 					local Tokens = p3.Tokens
 					local Size200: number = Tokens.Size.Size_200
-					local Size200_1 = Tokens.Size.Size_200
 					local Size900 = Tokens.Size.Size_900
-					local v1 = GetContentStyleModule(Map, JoinResult.controlState, p3)
 					
 					return RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) }, {
 						ButtonBackgroundGradient = not JoinResult.isCircular and (not CryoModule.isEmpty(JoinResult.buttons) and RoactModule.createElement("Frame", {
@@ -338,7 +323,7 @@ function PlayerTile.render(p1)
 								Image = ComponentAssetsVignette246.Image,
 								ImageRectSize = ComponentAssetsVignette246.ImageRectSize,
 								ImageRectOffset = ComponentAssetsVignette246.ImageRectOffset,
-								ImageColor3 = v1.Color,
+								ImageColor3 = GetContentStyleModule(config, JoinResult.controlState, p3).Color,
 								ImageTransparency = 0,
 								LayoutOrder = 2,
 								[RoactModule.Event.MouseEnter] = JoinResult.hoverMouseEnter,
@@ -378,7 +363,7 @@ function PlayerTile.render(p1)
 							end), {
 								RoactModule.createElement("UIListLayout", {
 									HorizontalAlignment = Enum.HorizontalAlignment.Right,
-									Padding = UDim.new(0, Size200_1),
+									Padding = UDim.new(0, Tokens.Size.Size_200),
 									FillDirection = Enum.FillDirection.Horizontal
 								})
 							})),

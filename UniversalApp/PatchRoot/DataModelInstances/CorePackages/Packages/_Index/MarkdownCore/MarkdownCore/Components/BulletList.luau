@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local Parent = script:FindFirstAncestor("MarkdownCore").Parent
+﻿local Parent = script:FindFirstAncestor("MarkdownCore").Parent
 local ReactModule = require(Parent.React)
 local DashModule = require(Parent.Dash)
 local FoundationModule = require(Parent.Foundation)
@@ -23,16 +20,16 @@ local Label = {
 	SubItemStyle = { ItemIndentation = 20, ItemOffset = 12 }
 }
 
-local function calculateItemOffset(p1, p2)
+local function _(p1, p2)
 	return p2 + p1
 end
 
-local function isOrdered(Prefix: string): boolean --[[ Line: 101 | Recovered 1 call inlined by the compiler ]]
-	return Prefix and (not Prefix:find("^*") and not Prefix:find("^-"))
+local _ = function(p1: string): boolean
+	return p1 and (not p1:find("^*") and not p1:find("^-"))
 end
 
 return function(Frame)
-	-- upvalues: FoundationModule (copy), Label (copy), FlagsModule (copy), MapFunction (copy), ReactModule (copy), Text (copy), View (copy), Image (copy), DashModule (copy), isOrdered (copy)
+	-- upvalues: FoundationModule (copy), Label (copy), FlagsModule (copy), MapFunction (copy), ReactModule (copy), Text (copy), View (copy), Image (copy), DashModule (copy)
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	local TextWrapped = Frame.TextWrapped
 	local TextTruncate = Frame.TextTruncate
@@ -58,7 +55,7 @@ return function(Frame)
 		LineHeight = ListStyle.LineHeight or Label.LineHeight
 	end
 	local MapResult = MapFunction(Items, function(ContentElement, LayoutOrder)
-		-- upvalues: ItemIndentation (copy), ListStyle (copy), Label (upval), ReactModule (upval), Text (upval), _Font (ref), TextSize (ref), _UDim2 (copy), TextColor (ref), TextTruncate (copy), TextWrapped (copy), View (upval), LineHeight (ref), Image (upval), isOrdered (upval)
+		-- upvalues: ItemIndentation (copy), ListStyle (copy), Label (upval), ReactModule (upval), Text (upval), _Font (ref), TextSize (ref), _UDim2 (copy), TextColor (ref), TextTruncate (copy), TextWrapped (copy), View (upval), LineHeight (ref), Image (upval)
 		local MarkerImage = ListStyle.MarkerImage or Label.MarkerImage
 		local UIPadding = nil
 		local Prefix = nil
@@ -114,7 +111,7 @@ return function(Frame)
 				LayoutOrder = 1,
 				Size = UDim2.fromOffset(ListStyle.MarkerSize or Label.MarkerSize, LineHeight)
 			}, {
-				Image = if isOrdered(Prefix) then ReactModule.createElement(Text, {
+				Image = if Prefix and (not Prefix:find("^*") and not Prefix:find("^-")) then ReactModule.createElement(Text, {
 					tag = "position-center-left anchor-center-left",
 					Text = `{Prefix}.`,
 					fontStyle = { Font = _Font, FontSize = TextSize },

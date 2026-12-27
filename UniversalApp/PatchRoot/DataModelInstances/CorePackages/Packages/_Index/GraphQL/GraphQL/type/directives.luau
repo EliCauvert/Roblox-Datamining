@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Error1 = LuauPolyfillModule.Error
@@ -43,7 +40,7 @@ Module.__index = Module
 
 function Module.new(GraphQLBoolean)
 	-- upvalues: ToObjMapFunction (copy), DevAssertFunction (copy), Array (copy), IsObjectLikeFunction (copy), InstanceOfModule (copy), Map (copy), CoerceToMapFunction (copy), Module (ref)
-	local Data = {
+	local config = {
 		name = GraphQLBoolean.name,
 		description = GraphQLBoolean.description,
 		locations = GraphQLBoolean.locations,
@@ -55,7 +52,7 @@ function Module.new(GraphQLBoolean)
 	DevAssertFunction(Array.isArray(GraphQLBoolean.locations), ("@%s locations must be an Array."):format(GraphQLBoolean.name))
 	local Args = if GraphQLBoolean.args then GraphQLBoolean.args else {}
 	DevAssertFunction(IsObjectLikeFunction(Args) and not (Array.isArray(Args) and next(Args) ~= nil) or InstanceOfModule(Args, Map), ("@%s args must be an object with argument names as keys."):format(GraphQLBoolean.name))
-	Data.args = Array.map(CoerceToMapFunction(Args):entries(), function(Entry)
+	config.args = Array.map(CoerceToMapFunction(Args):entries(), function(Entry)
 		-- upvalues: ToObjMapFunction (upval)
 		local Entry1 = Entry[2]
 		
@@ -70,7 +67,7 @@ function Module.new(GraphQLBoolean)
 		}
 	end)
 	
-	return (setmetatable(Data, Module))
+	return (setmetatable(config, Module))
 end
 
 function Module:toConfig()

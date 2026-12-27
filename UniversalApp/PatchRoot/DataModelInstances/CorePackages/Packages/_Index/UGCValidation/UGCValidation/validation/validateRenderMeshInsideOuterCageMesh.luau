@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent
 local AnalyticsModule = require(Parent.Analytics)
 local GetFIntUGCValidateRenderMeshInsideOuterCageMeshThresholdModule = require(Parent.flags.getFIntUGCValidateRenderMeshInsideOuterCageMeshThreshold)
@@ -13,7 +10,7 @@ return function(p1, p2, p3, p4)
 	local CurrentTime = tick()
 	local PcallDeferredModuleResult, PcallDeferredModuleResult2 = PcallDeferredModule(function()
 		-- upvalues: UGCValidationService (upval), p2 (copy), p3 (copy), p1 (copy)
-		return UGCValidationService:CalculateEditableMeshInsideMeshPercentage(p2.editableMesh, p3.editableMesh, p1.CageOrigin:Inverse(), Vector3.new(1, 1, 1))
+		return UGCValidationService:CalculateEditableMeshInsideMeshPercentage(p2.editableMesh, p3.editableMesh, p1.CageOrigin:Inverse(), vector.create(1, 1, 1))
 	end, p4)
 	
 	if PcallDeferredModuleResult then

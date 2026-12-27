@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ConstantsModule = require(Foundation.Constants)
 local PopoverModule = require(Foundation.Components.Popover)
@@ -22,14 +19,6 @@ local function NavigationRailTooltipPanel(p1)
 		-- upvalues: UseStateResult2 (copy), p1 (copy)
 		UseStateResult2(p1.isHovered and p1.noLabel)
 	end, { p1.isHovered, p1.noLabel })
-	local UseScaledValueModuleResult = UseScaledValueModule(ConstantsModule.TOOLTIP_MAX_WIDTH)
-	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: PopoverSideModule (upval), UseTokensModuleResult (copy)
-		return {
-			position = PopoverSideModule.Right,
-			offset = UseTokensModuleResult.Size.Size_200
-		}
-	end, { UseTokensModuleResult })
 	
 	return ReactModule.createElement(PopoverModule.Root, {
 		isOpen = UseStateResult and p1.noLabel,
@@ -38,7 +27,13 @@ local function NavigationRailTooltipPanel(p1)
 		Anchor = ReactModule.createElement(PopoverModule.Anchor, { anchorRef = p1.anchorRef }),
 		Content = ReactModule.createElement(PopoverModule.Content, {
 			selectionGroup = false,
-			side = UseMemoResult,
+			side = ReactModule.useMemo(function()
+				-- upvalues: PopoverSideModule (upval), UseTokensModuleResult (copy)
+				return {
+					position = PopoverSideModule.Right,
+					offset = UseTokensModuleResult.Size.Size_200
+				}
+			end, { UseTokensModuleResult }),
 			radius = RadiusModule.Small,
 			backgroundStyle = UseTokensModuleResult.Inverse.Surface.Surface_0
 		}, ReactModule.createElement(ViewModule, {
@@ -50,7 +45,7 @@ local function NavigationRailTooltipPanel(p1)
 				right = UDim.new(0, UseTokensModuleResult.Size.Size_150)
 			},
 			sizeConstraint = {
-				MaxSize = Vector2.new(UseScaledValueModuleResult, math.huge)
+				MaxSize = Vector2.new(UseScaledValueModule(ConstantsModule.TOOLTIP_MAX_WIDTH), 1e999)
 			}
 		}, {
 			Title = ReactModule.createElement(TextModule, {
@@ -67,9 +62,5 @@ return function(p1)
 	-- upvalues: UsePluginModule (copy), IsPluginSecurityModule (copy), ReactModule (copy), NavigationRailTooltipPanel (copy)
 	local _, UsePluginModuleResult2 = UsePluginModule()
 	
-	if IsPluginSecurityModule() and UsePluginModuleResult2 then
-		return nil
-	else
-		return ReactModule.createElement(NavigationRailTooltipPanel, p1)
-	end
+	return if IsPluginSecurityModule() and UsePluginModuleResult2 then nil else ReactModule.createElement(NavigationRailTooltipPanel, p1)
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local AccessoryTypeModule = require(Foundation.Enums.AccessoryType)
 local TextModule = require(Foundation.Components.Text)
@@ -44,7 +41,7 @@ return ReactModule.memo(function(Frame)
 			fontStyle = Frame.variantProps.text.fontStyleOverride,
 			OpenTypeFeatures = Frame.variantProps.text.openTypeFeatures,
 			tag = if Frame.isWrapped then Frame.variantProps.wrappedText.tag elseif Frame.shrinkRatio then Frame.variantProps.truncatedText.tag else Frame.variantProps.text.tag,
-			sizeConstraint = if Frame.isWrapped then { MaxSize = Vector2.new(math.huge, Frame.textHeight) } else nil,
+			sizeConstraint = if Frame.isWrapped then { MaxSize = Vector2.new(1e999, Frame.textHeight) } else nil,
 			onAbsoluteSizeChanged = Frame.onTextSizeChanged,
 			testId = `{Frame.testId}--text-{Frame.index}`
 		}),

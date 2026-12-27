@@ -1,49 +1,45 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script.Parent
-local Parent1 = Parent.Parent.Parent
+﻿local Parent = script.Parent
 local NoneModule = require(Parent.None)
-local _ = require(Parent1.ES7Types)
+local _ = require(Parent.Parent.Parent.ES7Types)
 
 return function(NoneModules, List, List1, List2, ...)
 	-- upvalues: NoneModule (copy)
 	if List ~= nil and typeof(List) == "table" then
-		for i, Value in pairs(List) do
-			if Value == NoneModule then
+		for i, value in pairs(List) do
+			if value == NoneModule then
 				NoneModules[i] = nil
 			else
-				NoneModules[i] = Value
+				NoneModules[i] = value
 			end
 		end
 	end
 	if List1 ~= nil and typeof(List1) == "table" then
-		for i, Value in pairs(List1) do
-			if Value == NoneModule then
-				NoneModules[i] = nil
+		for i1, value1 in pairs(List1) do
+			if value1 == NoneModule then
+				NoneModules[i1] = nil
 			else
-				NoneModules[i] = Value
+				NoneModules[i1] = value1
 			end
 		end
 	end
 	if List2 ~= nil and typeof(List2) == "table" then
-		for i1, Value in pairs(List2) do
-			if Value == NoneModule then
-				NoneModules[i1] = nil
+		for i3, value2 in pairs(List2) do
+			if value2 == NoneModule then
+				NoneModules[i3] = nil
 			else
-				NoneModules[i1] = Value
+				NoneModules[i3] = value2
 			end
 		end
 	end
-	for i = 1, select("#", ...) do
-		local Selected = select(i, ...)
+	for i2 = 1, select("#", ...) do
+		local Selected = select(i2, ...)
 		
 		if Selected ~= nil and typeof(Selected) == "table" then
-			for i2, Value in pairs(Selected) do
-				if Value == NoneModule then
-					NoneModules[i2] = nil
+			for i4, value3 in pairs(Selected) do
+				if value3 == NoneModule then
+					NoneModules[i4] = nil
 				else
-					NoneModules[i2] = Value
+					NoneModules[i4] = value3
 				end
 			end
 		end

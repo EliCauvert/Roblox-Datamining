@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.4ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local HydrationDataSpecModule = require(script.Parent.hydration_data_spec)
 local UiComponentTypeModule = require(script.Parent.ui_component_type)
@@ -42,33 +39,33 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy), PropTypesModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v19 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v19 = ProtoModule.readVarInt(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v19 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.hidden = PropTypesModule.BoolProp.decode(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v19 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.label = PropTypesModule.StringProp.decode(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v19 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v19 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -77,15 +74,15 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.hidden ~= nil then
-		T.hidden = self.hidden:jsonEncode()
+		t.hidden = self.hidden:jsonEncode()
 	end
 	if self.label ~= nil then
-		T.label = self.label:jsonEncode()
+		t.label = self.label:jsonEncode()
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -105,8 +102,8 @@ Module.descriptor = {
 	name = "AccessibilityProps",
 	fullName = "roblox.apppageplatform.shared.v1beta1.AccessibilityProps"
 }
-local Data = { AccessibilityProps = Module }
-TypeRegistryModule.default:register(Data.AccessibilityProps)
+local config = { AccessibilityProps = Module }
+TypeRegistryModule.default:register(config.AccessibilityProps)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -131,17 +128,17 @@ function Module1:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult, WriteTagResult2, UiComponentTypeModule.UiComponentType.toNumber(self.component_type))
 	end
 	if self.data ~= nil and #self.data > 0 then
-		for _, Entry in self.data do
-			local EncodeResult = Entry:encode()
+		for _, entry in self.data do
+			local EncodeResult = entry:encode()
 			local WriteTagResult1, WriteTagResult2_1 = ProtoModule.writeTag(Buf, Count, 2, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult1, WriteTagResult2_1, EncodeResult, buffer.len(EncodeResult))
 		end
 	end
 	if self.analytics_data ~= nil and next(self.analytics_data) ~= nil then
-		for i, Value in self.analytics_data do
+		for i, value in self.analytics_data do
 			local WriteTagResult3, WriteTagResult2_2 = ProtoModule.writeTag(buffer.create(0), 0, 1, ProtoModule.wireTypes.lengthDelimited)
 			local WriteStringResult, WriteStringResult2 = ProtoModule.writeString(WriteTagResult3, WriteTagResult2_2, i)
-			local EncodeResult = Value:encode()
+			local EncodeResult = value:encode()
 			local WriteTagResult4, WriteTagResult2_3 = ProtoModule.writeTag(WriteStringResult, WriteStringResult2, 2, ProtoModule.wireTypes.lengthDelimited)
 			local WriteBufferResult, WriteBufferResult2 = ProtoModule.writeBuffer(WriteTagResult4, WriteTagResult2_3, EncodeResult, buffer.len(EncodeResult))
 			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 3, ProtoModule.wireTypes.lengthDelimited)
@@ -165,51 +162,51 @@ function Module1:encode()
 end
 
 function Module1.decode(Buf)
-	-- upvalues: Module1 (copy), ProtoModule (copy), UiComponentTypeModule (copy), HydrationDataSpecModule (copy), Data (copy), AnalyticsDataModule (copy), PropTypesModule (copy)
+	-- upvalues: Module1 (copy), ProtoModule (copy), UiComponentTypeModule (copy), HydrationDataSpecModule (copy), config (copy), AnalyticsDataModule (copy), PropTypesModule (copy)
 	local NewModule = Module1.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v2 = 0
+	while v2 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v56 = ProtoModule.readTag(Buf, v2)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarIntI32
-				VarIntI32, A = ProtoModule.readVarIntI32(Buf, A)
+				VarIntI32, v56 = ProtoModule.readVarIntI32(Buf, v2)
 				NewModule.component_type = UiComponentTypeModule.UiComponentType.fromNumber(VarIntI32) or VarIntI32
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v56 = ProtoModule.readVarInt(Buf, v2)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v56 = ProtoModule.readBuffer(Buf, v2)
 				table.insert(NewModule.data, HydrationDataSpecModule.HydrationDataSpec.decode(Buffer1))
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
-				local DecodeResult = Data.ComponentShared_AnalyticsDataEntry.decode(Buffer2)
+				Buffer2, v56 = ProtoModule.readBuffer(Buf, v2)
+				local DecodeResult = config.ComponentShared_AnalyticsDataEntry.decode(Buffer2)
 				local NewResult = AnalyticsDataModule.AnalyticsDataField.new()
 				NewModule.analytics_data[DecodeResult.key or ""] = DecodeResult.value or NewResult
 			elseif Tag == 4 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				Buffer3, v56 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.is_component_filtered = PropTypesModule.BoolProp.decode(Buffer3)
 			elseif Tag == 5 then
 				local Buffer4
-				Buffer4, A = ProtoModule.readBuffer(Buf, A)
-				NewModule.accessibility = Data.AccessibilityProps.decode(Buffer4)
+				Buffer4, v56 = ProtoModule.readBuffer(Buf, v2)
+				NewModule.accessibility = config.AccessibilityProps.decode(Buffer4)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
+				v2 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v56 = ProtoModule.readFixed32(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v56 = ProtoModule.readFixed64(Buf, v2)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -219,38 +216,38 @@ end
 
 function Module1:jsonEncode()
 	-- upvalues: UiComponentTypeModule (copy)
-	local T = {}
+	local t = {}
 	
 	if self.component_type ~= nil and (self.component_type ~= nil and self.component_type ~= 0 or self.component_type ~= UiComponentTypeModule.UiComponentType.fromNumber(0)) then
-		T.componentType = if typeof(self.component_type) == "number" then self.component_type else UiComponentTypeModule.UiComponentType.toNumber(self.component_type)
+		t.componentType = if typeof(self.component_type) == "number" then self.component_type else UiComponentTypeModule.UiComponentType.toNumber(self.component_type)
 	end
 	if self.data ~= nil and #self.data > 0 then
 		local Data = {}
 		
-		for _, Entry in self.data do
-			table.insert(Data, Entry:jsonEncode())
+		for _, entry in self.data do
+			table.insert(Data, entry:jsonEncode())
 		end
-		T.data = Data
+		t.data = Data
 	end
 	if self.analytics_data ~= nil and next(self.analytics_data) ~= nil then
 		local AnalyticsData = {}
 		
-		for i, Value in self.analytics_data do
-			AnalyticsData[i] = Value:jsonEncode()
+		for i, value in self.analytics_data do
+			AnalyticsData[i] = value:jsonEncode()
 		end
-		T.analyticsData = AnalyticsData
+		t.analyticsData = AnalyticsData
 	end
 	if self.is_component_filtered ~= nil then
-		T.isComponentFiltered = self.is_component_filtered:jsonEncode()
+		t.isComponentFiltered = self.is_component_filtered:jsonEncode()
 	end
 	if self.accessibility ~= nil then
-		T.accessibility = self.accessibility:jsonEncode()
+		t.accessibility = self.accessibility:jsonEncode()
 	end
-	return T
+	return t
 end
 
 function Module1:jsonDecode()
-	-- upvalues: Module1 (copy), UiComponentTypeModule (copy), HydrationDataSpecModule (copy), AnalyticsDataModule (copy), PropTypesModule (copy), Data (copy)
+	-- upvalues: Module1 (copy), UiComponentTypeModule (copy), HydrationDataSpecModule (copy), AnalyticsDataModule (copy), PropTypesModule (copy), config (copy)
 	local NewModule = Module1.new()
 	
 	if self.component_type ~= nil then
@@ -260,26 +257,26 @@ function Module1:jsonDecode()
 		NewModule.component_type = (if typeof(self.componentType) == "number" then UiComponentTypeModule.UiComponentType.fromNumber(self.componentType) else UiComponentTypeModule.UiComponentType.fromName(self.componentType)) or self.componentType
 	end
 	if self.data ~= nil then
-		local Data1 = {}
+		local Data = {}
 		
-		for _, Entry in self.data do
-			table.insert(Data1, HydrationDataSpecModule.HydrationDataSpec.jsonDecode(Entry))
+		for _, entry in self.data do
+			table.insert(Data, HydrationDataSpecModule.HydrationDataSpec.jsonDecode(entry))
 		end
-		NewModule.data = Data1
+		NewModule.data = Data
 	end
 	if self.analytics_data ~= nil then
 		local Analytics_data = {}
 		
-		for i, Value in self.analytics_data do
-			Analytics_data[i] = AnalyticsDataModule.AnalyticsDataField.jsonDecode(Value)
+		for i, value in self.analytics_data do
+			Analytics_data[i] = AnalyticsDataModule.AnalyticsDataField.jsonDecode(value)
 		end
 		NewModule.analytics_data = Analytics_data
 	end
 	if self.analyticsData ~= nil then
 		local Analytics_data = {}
 		
-		for i1, Value1 in self.analyticsData do
-			Analytics_data[i1] = AnalyticsDataModule.AnalyticsDataField.jsonDecode(Value1)
+		for i1, value1 in self.analyticsData do
+			Analytics_data[i1] = AnalyticsDataModule.AnalyticsDataField.jsonDecode(value1)
 		end
 		NewModule.analytics_data = Analytics_data
 	end
@@ -290,7 +287,7 @@ function Module1:jsonDecode()
 		NewModule.is_component_filtered = PropTypesModule.BoolProp.jsonDecode(self.isComponentFiltered)
 	end
 	if self.accessibility ~= nil then
-		NewModule.accessibility = Data.AccessibilityProps.jsonDecode(self.accessibility)
+		NewModule.accessibility = config.AccessibilityProps.jsonDecode(self.accessibility)
 	end
 	return NewModule
 end
@@ -299,8 +296,8 @@ Module1.descriptor = {
 	name = "ComponentShared",
 	fullName = "roblox.apppageplatform.shared.v1beta1.ComponentShared"
 }
-Data.ComponentShared = Module1
-TypeRegistryModule.default:register(Data.ComponentShared)
+config.ComponentShared = Module1
+TypeRegistryModule.default:register(config.ComponentShared)
 local Module2 = {}
 Module2.__index = Module2
 
@@ -335,33 +332,33 @@ end
 function Module2.decode(Buf)
 	-- upvalues: Module2 (copy), ProtoModule (copy), AnalyticsDataModule (copy)
 	local NewModule = Module2.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v3 = 0
+	while v3 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v86 = ProtoModule.readTag(Buf, v3)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v86 = ProtoModule.readVarInt(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v86 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.key = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v86 = ProtoModule.readBuffer(Buf, v3)
 				NewModule.value = AnalyticsDataModule.AnalyticsDataField.decode(Buffer2)
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v3)
+				v3 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v86 = ProtoModule.readFixed32(Buf, v3)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v86 = ProtoModule.readFixed64(Buf, v3)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -370,15 +367,15 @@ function Module2.decode(Buf)
 end
 
 function Module2:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.key ~= nil and self.key ~= "" then
-		T.key = self.key
+		t.key = self.key
 	end
 	if self.value ~= nil then
-		T.value = self.value:jsonEncode()
+		t.value = self.value:jsonEncode()
 	end
-	return T
+	return t
 end
 
 function Module2:jsonDecode()
@@ -398,10 +395,10 @@ Module2.descriptor = {
 	name = "ComponentShared_AnalyticsDataEntry",
 	fullName = "roblox.apppageplatform.shared.v1beta1.AnalyticsDataEntry"
 }
-Data.ComponentShared_AnalyticsDataEntry = Module2
-TypeRegistryModule.default:register(Data.ComponentShared_AnalyticsDataEntry)
+config.ComponentShared_AnalyticsDataEntry = Module2
+TypeRegistryModule.default:register(config.ComponentShared_AnalyticsDataEntry)
 
 return {
-	AccessibilityProps = Data.AccessibilityProps,
-	ComponentShared = Data.ComponentShared
+	AccessibilityProps = config.AccessibilityProps,
+	ComponentShared = config.ComponentShared
 }

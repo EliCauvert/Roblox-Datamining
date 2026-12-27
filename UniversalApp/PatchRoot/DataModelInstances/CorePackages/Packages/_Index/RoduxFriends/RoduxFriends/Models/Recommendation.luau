@@ -1,19 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local RoduxFriends = script:FindFirstAncestor("RoduxFriends")
-local Parent = RoduxFriends.Parent
+﻿local RoduxFriends = script:FindFirstAncestor("RoduxFriends")
 local MockIdModule = require(script.Parent.mockId)
 local _ = require(script.Parent.Parent.roduxFriendsTypes)
-local LlamaModule = require(Parent.llama)
+local LlamaModule = require(RoduxFriends.Parent.llama)
 local RecommendationContextTypeModule = require(RoduxFriends.Enums.RecommendationContextType)
-local Module = {}
+local RecommendationModule = {}
 
-function Module.new(JoinResult)
-	-- upvalues: Module (copy)
-	assert(Module.isValid(JoinResult))
-	Module.__index = Module
-	local Data = {
+function RecommendationModule.new(JoinResult)
+	-- upvalues: RecommendationModule (copy)
+	assert(RecommendationModule.isValid(JoinResult))
+	RecommendationModule.__index = RecommendationModule
+	local config = {
 		id = JoinResult.id,
 		entityId = JoinResult.entityId,
 		rank = JoinResult.rank,
@@ -23,19 +19,19 @@ function Module.new(JoinResult)
 		thumbnailEntities = JoinResult.thumbnailEntities,
 		entityDisplayName = JoinResult.entityDisplayName
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, RecommendationModule)
 	
-	return Data
+	return config
 end
 
-function Module.mock(p1)
-	-- upvalues: MockIdModule (copy), RecommendationContextTypeModule (copy), LlamaModule (copy), Module (copy)
+function RecommendationModule.mock(p1)
+	-- upvalues: MockIdModule (copy), RecommendationContextTypeModule (copy), LlamaModule (copy), RecommendationModule (copy)
 	local JoinResult = LlamaModule.Dictionary.join({
 		id = MockIdModule(),
 		contextType = RecommendationContextTypeModule.MutualFriends
 	}, p1)
 	
-	return (Module.new({
+	return (RecommendationModule.new({
 		id = JoinResult.id,
 		mutualFriendsList = JoinResult.mutualFriendsList,
 		rank = JoinResult.rank or tonumber(JoinResult.id),
@@ -44,7 +40,7 @@ function Module.mock(p1)
 	}))
 end
 
-function Module.isValid(p1)
+function RecommendationModule.isValid(p1)
 	-- upvalues: RecommendationContextTypeModule (copy)
 	if not p1 then
 		return false, "Expected recommendation information to be given"
@@ -65,16 +61,16 @@ function Module.isValid(p1)
 	end
 end
 
-function Module.isEqual(p1, p2): boolean
+function RecommendationModule.isEqual(p1, p2): boolean
 	-- upvalues: LlamaModule (copy)
 	return p1.id == p2.id and (LlamaModule.List.equals(p1.mutualFriendsList, p2.mutualFriendsList) and (p1.rank == p2.rank and p1.contextType == p2.contextType and p1.mutualFriendsCount == p2.mutualFriendsCount))
 end
 
-function Module.format(p1)
-	-- upvalues: RecommendationContextTypeModule (copy), Module (copy), LlamaModule (copy)
+function RecommendationModule.format(p1)
+	-- upvalues: RecommendationContextTypeModule (copy), RecommendationModule (copy), LlamaModule (copy)
 	local FromRawValueResult = p1.contextType and RecommendationContextTypeModule.fromRawValue(p1.contextType) or RecommendationContextTypeModule.None
 	
-	return Module.new(LlamaModule.Dictionary.join(p1, {
+	return RecommendationModule.new(LlamaModule.Dictionary.join(p1, {
 		id = p1.id,
 		entityId = if p1.contactId == "" then nil else p1.contactId,
 		contextType = FromRawValueResult,
@@ -85,4 +81,4 @@ function Module.format(p1)
 	}))
 end
 
-return Module
+return RecommendationModule

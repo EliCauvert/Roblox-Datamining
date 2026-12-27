@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -9,18 +6,18 @@ local GetFStringUGCValidateCurveAnimationMinLengthModule = require(Parent.flags.
 local GetFStringUGCValidationMaxAnimationLengthModule = require(Parent.flags.GetFStringUGCValidationMaxAnimationLength)
 local GetEngineFeatureEngineUGCValidateEmoteAnimationExportModule = require(Parent.flags.getEngineFeatureEngineUGCValidateEmoteAnimationExport)
 local GetFFlagUGCValidateAQEmoteDurationModule = require(Parent.flags.getFFlagUGCValidateAQEmoteDuration)
-local Module = { categories = {} }
+local CurveAnimLengthBoundedModule = { categories = {} }
 
 if not GetEngineFeatureEngineUGCValidateEmoteAnimationExportModule() or not GetFFlagUGCValidateAQEmoteDurationModule() then
-	table.insert(Module.categories, ValidationEnumsModule.UploadCategory.EMOTE_ANIMATION)
+	table.insert(CurveAnimLengthBoundedModule.categories, ValidationEnumsModule.UploadCategory.EMOTE_ANIMATION)
 end
-table.insert(Module.categories, ValidationEnumsModule.UploadCategory.ANIMATION)
-Module.requiredData = {
+table.insert(CurveAnimLengthBoundedModule.categories, ValidationEnumsModule.UploadCategory.ANIMATION)
+CurveAnimLengthBoundedModule.requiredData = {
 	ValidationEnumsModule.SharedDataMember.curveAnimations,
 	ValidationEnumsModule.SharedDataMember.curveAnimComputedFrames
 }
-Module.expectedFailures = {}
-Module.prereqTests = {
+CurveAnimLengthBoundedModule.expectedFailures = {}
+CurveAnimLengthBoundedModule.prereqTests = {
 	ValidationEnumsModule.ValidationModule.CurveAnimDataAvailable
 }
 
@@ -31,23 +28,23 @@ local function validateCurveAnimClip(p1, p2)
 	local AsNumberResult = GetFStringUGCValidateCurveAnimationMinLengthModule.asNumber()
 	
 	if AnimLength <= AsNumberResult or GetFStringUGCValidationMaxAnimationLengthModule.asNumber() < AnimLength then
-		local Data = {
+		local config = {
 			minLength = tostring(AsNumberResult),
 			maxLength = GetFStringUGCValidationMaxAnimationLengthModule.asString()
 		}
 		
 		if FullName then
-			Data.animationName = FullName
+			config.animationName = FullName
 		end
-		p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_InvalidLength, Data, p2.animation)
+		p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_InvalidLength, config, p2.animation)
 	end
 end
 
-function Module.run(p1, p2)
+function CurveAnimLengthBoundedModule.run(p1, p2)
 	-- upvalues: validateCurveAnimClip (copy)
-	for _, CurveAnimComputedFrame in p2.curveAnimComputedFrames do
-		validateCurveAnimClip(p1, CurveAnimComputedFrame)
+	for _, curveAnimComputedFrame in p2.curveAnimComputedFrames do
+		validateCurveAnimClip(p1, curveAnimComputedFrame)
 	end
 end
 
-return Module
+return CurveAnimLengthBoundedModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local GetCageMeshInfosModule = require(Parent.validation.getCageMeshInfos)
 local GetFStringLCCageQualityDocumentationLinkModule = require(Parent.flags.getFStringLCCageQualityDocumentationLink)
 local ValidateLCCagingRelevancyModule = require(Parent.validation.validateLCCagingRelevancy)
@@ -25,8 +22,8 @@ return function(Object, p1, p2)
 	if not ValidateLCCagingRelevancyModuleResult and ValidateLCCagingRelevancyModuleResult2 ~= nil then
 		Flag = false
 		
-		for _, Value in ValidateLCCagingRelevancyModuleResult2 do
-			table.insert(List, Value)
+		for _, value in ValidateLCCagingRelevancyModuleResult2 do
+			table.insert(List, value)
 		end
 	end
 	local ValidateRenderMeshInsideOuterCageMeshModuleResult, ValidateRenderMeshInsideOuterCageMeshModuleResult2 = ValidateRenderMeshInsideOuterCageMeshModule(WrapLayer, Unpacked2, p1, p2)

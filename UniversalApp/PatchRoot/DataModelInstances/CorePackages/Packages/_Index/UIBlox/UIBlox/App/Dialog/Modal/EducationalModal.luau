@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
 local RoactModule = require(Parent3.Roact)
 local TModule = require(Parent3.t)
-local FitFrameModule = require(Parent3.FitFrame)
 local FoundationModule = require(Parent3.Foundation)
-local FitFrameVertical = FitFrameModule.FitFrameVertical
+local FitFrameVertical = require(Parent3.FitFrame).FitFrameVertical
 local Label = require(Parent2.Core.ImageSet.ImageSetComponent).Label
 local GenericTextLabelModule = require(Parent2.Core.Text.GenericTextLabel.GenericTextLabel)
 local WithStyleModule = require(Parent2.Core.Style.withStyle)
@@ -108,9 +104,7 @@ end
 function EducationalModal.init(p1)
 	-- upvalues: RoactModule (copy)
 	p1.state = { shouldNotShowAgain = false }
-	local Binding, Binding2 = RoactModule.createBinding(Vector2.new(0, 0))
-	p1.contentSize = Binding
-	p1.changeContentSize = Binding2
+	p1.contentSize, p1.changeContentSize = RoactModule.createBinding(Vector2.new(0, 0))
 	
 	function p1.toggleDoNotShow()
 		-- upvalues: p1 (copy)
@@ -145,13 +139,13 @@ function EducationalModal.render(p1)
 		local Count = 0
 		local List = {}
 		
-		for LayoutOrder, BodyContent in ipairs(Props.bodyContents) do
+		for LayoutOrder, bodyContent in ipairs(Props.bodyContents) do
 			table.insert(List, (RoactModule.createElement(ContentItem, {
 				key = tostring(LayoutOrder),
-				icon = BodyContent.icon,
-				text = BodyContent.text,
+				icon = bodyContent.icon,
+				text = bodyContent.text,
 				layoutOrder = LayoutOrder,
-				isSystemMenuIcon = BodyContent.isSystemMenuIcon,
+				isSystemMenuIcon = bodyContent.isSystemMenuIcon,
 				stylePalette = StylePalette
 			})))
 			Count += 1

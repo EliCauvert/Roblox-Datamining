@@ -1,28 +1,25 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Proxy = newproxy(false)
+﻿local Proxy = newproxy(false)
 
 return function(Callback)
 	-- upvalues: Proxy (copy)
 	return {
-		setTimeout = function(Callback1, A: number, ...)
+		setTimeout = function(Callback1, p1: number, ...)
 			-- upvalues: Proxy (upval), Callback (copy)
-			local List = { ... }
-			local Map = { [Proxy] = 1 }
+			local list = { ... }
+			local config = { [Proxy] = 1 }
 			
-			if A == nil then
-				A = 0
+			if p1 == nil then
+				p1 = 0
 			end
-			Callback(A / 1000, function()
-				-- upvalues: Map (copy), Proxy (upval), Callback1 (copy), List (copy)
-				if Map[Proxy] == 1 then
-					Callback1(unpack(List))
-					Map[Proxy] = 2
+			Callback(p1 / 1000, function()
+				-- upvalues: config (copy), Proxy (upval), Callback1 (copy), list (copy)
+				if config[Proxy] == 1 then
+					Callback1(unpack(list))
+					config[Proxy] = 2
 				end
 			end)
 			
-			return Map
+			return config
 		end,
 		clearTimeout = function(p1)
 			-- upvalues: Proxy (upval)

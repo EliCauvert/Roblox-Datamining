@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -20,9 +17,9 @@ local function validateMeshMin(p1, OriginalSize, MeshName)
 	-- upvalues: FloatEqualsModule (copy), ErrorSourceStringsModule (copy)
 	local List = {}
 	
-	for _, Value in { "X", "Y", "Z" } do
-		if FloatEqualsModule(OriginalSize[Value], 0, 0.0001) then
-			table.insert(List, "Size on " .. Value .. " axis is zero")
+	for _, value in { "X", "Y", "Z" } do
+		if FloatEqualsModule(OriginalSize[value], 0, 0.0001) then
+			table.insert(List, "Size on " .. value .. " axis is zero")
 		end
 	end
 	if #List > 0 then
@@ -36,8 +33,8 @@ return {
 	expectedFailures = {},
 	run = function(p2, p3)
 		-- upvalues: validateMeshMin (copy)
-		for i, Value in p3.renderMeshesData do
-			validateMeshMin(p2, Value.originalSize, i)
+		for i, value in p3.renderMeshesData do
+			validateMeshMin(p2, value.originalSize, i)
 		end
 	end
 }

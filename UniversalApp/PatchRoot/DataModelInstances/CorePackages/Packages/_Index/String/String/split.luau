@@ -1,22 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local FindOrModule = require(Parent.findOr)
 local SliceModule = require(Parent.slice)
 local Parent1 = Parent.Parent
 local _ = require(Parent1.ES7Types)
-local MaxSafeInteger = require(Parent1.Number).MAX_SAFE_INTEGER
+local MAXSAFEINTEGER = require(Parent1.Number).MAX_SAFE_INTEGER
 
 return function(Text: string, p1, p2: number)
-	-- upvalues: MaxSafeInteger (copy), FindOrModule (copy), SliceModule (copy)
+	-- upvalues: MAXSAFEINTEGER (copy), FindOrModule (copy), SliceModule (copy)
 	if p1 == nil then
 		return { Text }
 	end
 	if p2 == 0 then
 		return {}
 	end
-	local MaxSafeInteger1 = if p2 == nil or p2 < 0 then MaxSafeInteger else p2
+	local MAXSAFEINTEGER1 = if p2 == nil or p2 < 0 then MAXSAFEINTEGER else p2
 	local v1 = nil
 	
 	if typeof(p1) == "string" then
@@ -49,7 +46,7 @@ return function(Text: string, p1, p2: number)
 		if OrModule ~= nil then
 			v2 = OrModule
 		end
-	until OrModule == nil or Length < NewIndex or MaxSafeInteger1 <= #List
+	until OrModule == nil or Length < NewIndex or MAXSAFEINTEGER1 <= #List
 	if v2 ~= nil then
 		local Length1, Length2_1 = utf8.len(v2.match)
 		assert(Length1 ~= nil, ("string `%s` has an invalid byte at position %s"):format(v2.match, (tostring(Length2_1))))

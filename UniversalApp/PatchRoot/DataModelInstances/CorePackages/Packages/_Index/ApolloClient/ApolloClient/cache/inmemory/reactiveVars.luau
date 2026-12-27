@@ -1,17 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
-local Parent1 = Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local DepFunction = require(Parent.optimism).dep
-local Slot = require(Parent.wry.context).Slot
 local _ = require(script.Parent.Parent.core.cache)
-local LuauPolyfillModule = require(Parent1.LuauPolyfill)
+local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Set = LuauPolyfillModule.Set
 local WeakMap = LuauPolyfillModule.WeakMap
 local Callback = nil
-local NewSlot = Slot.new()
+local NewResult = require(Parent.wry.context).Slot.new()
 local NewWeakMap = WeakMap.new()
 
 local function getCacheInfo(p1)
@@ -25,8 +20,8 @@ local function getCacheInfo(p1)
 	return GetResult
 end
 
-local Module = {
-	cacheSlot = NewSlot,
+local ReactiveVarsModule = {
+	cacheSlot = NewResult,
 	forgetCache = function(p1)
 		-- upvalues: getCacheInfo (copy)
 		getCacheInfo(p1).vars:forEach(function(p2)
@@ -41,70 +36,70 @@ local Module = {
 			return p2:attachCache(p1)
 		end)
 	end,
-	makeVar = function(Item)
-		-- upvalues: Set (copy), getCacheInfo (copy), Callback (ref), Array (copy), NewSlot (copy)
+	makeVar = function(p1)
+		-- upvalues: Set (copy), getCacheInfo (copy), Callback (ref), Array (copy), NewResult (copy)
 		local NewSet = Set.new()
 		local NewSet1 = Set.new()
 		local v1 = nil
 		local Callback1 = nil
 		v1 = setmetatable({}, {
 			__call = function(_, ...)
-				-- upvalues: Item (ref), NewSet (copy), getCacheInfo (upval), v1 (ref), Callback (upval), Array (upval), NewSet1 (copy), NewSlot (upval), Callback1 (ref)
+				-- upvalues: p1 (ref), NewSet (copy), getCacheInfo (upval), v1 (ref), Callback (upval), Array (upval), NewSet1 (copy), NewResult (upval), Callback1 (ref)
 				if select("#", ...) >= 1 then
-					local Item1 = ({ ... })[1]
+					local Entry = ({ ... })[1]
 					
-					if Item ~= Item1 then
-						Item = Item1
-						NewSet:forEach(function(p1)
+					if p1 ~= Entry then
+						p1 = Entry
+						NewSet:forEach(function(p2)
 							-- upvalues: getCacheInfo (upval), v1 (upval), Callback (upval)
-							getCacheInfo(p1).dep:dirty(v1)
-							Callback(p1)
+							getCacheInfo(p2).dep:dirty(v1)
+							Callback(p2)
 						end)
 						local FromResult = Array.from(NewSet1)
 						NewSet1:clear()
 						Array.forEach(FromResult, function(Callback: (any) -> ())
-							-- upvalues: Item (upval)
-							Callback(Item)
+							-- upvalues: p1 (upval)
+							Callback(p1)
 						end)
 					end
 				else
-					local Value = NewSlot:getValue()
+					local Value = NewResult:getValue()
 					
 					if Value then
 						Callback1(Value)
 						getCacheInfo(Value).dep(v1)
 					end
 				end
-				return Item
+				return p1
 			end
 		})
 		
-		function v1:onNextChange(p1)
+		function v1:onNextChange(p2)
 			-- upvalues: NewSet1 (copy)
-			NewSet1:add(p1)
+			NewSet1:add(p2)
 			
 			return function()
-				-- upvalues: NewSet1 (upval), p1 (copy)
-				NewSet1:delete(p1)
+				-- upvalues: NewSet1 (upval), p2 (copy)
+				NewSet1:delete(p2)
 			end
 		end
 		
-		Callback1 = function(p1)
+		Callback1 = function(p2)
 			-- upvalues: NewSet (copy), getCacheInfo (upval), v1 (ref)
-			NewSet:add(p1)
-			getCacheInfo(p1).vars:add(v1)
+			NewSet:add(p2)
+			getCacheInfo(p2).vars:add(v1)
 			
 			return v1
 		end
 		
-		function v1:attachCache(p1)
+		function v1:attachCache(p2)
 			-- upvalues: Callback1 (ref)
-			return Callback1(p1)
+			return Callback1(p2)
 		end
 		
-		function v1:forgetCache(p1)
+		function v1:forgetCache(p2)
 			-- upvalues: NewSet (copy)
-			return NewSet:delete(p1)
+			return NewSet:delete(p2)
 		end
 		
 		return v1
@@ -117,4 +112,4 @@ Callback = function(p1)
 	end
 end
 
-return Module
+return ReactiveVarsModule

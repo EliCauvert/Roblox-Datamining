@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Enums.Breakpoint)
-local DashModule = require(Parent.Dash)
+local DashModule = require(Foundation.Parent.Dash)
 local _ = require(Foundation.Providers.Responsive.ResponsiveContext)
 local _ = require(Foundation.Components.Types)
 
@@ -36,7 +32,7 @@ return function(p1, p2, p3, p4)
 	local ScaledGutterCount = ColumnMetrics.gutterCount * Gutter
 	local ScaledGutterCount1 = ColumnMetrics1.gutterCount * Gutter
 	local Largest1 = math.max(0, (Largest - ScaledGutterCount) / ColumnMetrics.colCount)
-	local FlooredLargest1: number = if ScaledGutterCount < Largest then math.floor(Largest1 * ColumnMetrics1.colCount + ScaledGutterCount1) else 0
+	local Floored: number = if ScaledGutterCount < Largest then math.floor(Largest1 * ColumnMetrics1.colCount + ScaledGutterCount1) else 0
 	
 	return DashModule.assign({
 		full = DashModule.assign(ColumnMetrics, { margin = Margin }),
@@ -45,7 +41,7 @@ return function(p1, p2, p3, p4)
 		gapHeight = Gap,
 		gutterWidth = Gutter,
 		gridWidth = Largest,
-		cellSize = UDim2.fromOffset(FlooredLargest1, 0),
-		cellWidth = FlooredLargest1
+		cellSize = UDim2.fromOffset(Floored, 0),
+		cellWidth = Floored
 	}, ColumnMetrics1)
 end

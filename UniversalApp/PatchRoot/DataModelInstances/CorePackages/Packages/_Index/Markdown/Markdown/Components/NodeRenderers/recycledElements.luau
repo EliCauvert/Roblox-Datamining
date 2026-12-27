@@ -1,11 +1,7 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Markdown = script:FindFirstAncestor("Markdown")
-local MarkdownCoreModule = require(Markdown.Parent.MarkdownCore)
+﻿local Markdown = script:FindFirstAncestor("Markdown")
 local _ = require(Markdown.Types)
 local ProcessSoftBreaksModule = require(Markdown.Utils.processSoftBreaks)
-local InlineEngineTag = MarkdownCoreModule.Enums.InlineEngineTag
+local InlineEngineTag = require(Markdown.Parent.MarkdownCore).Enums.InlineEngineTag
 local _Font = Font.fromEnum(Enum.Font.BuilderSans)
 local Frozen = table.freeze({ name = InlineEngineTag.STRIKE })
 local Frozen1 = table.freeze({ name = InlineEngineTag.UNDERLINE })
@@ -13,47 +9,47 @@ local Frozen2 = table.freeze({ Frozen })
 local Frozen3 = table.freeze({ Frozen1 })
 local Frozen4 = table.freeze({ Frozen, Frozen1 })
 
-local function engineTags(p1) --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: Frozen4 (copy), Frozen2 (copy), Frozen3 (copy)
 	return if p1.strike and p1.underline then Frozen4 elseif p1.strike then Frozen2 elseif p1.underline then Frozen3 else nil
 end
 
-local function styledFont(p1, p2)
+local _ = function(p1, p2)
 	-- upvalues: _Font (copy)
-	local p3 = p1 or _Font
+	local P1 = p1 or _Font
 	
-	return Font.new(p3.Family, if p2.bold then Enum.FontWeight.Bold else p3.Weight, if p2.italic then Enum.FontStyle.Italic else p3.Style)
+	return Font.new(P1.Family, if p2.bold then Enum.FontWeight.Bold else P1.Weight, if p2.italic then Enum.FontStyle.Italic else P1.Style)
 end
 
 local Flag = false
 
 return {
 	text = function(p1, p2, p3, p4, p5)
-		-- upvalues: ProcessSoftBreaksModule (copy), _Font (copy), Frozen4 (copy), Frozen2 (copy), Frozen3 (copy), engineTags (copy)
-		local p6 = p4 or _Font
-		local Data = {
+		-- upvalues: ProcessSoftBreaksModule (copy), _Font (copy), Frozen4 (copy), Frozen2 (copy), Frozen3 (copy)
+		local P6 = p4 or _Font
+		local config = {
 			Text = ProcessSoftBreaksModule(p2.text),
 			fontStyle = {
-				Font = Font.new(p6.Family, if p3.bold then Enum.FontWeight.Bold else p6.Weight, if p3.italic then Enum.FontStyle.Italic else p6.Style),
+				Font = Font.new(P6.Family, if p3.bold then Enum.FontWeight.Bold else P6.Weight, if p3.italic then Enum.FontStyle.Italic else P6.Style),
 				FontSize = p3.textSize
 			},
 			textStyle = { Color3 = p5, Transparency = p3.transparency }
 		}
 		
 		if p3.selectable then
-			return p1.SelectableText(Data)
+			return p1.SelectableText(config)
 		else
-			Data.EngineTags = engineTags(p3)
+			config.EngineTags = if p3.strike and p3.underline then Frozen4 elseif p3.strike then Frozen2 elseif p3.underline then Frozen3 else nil
 			
-			return p1.Text(Data)
+			return p1.Text(config)
 		end
 	end,
 	link = function(p1, HardBreaks, OnActivated)
 		local HardBreaks1 = {}
 		
-		for _, HardBreak in HardBreaks do
-			if p1.isElement(HardBreak) and HardBreak ~= p1.HardBreak then
-				table.insert(HardBreaks1, HardBreak)
+		for _, hardBreak in HardBreaks do
+			if p1.isElement(hardBreak) and hardBreak ~= p1.HardBreak then
+				table.insert(HardBreaks1, hardBreak)
 			end
 		end
 		return p1.Link({ onActivated = OnActivated }, HardBreaks1)

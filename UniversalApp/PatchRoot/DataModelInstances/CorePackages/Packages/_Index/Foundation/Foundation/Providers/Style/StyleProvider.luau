@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ColorModeModule = require(Foundation.Enums.ColorMode)
@@ -10,15 +7,14 @@ local StyleSheetContextModule = require(Parent.StyleSheetContext)
 local TagsContextModule = require(Parent.TagsContext)
 local TextSizeOffsetContextModule = require(Parent.TextSizeOffsetContext)
 local ThemeNameModule = require(Foundation.Enums.ThemeName)
-local TokensModule = require(Parent.Tokens)
 local TokensContextModule = require(Parent.TokensContext)
 local VariantsContextModule = require(Parent.VariantsContext)
 local GetTextSizeOffsetModule = require(Foundation.Utility.getTextSizeOffset)
 local UsePreferencesModule = require(Foundation.Providers.Preferences.usePreferences)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local GetTokensFunction = TokensModule.getTokens
+local GetTokensFunction = require(Parent.Tokens).getTokens
 local UseRegistryStyleSheetModule = require(Parent.useRegistryStyleSheet)
-local Data = {
+local config = {
 	scale = 1,
 	themeName = ThemeNameModule.Default,
 	colorMode = ColorModeModule.Dark,
@@ -26,13 +22,13 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), VariantsContextModule (copy), ReactModule (copy), GetTokensFunction (copy), UsePreferencesModule (copy), GetTextSizeOffsetModule (copy), UseRegistryStyleSheetModule (copy), TokensContextModule (copy), TextSizeOffsetContextModule (copy), TagsContextModule (copy), StyleSheetContextModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), VariantsContextModule (copy), ReactModule (copy), GetTokensFunction (copy), UsePreferencesModule (copy), GetTextSizeOffsetModule (copy), UseRegistryStyleSheetModule (copy), TokensContextModule (copy), TextSizeOffsetContextModule (copy), TagsContextModule (copy), StyleSheetContextModule (copy)
 	local WithDefaultsModuleResult = WithDefaultsModule({
 		themeName = p1.themeName,
 		colorMode = p1.colorMode or p1.theme,
 		device = p1.device,
 		scale = p1.scale
-	}, Data)
+	}, config)
 	local UseVariantsStateResult = VariantsContextModule.useVariantsState()
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: GetTokensFunction (upval), WithDefaultsModuleResult (copy), p1 (copy)

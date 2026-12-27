@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -14,7 +11,7 @@ local _ = require(script.Parent.Types)
 local DrawerMotionModule = require(script.Parent.drawerMotion)
 local UseInternalDrawerVariantsModule = require(script.Parent.useInternalDrawerVariants)
 local UseSurfaceWidthModule = require(script.Parent.useSurfaceWidth)
-local Data = {
+local config = {
 	outerBleed = 0,
 	scrolls = true,
 	testId = "--foundation-internal-drawer",
@@ -22,8 +19,8 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseInternalDrawerVariantsModule (copy), UseSurfaceWidthModule (copy), ReactModule (copy), InternalDrawerOpenPhaseModule (copy), DrawerMotionModule (copy), DashModule (copy), InternalDrawerEdgeSwipeModule (copy), InternalDrawerOverlayModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseInternalDrawerVariantsModule (copy), UseSurfaceWidthModule (copy), ReactModule (copy), InternalDrawerOpenPhaseModule (copy), DrawerMotionModule (copy), DashModule (copy), InternalDrawerEdgeSwipeModule (copy), InternalDrawerOverlayModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local _, UseSurfaceWidthModuleResult2 = UseSurfaceWidthModule(WithDefaultsModuleResult.width, UseInternalDrawerVariantsModule(WithDefaultsModuleResult.layout, WithDefaultsModuleResult.side).surface.margin, WithDefaultsModuleResult.outerBleed)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(WithDefaultsModuleResult.isOpen)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(InternalDrawerOpenPhaseModule.Idle)

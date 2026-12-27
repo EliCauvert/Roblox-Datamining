@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -23,29 +20,15 @@ function LoadingStateContainer.init(p1)
 	p1.statePages = {
 		[RetrievalStatusModule.NotStarted] = function()
 			-- upvalues: p1 (copy), RoactModule (upval), LoadingStatePageModule (upval)
-			if p1.props.renderOnEmpty then
-				return p1.props.renderOnEmpty()
-			elseif p1.props.renderOnLoading then
-				return p1.props.renderOnLoading()
-			else
-				return RoactModule.createElement(LoadingStatePageModule)
-			end
+			return if p1.props.renderOnEmpty then p1.props.renderOnEmpty() elseif p1.props.renderOnLoading then p1.props.renderOnLoading() else RoactModule.createElement(LoadingStatePageModule)
 		end,
 		[RetrievalStatusModule.Fetching] = function()
 			-- upvalues: p1 (copy), RoactModule (upval), LoadingStatePageModule (upval)
-			if p1.props.renderOnLoading then
-				return p1.props.renderOnLoading()
-			else
-				return RoactModule.createElement(LoadingStatePageModule)
-			end
+			return if p1.props.renderOnLoading then p1.props.renderOnLoading() else RoactModule.createElement(LoadingStatePageModule)
 		end,
 		[RetrievalStatusModule.Failed] = function()
 			-- upvalues: p1 (copy), RoactModule (upval), FailedStatePageModule (upval)
-			if p1.props.renderOnFailed then
-				return p1.props.renderOnFailed()
-			else
-				return RoactModule.createElement(FailedStatePageModule, { onRetry = p1.props.onRetry })
-			end
+			return if p1.props.renderOnFailed then p1.props.renderOnFailed() else RoactModule.createElement(FailedStatePageModule, { onRetry = p1.props.onRetry })
 		end,
 		[RetrievalStatusModule.Done] = function()
 			-- upvalues: p1 (copy)

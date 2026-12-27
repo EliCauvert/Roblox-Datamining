@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -66,56 +63,56 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v23 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 6 then
-				NewModule.album_art_asset_id, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.album_art_asset_id, v23 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 7 then
 				local VarInt
-				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				VarInt, v23 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_private = VarInt ~= 0
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v23 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v23 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v23 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.media_asset_id = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				Buffer3, v23 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.title = buffer.tostring(Buffer3)
 			elseif Tag == 4 then
 				local Buffer4
-				Buffer4, A = ProtoModule.readBuffer(Buf, A)
+				Buffer4, v23 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.artist = buffer.tostring(Buffer4)
 			elseif Tag == 5 then
 				local Buffer5
-				Buffer5, A = ProtoModule.readBuffer(Buf, A)
+				Buffer5, v23 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.album = buffer.tostring(Buffer5)
 			else
-				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt1
+				local VarInt1, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2 + VarInt1
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v23 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			if Tag == 8 then
-				NewModule.duration, A = ProtoModule.readDouble(Buf, A)
+				NewModule.duration, v23 = ProtoModule.readDouble(Buf, v1)
 			else
 				local _
-				_, A = ProtoModule.readFixed64(Buf, A)
+				_, v23 = ProtoModule.readFixed64(Buf, v1)
 			end
 		else
 			error("Unsupported wire type: " .. Tag2)
@@ -126,33 +123,33 @@ end
 
 function Module:jsonEncode()
 	-- upvalues: ProtoModule (copy)
-	local T = {}
+	local t = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		T.id = self.id
+		t.id = self.id
 	end
 	if self.media_asset_id ~= nil and self.media_asset_id ~= "" then
-		T.mediaAssetId = self.media_asset_id
+		t.mediaAssetId = self.media_asset_id
 	end
 	if self.title ~= nil and self.title ~= "" then
-		T.title = self.title
+		t.title = self.title
 	end
 	if self.artist ~= nil and self.artist ~= "" then
-		T.artist = self.artist
+		t.artist = self.artist
 	end
 	if self.album ~= nil and self.album ~= "" then
-		T.album = self.album
+		t.album = self.album
 	end
 	if self.album_art_asset_id ~= nil and self.album_art_asset_id ~= 0 then
-		T.albumArtAssetId = self.album_art_asset_id
+		t.albumArtAssetId = self.album_art_asset_id
 	end
 	if self.is_private then
-		T.isPrivate = self.is_private
+		t.isPrivate = self.is_private
 	end
 	if self.duration ~= nil and self.duration ~= 0 then
-		T.duration = ProtoModule.json.serializeNumber(self.duration)
+		t.duration = ProtoModule.json.serializeNumber(self.duration)
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -199,7 +196,7 @@ Module.descriptor = {
 	name = "SongData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.SongData"
 }
-local Data = { SongData = Module }
-TypeRegistryModule.default:register(Data.SongData)
+local config = { SongData = Module }
+TypeRegistryModule.default:register(config.SongData)
 
-return { SongData = Data.SongData }
+return { SongData = config.SongData }

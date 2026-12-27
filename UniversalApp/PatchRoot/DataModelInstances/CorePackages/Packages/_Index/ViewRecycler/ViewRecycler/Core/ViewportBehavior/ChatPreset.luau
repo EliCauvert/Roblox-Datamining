@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local AutoScrollPolicyModule = require(ViewRecycler.Core.Enums.AutoScrollPolicy)
 local ReachedThresholdModule = require(ViewRecycler.Core.ViewportBehavior.ReachedThreshold)
 local ScrollAlignmentModule = require(ViewRecycler.Core.Enums.ScrollAlignment)

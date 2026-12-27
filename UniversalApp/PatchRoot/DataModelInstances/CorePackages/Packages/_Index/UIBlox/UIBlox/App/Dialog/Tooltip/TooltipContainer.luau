@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -18,13 +15,13 @@ local DivideTransparencyModule = require(Parent2.Utility.divideTransparency)
 local LerpModule = require(Parent2.Utility.lerp)
 local TooltipOrientationModule = require(Parent.Enum.TooltipOrientation)
 local GetPositionInfoModule = require(Parent.getPositionInfo)
-local Map = {
+local config = {
 	[TooltipOrientationModule.Bottom] = ImagesModule["component_assets/triangleUp_16"],
 	[TooltipOrientationModule.Top] = ImagesModule["component_assets/triangleDown_16"],
 	[TooltipOrientationModule.Right] = ImagesModule["component_assets/triangleLeft_16"],
 	[TooltipOrientationModule.Left] = ImagesModule["component_assets/triangleRight_16"]
 }
-local Config = { frequency = 50, dampingRatio = 1 }
+local config1 = { frequency = 50, dampingRatio = 1 }
 local TooltipContainer = RoactModule.PureComponent:extend("TooltipContainer")
 TooltipContainer.validateProps = TModule.strictInterface({
 	triggerPosition = TModule.Vector2,
@@ -43,19 +40,19 @@ TooltipContainer.defaultProps = {
 }
 
 function TooltipContainer.init(p1)
-	-- upvalues: RoactModule (copy), OtterModule (copy), Config (copy)
+	-- upvalues: RoactModule (copy), OtterModule (copy), config1 (copy)
 	p1.visible = true
 	local Binding2
 	p1.progress, Binding2 = RoactModule.createBinding(0)
 	p1.progressMotor = OtterModule.createSingleMotor(0)
 	p1.progressMotor:onStep(Binding2)
-	p1.progressMotor:setGoal(OtterModule.spring(1, Config))
+	p1.progressMotor:setGoal(OtterModule.spring(1, config1))
 end
 
 function TooltipContainer.render(p1)
-	-- upvalues: WithStyleModule (copy), GetTextSizeModule (copy), GetTextHeightModule (copy), GetPositionInfoModule (copy), LerpModule (copy), DivideTransparencyModule (copy), RoactModule (copy), Label (copy), Map (copy), GenericTextLabelModule (copy)
+	-- upvalues: WithStyleModule (copy), GetTextSizeModule (copy), GetTextHeightModule (copy), GetPositionInfoModule (copy), LerpModule (copy), DivideTransparencyModule (copy), RoactModule (copy), Label (copy), config (copy), GenericTextLabelModule (copy)
 	return WithStyleModule(function(p2)
-		-- upvalues: GetTextSizeModule (upval), p1 (copy), GetTextHeightModule (upval), GetPositionInfoModule (upval), LerpModule (upval), DivideTransparencyModule (upval), RoactModule (upval), Label (upval), Map (upval), GenericTextLabelModule (upval)
+		-- upvalues: GetTextSizeModule (upval), p1 (copy), GetTextHeightModule (upval), GetPositionInfoModule (upval), LerpModule (upval), DivideTransparencyModule (upval), RoactModule (upval), Label (upval), config (upval), GenericTextLabelModule (upval)
 		local _Font = p2.Font
 		local Theme = p2.Theme
 		local CaptionHeader = _Font.CaptionHeader
@@ -73,16 +70,10 @@ function TooltipContainer.render(p1)
 		local YOffset: number = p1.props.headerText and TextHeightModule1 + TextHeightModule + 24 + 4 or TextHeightModule + 24
 		local PositionInfoModule = GetPositionInfoModule(XOffset, YOffset, p1.props.orientation, p1.props.triggerPosition, p1.props.triggerSize, p1.props.screenSize, p1.props.position)
 		local MapResult = p1.progress:map(function(p3)
-			-- upvalues: p1 (upval), PositionInfoModule (copy)
-			local Position = if p1.props.position then p1.props.position else p1.props.isDirectChild and PositionInfoModule.position or PositionInfoModule.absolutePosition
-			
-			return Position:lerp(Position + PositionInfoModule.animatedDistance, p3)
-		end)
-		local MapResult1 = p1.progress:map(function(p3)
 			-- upvalues: Theme (copy), LerpModule (upval), DivideTransparencyModule (upval)
 			return LerpModule(1, DivideTransparencyModule(Theme.BackgroundMuted.Transparency, 1), p3)
 		end)
-		local MapResult2 = p1.progress:map(function(p3)
+		local MapResult1 = p1.progress:map(function(p3)
 			-- upvalues: Theme (copy), LerpModule (upval), DivideTransparencyModule (upval)
 			return LerpModule(1, DivideTransparencyModule(Theme.TextEmphasis.Transparency, 2), p3)
 		end)
@@ -91,7 +82,12 @@ function TooltipContainer.render(p1)
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			Visible = p1.visible,
-			Position = MapResult,
+			Position = p1.progress:map(function(p3)
+				-- upvalues: p1 (upval), PositionInfoModule (copy)
+				local Position = if p1.props.position then p1.props.position else p1.props.isDirectChild and PositionInfoModule.position or PositionInfoModule.absolutePosition
+				
+				return Position:lerp(Position + PositionInfoModule.animatedDistance, p3)
+			end),
 			Size = PositionInfoModule.fillDirection == Enum.FillDirection.Vertical and UDim2.fromOffset(XOffset, YOffset + 8) or UDim2.fromOffset(XOffset + 8, YOffset)
 		}, {
 			UIListLayout = RoactModule.createElement("UIListLayout", {
@@ -110,9 +106,9 @@ function TooltipContainer.render(p1)
 					Position = PositionInfoModule.caretPosition,
 					AnchorPoint = PositionInfoModule.caretAnchorPoint,
 					Size = PositionInfoModule.caretImageSize,
-					Image = Map[PositionInfoModule.updatedOrientation],
+					Image = config[PositionInfoModule.updatedOrientation],
 					ImageColor3 = Theme.BackgroundMuted.Color,
-					ImageTransparency = MapResult1,
+					ImageTransparency = MapResult,
 					[RoactModule.Ref] = p1.caretRef
 				})
 			}),
@@ -123,7 +119,7 @@ function TooltipContainer.render(p1)
 				BorderSizePixel = 0,
 				Size = UDim2.fromOffset(XOffset, YOffset),
 				BackgroundColor3 = Theme.BackgroundMuted.Color,
-				BackgroundTransparency = MapResult1,
+				BackgroundTransparency = MapResult,
 				LayoutOrder = PositionInfoModule.contentLayoutOrder
 			}, {
 				VerticalLayout = RoactModule.createElement("UIListLayout", {
@@ -143,7 +139,7 @@ function TooltipContainer.render(p1)
 					colorStyle = Theme.TextEmphasis,
 					fontStyle = CaptionHeader,
 					Text = p1.props.headerText,
-					TextTransparency = MapResult2,
+					TextTransparency = MapResult1,
 					TextXAlignment = Enum.TextXAlignment.Left,
 					Size = UDim2.new(1, 0, 0, TextHeightModule1)
 				}),
@@ -152,7 +148,7 @@ function TooltipContainer.render(p1)
 					colorStyle = Theme.TextDefault,
 					fontStyle = CaptionBody,
 					Text = p1.props.bodyText,
-					TextTransparency = MapResult2,
+					TextTransparency = MapResult1,
 					TextXAlignment = Enum.TextXAlignment.Left,
 					Size = UDim2.new(1, 0, 0, TextHeightModule)
 				})

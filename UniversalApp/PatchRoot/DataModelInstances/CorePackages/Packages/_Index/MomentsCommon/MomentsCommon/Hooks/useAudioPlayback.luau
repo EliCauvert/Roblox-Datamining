@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
+﻿local MomentsCommon = script:FindFirstAncestor("MomentsCommon")
 local Parent = MomentsCommon.Parent
 local CryoModule = require(Parent.Cryo)
 local ReactModule = require(Parent.React)
@@ -14,19 +11,19 @@ local UseToggleStateModule = require(MomentsCommon.Hooks.useToggleState)
 local _ = require(MomentsCommon.Types)
 local LocalPlayer = game:GetService("Players").LocalPlayer
 
-local function assetIdAsContent(Asset) --[[ Line: 22 | Recovered 1 call inlined by the compiler ]]
-	return if Asset then `rbxassetid://{Asset}` else nil
+local function _(p1)
+	return if p1 then `rbxassetid://{p1}` else nil
 end
 
-local Config = {
+local config = {
 	autoplay = false,
 	looping = false,
-	playbackRegion = NumberRange.new(0, math.huge)
+	playbackRegion = NumberRange.new(0, 1e999)
 }
 
 return function(p1, Asset, p2)
-	-- upvalues: CryoModule (copy), Config (copy), UseRefFunction (copy), UseToggleStateModule (copy), UseStateFunction (copy), UseCallbackFunction (copy), UseMemoFunction (copy), UseEffectFunction (copy), LocalPlayer (copy), assetIdAsContent (copy)
-	local UnionResult = CryoModule.Dictionary.union(Config, p2 or {})
+	-- upvalues: CryoModule (copy), config (copy), UseRefFunction (copy), UseToggleStateModule (copy), UseStateFunction (copy), UseCallbackFunction (copy), UseMemoFunction (copy), UseEffectFunction (copy), LocalPlayer (copy)
+	local UnionResult = CryoModule.Dictionary.union(config, p2 or {})
 	local UseRefResult = UseRefFunction(nil)
 	local UseToggleStateModuleResult = UseToggleStateModule(UnionResult.autoplay)
 	local UseToggleStateModuleResult1 = UseToggleStateModule(false)
@@ -53,10 +50,10 @@ return function(p1, Asset, p2)
 		end
 	end, { p1, Asset, UnionResult.playbackRegion })
 	Asset = UseMemoFunction(function()
-		-- upvalues: Asset (ref), assetIdAsContent (upval)
+		-- upvalues: Asset (ref)
 		local Asset1 = Asset
 		
-		return assetIdAsContent(Asset1)
+		return if Asset1 then `rbxassetid://{Asset1}` else nil
 	end, { Asset })
 	UseEffectFunction(function()
 		-- upvalues: Asset (ref), UnionResult (copy), UseStateResult2 (copy), UseRefResult (copy), LocalPlayer (upval)
@@ -114,6 +111,8 @@ return function(p1, Asset, p2)
 				
 				if not Current.IsPlaying then
 					Current:Play()
+					
+					return
 				end
 			else
 				Current.PlaybackSpeed = 0

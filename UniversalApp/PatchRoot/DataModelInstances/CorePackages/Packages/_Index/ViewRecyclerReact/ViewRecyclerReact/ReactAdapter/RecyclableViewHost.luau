@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
-local ViewRecyclerRobloxModule = require(ViewRecyclerReact.Parent.ViewRecyclerRoblox)
 local ReactModule = require(ViewRecyclerReact.Parent.React)
 local RecyclableViewContextModule = require(ViewRecyclerReact.ReactAdapter.Private.RecyclableViewContext)
 local RecyclableViewReadinessModule = require(ViewRecyclerReact.ReactAdapter.RecyclableViewReadiness)
 local RecyclableViewRegistryModule = require(ViewRecyclerReact.ReactAdapter.Private.RecyclableViewRegistry)
-local ReparentableHost = ViewRecyclerRobloxModule.ReparentableHost
+local ReparentableHost = require(ViewRecyclerReact.Parent.ViewRecyclerRoblox).ReparentableHost
 local _ = require(ViewRecyclerReact.ReactAdapter.Private.RecyclableView)
 local SignalsReactModule = require(ViewRecyclerReact.Parent.SignalsReact)
 local CreateElementFunction = ReactModule.createElement
@@ -87,13 +83,13 @@ return (ReactModule.memo(function(p1)
 			return nil
 		end
 	end, { UseSignalStateResult, ItemView })
-	local T = {}
+	local t = {}
 	
 	if UseSignalStateResult then
-		T.Content = UseMemoResult
+		t.Content = UseMemoResult
 	end
 	if UseSignalStateResult and Metadata.readiness == RecyclableViewReadinessModule.ReadyOnCommit then
-		T.Observer = CreateElementFunction(CommitObserver, { itemView = ItemView })
+		t.Observer = CreateElementFunction(CommitObserver, { itemView = ItemView })
 	end
-	return p1.createPortal(CreateElementFunction(RecyclableViewContextModule.Provider, { value = UseStateResult }, T), PortalFrameResult)
+	return p1.createPortal(CreateElementFunction(RecyclableViewContextModule.Provider, { value = UseStateResult }, t), PortalFrameResult)
 end))

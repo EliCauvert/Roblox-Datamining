@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local BreakpointModule = require(Foundation.Enums.Breakpoint)
 local BreakpointShortNameModule = require(Foundation.Enums.BreakpointShortName)
 
@@ -20,7 +17,7 @@ return {
 		[BreakpointModule.Medium] = 1140,
 		[BreakpointModule.Large] = 1520,
 		[BreakpointModule.XLarge] = 1920,
-		[BreakpointModule.XXLarge] = math.huge
+		[BreakpointModule.XXLarge] = 1e999
 	},
 	order = {
 		BreakpointModule.XSmall, BreakpointModule.Small, BreakpointModule.Medium,

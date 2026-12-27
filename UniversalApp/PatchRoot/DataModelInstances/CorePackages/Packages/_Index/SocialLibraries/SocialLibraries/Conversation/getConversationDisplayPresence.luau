@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local User = script:FindFirstAncestor("SocialLibraries").User
+﻿local User = script:FindFirstAncestor("SocialLibraries").User
 local PresenceImageByPresenceModule = require(User.presenceImageByPresence)
 local GetPresenceTextFromUserModule = require(User.getPresenceTextFromUser)
 local GetOtherParticipantModule = require(script.Parent.getOtherParticipant)

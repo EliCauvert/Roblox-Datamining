@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent.Parent
 local Parent3 = Parent2.Parent
@@ -17,8 +14,8 @@ local TooltipOrientationModule = require(Parent1.Tooltip.Enum.TooltipOrientation
 local function argmax(List, p1)
 	local v1 = nil
 	
-	for i, Value in pairs(List) do
-		if not p1[i] and (v1 == nil or List[v1] < Value) then
+	for i, value in pairs(List) do
+		if not p1[i] and (v1 == nil or List[v1] < value) then
 			v1 = i
 		end
 	end
@@ -35,48 +32,46 @@ local function getDistances(Vector, Vector1)
 	}
 end
 
-function getOrientationAndContentOffset(OppositeOrientationEntry, p2, Vector, Vector1)
+function getOrientationAndContentOffset(OPPOSITEORIENTATIONEntry, p2, Vector, Vector1)
 	-- upvalues: argmax (copy), TooltipOrientationModule (copy), ConstantsModule (copy)
-	local T = {}
+	local t = {}
 	local ZeroVector = Vector2.zero
 	local Right = nil
 	local v2 = nil
 	local Bottom = nil
 	local v3 = nil
 	while true do
-		if not OppositeOrientationEntry or T[OppositeOrientationEntry] then
-			local ArgmaxResult = argmax(p2, T)
+		if not OPPOSITEORIENTATIONEntry or t[OPPOSITEORIENTATIONEntry] then
+			local ArgmaxResult = argmax(p2, t)
 			
-			if not ArgmaxResult then
-				return OppositeOrientationEntry, ZeroVector
-			end
-			OppositeOrientationEntry = ArgmaxResult
+			if not ArgmaxResult then break end
+			OPPOSITEORIENTATIONEntry = ArgmaxResult
 		end
-		if OppositeOrientationEntry == TooltipOrientationModule.Top or OppositeOrientationEntry == TooltipOrientationModule.Bottom then
-			if Vector.Y + ConstantsModule.DISTANCE_TO_CONTENT + Vector1.Y <= p2[OppositeOrientationEntry] then
+		if OPPOSITEORIENTATIONEntry == TooltipOrientationModule.Top or OPPOSITEORIENTATIONEntry == TooltipOrientationModule.Bottom then
+			if Vector.Y + ConstantsModule.DISTANCE_TO_CONTENT + Vector1.Y <= p2[OPPOSITEORIENTATIONEntry] then
 				Right = if p2[TooltipOrientationModule.Right] < p2[TooltipOrientationModule.Left] then TooltipOrientationModule.Right else TooltipOrientationModule.Left
 				v2 = p2[Right]
 				
 				if ConstantsModule.MIN_DISTANCE_TO_CARET_MIDDLE <= v2 then
 					ZeroVector = math.max(0, Vector1.X / 2 - v2) * -1 * ConstantsModule.ORIENTATION_VECTOR[Right]
-					return OppositeOrientationEntry, ZeroVector
+					break
 				end
-				T[ConstantsModule.OPPOSITE_ORIENTATION[OppositeOrientationEntry]] = true
+				t[ConstantsModule.OPPOSITE_ORIENTATION[OPPOSITEORIENTATIONEntry]] = true
 			end
-		elseif Vector.X + ConstantsModule.DISTANCE_TO_CONTENT + Vector1.X <= p2[OppositeOrientationEntry] then
+		elseif Vector.X + ConstantsModule.DISTANCE_TO_CONTENT + Vector1.X <= p2[OPPOSITEORIENTATIONEntry] then
 			Bottom = if p2[TooltipOrientationModule.Bottom] < p2[TooltipOrientationModule.Top] then TooltipOrientationModule.Bottom else TooltipOrientationModule.Top
 			v3 = p2[Bottom]
 			
 			if ConstantsModule.MIN_DISTANCE_TO_CARET_MIDDLE <= v3 then
 				ZeroVector = math.max(0, Vector1.Y / 2 - v3) * -1 * ConstantsModule.ORIENTATION_VECTOR[Bottom]
-				return OppositeOrientationEntry, ZeroVector
+				break
 			end
-			T[ConstantsModule.OPPOSITE_ORIENTATION[OppositeOrientationEntry]] = true
+			t[ConstantsModule.OPPOSITE_ORIENTATION[OPPOSITEORIENTATIONEntry]] = true
 		end
-		T[OppositeOrientationEntry] = true
-		OppositeOrientationEntry = ConstantsModule.OPPOSITE_ORIENTATION[OppositeOrientationEntry]
+		t[OPPOSITEORIENTATIONEntry] = true
+		OPPOSITEORIENTATIONEntry = ConstantsModule.OPPOSITE_ORIENTATION[OPPOSITEORIENTATIONEntry]
 	end
-	return OppositeOrientationEntry, ZeroVector
+	return OPPOSITEORIENTATIONEntry, ZeroVector
 end
 
 return function(ScreenGui)
@@ -121,7 +116,7 @@ return function(ScreenGui)
 			if p3.transparency == 1 then
 				return nil
 			else
-				local Data = {
+				local config = {
 					Tooltip = ReactModule.createElement(TooltipCalloutModule, (LuauPolyfillModule.Object.assign({}, ScreenGui.tooltipProps, {
 						orientation = UseMemoResult,
 						triggerPointCenter = UseStateResultDelta,
@@ -132,23 +127,24 @@ return function(ScreenGui)
 						transparency = p3.transparency
 					})))
 				}
-				local Frame = if ScreenGui.DEBUG_useTargetDirectly then ReactModule.createElement("Frame", {
-					ZIndex = ScreenGui.DisplayOrder,
-					Size = UDim2.fromScale(1, 1),
-					BackgroundTransparency = 1,
-					[ReactModule.Change.AbsoluteSize] = Ref,
-					[ReactModule.Change.AbsolutePosition] = Ref,
-					ref = Ref
-				}, Data) else ReactModule.createElement("ScreenGui", {
-					ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-					IgnoreGuiInset = true,
-					DisplayOrder = ScreenGui.DisplayOrder,
-					[ReactModule.Change.AbsoluteSize] = Ref,
-					[ReactModule.Change.AbsolutePosition] = Ref,
-					ref = Ref
-				}, Data)
 				
-				return ReactModule.createElement(Portal, { target = ScreenGui.guiTarget }, { TooltipLayer = Frame })
+				return ReactModule.createElement(Portal, { target = ScreenGui.guiTarget }, {
+					TooltipLayer = if ScreenGui.DEBUG_useTargetDirectly then ReactModule.createElement("Frame", {
+						ZIndex = ScreenGui.DisplayOrder,
+						Size = UDim2.fromScale(1, 1),
+						BackgroundTransparency = 1,
+						[ReactModule.Change.AbsoluteSize] = Ref,
+						[ReactModule.Change.AbsolutePosition] = Ref,
+						ref = Ref
+					}, config) else ReactModule.createElement("ScreenGui", {
+						ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+						IgnoreGuiInset = true,
+						DisplayOrder = ScreenGui.DisplayOrder,
+						[ReactModule.Change.AbsoluteSize] = Ref,
+						[ReactModule.Change.AbsolutePosition] = Ref,
+						ref = Ref
+					}, config)
+				})
 			end
 		end, ConstantsModule.ANIMATION_OPTIONS),
 		[ScreenGui.triggerPointName or "TriggerPoint"] = ScreenGui.renderTriggerPoint(UseResult)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 local _ = require(script.Parent.ReactInternalTypes)
@@ -9,7 +6,6 @@ local _ = require(script.Parent.ReactFiberHostConfig)
 local _ = require(script.Parent["ReactFiberSuspenseComponent.new"])
 local InvariantFunction = require(Parent.Shared).invariant
 local GetFunction = require(Parent.Shared).ReactInstanceMap.get
-local ReactSharedInternals = require(Parent.Shared).ReactSharedInternals
 local GetComponentNameFunction = require(Parent.Shared).getComponentName
 local ReactWorkTagsModule = require(script.Parent.ReactWorkTags)
 local ClassComponent = ReactWorkTagsModule.ClassComponent
@@ -24,7 +20,7 @@ local NoFlags = ReactFiberFlagsModule.NoFlags
 local Placement = ReactFiberFlagsModule.Placement
 local Hydrating = ReactFiberFlagsModule.Hydrating
 local EnableFundamentalAPI = require(Parent.Shared).ReactFeatureFlags.enableFundamentalAPI
-local ReactCurrentOwner = ReactSharedInternals.ReactCurrentOwner
+local ReactCurrentOwner = require(Parent.Shared).ReactSharedInternals.ReactCurrentOwner
 
 local function getNearestMountedFiber(Return)
 	-- upvalues: Placement (copy), Hydrating (copy), NoFlags (copy), HostRoot (copy)
@@ -48,13 +44,13 @@ local function getNearestMountedFiber(Return)
 	return if Return1.tag == HostRoot then Return2 else nil
 end
 
-local function assertIsMounted(Return) --[[ Line: 140 | Recovered 2 calls inlined by the compiler ]]
+local function _(Return)
 	-- upvalues: InvariantFunction (copy), getNearestMountedFiber (copy)
 	InvariantFunction(getNearestMountedFiber(Return) == Return, "Unable to find node on an unmounted component.")
 end
 
 local function findCurrentFiberUsingSlowPath(Return)
-	-- upvalues: getNearestMountedFiber (copy), InvariantFunction (copy), HostRoot (copy), assertIsMounted (copy)
+	-- upvalues: getNearestMountedFiber (copy), InvariantFunction (copy), HostRoot (copy)
 	local Alternate = Return.alternate
 	
 	if not Alternate then
@@ -84,16 +80,15 @@ local function findCurrentFiberUsingSlowPath(Return)
 				local Child2 = Return2.child
 				while Child2 do
 					if Child2 == Child then
-						assertIsMounted(Return2)
+						InvariantFunction(getNearestMountedFiber(Return2) == Return2, "Unable to find node on an unmounted component.")
 						
 						return Return
 					elseif Child2 == Child1 then
-						assertIsMounted(Return2)
+						InvariantFunction(getNearestMountedFiber(Return2) == Return2, "Unable to find node on an unmounted component.")
 						
 						return Alternate
 					else
 						Child2 = Child2.sibling
-						continue
 					end
 				end
 				InvariantFunction(false, "Unable to find node on an unmounted component.")
@@ -211,7 +206,6 @@ return {
 			elseif Child then
 				Child.return_ = Return_
 				Return_ = Child
-				continue
 			else
 				if Return_ == CurrentFiberUsingSlowPath then
 					return nil
@@ -225,7 +219,6 @@ return {
 				end
 				Sibling.return_ = Return
 				Return_ = Sibling
-				continue
 			end
 		end
 	end,
@@ -244,7 +237,6 @@ return {
 			elseif Child and Return_.tag ~= HostPortal then
 				Child.return_ = Return_
 				Return_ = Child
-				continue
 			else
 				if Return_ == CurrentFiberUsingSlowPath then
 					return nil
@@ -258,7 +250,6 @@ return {
 				end
 				Sibling.return_ = Return
 				Return_ = Sibling
-				continue
 			end
 		end
 	end,

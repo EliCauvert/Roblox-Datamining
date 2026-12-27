@@ -1,13 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
-local TModule = require(Parent.Parent.t)
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local ValidateColorInfoModule = require(Parent.Core.Style.Validator.validateColorInfo)
-local ValidateSelectionCursorInfoModule = require(Parent.Core.Style.Validator.validateSelectionCursorInfo)
 local ValidateThemedBackgroundImageInfoModule = require(Parent.Core.Style.Validator.validateThemedBackgroundImageInfo)
 
-return (TModule.strictInterface({
+return (require(Parent.Parent.t).strictInterface({
 	BackgroundDefault = ValidateColorInfoModule,
 	BackgroundContrast = ValidateColorInfoModule,
 	BackgroundMuted = ValidateColorInfoModule,
@@ -45,7 +40,7 @@ return (TModule.strictInterface({
 	Alert = ValidateColorInfoModule,
 	Badge = ValidateColorInfoModule,
 	BadgeContent = ValidateColorInfoModule,
-	SelectionCursor = ValidateSelectionCursorInfoModule,
+	SelectionCursor = require(Parent.Core.Style.Validator.validateSelectionCursorInfo),
 	PlayerBackgroundDefault = ValidateThemedBackgroundImageInfoModule,
 	ItemBackgroundDefault = ValidateThemedBackgroundImageInfoModule
 }))

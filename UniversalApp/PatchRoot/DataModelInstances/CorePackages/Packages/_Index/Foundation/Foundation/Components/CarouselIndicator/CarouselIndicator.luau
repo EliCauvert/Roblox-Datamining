@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local _ = require(Parent.Otter)
 local ReactModule = require(Parent.React)
@@ -19,27 +16,27 @@ local function getDotCenter(Dots, ActiveVisibleIndex, Size): number
 	local ScaledLargest = math.max(#Dots - 1, 0) * Size
 	local NewSize = 0
 	
-	for i, Dot in Dots do
-		ScaledLargest += Dot.size
+	for i, dot in Dots do
+		ScaledLargest += dot.size
 		
 		if i < ActiveVisibleIndex then
-			NewSize += Dot.size + Size
+			NewSize += dot.size + Size
 		elseif i == ActiveVisibleIndex then
-			NewSize += Dot.size / 2
+			NewSize += dot.size / 2
 		end
 	end
 	return NewSize - ScaledLargest / 2
 end
 
-local Config = {
+local config = {
 	page = 1,
 	count = 5,
 	testId = "--foundation-carousel-indicator"
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), ReactModule (copy), GetCarouselIndicatorDotsConfigModule (copy), ReactOtterModule (copy), UseRefCacheFunction (copy), getDotCenter (copy), DotModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), GetCarouselIndicatorDotsConfigModule (copy), ReactOtterModule (copy), UseRefCacheFunction (copy), getDotCenter (copy), DotModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local Count: number = WithDefaultsModuleResult.count
 	local Size100 = UseTokensModuleResult.Size.Size_100
@@ -67,12 +64,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		UseRefResult.current = UseMemoResult
 		
 		if Current and Current.count == UseMemoResult.count and Current.page ~= UseMemoResult.page then
-			local DotCenterDelta = getDotCenter(Current.dots, math.clamp(Current.activeVisibleIndex + (UseMemoResult.page - Current.page), 1, #Current.dots), Size100) - getDotCenter(UseMemoResult.dots, UseMemoResult.activeVisibleIndex, Size100)
 			UseAnimatedBindingResult2(ReactOtterModule.ease(0, {
 				easingStyle = UseMemoResult1.easingStyle,
 				duration = UseMemoResult1.duration,
-				startingValue = UseAnimatedBindingResult:getValue() + DotCenterDelta
+				startingValue = UseAnimatedBindingResult:getValue() + (getDotCenter(Current.dots, math.clamp(Current.activeVisibleIndex + (UseMemoResult.page - Current.page), 1, #Current.dots), Size100) - getDotCenter(UseMemoResult.dots, UseMemoResult.activeVisibleIndex, Size100))
 			}))
+			
+			return
 		else
 			UseAnimatedBindingResult2((ReactOtterModule.instant(0)))
 		end
@@ -98,9 +96,9 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		end
 		local Page = nil
 		
-		for _, Dot in UseMemoResult.dots do
-			if not Dot.isActive then
-				Page = Dot.page
+		for _, dot in UseMemoResult.dots do
+			if not dot.isActive then
+				Page = dot.page
 				break
 			end
 		end
@@ -112,45 +110,43 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	})
 	local Elements = {}
 	
-	for LayoutOrder, Dot in UseMemoResult.dots do
-		local Dot1 = UseMemoResult.dots[LayoutOrder - 1]
-		local Dot11 = UseMemoResult.dots[LayoutOrder + 1]
-		local Dot2 = if Dot1 and Dot1.isActive then UseMemoResult.dots[LayoutOrder - 2] else Dot1
-		local Dot3 = if Dot11 and Dot11.isActive then UseMemoResult.dots[LayoutOrder + 2] else Dot11
-		Elements[`Page{Dot.page}`] = ReactModule.createElement(DotModule, {
+	for LayoutOrder, dot in UseMemoResult.dots do
+		local Dot = UseMemoResult.dots[LayoutOrder - 1]
+		local Dot1 = UseMemoResult.dots[LayoutOrder + 1]
+		local Dot2 = if Dot and Dot.isActive then UseMemoResult.dots[LayoutOrder - 2] else Dot
+		local Dot3 = if Dot1 and Dot1.isActive then UseMemoResult.dots[LayoutOrder + 2] else Dot1
+		Elements[`Page{dot.page}`] = ReactModule.createElement(DotModule, {
 			LayoutOrder = LayoutOrder,
-			scale = Dot.size / Size200,
-			isActive = Dot.isActive,
+			scale = dot.size / Size200,
+			isActive = dot.isActive,
 			maxSize = Size200,
-			page = Dot.page,
+			page = dot.page,
 			scaleEaseConfig = UseMemoResult3,
 			colorEaseConfig = UseMemoResult2,
-			onActivated = if Dot.isActive then nil else WithDefaultsModuleResult.onActivated,
-			Selectable = not Dot.isActive and WithDefaultsModuleResult.onActivated ~= nil,
+			onActivated = if dot.isActive then nil else WithDefaultsModuleResult.onActivated,
+			Selectable = not dot.isActive and WithDefaultsModuleResult.onActivated ~= nil,
 			NextSelectionUp = WithDefaultsModuleResult.NextSelectionUp,
 			NextSelectionDown = WithDefaultsModuleResult.NextSelectionDown,
 			NextSelectionLeft = if Dot2 == nil then WithDefaultsModuleResult.NextSelectionLeft else UseRefCacheResult[Dot2.page],
 			NextSelectionRight = if Dot3 == nil then WithDefaultsModuleResult.NextSelectionRight else UseRefCacheResult[Dot3.page],
-			ref = UseRefCacheResult[Dot.page],
-			testId = `{WithDefaultsModuleResult.testId}--page-{Dot.page}`
+			ref = UseRefCacheResult[dot.page],
+			testId = `{WithDefaultsModuleResult.testId}--page-{dot.page}`
 		})
 	end
-	local UseMemoResult4 = ReactModule.useMemo(function()
-		-- upvalues: Size100 (copy)
-		return {
-			FillDirection = Enum.FillDirection.Horizontal,
-			Padding = UDim.new(0, Size100),
-			SortOrder = Enum.SortOrder.LayoutOrder,
-			VerticalAlignment = Enum.VerticalAlignment.Center,
-			HorizontalAlignment = Enum.HorizontalAlignment.Center
-		}
-	end, { Size100 })
-	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { tag = "auto-xy" }), {
 		Dots = ReactModule.createElement(ViewModule, {
 			tag = "auto-y",
 			Size = UDim2.fromOffset(XOffset, 0),
-			layout = UseMemoResult4,
+			layout = ReactModule.useMemo(function()
+				-- upvalues: Size100 (copy)
+				return {
+					FillDirection = Enum.FillDirection.Horizontal,
+					Padding = UDim.new(0, Size100),
+					SortOrder = Enum.SortOrder.LayoutOrder,
+					VerticalAlignment = Enum.VerticalAlignment.Center,
+					HorizontalAlignment = Enum.HorizontalAlignment.Center
+				}
+			end, { Size100 }),
 			Position = UseAnimatedBindingResult:map(function(XOffset): UDim2
 				return UDim2.fromOffset(XOffset, 0)
 			end),

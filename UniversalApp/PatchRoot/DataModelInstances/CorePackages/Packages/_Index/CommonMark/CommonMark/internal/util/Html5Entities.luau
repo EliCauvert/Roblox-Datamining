@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local HtmlEntitiesModule = require(script:FindFirstAncestor("CommonMark").internal.data.HtmlEntities)
+﻿local HtmlEntitiesModule = require(script:FindFirstAncestor("CommonMark").internal.data.HtmlEntities)
 local ByteFunction = string.byte
 local FindFunction = string.find
 local SubFunction = string.sub
@@ -42,21 +39,15 @@ return {
 			return if HtmlEntitiesModuleEntry == nil then p1 else HtmlEntitiesModuleEntry
 		end
 		SubResult = SubFunction(SubResult, 2)
-		local A = 10
+		local v1 = 10
 		local ByteResult = ByteFunction(SubResult, 1)
 		
 		if ByteResult == 120 or ByteResult == 88 then
 			SubResult = SubFunction(SubResult, 2)
-			A = 16
+			v1 = 16
 		end
-		local ParseIntResult: number = parseInt(SubResult, A)
+		local ParseIntResult: number = parseInt(SubResult, v1)
 		
-		if ParseIntResult == 0 then
-			return "\239\191\189"
-		elseif ParseIntResult == nil or ParseIntResult < 0 or ParseIntResult > 1114111 or ParseIntResult >= 55296 and ParseIntResult <= 57343 then
-			return "\239\191\189"
-		else
-			return utf8.char(ParseIntResult)
-		end
+		return if ParseIntResult == 0 then "�" elseif ParseIntResult == nil or ParseIntResult < 0 or ParseIntResult > 1114111 or ParseIntResult >= 55296 and ParseIntResult <= 57343 then "�" else utf8.char(ParseIntResult)
 	end
 }

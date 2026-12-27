@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Core = Parent1.Core
 local Parent2 = Parent1.Parent
@@ -52,7 +49,7 @@ local function renderStatItem(p1, p2, Text, p3)
 			TextColor3 = Default1.Color3,
 			TextTransparency = Default1.Transparency
 		}, {
-			UISizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(Tokens.Size.Size_1400, math.huge) }),
+			UISizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(Tokens.Size.Size_1400, 1e999) }),
 			UiTextSizeConstraint = ReactModule.createElement("UITextSizeConstraint", { MaxTextSize = ScaledBaseSize + Tokens.Size.Size_200 })
 		})
 	})

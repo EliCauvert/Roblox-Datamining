@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local Parent = script:FindFirstAncestor("Markdown").Parent
-local _ = require(script.Parent.AdapterTypes)
-local _ = require(Parent.CommonMark)
+﻿local _ = require(script.Parent.AdapterTypes)
+local _ = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
 local Frozen = table.freeze({ PARAGRAPH = true, HEADING = true, QUOTE = true })
 local Frozen1 = table.freeze({
 	BOLD = true,
@@ -17,7 +13,7 @@ local Frozen1 = table.freeze({
 local Frozen2 = table.freeze({ form = "children" })
 local Frozen3 = table.freeze({ form = "drop" })
 
-local function policyRule(p1, p2)
+local function _(p1, p2)
 	-- upvalues: Frozen2 (copy), Frozen3 (copy)
 	if p1 == "children" then
 		return Frozen2
@@ -164,6 +160,8 @@ function Module:pass(p4, DropEmpty)
 	end
 	if p4 == "dropEmpty" then
 		Passes.dropEmpty = DropEmpty
+		
+		return
 	else
 		error(`Unknown adapter pass {p4}`)
 	end
@@ -175,8 +173,8 @@ return {
 		local NewModule = Module.new()
 		Callback(NewModule)
 		
-		for _, Value in List do
-			local ExtendAdapterFunction: (any) -> () = Value.extendAdapter
+		for _, value in List do
+			local ExtendAdapterFunction: (any) -> () = value.extendAdapter
 			
 			if ExtendAdapterFunction ~= nil then
 				ExtendAdapterFunction(NewModule)

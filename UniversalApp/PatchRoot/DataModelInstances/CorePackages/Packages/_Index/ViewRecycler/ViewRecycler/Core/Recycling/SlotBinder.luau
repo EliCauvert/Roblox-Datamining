@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.4ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact08
 local _ = require(script:FindFirstAncestor("ViewRecycler").Core.Recycling.RecyclingScope)
 local Frozen = table.freeze({})
@@ -58,7 +55,7 @@ return function(p1)
 		end
 	end
 	
-	local function requestFor(ViewType) --[[ Line: 122 | Recovered 1 call inlined by the compiler ]]
+	local function _(ViewType)
 		-- upvalues: Frozens (copy)
 		local Frozen = Frozens[ViewType]
 		
@@ -70,29 +67,28 @@ return function(p1)
 	end
 	
 	local function apply(List2, List3)
-		-- upvalues: Flag (ref), Tbl (copy), Tbl1 (copy), Tbl2 (copy), FFlagViewRecyclerReact084 (upval), Name (ref), FFlagViewRecyclerReact08 (upval), Frozens (copy), Frozen1 (upval), Frozen (upval), RecyclingScope (copy), MakeAssignment (ref), Tbl3 (copy), requestFor (copy)
+		-- upvalues: Flag (ref), Tbl (copy), Tbl1 (copy), Tbl2 (copy), FFlagViewRecyclerReact084 (upval), Name (ref), FFlagViewRecyclerReact08 (upval), Frozens (copy), Frozen1 (upval), Frozen (upval), RecyclingScope (copy), MakeAssignment (ref), Tbl3 (copy)
 		assert(not Flag, "SlotBinder: cannot apply after destruction")
-		local Views = {}
+		local List4 = {}
 		local Flag1 = false
 		
-		for _, Value in List2 do
-			local Entry = Tbl[Value]
+		for _, value in List2 do
+			local Entry = Tbl[value]
 			
 			if Entry ~= nil then
-				table.insert(Views, Entry.view)
-				Tbl1[Value] = true
+				table.insert(List4, Entry.view)
+				Tbl1[value] = true
 				Flag1 = true
 			end
 		end
 		local Requests = {}
-		local List4 = {}
+		local List5 = {}
 		local List1 = nil
-		local Enabled = #List3 > 1
-		
-		for _, Value in List3 do
-			local Key = Value.key
+		local v1 = #List3 > 1
+		for _, value1 in List3 do
+			local Key = value1.key
 			
-			if Enabled then
+			if v1 then
 				if Tbl2[Key] then
 					table.clear(Tbl2)
 					table.clear(Tbl1)
@@ -103,28 +99,34 @@ return function(p1)
 			local Entry = Tbl[Key]
 			local Inverted: boolean = Entry ~= nil and not (Flag1 and Tbl1[Key])
 			
-			if not Inverted or Entry.viewType ~= Value.viewType then
+			if not Inverted or Entry.viewType ~= value1.viewType then
 				if Inverted then
-					table.insert(Views, Entry.view)
+					table.insert(List4, Entry.view)
 				end
-				table.insert(List4, Value)
-				local ViewType = Value.viewType
-				table.insert(Requests, requestFor(ViewType))
-			elseif Value.changed or Entry.value ~= Value.value then
+				table.insert(List5, value1)
+				local ViewType = value1.viewType
+				local Frozen2 = Frozens[ViewType]
+				
+				if Frozen2 == nil then
+					Frozen2 = table.freeze({ viewType = ViewType })
+					Frozens[ViewType] = Frozen2
+				end
+				table.insert(Requests, Frozen2)
+			elseif value1.changed or Entry.value ~= value1.value then
 				List1 = List1 or {}
-				table.insert(List1, Value)
+				table.insert(List1, value1)
 			end
 		end
-		if Enabled then
+		if v1 then
 			table.clear(Tbl2)
 		end
-		if #Views == 0 and #Requests == 0 and List1 == nil then
+		if #List4 == 0 and #Requests == 0 and List1 == nil then
 			return Frozen1
 		end
 		local Acquired = Frozen
 		
-		if #Views > 0 or #Requests > 0 then
-			local Success, Result = pcall(RecyclingScope.bind, { releases = Views, requests = Requests })
+		if #List4 > 0 or #Requests > 0 then
+			local Success, Result = pcall(RecyclingScope.bind, { releases = List4, requests = Requests })
 			
 			if not Success then
 				table.clear(Tbl1)
@@ -138,22 +140,21 @@ return function(p1)
 			end
 			table.clear(Tbl1)
 		end
-		local Enabled1: boolean = #Views > 0 and #List4 > 0
-		
-		for i1, Value in List4 do
+		local v2: boolean = #List4 > 0 and #List5 > 0
+		for i1, value3 in List5 do
 			local AcquiredEntry = Acquired[i1]
-			Value.view = AcquiredEntry
+			value3.view = AcquiredEntry
 			
 			if FFlagViewRecyclerReact084 then
-				Value.assignment = MakeAssignment(Value)
+				value3.assignment = MakeAssignment(value3)
 			elseif FFlagViewRecyclerReact08 then
-				Value.assignment = MakeAssignment(Value)
+				value3.assignment = MakeAssignment(value3)
 			else
-				Value.assignment = MakeAssignment(Value.key, Value.value)
+				value3.assignment = MakeAssignment(value3.key, value3.value)
 			end
-			Tbl[Value.key] = Value
+			Tbl[value3.key] = value3
 			
-			if Enabled1 then
+			if v2 then
 				Tbl3[AcquiredEntry] = true
 			end
 		end
@@ -162,38 +163,38 @@ return function(p1)
 		if List1 ~= nil then
 			Buffer = table.create(#List1)
 			
-			for i2, Value in List1 do
-				local Entry = Tbl[Value.key]
-				Entry.value = Value.value
+			for i2, value4 in List1 do
+				local Entry = Tbl[value4.key]
+				Entry.value = value4.value
 				
 				if FFlagViewRecyclerReact084 then
-					Entry.assignment = MakeAssignment(Value)
+					Entry.assignment = MakeAssignment(value4)
 				elseif FFlagViewRecyclerReact08 then
-					Entry.assignment = MakeAssignment(Value)
+					Entry.assignment = MakeAssignment(value4)
 				else
-					Entry.assignment = MakeAssignment(Value.key, Value.value)
+					Entry.assignment = MakeAssignment(value4.key, value4.value)
 				end
 				Buffer[i2] = Entry
 			end
 		end
 		local List = Frozen
 		
-		if #Views > 0 then
-			if Enabled1 then
+		if #List4 > 0 then
+			if v2 then
 				List = {}
 				
-				for _, View in Views do
-					if not Tbl3[View] then
-						table.insert(List, View)
+				for _, value2 in List4 do
+					if not Tbl3[value2] then
+						table.insert(List, value2)
 					end
 				end
 				table.clear(Tbl3)
 			else
-				List = Views
+				List = List4
 			end
 		end
 		return {
-			entered = if #List4 == 0 then Frozen else List4,
+			entered = if #List5 == 0 then Frozen else List5,
 			updated = Buffer,
 			departed = List
 		}
@@ -203,8 +204,8 @@ return function(p1)
 		-- upvalues: Tbl (copy), RecyclingScope (copy)
 		local Releases = {}
 		
-		for _, Value in Tbl do
-			table.insert(Releases, Value.view)
+		for _, value in Tbl do
+			table.insert(Releases, value.view)
 		end
 		table.clear(Tbl)
 		
@@ -218,15 +219,15 @@ return function(p1)
 		apply = apply,
 		sync = function(List)
 			-- upvalues: Tbl (copy), apply (copy)
-			local T = {}
+			local t = {}
 			
-			for _, Value in List do
-				T[Value.key] = true
+			for _, value in List do
+				t[value.key] = true
 			end
 			local List1 = {}
 			
 			for i in Tbl do
-				if not T[i] then
+				if not t[i] then
 					table.insert(List1, i)
 				end
 			end
@@ -247,6 +248,8 @@ return function(p1)
 			if not Flag then
 				releaseAll()
 				Flag = true
+				
+				return
 			end
 		end
 	}

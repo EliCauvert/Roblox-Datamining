@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local _ = require(Parent.LuauPolyfill)
 local _ = require(Parent.React)
 
@@ -13,6 +10,8 @@ return {
 		scrollTo = function(p1, X, Y, p2)
 			if p2 then
 				p1._nativeRef.animateScrollTo(X, Y)
+				
+				return
 			else
 				p1._nativeRef.current.CanvasPosition = Vector2.new(X, Y)
 			end
@@ -23,6 +22,8 @@ return {
 			
 			if p2 then
 				p1._nativeRef.animateScrollTo(X, Y)
+				
+				return
 			else
 				p1._nativeRef.current.CanvasPosition = Vector2.new(X, Y)
 			end

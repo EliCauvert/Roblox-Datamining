@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Module = {
+﻿local ReactFiberFlagsModule = {
 	NoFlags = 0,
 	PerformedWork = 1,
 	Placement = 2,
@@ -27,16 +24,16 @@ local Module = {
 }
 
 if require(script.Parent.Parent.Shared).ReactFeatureFlags.enableCommitTraversalTrims then
-	Module.BeforeMutationMask = 266
-	Module.MutationMask = 263326
+	ReactFiberFlagsModule.BeforeMutationMask = 266
+	ReactFiberFlagsModule.MutationMask = 263326
 else
-	Module.BeforeMutationMask = 778
-	Module.MutationMask = 1182
+	ReactFiberFlagsModule.BeforeMutationMask = 778
+	ReactFiberFlagsModule.MutationMask = 1182
 end
-Module.LayoutMask = 164
-Module.PassiveMask = 520
-Module.StaticMask = 32768
-Module.MountLayoutDev = 65536
-Module.MountPassiveDev = 131072
+ReactFiberFlagsModule.LayoutMask = 164
+ReactFiberFlagsModule.PassiveMask = 520
+ReactFiberFlagsModule.StaticMask = 32768
+ReactFiberFlagsModule.MountLayoutDev = 65536
+ReactFiberFlagsModule.MountPassiveDev = 131072
 
-return Module
+return ReactFiberFlagsModule

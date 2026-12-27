@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -26,7 +23,7 @@ local String = LuauPolyfillModule.String
 local Callback1 = nil
 local Callback = nil
 local Callback2 = nil
-local Module = {
+local PruneModule = {
 	pruneSchema = function(p1, p2)
 		-- upvalues: Callback1 (ref), String (copy), Callback (ref), MapSchemaFunction (copy), MapperKind (copy), Boolean (copy), IsSpecifiedScalarTypeFunction (copy), IsUnionTypeFunction (copy), IsInputObjectTypeFunction (copy), IsInterfaceTypeFunction (copy), IsObjectTypeFunction (copy), IsScalarTypeFunction (copy), Object (copy)
 		local T = if p2 == nil then {} else p2
@@ -35,15 +32,15 @@ local Module = {
 		local SkipPruningFunction = T.skipPruning
 		local SkipUnimplementedInterfacesPruning = T.skipUnimplementedInterfacesPruning
 		local SkipUnusedTypesPruning = T.skipUnusedTypesPruning
-		local Names = {}
+		local List = {}
 		local v1 = p1
 		repeat
 			local CallbackResult = Callback1(v1)
 			if SkipPruningFunction then
 				local ConcatResult = {}
 				
-				for _, Value in v1:getTypeMap() do
-					local v2 = Value[1]
+				for _, value in v1:getTypeMap() do
+					local v2 = value[1]
 					
 					if not String.startsWith(v2, "__") then
 						local Type = v1:getType(v2)
@@ -55,10 +52,10 @@ local Module = {
 				end
 				CallbackResult = Callback(ConcatResult, v1, CallbackResult)
 			end
-			Names = {}
+			List = {}
 			v1 = MapSchemaFunction(v1, {
 				[MapperKind.TYPE] = function(p3)
-					-- upvalues: Boolean (upval), CallbackResult (ref), IsSpecifiedScalarTypeFunction (upval), IsUnionTypeFunction (upval), IsInputObjectTypeFunction (upval), IsInterfaceTypeFunction (upval), IsObjectTypeFunction (upval), IsScalarTypeFunction (upval), SkipUnusedTypesPruning (copy), SkipEmptyUnionPruning (copy), SkipEmptyCompositeTypePruning (copy), SkipUnimplementedInterfacesPruning (copy), Names (ref), Object (upval)
+					-- upvalues: Boolean (upval), CallbackResult (ref), IsSpecifiedScalarTypeFunction (upval), IsUnionTypeFunction (upval), IsInputObjectTypeFunction (upval), IsInterfaceTypeFunction (upval), IsObjectTypeFunction (upval), IsScalarTypeFunction (upval), SkipUnusedTypesPruning (copy), SkipEmptyUnionPruning (copy), SkipEmptyCompositeTypePruning (copy), SkipUnimplementedInterfacesPruning (copy), List (ref), Object (upval)
 					if Boolean.toJSBoolean(CallbackResult:has(p3.name)) or Boolean.toJSBoolean(IsSpecifiedScalarTypeFunction(p3)) then
 						return p3
 					elseif IsUnionTypeFunction(p3) or IsInputObjectTypeFunction(p3) or IsInterfaceTypeFunction(p3) or IsObjectTypeFunction(p3) or IsScalarTypeFunction(p3) then
@@ -72,13 +69,13 @@ local Module = {
 							return p3
 						end
 					end
-					table.insert(Names, p3.name)
+					table.insert(List, p3.name)
 					CallbackResult:delete(p3.name)
 					
 					return Object.None
 				end
 			})
-		until #Names == 0
+		until #List == 0
 		return v1
 	end
 }
@@ -87,8 +84,8 @@ Callback1 = function(p1)
 	-- upvalues: GetRootTypesFunction (copy), Callback (ref)
 	local ConcatResult = {}
 	
-	for _, Value in GetRootTypesFunction(p1) do
-		table.insert(ConcatResult, Value.name)
+	for _, value in GetRootTypesFunction(p1) do
+		table.insert(ConcatResult, value.name)
 	end
 	return Callback(ConcatResult, p1)
 end
@@ -116,11 +113,7 @@ Callback = function(List, p2, p3)
 		if Boolean.toJSBoolean(IsEnumTypeFunction(Type)) then
 			List = Array.concat(List, Array.flatMap(Type:getValues(), function(p4)
 				-- upvalues: Callback2 (upval), p2 (copy)
-				if p4.astNode then
-					return Callback2(p2, p4.astNode)
-				else
-					return {}
-				end
+				return if p4.astNode then Callback2(p2, p4.astNode) else {}
 			end))
 		end
 		if Type.getInterfaces ~= nil then
@@ -132,8 +125,8 @@ Callback = function(List, p2, p3)
 			local EntriesResult = Type:getFields():entries()
 			
 			if #EntriesResult == 0 then continue end
-			for _, Value in EntriesResult do
-				local v1 = Value[2]
+			for _, value in EntriesResult do
+				local v1 = value[2]
 				
 				if Boolean.toJSBoolean(IsObjectTypeFunction(Type)) then
 					List = Array.concat(List, Array.flatMap(v1.args, function(p4)
@@ -180,4 +173,4 @@ Callback2 = function(p4, AstNode)
 	end)
 end
 
-return Module
+return PruneModule

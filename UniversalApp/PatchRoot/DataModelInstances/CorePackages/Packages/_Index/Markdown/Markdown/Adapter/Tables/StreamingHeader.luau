@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local CommonMarkModule = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
+﻿local CommonMarkModule = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
 local ByteFunction = string.byte
 local FindFunction = string.find
 local GsubFunction = string.gsub
@@ -11,12 +8,12 @@ local SplitFunction = string.split
 
 local function cellCount(p1): number
 	-- upvalues: MatchFunction (copy), GsubFunction (copy)
-	local _, A = GsubFunction(GsubFunction(GsubFunction(GsubFunction(MatchFunction(p1, "^%s*(.-)%s*$") or "", "^|", ""), "|$", ""), "\\|", ""), "|", "")
+	local _, v1 = GsubFunction(GsubFunction(GsubFunction(GsubFunction(MatchFunction(p1, "^%s*(.-)%s*$") or "", "^|", ""), "|$", ""), "\\|", ""), "|", "")
 	
-	return A + 1
+	return v1 + 1
 end
 
-local function isBlank(p1): boolean --[[ Line: 28 | Recovered 6 calls inlined by the compiler ]]
+local function _(p1): boolean
 	-- upvalues: FindFunction (copy)
 	return FindFunction(p1, "%S") == nil
 end
@@ -34,40 +31,48 @@ local function isDelimiterRow(p1): boolean
 	return true
 end
 
-local function couldBecomeDelimiterRow(p2, p3): boolean --[[ Line: 47 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: FindFunction (copy), cellCount (copy), isBlank (copy)
-	return FindFunction(p2, "^[%s|:%-]*$") ~= nil and (if isBlank(p2) then cellCount(p2) <= p3 else FindFunction(p2, "|", 1, true) ~= nil and cellCount(p2) <= p3)
+local _ = function(p2, p3): boolean
+	-- upvalues: FindFunction (copy), cellCount (copy)
+	return FindFunction(p2, "^[%s|:%-]*$") ~= nil and (if FindFunction(p2, "%S") == nil then cellCount(p2) <= p3 else FindFunction(p2, "|", 1, true) ~= nil and cellCount(p2) <= p3)
 end
 
-local function delimiterRow(p2): string --[[ Line: 53 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p2): string
 	-- upvalues: RepFunction (copy)
 	return "|" .. RepFunction(" --- |", p2)
 end
 
-local function startsHeader(p2, Count: number): boolean --[[ Line: 57 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: ByteFunction (copy), FindFunction (copy), isBlank (copy)
-	return ByteFunction(p2[Count], 1) == 124 and (Count == 1 or isBlank(p2[Count - 1]))
+local _ = function(p2, p3: number): boolean
+	-- upvalues: ByteFunction (copy), FindFunction (copy)
+	return ByteFunction(p2[p3], 1) == 124 and (p3 == 1 or FindFunction(p2[p3 - 1], "%S") == nil)
 end
 
-local Meta = setmetatable({}, { __mode = "k" })
+local self = setmetatable({}, { __mode = "k" })
 
-local function withBlockSpans(Tbl) --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
-	-- upvalues: Meta (copy)
-	local Entry = Meta[Tbl]
+local _ = function(Tbl)
+	-- upvalues: self (copy)
+	local SelfEntry = self[Tbl]
 	
-	if Entry == nil then
+	if SelfEntry == nil then
 		local Copy = table.clone(Tbl)
 		Copy.includeSourceSpans = "BLOCKS"
-		Entry = table.freeze(Copy)
-		Meta[Tbl] = Entry
+		SelfEntry = table.freeze(Copy)
+		self[Tbl] = SelfEntry
 	end
-	return Entry
+	return SelfEntry
 end
 
-local function endsInParagraph(p2, LineIndex, LineIndex1, p3): boolean
-	-- upvalues: CommonMarkModule (copy), Meta (copy), withBlockSpans (copy)
+local function endsInParagraph(p2, LineIndex, LineIndex1, Tbl): boolean
+	-- upvalues: CommonMarkModule (copy), self (copy)
 	local ParseFunction = CommonMarkModule.parse
-	local LastChild = ParseFunction(p2, withBlockSpans(p3)):getLastChild()
+	local SelfEntry = self[Tbl]
+	
+	if SelfEntry == nil then
+		local Copy = table.clone(Tbl)
+		Copy.includeSourceSpans = "BLOCKS"
+		SelfEntry = table.freeze(Copy)
+		self[Tbl] = SelfEntry
+	end
+	local LastChild = ParseFunction(p2, SelfEntry):getLastChild()
 	
 	if LastChild == nil or LastChild.kind ~= "Paragraph" then
 		return false
@@ -78,76 +83,84 @@ local function endsInParagraph(p2, LineIndex, LineIndex1, p3): boolean
 	end
 end
 
-local function lineStart(p2, p3): number --[[ Line: 94 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p2, Count): number
 	-- upvalues: ByteFunction (copy)
-	local A: number = p3
-	while A > 1 and ByteFunction(p2, A - 1) ~= 10 do
-		A -= 1
+	local Count1: number = Count
+	while Count1 > 1 and ByteFunction(p2, Count1 - 1) ~= 10 do
+		Count1 -= 1
 	end
-	return A
+	return Count1
 end
 
-local function endsNearPipe(p4): boolean
-	-- upvalues: ByteFunction (copy), lineStart (copy)
-	local A = #p4 + 1
-	while A > 1 and ByteFunction(p4, A - 1) ~= 10 do
-		A -= 1
+local _ = function(p3): boolean
+	-- upvalues: ByteFunction (copy)
+	local Count = #p3 + 1
+	while Count > 1 and ByteFunction(p3, Count - 1) ~= 10 do
+		Count -= 1
 	end
-	if ByteFunction(p4, A) == 124 then
+	if ByteFunction(p3, Count) == 124 then
 		return true
 	end
-	local Enabled = false
+	local v1 = false
 	
-	if A > 1 then
-		Enabled = ByteFunction(p4, lineStart(p4, A - 1)) == 124
+	if Count > 1 then
+		local CountDelta = Count - 1
+		while CountDelta > 1 and ByteFunction(p3, CountDelta - 1) ~= 10 do
+			CountDelta -= 1
+		end
+		v1 = ByteFunction(p3, CountDelta) == 124
 	end
-	return Enabled
+	return v1
 end
 
 return {
-	complete = function(p5, p6)
-		-- upvalues: FindFunction (copy), GsubFunction (copy), ByteFunction (copy), SplitFunction (copy), cellCount (copy), isDelimiterRow (copy), endsInParagraph (copy), RepFunction (copy), lineStart (copy), isBlank (copy), delimiterRow (copy), startsHeader (copy), couldBecomeDelimiterRow (copy)
-		local v1 = if FindFunction(p5, "\r", 1, true) == nil then p5 else GsubFunction(p5, "\r\n?", "\n")
-		local A = #v1 + 1
-		while A > 1 and ByteFunction(v1, A - 1) ~= 10 do
-			A -= 1
+	complete = function(p4, p5)
+		-- upvalues: FindFunction (copy), GsubFunction (copy), ByteFunction (copy), SplitFunction (copy), cellCount (copy), isDelimiterRow (copy), endsInParagraph (copy), RepFunction (copy)
+		local v2 = if FindFunction(p4, "\r", 1, true) == nil then p4 else GsubFunction(p4, "\r\n?", "\n")
+		local Count = #v2 + 1
+		while Count > 1 and ByteFunction(v2, Count - 1) ~= 10 do
+			Count -= 1
 		end
 		local Flag = nil
-		if ByteFunction(v1, A) == 124 then
+		if ByteFunction(v2, Count) == 124 then
 			Flag = true
 		else
 			Flag = false
 			
-			if A > 1 then
-				Flag = ByteFunction(v1, lineStart(v1, A - 1)) == 124
+			if Count > 1 then
+				local CountDelta = Count - 1
+				while CountDelta > 1 and ByteFunction(v2, CountDelta - 1) ~= 10 do
+					CountDelta -= 1
+				end
+				Flag = ByteFunction(v2, CountDelta) == 124
 			end
 		end
 		if not Flag then
-			return p5
+			return p4
 		end
-		local List = SplitFunction(v1, "\n")
+		local List = SplitFunction(v2, "\n")
 		local CountList = #List
 		
 		if CountList >= 2 then
 			local CountListDelta = CountList - 1
 			
-			if startsHeader(List, CountListDelta) then
+			if ByteFunction(List[CountListDelta], 1) == 124 and (CountListDelta == 1 or FindFunction(List[CountListDelta - 1], "%S") == nil) then
 				local CellCountResult = cellCount(List[CountList - 1])
-				local Item = List[CountList]
-				local IsBlank: boolean = isBlank(Item)
-				local CountListDelta1: number = if IsBlank then CountList - 2 else CountList - 1
+				local Entry = List[CountList]
+				local NoS = FindFunction(Entry, "%S") == nil
+				local CountListDelta1: number = if NoS then CountList - 2 else CountList - 1
 				
-				if couldBecomeDelimiterRow(Item, CellCountResult) and (not isDelimiterRow(Item) or cellCount(Item) ~= CellCountResult) and endsInParagraph(v1, CountList - 2, CountListDelta1, p6) then
-					List[CountList] = delimiterRow(CellCountResult)
+				if FindFunction(Entry, "^[%s|:%-]*$") ~= nil and (if FindFunction(Entry, "%S") == nil then CellCountResult >= cellCount(Entry) else FindFunction(Entry, "|", 1, true) ~= nil and CellCountResult >= cellCount(Entry)) and (not isDelimiterRow(Entry) or cellCount(Entry) ~= CellCountResult) and endsInParagraph(v2, CountList - 2, CountListDelta1, p5) then
+					List[CountList] = "|" .. RepFunction(" --- |", CellCountResult)
 					
 					return table.concat(List, "\n")
 				else
-					return p5
+					return p4
 				end
 			end
 		end
-		local StartsHeaderResult: boolean = startsHeader(List, CountList)
+		local IsCountListMatch: boolean = ByteFunction(List[CountList], 1) == 124 and (CountList == 1 or FindFunction(List[CountList - 1], "%S") == nil)
 		
-		return if StartsHeaderResult and endsInParagraph(v1, CountList - 1, CountList - 1, p6) then v1 .. "\n" .. delimiterRow(cellCount(List[CountList])) else p5
+		return if IsCountListMatch and endsInParagraph(v2, CountList - 1, CountList - 1, p5) then v2 .. "\n" .. ("|" .. RepFunction(" --- |", (cellCount(List[CountList])))) else p4
 	end
 }

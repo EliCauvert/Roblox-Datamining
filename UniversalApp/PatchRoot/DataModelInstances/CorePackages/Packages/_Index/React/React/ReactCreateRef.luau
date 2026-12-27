@@ -1,27 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
-local EnableAllocationTrims = require(Parent.Shared).ReactFeatureFlags.enableAllocationTrims
 local ReactBindingRobloxModule = require(script.Parent["ReactBinding.roblox"])
-local Module = {
+local ReactCreateRefModule = {
 	createRef = function()
 		-- upvalues: ReactBindingRobloxModule (copy), ReactGlobalsModule (copy)
 		local NewReactBindingRoblox, _ = ReactBindingRobloxModule.create(nil)
-		local T = {}
+		local t = {}
 		
 		if ReactGlobalsModule.__DEV__ then
 			NewReactBindingRoblox._source = debug.traceback("Ref created at:", 1)
 		end
-		setmetatable(T, {
+		setmetatable(t, {
 			__index = function(_, p1)
 				-- upvalues: NewReactBindingRoblox (copy)
-				if p1 == "current" then
-					return NewReactBindingRoblox:getValue()
-				else
-					return NewReactBindingRoblox[p1]
-				end
+				return if p1 == "current" then NewReactBindingRoblox:getValue() else NewReactBindingRoblox[p1]
 			end,
 			__newindex = function(_, Key, p1)
 				-- upvalues: ReactBindingRobloxModule (upval), NewReactBindingRoblox (copy)
@@ -36,7 +28,7 @@ local Module = {
 			end
 		})
 		
-		return T
+		return t
 	end
 }
 
@@ -63,7 +55,7 @@ local function createRefWithoutClosures()
 	}))
 end
 
-if EnableAllocationTrims then
-	Module.createRef = createRefWithoutClosures
+if require(Parent.Shared).ReactFeatureFlags.enableAllocationTrims then
+	ReactCreateRefModule.createRef = createRefWithoutClosures
 end
-return Module
+return ReactCreateRefModule

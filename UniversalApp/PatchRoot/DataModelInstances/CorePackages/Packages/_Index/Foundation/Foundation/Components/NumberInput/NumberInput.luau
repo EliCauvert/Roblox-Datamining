@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
@@ -38,19 +35,19 @@ local ConstantsModule = require(Foundation.Constants)
 local CalculateNumberInputValueFromPositionsModule = require(script.Parent.calculateNumberInputValueFromPositions)
 local _ = require(Foundation.Enums.InputFocusBehavior)
 
-local function round(ClampedValue, Precision): number --[[ Line: 61 | Recovered 7 calls inlined by the compiler ]]
-	local A = 10 ^ (Precision or 0)
+local function _(p1, p2): number
+	local v1 = 10 ^ (p2 or 0)
 	
-	return math.floor(ClampedValue * A + 0.5) / A
+	return math.floor(p1 * v1 + 0.5) / v1
 end
 
-local Map = {
+local config = {
 	[ScrubBehaviorModule.On] = 1,
 	[ScrubBehaviorModule.Off] = 0
 }
-local Data = {
-	minimum = -math.huge,
-	maximum = math.huge,
+local config1 = {
+	minimum = -1e999,
+	maximum = 1e999,
 	step = 1,
 	precision = 3,
 	value = 0,
@@ -66,8 +63,8 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseTextInputVariantsModule (copy), UseNumberInputVariantsModule (copy), ReactModule (copy), ReactUtilsModule (copy), ScrubBehaviorModule (copy), Map (copy), MapBindableModule (copy), GetBindableValueModule (copy), InputSizeModule (copy), UseTextSizeModule (copy), UseIconSizeModule (copy), IsBuilderIconModule (copy), GetMultiLineTextHeightModule (copy), ConstantsModule (copy), FlagsModule (copy), OnChangeCallbackReasonModule (copy), NumberInputControlsVariantModule (copy), NumberInputControlsModule (copy), CalculateNumberInputValueFromPositionsModule (copy), ReactIsModule (copy), InputFieldModule (copy), WithCommonPropsModule (copy), GetInputTextSizeModule (copy), InternalTextInputModule (copy), JoinBindablesModule (copy), ViewModule (copy), IconModule (copy), TextModule (copy), round (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UseTextInputVariantsModule (copy), UseNumberInputVariantsModule (copy), ReactModule (copy), ReactUtilsModule (copy), ScrubBehaviorModule (copy), config (copy), MapBindableModule (copy), GetBindableValueModule (copy), InputSizeModule (copy), UseTextSizeModule (copy), UseIconSizeModule (copy), IsBuilderIconModule (copy), GetMultiLineTextHeightModule (copy), ConstantsModule (copy), FlagsModule (copy), OnChangeCallbackReasonModule (copy), NumberInputControlsVariantModule (copy), NumberInputControlsModule (copy), CalculateNumberInputValueFromPositionsModule (copy), ReactIsModule (copy), InputFieldModule (copy), WithCommonPropsModule (copy), GetInputTextSizeModule (copy), InternalTextInputModule (copy), JoinBindablesModule (copy), ViewModule (copy), IconModule (copy), TextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseTextInputVariantsModuleResult = UseTextInputVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant)
 	local Controls = UseNumberInputVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size).controls
@@ -84,7 +81,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local ControlsVariant = WithDefaultsModuleResult.controlsVariant
 	local On = if WithDefaultsModuleResult.isScrubbable then ScrubBehaviorModule.On else WithDefaultsModuleResult.scrubBehavior
 	local IsNotOnMatch: boolean = On and On ~= ScrubBehaviorModule.Off
-	local Entry = Map[On]
+	local Entry = config[On]
 	local UseResult1 = ReactModule.useCallback(function(Value: number): number
 		-- upvalues: WithDefaultsModuleResult (copy)
 		return (math.clamp(Value, WithDefaultsModuleResult.minimum, WithDefaultsModuleResult.maximum))
@@ -97,17 +94,20 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		return Callback(p2 / WithDefaultsModuleResult.step) * WithDefaultsModuleResult.step
 	end, { WithDefaultsModuleResult.step })
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: MapBindableModule (upval), WithDefaultsModuleResult (copy), UseResult2 (copy), UseResult1 (copy), round (upval)
+		-- upvalues: MapBindableModule (upval), WithDefaultsModuleResult (copy), UseResult2 (copy), UseResult1 (copy)
 		return MapBindableModule(WithDefaultsModuleResult.value, function(p2)
-			-- upvalues: WithDefaultsModuleResult (upval), UseResult2 (upval), UseResult1 (upval), round (upval)
-			local RoundResult = round(p2, WithDefaultsModuleResult.precision)
-			local RoundResult1 = round(p2 + WithDefaultsModuleResult.step, WithDefaultsModuleResult.precision)
-			local RoundResult2 = round(UseResult2(p2, math.ceil), WithDefaultsModuleResult.precision)
+			-- upvalues: WithDefaultsModuleResult (upval), UseResult2 (upval), UseResult1 (upval)
+			local v1 = 10 ^ (WithDefaultsModuleResult.precision or 0)
+			local FlooredRatio = math.floor(p2 * v1 + 0.5) / v1
+			local v2 = 10 ^ (WithDefaultsModuleResult.precision or 0)
+			local FlooredRatio1 = math.floor((p2 + WithDefaultsModuleResult.step) * v2 + 0.5) / v2
+			local v3 = 10 ^ (WithDefaultsModuleResult.precision or 0)
+			local FlooredRatio2 = math.floor(UseResult2(p2, math.ceil) * v3 + 0.5) / v3
 			
-			if RoundResult ~= RoundResult2 then
-				RoundResult1 = RoundResult2
+			if FlooredRatio ~= FlooredRatio2 then
+				FlooredRatio1 = FlooredRatio2
 			end
-			return UseResult1(RoundResult1)
+			return UseResult1(FlooredRatio1)
 		end)
 	end, {
 		WithDefaultsModuleResult.value,
@@ -117,17 +117,20 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		UseResult2
 	})
 	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: MapBindableModule (upval), WithDefaultsModuleResult (copy), UseResult2 (copy), UseResult1 (copy), round (upval)
+		-- upvalues: MapBindableModule (upval), WithDefaultsModuleResult (copy), UseResult2 (copy), UseResult1 (copy)
 		return MapBindableModule(WithDefaultsModuleResult.value, function(p2)
-			-- upvalues: WithDefaultsModuleResult (upval), UseResult2 (upval), UseResult1 (upval), round (upval)
-			local RoundResult = round(p2, WithDefaultsModuleResult.precision)
-			local RoundResult1 = round(p2 - WithDefaultsModuleResult.step, WithDefaultsModuleResult.precision)
-			local RoundResult2 = round(UseResult2(p2, math.floor), WithDefaultsModuleResult.precision)
+			-- upvalues: WithDefaultsModuleResult (upval), UseResult2 (upval), UseResult1 (upval)
+			local v1 = 10 ^ (WithDefaultsModuleResult.precision or 0)
+			local FlooredRatio = math.floor(p2 * v1 + 0.5) / v1
+			local v2 = 10 ^ (WithDefaultsModuleResult.precision or 0)
+			local FlooredRatio1 = math.floor((p2 - WithDefaultsModuleResult.step) * v2 + 0.5) / v2
+			local v3 = 10 ^ (WithDefaultsModuleResult.precision or 0)
+			local FlooredRatio2 = math.floor(UseResult2(p2, math.floor) * v3 + 0.5) / v3
 			
-			if RoundResult ~= RoundResult2 then
-				RoundResult1 = RoundResult2
+			if FlooredRatio ~= FlooredRatio2 then
+				FlooredRatio1 = FlooredRatio2
 			end
-			return UseResult1(RoundResult1)
+			return UseResult1(FlooredRatio1)
 		end)
 	end, {
 		WithDefaultsModuleResult.value,
@@ -159,8 +162,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		WithDefaultsModuleResult.minimum
 	})
 	local UseResult3 = ReactModule.useCallback(function(Value: number): number
-		-- upvalues: WithDefaultsModuleResult (copy), round (upval)
-		return round(math.clamp(Value, WithDefaultsModuleResult.minimum, WithDefaultsModuleResult.maximum), WithDefaultsModuleResult.precision)
+		-- upvalues: WithDefaultsModuleResult (copy)
+		local v1 = 10 ^ (WithDefaultsModuleResult.precision or 0)
+		
+		return math.floor(math.clamp(Value, WithDefaultsModuleResult.minimum, WithDefaultsModuleResult.maximum) * v1 + 0.5) / v1
 	end, {
 		WithDefaultsModuleResult.minimum,
 		WithDefaultsModuleResult.maximum,
@@ -201,12 +206,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	})
 	local UseMemoResult5 = ReactModule.useMemo(function()
 		-- upvalues: GetMultiLineTextHeightModule (upval), FontSize (copy), FontStyle (copy), UseTextInputVariantsModuleResult (copy)
-		local MultiLineTextHeightModule = GetMultiLineTextHeightModule(FontSize, 1, FontStyle.LineHeight)
-		local RoundedMinHeightRatio = math.round((UseTextInputVariantsModuleResult.container.minHeight - 2 - MultiLineTextHeightModule) * 2) / 2
+		local RoundedRatio = math.round((UseTextInputVariantsModuleResult.container.minHeight - 2 - GetMultiLineTextHeightModule(FontSize, 1, FontStyle.LineHeight)) * 2) / 2
 		
 		return {
-			top = UDim.new(0, math.floor(RoundedMinHeightRatio / 2) + 1),
-			bottom = UDim.new(0, math.ceil(RoundedMinHeightRatio / 2) + 1),
+			top = UDim.new(0, math.floor(RoundedRatio / 2) + 1),
+			bottom = UDim.new(0, math.ceil(RoundedRatio / 2) + 1),
 			left = UDim.new(),
 			right = UDim.new()
 		}
@@ -283,12 +287,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: GetBindableValueModule (upval), UseMemoResult2 (copy), UseResult5 (copy), UseMemoResult (copy), OnChangeCallbackReasonModule (upval)
 		if not GetBindableValueModule(UseMemoResult2) then
 			UseResult5(GetBindableValueModule(UseMemoResult), OnChangeCallbackReasonModule.Activate)
+			
+			return
 		end
 	end, { UseMemoResult2, UseMemoResult, UseResult5 })
 	local UseResult9 = ReactModule.useCallback(function()
 		-- upvalues: GetBindableValueModule (upval), UseMemoResult3 (copy), UseResult5 (copy), UseMemoResult1 (copy), OnChangeCallbackReasonModule (upval)
 		if not GetBindableValueModule(UseMemoResult3) then
 			UseResult5(GetBindableValueModule(UseMemoResult1), OnChangeCallbackReasonModule.Activate)
+			
+			return
 		end
 	end, { UseMemoResult3, UseMemoResult1, UseResult5 })
 	local IsNotControlsVariantMatch: boolean = WithDefaultsModuleResult.hasControls and (ControlsVariant ~= NumberInputControlsVariantModule.None and ControlsVariant ~= NumberInputControlsVariantModule.Stacked)
@@ -301,11 +309,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	}) else nil
 	local UseMemoResult6 = ReactModule.useMemo(function(): UDim
 		-- upvalues: IsNotControlsVariantMatch (copy), Controls (copy), SmallDelta (copy)
-		if IsNotControlsVariantMatch then
-			return UDim.new(0, Controls.width + SmallDelta)
-		else
-			return UDim.new()
-		end
+		return if IsNotControlsVariantMatch then UDim.new(0, Controls.width + SmallDelta) else UDim.new()
 	end, {
 		UseTokensModuleResult, ControlsVariant, UseTokensModuleResult.Gap.XSmall,
 		Controls, SmallDelta, IsNotControlsVariantMatch
@@ -359,7 +363,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local BgStyleColor3 = if BgStyle and BgStyle.Color3 then BgStyle.Color3 else UseTokensModuleResult.Color.Shift.Shift_100.Color3
 	local Transparency = if FgStyle and FgStyle.Transparency then FgStyle.Transparency else UseTokensModuleResult.Color.None.Transparency
 	local Transparency1 = if BgStyle and BgStyle.Transparency then BgStyle.Transparency else UseTokensModuleResult.Color.None.Transparency
-	local IsAbsoluteMinimumBelow: boolean = math.abs(WithDefaultsModuleResult.maximum) < math.huge and math.abs(WithDefaultsModuleResult.minimum) < math.huge
+	local IsMagnitudeBelow: boolean = math.abs(WithDefaultsModuleResult.maximum) < 1e999 and math.abs(WithDefaultsModuleResult.minimum) < 1e999
 	local UseMemoResult7 = ReactModule.useMemo(function(): NumberSequence
 		-- upvalues: Transparency (copy), Transparency1 (copy)
 		return NumberSequence.new({
@@ -370,29 +374,23 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		})
 	end, { Transparency, Transparency1 })
 	local UseMemoResult8 = ReactModule.useMemo(function()
-		-- upvalues: MapBindableModule (upval), WithDefaultsModuleResult (copy), IsAbsoluteMinimumBelow (copy), UseResult1 (copy)
+		-- upvalues: MapBindableModule (upval), WithDefaultsModuleResult (copy), IsMagnitudeBelow (copy), UseResult1 (copy)
 		return MapBindableModule(WithDefaultsModuleResult.value, function(p2): Vector2
-			-- upvalues: IsAbsoluteMinimumBelow (upval), UseResult1 (upval), WithDefaultsModuleResult (upval)
+			-- upvalues: IsMagnitudeBelow (upval), UseResult1 (upval), WithDefaultsModuleResult (upval)
 			local MinimumRatio = 0
 			
-			if p2 and IsAbsoluteMinimumBelow then
+			if p2 and IsMagnitudeBelow then
 				local UseResultResult = UseResult1(p2)
 				MinimumRatio = if WithDefaultsModuleResult.maximum == WithDefaultsModuleResult.minimum then 1 else (UseResultResult - WithDefaultsModuleResult.minimum) / (WithDefaultsModuleResult.maximum - WithDefaultsModuleResult.minimum)
 			end
-			if MinimumRatio <= 0 then
-				return Vector2.new(-1, 0)
-			elseif MinimumRatio >= 1 then
-				return Vector2.new(1, 0)
-			else
-				return Vector2.new(MinimumRatio - 0.5, 0)
-			end
+			return if MinimumRatio <= 0 then Vector2.new(-1, 0) elseif MinimumRatio >= 1 then Vector2.new(1, 0) else Vector2.new(MinimumRatio - 0.5, 0)
 		end)
 	end, {
 		WithDefaultsModuleResult.value,
 		UseResult1,
 		WithDefaultsModuleResult.maximum,
 		WithDefaultsModuleResult.minimum,
-		IsAbsoluteMinimumBelow
+		IsMagnitudeBelow
 	})
 	ReactModule.useEffect(function()
 		-- upvalues: UseResult (copy), ReactIsModule (upval), WithDefaultsModuleResult (copy), UseBindingResult2 (copy), UseResult3 (copy)
@@ -417,76 +415,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		hint = WithDefaultsModuleResult.hint,
 		textBoxRef = UseComposedRefResult,
 		input = function(Ref)
-			-- upvalues: IsNotControlsVariantMatch (copy), Element (copy), ReactModule (upval), InternalTextInputModule (upval), WithDefaultsModuleResult (copy), JoinBindablesModule (upval), UseBindingResult (copy), UseResult (copy), UseResult3 (copy), HasError (copy), UseTextInputVariantsModuleResult (copy), UseTextSizeModuleResult (copy), p1 (copy), UseResult7 (copy), UseResult6 (copy), UseResult4 (copy), IsNotOnMatch (copy), UseResult10 (copy), UseResult11 (copy), UseResult12 (copy), IsAbsoluteMinimumBelow (copy), BgStyleColor3 (copy), UseMemoResult7 (copy), UseMemoResult8 (copy), ViewModule (upval), IconModule (upval), IsNotPrefixMatch (copy), TextModule (upval), UseMemoResult4 (copy), UseMemoResult5 (copy), Width (copy), UseMemoResult6 (copy), SmallDelta (copy)
+			-- upvalues: IsNotControlsVariantMatch (copy), Element (copy), ReactModule (upval), InternalTextInputModule (upval), WithDefaultsModuleResult (copy), JoinBindablesModule (upval), UseBindingResult (copy), UseResult (copy), UseResult3 (copy), HasError (copy), UseTextInputVariantsModuleResult (copy), UseTextSizeModuleResult (copy), p1 (copy), UseResult7 (copy), UseResult6 (copy), UseResult4 (copy), IsNotOnMatch (copy), UseResult10 (copy), UseResult11 (copy), UseResult12 (copy), IsMagnitudeBelow (copy), BgStyleColor3 (copy), UseMemoResult7 (copy), UseMemoResult8 (copy), ViewModule (upval), IconModule (upval), IsNotPrefixMatch (copy), TextModule (upval), UseMemoResult4 (copy), UseMemoResult5 (copy), Width (copy), UseMemoResult6 (copy), SmallDelta (copy)
 			local Element1 = IsNotControlsVariantMatch and Element
-			local Element2 = ReactModule.createElement(InternalTextInputModule, {
-				inputRef = WithDefaultsModuleResult.inputRef,
-				text = JoinBindablesModule({
-					text = UseBindingResult,
-					value = WithDefaultsModuleResult.value
-				}, function(p2)
-					-- upvalues: UseResult (upval), WithDefaultsModuleResult (upval), UseResult3 (upval)
-					if UseResult() then
-						return p2.text
-					else
-						return WithDefaultsModuleResult.formatAsString(UseResult3(p2.value))
-					end
-				end),
-				hasError = HasError,
-				variant = WithDefaultsModuleResult.variant,
-				size = WithDefaultsModuleResult.size,
-				Selectable = WithDefaultsModuleResult.Selectable,
-				NextSelectionUp = WithDefaultsModuleResult.NextSelectionUp,
-				NextSelectionDown = WithDefaultsModuleResult.NextSelectionDown,
-				NextSelectionLeft = WithDefaultsModuleResult.NextSelectionLeft,
-				NextSelectionRight = WithDefaultsModuleResult.NextSelectionRight,
-				horizontalPadding = {
-					left = UseTextInputVariantsModuleResult.container.horizontalPadding,
-					right = UseTextInputVariantsModuleResult.container.horizontalPadding,
-					innerLeft = if UseTextSizeModuleResult and UseTextSizeModuleResult.X > 0 then UDim.new(0, UseTextSizeModuleResult.X) else nil
-				},
-				focusBehavior = p1.focusBehavior,
-				onChanged = UseResult7,
-				onFocusLost = UseResult6,
-				onFocus = UseResult4,
-				onDragStarted = if IsNotOnMatch then UseResult10 else nil,
-				onDrag = if IsNotOnMatch then UseResult11 else nil,
-				onDragEnded = if IsNotOnMatch then UseResult12 else nil,
-				onReturnPressed = WithDefaultsModuleResult.onReturnPressed,
-				ref = Ref,
-				backgroundGradient = if IsNotOnMatch and IsAbsoluteMinimumBelow then ReactModule.createElement("UIGradient", {
-					Color = ColorSequence.new(BgStyleColor3),
-					Transparency = UseMemoResult7,
-					Offset = UseMemoResult8
-				}) else nil,
-				trailingElement = if WithDefaultsModuleResult.trailingIcon then ReactModule.createElement(ViewModule, { tag = "row align-y-center size-0-full auto-x" }, ReactModule.createElement(IconModule, {
-					name = WithDefaultsModuleResult.trailingIcon,
-					style = UseTextInputVariantsModuleResult.icon.style,
-					size = UseTextInputVariantsModuleResult.icon.size
-				})) else nil,
-				leadingElement = if WithDefaultsModuleResult.leadingIcon then ReactModule.createElement(ViewModule, { tag = "row align-y-center size-0-full auto-x" }, ReactModule.createElement(IconModule, {
-					name = WithDefaultsModuleResult.leadingIcon,
-					style = UseTextInputVariantsModuleResult.icon.style,
-					size = UseTextInputVariantsModuleResult.icon.size
-				})) else nil,
-				isDisabled = WithDefaultsModuleResult.isDisabled,
-				LayoutOrder = if Element1 then 0 else nil,
-				testId = `{WithDefaultsModuleResult.testId}--field`
-			})
-			local Element3 = if IsNotPrefixMatch then ReactModule.createElement(TextModule, {
-				tag = "text-align-x-left text-align-y-center content-muted",
-				RichText = true,
-				ClipsDescendants = true,
-				fontStyle = UseTextInputVariantsModuleResult.textBox.fontStyle,
-				Size = UDim2.new(1, -(UseMemoResult4.left.Offset + UseMemoResult4.right.Offset), 1, 0),
-				Position = UDim2.fromOffset(UseMemoResult4.left.Offset, 0),
-				Text = UseBindingResult:map(function(p2): string
-					-- upvalues: WithDefaultsModuleResult (upval)
-					return `{if WithDefaultsModuleResult.prefix then WithDefaultsModuleResult.prefix .. " " else ""}<font transparency="1">{p2}</font>{if WithDefaultsModuleResult.suffix then " " .. WithDefaultsModuleResult.suffix else ""}`
-				end),
-				padding = UseMemoResult5,
-				testId = `{WithDefaultsModuleResult.testId}--units`
-			}) else nil
 			
 			return ReactModule.createElement(ViewModule, {
 				tag = "row align-y-center auto-y",
@@ -497,7 +427,72 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 					SortOrder = Enum.SortOrder.LayoutOrder
 				}
 			}, {
-				InputField = ReactModule.createElement(ViewModule, { tag = "size-full-0 auto-y" }, { Input = Element2, Units = Element3 }),
+				InputField = ReactModule.createElement(ViewModule, { tag = "size-full-0 auto-y" }, {
+					Input = ReactModule.createElement(InternalTextInputModule, {
+						inputRef = WithDefaultsModuleResult.inputRef,
+						text = JoinBindablesModule({
+							text = UseBindingResult,
+							value = WithDefaultsModuleResult.value
+						}, function(p2)
+							-- upvalues: UseResult (upval), WithDefaultsModuleResult (upval), UseResult3 (upval)
+							return if UseResult() then p2.text else WithDefaultsModuleResult.formatAsString(UseResult3(p2.value))
+						end),
+						hasError = HasError,
+						variant = WithDefaultsModuleResult.variant,
+						size = WithDefaultsModuleResult.size,
+						Selectable = WithDefaultsModuleResult.Selectable,
+						NextSelectionUp = WithDefaultsModuleResult.NextSelectionUp,
+						NextSelectionDown = WithDefaultsModuleResult.NextSelectionDown,
+						NextSelectionLeft = WithDefaultsModuleResult.NextSelectionLeft,
+						NextSelectionRight = WithDefaultsModuleResult.NextSelectionRight,
+						horizontalPadding = {
+							left = UseTextInputVariantsModuleResult.container.horizontalPadding,
+							right = UseTextInputVariantsModuleResult.container.horizontalPadding,
+							innerLeft = if UseTextSizeModuleResult and UseTextSizeModuleResult.X > 0 then UDim.new(0, UseTextSizeModuleResult.X) else nil
+						},
+						focusBehavior = p1.focusBehavior,
+						onChanged = UseResult7,
+						onFocusLost = UseResult6,
+						onFocus = UseResult4,
+						onDragStarted = if IsNotOnMatch then UseResult10 else nil,
+						onDrag = if IsNotOnMatch then UseResult11 else nil,
+						onDragEnded = if IsNotOnMatch then UseResult12 else nil,
+						onReturnPressed = WithDefaultsModuleResult.onReturnPressed,
+						ref = Ref,
+						backgroundGradient = if IsNotOnMatch and IsMagnitudeBelow then ReactModule.createElement("UIGradient", {
+							Color = ColorSequence.new(BgStyleColor3),
+							Transparency = UseMemoResult7,
+							Offset = UseMemoResult8
+						}) else nil,
+						trailingElement = if WithDefaultsModuleResult.trailingIcon then ReactModule.createElement(ViewModule, { tag = "row align-y-center size-0-full auto-x" }, ReactModule.createElement(IconModule, {
+							name = WithDefaultsModuleResult.trailingIcon,
+							style = UseTextInputVariantsModuleResult.icon.style,
+							size = UseTextInputVariantsModuleResult.icon.size
+						})) else nil,
+						leadingElement = if WithDefaultsModuleResult.leadingIcon then ReactModule.createElement(ViewModule, { tag = "row align-y-center size-0-full auto-x" }, ReactModule.createElement(IconModule, {
+							name = WithDefaultsModuleResult.leadingIcon,
+							style = UseTextInputVariantsModuleResult.icon.style,
+							size = UseTextInputVariantsModuleResult.icon.size
+						})) else nil,
+						isDisabled = WithDefaultsModuleResult.isDisabled,
+						LayoutOrder = if Element1 then 0 else nil,
+						testId = `{WithDefaultsModuleResult.testId}--field`
+					}),
+					Units = if IsNotPrefixMatch then ReactModule.createElement(TextModule, {
+						tag = "text-align-x-left text-align-y-center content-muted",
+						RichText = true,
+						ClipsDescendants = true,
+						fontStyle = UseTextInputVariantsModuleResult.textBox.fontStyle,
+						Size = UDim2.new(1, -(UseMemoResult4.left.Offset + UseMemoResult4.right.Offset), 1, 0),
+						Position = UDim2.fromOffset(UseMemoResult4.left.Offset, 0),
+						Text = UseBindingResult:map(function(p2): string
+							-- upvalues: WithDefaultsModuleResult (upval)
+							return `{if WithDefaultsModuleResult.prefix then WithDefaultsModuleResult.prefix .. " " else ""}<font transparency="1">{p2}</font>{if WithDefaultsModuleResult.suffix then " " .. WithDefaultsModuleResult.suffix else ""}`
+						end),
+						padding = UseMemoResult5,
+						testId = `{WithDefaultsModuleResult.testId}--units`
+					}) else nil
+				}),
 				Controls = if Element1 then Element else nil
 			})
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
 
@@ -18,9 +15,13 @@ return function(p1)
 				if p1.itemRef.current.GuiState == Enum.GuiState.Hover then
 					if p1.hoverOpenAtDepth then
 						p1.hoverOpenAtDepth(p1.depth, p1.id)
+						
+						return
 					end
 				elseif p1.hoverCloseAtDepth then
 					p1.hoverCloseAtDepth(p1.depth)
+					
+					return
 				end
 			elseif p1.itemRef.current.GuiState == Enum.GuiState.Hover and p1.hoverCloseAtDepth then
 				p1.hoverCloseAtDepth(p1.depth)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local SignalsValidationEnabled = _G.__SIGNALS_VALIDATION_ENABLED__ or _G.__DEV__
+﻿local SIGNALSVALIDATIONENABLED = _G.__SIGNALS_VALIDATION_ENABLED__ or _G.__DEV__
 
 local function handleNoYieldValidation(Thread, Resumed, ...)
 	if not Resumed then
@@ -30,4 +27,4 @@ local function callWithoutValidation(Callback, ...)
 	return Callback(...)
 end
 
-return if SignalsValidationEnabled then callWithValidation else callWithoutValidation
+return if SIGNALSVALIDATIONENABLED then callWithValidation else callWithoutValidation

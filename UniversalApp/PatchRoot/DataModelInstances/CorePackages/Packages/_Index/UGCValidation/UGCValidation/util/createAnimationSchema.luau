@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local ConstantsModule = require(script.Parent.Parent.Constants)
+﻿local ConstantsModule = require(script.Parent.Parent.Constants)
 
 local function createAnimationEntry(p1, p2)
-	local Config = { ClassName = "Animation" }
+	local config = { ClassName = "Animation" }
 	
 	if p1 then
-		Config._optional = true
+		config._optional = true
 	end
 	if p2 then
-		Config._children = {
+		config._children = {
 			{
 				Name = "Weight",
 				ClassName = "NumberValue",
@@ -18,35 +15,35 @@ local function createAnimationEntry(p1, p2)
 			}
 		}
 	end
-	return Config
+	return config
 end
 
-local function createStringValueWithAnimations(Name, A: number, Enabled)
+local function createStringValueWithAnimations(Name, p1: number, p2)
 	-- upvalues: createAnimationEntry (copy)
 	local List = {}
-	table.insert(List, (createAnimationEntry(false, Enabled)))
+	table.insert(List, (createAnimationEntry(false, p2)))
 	
-	if A > 1 then
-		table.insert(List, (createAnimationEntry(true, Enabled)))
+	if p1 > 1 then
+		table.insert(List, (createAnimationEntry(true, p2)))
 	end
 	return { ClassName = "StringValue", Name = Name, _children = List }
 end
 
 return function(AssetType)
 	-- upvalues: ConstantsModule (copy), createStringValueWithAnimations (copy)
-	local AnimationAsset = ConstantsModule.ANIMATION_ASSET_INFO[AssetType]
-	assert(AnimationAsset, `No ANIMATION_ASSET_INFO for {AssetType}`)
+	local ANIMATIONASSET = ConstantsModule.ANIMATION_ASSET_INFO[AssetType]
+	assert(ANIMATIONASSET, `No ANIMATION_ASSET_INFO for {AssetType}`)
 	local List = {}
 	
 	if AssetType == Enum.AssetType.IdleAnimation then
 		table.insert(List, (createStringValueWithAnimations("idle", 2, true)))
 	else
-		for _, StringValueName in AnimationAsset.stringValueNames do
+		for _, stringValueName in ANIMATIONASSET.stringValueNames do
 			local _children = {}
 			table.insert(_children, { ClassName = "Animation" })
 			table.insert(List, {
 				ClassName = "StringValue",
-				Name = StringValueName,
+				Name = stringValueName,
 				_children = _children
 			})
 		end

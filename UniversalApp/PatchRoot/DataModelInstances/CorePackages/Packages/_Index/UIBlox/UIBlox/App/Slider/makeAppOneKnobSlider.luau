@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -19,9 +16,7 @@ local function wrapStyleAndRef(ExtendResult)
 		-- upvalues: WithStyleModule (upval), CryoModule (upval), RoactModule (upval), ExtendResult (copy)
 		return WithStyleModule(function(Style)
 			-- upvalues: CryoModule (upval), p1 (copy), ForwardedRef (copy), RoactModule (upval), ExtendResult (upval)
-			local JoinResult = CryoModule.Dictionary.join(p1, { style = Style, forwardedRef = ForwardedRef })
-			
-			return RoactModule.createElement(ExtendResult, JoinResult)
+			return RoactModule.createElement(ExtendResult, (CryoModule.Dictionary.join(p1, { style = Style, forwardedRef = ForwardedRef })))
 		end)
 	end)
 end
@@ -65,7 +60,7 @@ return function(Text)
 	function ExtendResult.render(p1)
 		-- upvalues: RoactModule (upval), AppSliderModule (copy), SliderTextInputModule (upval)
 		local Props = p1.props
-		local Data = {
+		local config = {
 			value = Props.value,
 			min = Props.min,
 			max = Props.max,
@@ -88,7 +83,7 @@ return function(Text)
 		}
 		
 		if Props.textInputEnabled then
-			Data.width = UDim.new(1, -68)
+			config.width = UDim.new(1, -68)
 			
 			return RoactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
@@ -97,7 +92,7 @@ return function(Text)
 				LayoutOrder = Props.layoutOrder,
 				Position = Props.position
 			}, {
-				Slider = RoactModule.createElement(AppSliderModule, Data),
+				Slider = RoactModule.createElement(AppSliderModule, config),
 				TextInput = RoactModule.createElement(SliderTextInputModule, {
 					position = UDim2.new(1, 0, 0.5, 0),
 					anchorPoint = Vector2.new(1, 0.5),
@@ -110,12 +105,12 @@ return function(Text)
 				})
 			})
 		else
-			Data.width = Props.width
-			Data.position = Props.position
-			Data.anchorPoint = Props.anchorPoint
-			Data.layoutOrder = Props.layoutOrder
+			config.width = Props.width
+			config.position = Props.position
+			config.anchorPoint = Props.anchorPoint
+			config.layoutOrder = Props.layoutOrder
 			
-			return RoactModule.createElement(AppSliderModule, Data)
+			return RoactModule.createElement(AppSliderModule, config)
 		end
 	end
 	

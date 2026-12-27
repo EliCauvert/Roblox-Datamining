@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-return function(p1)
+﻿return function(p1)
 	local ValueType = type(p1)
 	assert(ValueType == "table", "expected a table for first argument, got " .. ValueType)
-	local T = {}
+	local t = {}
 	
 	for i = 1, #p1 do
-		T[i] = p1[i]
+		t[i] = p1[i]
 	end
-	return T
+	return t
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Roact = require(script:FindFirstAncestor("SocialLibraries").dependencies).Roact
+﻿local Roact = require(script:FindFirstAncestor("SocialLibraries").dependencies).Roact
 local CallbackInputBoxModule = require(script.Parent.CallbackInputBox)
 local CallbackInputBoxWithIcon = Roact.PureComponent:extend("CallbackInputBoxWithIcon")
 CallbackInputBoxWithIcon.defaultProps = {

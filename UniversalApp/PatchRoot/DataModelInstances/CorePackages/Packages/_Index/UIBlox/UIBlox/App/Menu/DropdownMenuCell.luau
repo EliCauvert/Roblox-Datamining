@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Core = Parent1.Core
@@ -38,7 +35,7 @@ local function getColorFromMap(p1, p2)
 	}
 end
 
-local function getButtonStyle(Callback, p1, Disabled, p2, p3)
+local function _(Callback, p1, Disabled, p2, p3)
 	-- upvalues: ControlStateModule (copy)
 	local CallbackResult = Callback(p1, Disabled, p2)
 	
@@ -48,7 +45,7 @@ local function getButtonStyle(Callback, p1, Disabled, p2, p3)
 	return CallbackResult
 end
 
-local function getButtonContentStyle(Callback, p1, Disabled, p2, p3, p4)
+local _ = function(Callback, p1, Disabled, p2, p3, p4)
 	-- upvalues: ControlStateModule (copy)
 	local CallbackResult = Callback(p1, Disabled, p2)
 	
@@ -163,7 +160,7 @@ function DropdownMenuCell.render(p1)
 			local ButtonImage = p1.props.buttonImage
 			local TextFont = if p1.props.enableTokenOverride then p1.props.textFont else p2.Font.Header2
 			local Right = if Icon == nil then ContainerPadding.right else IconSize + IconTextSpacing + ContainerPadding.right
-			local Data = if IsLoading then {
+			local Config = if IsLoading then {
 				isLoadingShimmer = RoactModule.createElement(Skeleton, { Size = UDim2.fromScale(1, 1) })
 			} else p1.props[RoactModule.Children] or {
 				TextContainer = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, {
@@ -204,7 +201,7 @@ function DropdownMenuCell.render(p1)
 					}) or nil
 				})
 			}
-			local Map = {
+			local config = {
 				isActivated = CryoModule.None,
 				hasContent = CryoModule.None,
 				icon = CryoModule.None,
@@ -236,12 +233,12 @@ function DropdownMenuCell.render(p1)
 			}
 			local _UDim2 = nil
 			local JoinResult = nil
-			local Data1 = nil
+			local config1 = nil
 			
 			if p1.props.enableTokenOverride then
 				local Size: number = p1.props.border.size
 				_UDim2 = UDim2.new(1, -2 * Size, 1, -2 * Size)
-				Data1 = {
+				config1 = {
 					UIStroke = RoactModule.createElement("UIStroke", {
 						Color = ColorFromMap.Color,
 						Transparency = ColorFromMap.Transparency,
@@ -251,18 +248,18 @@ function DropdownMenuCell.render(p1)
 						CornerRadius = UDim.new(0, p1.props.border.cornerRadius)
 					})
 				}
-				JoinResult = CryoModule.Dictionary.join(p1.props, Map)
+				JoinResult = CryoModule.Dictionary.join(p1.props, config)
 			else
 				_UDim2 = UDim2.new(1, 0, 1, 0)
-				Data1 = {}
+				config1 = {}
 				JoinResult = CryoModule.Dictionary.join(p1.props, {
 					Image = ButtonImage,
 					ImageColor3 = ColorFromMap.Color,
 					ImageTransparency = ColorFromMap.Transparency
-				}, Map)
+				}, config)
 			end
 			return RoactModule.createElement(InteractableModule, JoinResult, {
-				ButtonContent = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = _UDim2 }, CryoModule.Dictionary.join(Data1, Data))
+				ButtonContent = RoactModule.createElement("Frame", { BackgroundTransparency = 1, Size = _UDim2 }, CryoModule.Dictionary.join(config1, Config))
 			})
 		end)
 	end)
@@ -270,12 +267,7 @@ end
 
 return function(p1)
 	-- upvalues: UseCursorByTypeModule (copy), CursorTypeModule (copy), CryoModule (copy), UseStyleModule (copy), StyleDefaultsModule (copy), RoactModule (copy), DropdownMenuCell (copy)
-	local JoinResult = CryoModule.Dictionary.join(p1, {
+	return RoactModule.createElement(DropdownMenuCell, if p1.enableTokenOverride then CryoModule.Dictionary.join(StyleDefaultsModule.getDropdownMenuCellDefaultTokens((UseStyleModule())), p1) else CryoModule.Dictionary.join(p1, {
 		selectionCursor = UseCursorByTypeModule(CursorTypeModule.RoundedRectNoInset)
-	})
-	
-	if p1.enableTokenOverride then
-		JoinResult = CryoModule.Dictionary.join(StyleDefaultsModule.getDropdownMenuCellDefaultTokens((UseStyleModule())), p1)
-	end
-	return RoactModule.createElement(DropdownMenuCell, JoinResult)
+	}))
 end

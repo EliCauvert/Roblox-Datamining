@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local _ = require(Parent.BuilderIcons)
@@ -49,11 +46,11 @@ return ReactModule.memo(function(p1)
 		Icon = ReactModule.createElement(IconModule, {
 			name = p1.icon,
 			variant = p1.iconVariant,
-			size = UseBindingResult:map(function(Scale: number): number
+			size = UseBindingResult:map(function(p2: number): number
 				-- upvalues: FlagsModule (upval), Size600 (copy), Size1000 (copy)
-				local RoundedScale = math.round(Scale * 0.4)
+				local Rounded = math.round(p2 * 0.4)
 				
-				return if FlagsModule.FoundationTileIconMatchHandoff then RoundedScale else math.clamp(RoundedScale, Size600, Size1000)
+				return if FlagsModule.FoundationTileIconMatchHandoff then Rounded else math.clamp(Rounded, Size600, Size1000)
 			end),
 			style = UseTokensModuleResult.Color.Content.Emphasis,
 			AnchorPoint = Vector2.new(0.5, 0.5),

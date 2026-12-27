@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
-local ConstantsModule = require(Parent.Constants)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local CreateExpectedSchemaModule = require(Parent.util.CreateExpectedSchema)
 local ValidateInstanceTreeAgainstSchemaModule = require(Parent.util.validateInstanceTreeAgainstSchema)
@@ -12,7 +8,7 @@ local GetEngineFeatureEngineUGCValidateInstanceTreesEquivalentModule = require(P
 local ShouldValidateR15LegacyDuplicateModule = require(Parent.util.shouldValidateR15LegacyDuplicate)
 
 return {
-	categories = ConstantsModule.AllUploadCategories,
+	categories = require(Parent.Constants).AllUploadCategories,
 	requiredData = {
 		ValidationEnumsModule.SharedDataMember.entrypointInput,
 		ValidationEnumsModule.SharedDataMember.rootInstance,

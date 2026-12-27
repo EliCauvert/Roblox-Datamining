@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local ReactModule = require(RecycledInlineLayout.Parent.React)
 local ToolkitModule = require(RecycledInlineLayout.Toolkit)
 
-local function withDefault(p1, p2)
+local function _(p1, p2)
 	return p1:map(function(p3)
 		-- upvalues: p2 (copy)
 		return if p3 == nil then p2 else p3
@@ -18,47 +15,42 @@ local Image, Image2 = ToolkitModule.defineLeaf({
 		-- upvalues: ReactModule (copy), ToolkitModule (copy)
 		local UseRefResult = ReactModule.useRef(nil)
 		ToolkitModule.Utils.useTestId(Image.testId, { UseRefResult })
-		local CreateElementFunction = ReactModule.createElement
-		local Image1 = Image.Image
-		local ImageColor3 = Image.ImageColor3
 		local _Color3 = Color3.new(1, 1, 1)
-		local MapResult = ImageColor3:map(function(p1)
+		local MapResult = Image.ImageColor3:map(function(p1)
 			-- upvalues: _Color3 (copy)
 			return if p1 == nil then _Color3 else p1
 		end)
-		local A = 0
+		local v1 = 0
 		local MapResult1 = Image.ImageTransparency:map(function(p1)
-			-- upvalues: A (copy)
-			return if p1 == nil then A else p1
+			-- upvalues: v1 (copy)
+			return if p1 == nil then v1 else p1
 		end)
-		local BackgroundColor3 = Image.BackgroundColor3
 		local _Color3_1 = Color3.new(1, 1, 1)
-		local MapResult2 = BackgroundColor3:map(function(p1)
+		local MapResult2 = Image.BackgroundColor3:map(function(p1)
 			-- upvalues: _Color3_1 (copy)
 			return if p1 == nil then _Color3_1 else p1
 		end)
-		local B = 1
-		local MapResult3 = Image.BackgroundTransparency:map(function(p1)
-			-- upvalues: B (copy)
-			return if p1 == nil then B else p1
-		end)
+		local v2 = 1
 		local Stretch = Enum.ScaleType.Stretch
-		local MapResult4 = Image.ScaleType:map(function(p1)
+		local MapResult3 = Image.ScaleType:map(function(p1)
 			-- upvalues: Stretch (copy)
 			return if p1 == nil then Stretch else p1
 		end)
 		local Default = Enum.ResamplerMode.Default
 		
-		return CreateElementFunction("ImageLabel", {
+		return ReactModule.createElement("ImageLabel", {
 			BorderSizePixel = 0,
 			ref = UseRefResult,
 			Size = UDim2.fromScale(1, 1),
-			Image = Image1,
+			Image = Image.Image,
 			ImageColor3 = MapResult,
 			ImageTransparency = MapResult1,
 			BackgroundColor3 = MapResult2,
-			BackgroundTransparency = MapResult3,
-			ScaleType = MapResult4,
+			BackgroundTransparency = Image.BackgroundTransparency:map(function(p1)
+				-- upvalues: v2 (copy)
+				return if p1 == nil then v2 else p1
+			end),
+			ScaleType = MapResult3,
 			ResampleMode = Image.ResampleMode:map(function(p1)
 				-- upvalues: Default (copy)
 				return if p1 == nil then Default else p1

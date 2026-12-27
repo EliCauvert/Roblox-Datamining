@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local ConstantsModule = require(Parent.Constants)
 local ValidationRulesUtilModule = require(Parent.util.ValidationRulesUtil)
 local GetEngineUGCValidateAssetTextureLimitsModule = require(Parent.flags.getEngineUGCValidateAssetTextureLimits)
@@ -18,8 +15,8 @@ return {
 		-- upvalues: ConstantsModule (copy)
 		local List = {}
 		
-		for i, Value in ConstantsModule.ASSET_TYPE_INFO do
-			if Value.isBodyPart then
+		for i, value in ConstantsModule.ASSET_TYPE_INFO do
+			if value.isBodyPart then
 				table.insert(List, i)
 			end
 		end
@@ -31,9 +28,9 @@ return {
 			p1 = ConstantsModule.UGC_BODY_PART_NAMES_TO_ASSET_TYPE[p2]
 		end
 		if p1 then
-			local AssetType = ConstantsModule.ASSET_TYPE_INFO[p1]
+			local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[p1]
 			
-			return if AssetType.isBodyPart then AssetType.subParts[p2].rigAttachmentToParent.name else ""
+			return if ASSETTYPE.isBodyPart then ASSETTYPE.subParts[p2].rigAttachmentToParent.name else ""
 		else
 			return ""
 		end
@@ -46,20 +43,20 @@ return {
 		local SubPart = nil
 		
 		if p1 then
-			local AssetType = ConstantsModule.ASSET_TYPE_INFO[p1]
+			local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[p1]
 			
-			if not AssetType.isBodyPart then
+			if not ASSETTYPE.isBodyPart then
 				return {}
 			end
-			SubPart = AssetType.subParts[p2]
+			SubPart = ASSETTYPE.subParts[p2]
 		end
 		local List = {}
 		
 		if SubPart then
 			table.insert(List, SubPart.rigAttachmentToParent.name)
 			
-			for OtherAttachment in SubPart.otherAttachments do
-				table.insert(List, OtherAttachment)
+			for otherAttachment in SubPart.otherAttachments do
+				table.insert(List, otherAttachment)
 			end
 		end
 		return List

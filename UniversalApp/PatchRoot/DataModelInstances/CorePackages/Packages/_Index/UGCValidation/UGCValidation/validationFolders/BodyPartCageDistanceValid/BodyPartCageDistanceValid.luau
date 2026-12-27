@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -18,16 +15,16 @@ return {
 	expectedFailures = {},
 	run = function(p1, p2)
 		-- upvalues: AssetCalculatorModule (copy), UGCValidationService (copy), GetFStringUGCValidationMaxCageDistanceModule (copy), ErrorSourceStringsModule (copy)
-		local T = {}
+		local t = {}
 		
-		for _, Child in p2.rootInstance:GetChildren() do
-			T[Child.Name] = Child
+		for _, child in p2.rootInstance:GetChildren() do
+			t[child.Name] = child
 		end
-		if next(T) == nil then return end
-		local AllTransformsForFullBody = AssetCalculatorModule.calculateAllTransformsForFullBody(T)
+		if next(t) == nil then return end
+		local AllTransformsForFullBody = AssetCalculatorModule.calculateAllTransformsForFullBody(t)
 		local List = {}
 		
-		for Name, Value in T do
+		for Name, value in t do
 			local RenderMeshes = p2.renderMeshesData[Name]
 			local OuterCages = p2.outerCagesData[Name]
 			
@@ -37,7 +34,7 @@ return {
 					outerCage = OuterCages.editable,
 					renderMeshTransform = AllTransformsForFullBody[Name],
 					outerCageLocalTransform = OuterCages.origin,
-					scale = Value.Size / RenderMeshes.originalSize,
+					scale = value.Size / RenderMeshes.originalSize,
 					name = Name
 				})
 			end

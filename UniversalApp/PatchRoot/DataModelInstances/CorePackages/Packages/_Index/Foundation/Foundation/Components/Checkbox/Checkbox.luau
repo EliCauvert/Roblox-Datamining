@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -17,7 +14,7 @@ local UseCheckboxVariantsModule = require(script.Parent.useCheckboxVariants)
 local InputSizeModule = require(Foundation.Enums.InputSize)
 local InputPlacementModule = require(Foundation.Enums.InputPlacement)
 local UseInputGroupDefaultsModule = require(Components.InternalInputGroup.useInputGroupDefaults)
-local Data = {
+local config = {
 	Selectable = true,
 	testId = "--foundation-checkbox",
 	size = InputSizeModule.Medium,
@@ -25,8 +22,8 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: UseInputGroupDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseCheckboxVariantsModule (copy), UseUncontrolledStateModule (copy), ReactModule (copy), InternalInputModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), TextModule (copy), BuilderIconsModule (copy)
-	local UseInputGroupDefaultsModuleResult = UseInputGroupDefaultsModule(p1, Data)
+	-- upvalues: UseInputGroupDefaultsModule (copy), config (copy), UseTokensModule (copy), UseCheckboxVariantsModule (copy), UseUncontrolledStateModule (copy), ReactModule (copy), InternalInputModule (copy), WithCommonPropsModule (copy), ConstantsModule (copy), TextModule (copy), BuilderIconsModule (copy)
+	local UseInputGroupDefaultsModuleResult = UseInputGroupDefaultsModule(p1, config)
 	local UseCheckboxVariantsModuleResult = UseCheckboxVariantsModule(UseTokensModule(), UseInputGroupDefaultsModuleResult.size)
 	local UseUncontrolledStateModuleResult, UseUncontrolledStateModuleResult2 = UseUncontrolledStateModule(UseInputGroupDefaultsModuleResult.isChecked, UseInputGroupDefaultsModuleResult.onActivated)
 	local IsIndeterminate = UseInputGroupDefaultsModuleResult.isIndeterminate or false

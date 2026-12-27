@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
-local Config = { OS = "roblox" }
+local config = { OS = "roblox" }
 local DeepDifferModule = require(Parent.Utilities.differ.deepDiffer)
 local ReactModule = require(Parent1.React)
 local VirtualizedListModule = require(Parent.Lists.VirtualizedList)
@@ -20,18 +17,18 @@ local _ = require(Parent.Lists.ViewabilityHelper)
 local _ = require(Parent.Lists.VirtualizedList)
 local KeyExtractor = require(script.Parent.VirtualizeUtils).keyExtractor
 
-local function removeClippedSubviewsOrDefault(p1)
+local function _(p1)
 	return p1 ~= nil and p1
 end
 
-local function numColumnsOrDefault(NumColumns) --[[ Line: 193 | Recovered 7 calls inlined by the compiler ]]
-	return if NumColumns == nil then 1 else NumColumns
+local _ = function(p1)
+	return if p1 == nil then 1 else p1
 end
 
 local FlatList = ReactModule.PureComponent:extend("FlatList")
 
 function FlatList.init(p1, _)
-	-- upvalues: KeyExtractor (copy), Array (copy), InvariantModule (copy), ReactModule (copy), ViewModule (copy), StyleSheetModule (copy), Object (copy), numColumnsOrDefault (copy)
+	-- upvalues: KeyExtractor (copy), Array (copy), InvariantModule (copy), ReactModule (copy), ViewModule (copy), StyleSheetModule (copy), Object (copy)
 	p1._virtualizedListPairs = {}
 	
 	function p1._captureRef(_listRef)
@@ -40,81 +37,74 @@ function FlatList.init(p1, _)
 	end
 	
 	function p1._getItem(p2, p3: number)
-		-- upvalues: p1 (copy), numColumnsOrDefault (upval)
+		-- upvalues: p1 (copy)
 		local NumColumns = p1.props.numColumns
-		local NumColumnsOrDefaultResult = numColumnsOrDefault(NumColumns)
+		local NumColumns1 = if NumColumns == nil then 1 else NumColumns
 		
-		if NumColumnsOrDefaultResult > 1 then
-			local List = {}
-			
-			for i = 1, NumColumnsOrDefaultResult do
-				local v1 = p2[(p3 - 1) * NumColumnsOrDefaultResult + i]
-				
-				if v1 ~= nil then
-					table.insert(List, v1)
-				end
-			end
-			return List
-		else
+		if NumColumns1 <= 1 then
 			return p2[p3]
 		end
+		local List = {}
+		
+		for i = 1, NumColumns1 do
+			local v1 = p2[(p3 - 1) * NumColumns1 + i]
+			
+			if v1 ~= nil then
+				table.insert(List, v1)
+			end
+		end
+		return List
 	end
 	
 	function p1._getItemCount(p4): number
-		-- upvalues: p1 (copy), numColumnsOrDefault (upval)
+		-- upvalues: p1 (copy)
 		if p4 == nil then
 			return 0
 		else
 			local NumColumns = p1.props.numColumns
-			local NumColumnsOrDefaultResult = numColumnsOrDefault(NumColumns)
+			local NumColumns1 = if NumColumns == nil then 1 else NumColumns
 			
-			return if NumColumnsOrDefaultResult > 1 then math.ceil(#p4 / NumColumnsOrDefaultResult) else #p4
+			return if NumColumns1 > 1 then math.ceil(#p4 / NumColumns1) else #p4
 		end
 	end
 	
 	function p1._keyExtractor(p4, p5)
-		-- upvalues: p1 (copy), KeyExtractor (upval), Array (upval), InvariantModule (upval), numColumnsOrDefault (upval)
+		-- upvalues: p1 (copy), KeyExtractor (upval), Array (upval), InvariantModule (upval)
 		local NumColumns = p1.props.numColumns
-		local NumColumnsOrDefaultResult = numColumnsOrDefault(NumColumns)
+		local NumColumns1 = if NumColumns == nil then 1 else NumColumns
 		local KeyExtractor1 = if p1.props.keyExtractor == nil then KeyExtractor else p1.props.keyExtractor
 		
-		if not (NumColumnsOrDefaultResult > 1) then
+		if NumColumns1 <= 1 then
 			return KeyExtractor1(p4, p5)
 		elseif Array.isArray(p4) then
 			return Array.join(Array.map(p4, function(p6, p7)
-				-- upvalues: KeyExtractor1 (copy), p5 (copy), NumColumnsOrDefaultResult (copy)
-				return KeyExtractor1(p6, (p5 - 1) * NumColumnsOrDefaultResult + p7)
+				-- upvalues: KeyExtractor1 (copy), p5 (copy), NumColumns1 (copy)
+				return KeyExtractor1(p6, (p5 - 1) * NumColumns1 + p7)
 			end), ":")
 		else
-			InvariantModule(Array.isArray(p4), "FlatList: Encountered internal consistency error, expected each item to consist of an array with 1-%s columns; instead, received a single item.", NumColumnsOrDefaultResult)
+			InvariantModule(Array.isArray(p4), "FlatList: Encountered internal consistency error, expected each item to consist of an array with 1-%s columns; instead, received a single item.", NumColumns1)
 			
 			return nil
 		end
 	end
 	
 	function p1._renderer()
-		-- upvalues: p1 (copy), ReactModule (upval), InvariantModule (upval), Array (upval), ViewModule (upval), StyleSheetModule (upval), Object (upval), numColumnsOrDefault (upval)
+		-- upvalues: p1 (copy), ReactModule (upval), InvariantModule (upval), Array (upval), ViewModule (upval), StyleSheetModule (upval), Object (upval)
 		local ListItemComponent = p1.props.ListItemComponent
 		local RenderItemFunction = p1.props.renderItem
 		local ColumnWrapperStyle = p1.props.columnWrapperStyle
 		local NumColumns = p1.props.numColumns
-		local NumColumnsOrDefaultResult = numColumnsOrDefault(NumColumns)
+		local NumColumns1 = if NumColumns == nil then 1 else NumColumns
 		
 		local function renderer(p4)
 			-- upvalues: ListItemComponent (copy), ReactModule (upval), RenderItemFunction (copy)
-			if ListItemComponent then
-				return ReactModule.createElement(ListItemComponent, p4)
-			elseif RenderItemFunction then
-				return RenderItemFunction(p4)
-			else
-				return nil
-			end
+			return if ListItemComponent then ReactModule.createElement(ListItemComponent, p4) elseif RenderItemFunction then RenderItemFunction(p4) else nil
 		end
 		
 		return {
 			[if ListItemComponent then "ListItemComponent" else "renderItem"] = function(p4)
-				-- upvalues: NumColumnsOrDefaultResult (copy), ReactModule (upval), p1 (upval), InvariantModule (upval), Array (upval), ViewModule (upval), StyleSheetModule (upval), ColumnWrapperStyle (copy), Object (upval), ListItemComponent (copy), RenderItemFunction (copy), renderer (copy)
-				if NumColumnsOrDefaultResult > 1 then
+				-- upvalues: NumColumns1 (copy), ReactModule (upval), p1 (upval), InvariantModule (upval), Array (upval), ViewModule (upval), StyleSheetModule (upval), ColumnWrapperStyle (copy), Object (upval), ListItemComponent (copy), RenderItemFunction (copy), renderer (copy)
+				if NumColumns1 > 1 then
 					local UIListLayout = ReactModule.createElement("UIListLayout", {
 						key = if p1.props.horizontal then "UIListVerticalLayout" else "UIListHorizontalLayout",
 						Name = if p1.props.horizontal then "UIListVerticalLayout" else "UIListHorizontalLayout",
@@ -126,13 +116,13 @@ function FlatList.init(p1, _)
 					InvariantModule(Array.isArray(Item), "Expected array of items with numColumns > 1")
 					
 					return ReactModule.createElement(ViewModule, { style = StyleSheetModule.compose(ColumnWrapperStyle) }, Array.concat({ UIListLayout }, Array.map(Item, function(p5, Key)
-						-- upvalues: Object (upval), Index (copy), NumColumnsOrDefaultResult (upval), p4 (copy), ListItemComponent (upval), ReactModule (upval), RenderItemFunction (upval)
-						local Data = {
+						-- upvalues: Object (upval), Index (copy), NumColumns1 (upval), p4 (copy), ListItemComponent (upval), ReactModule (upval), RenderItemFunction (upval)
+						local config = {
 							item = Object.assign({}, p5, { LayoutOrder = Key }),
-							index = (Index - 1) * NumColumnsOrDefaultResult + Key,
+							index = (Index - 1) * NumColumns1 + Key,
 							separators = p4.separators
 						}
-						local Element = if ListItemComponent then ReactModule.createElement(ListItemComponent, Data) elseif RenderItemFunction then RenderItemFunction(Data) else nil
+						local Element = if ListItemComponent then ReactModule.createElement(ListItemComponent, config) elseif RenderItemFunction then RenderItemFunction(config) else nil
 						
 						return if Element == nil then nil else ReactModule.createElement(ReactModule.Fragment, { key = Key }, Element)
 					end)))
@@ -231,17 +221,17 @@ function FlatList.componentDidUpdate(p4, p5)
 end
 
 function FlatList._checkProps(p4, Props)
-	-- upvalues: InvariantModule (copy), numColumnsOrDefault (copy)
+	-- upvalues: InvariantModule (copy)
 	local GetItemCount = Props.getItemCount
 	local Horizontal = Props.horizontal
 	local ColumnWrapperStyle = Props.columnWrapperStyle
 	local OnViewableItemsChanged = Props.onViewableItemsChanged
 	local ViewabilityConfigCallbackPairs = Props.viewabilityConfigCallbackPairs
 	local NumColumns = p4.props.numColumns
-	local NumColumnsOrDefaultResult = numColumnsOrDefault(NumColumns)
+	local NumColumns1 = if NumColumns == nil then 1 else NumColumns
 	InvariantModule(not Props.getItem and not GetItemCount, "FlatList does not support custom data formats.")
 	
-	if NumColumnsOrDefaultResult > 1 then
+	if NumColumns1 > 1 then
 		InvariantModule(not Horizontal, "numColumns does not support horizontal.")
 	else
 		InvariantModule(not ColumnWrapperStyle, "columnWrapperStyle not supported for single column lists")
@@ -250,14 +240,14 @@ function FlatList._checkProps(p4, Props)
 end
 
 function FlatList._pushMultiColumnViewable(p4, List, p5)
-	-- upvalues: KeyExtractor (copy), Array (copy), InvariantModule (copy), Object (copy), numColumnsOrDefault (copy)
+	-- upvalues: KeyExtractor (copy), Array (copy), InvariantModule (copy), Object (copy)
 	local NumColumns = p4.props.numColumns
-	local NumColumnsOrDefaultResult = numColumnsOrDefault(NumColumns)
+	local NumColumns1 = if NumColumns == nil then 1 else NumColumns
 	local KeyExtractor1 = if p4.props.keyExtractor == nil then KeyExtractor else p4.props.keyExtractor
 	Array.forEach(p5.item, function(Item, p6)
-		-- upvalues: InvariantModule (upval), p5 (copy), NumColumnsOrDefaultResult (copy), List (copy), Object (upval), KeyExtractor1 (copy)
+		-- upvalues: InvariantModule (upval), p5 (copy), NumColumns1 (copy), List (copy), Object (upval), KeyExtractor1 (copy)
 		InvariantModule(p5.index ~= nil, "Missing index!")
-		local NewIndex = (p5.index - 1) * NumColumnsOrDefaultResult + p6
+		local NewIndex = (p5.index - 1) * NumColumns1 + p6
 		table.insert(List, Object.assign({}, p5, {
 			item = Item,
 			key = KeyExtractor1(Item, NewIndex),
@@ -267,14 +257,14 @@ function FlatList._pushMultiColumnViewable(p4, List, p5)
 end
 
 function FlatList._createOnViewableItemsChanged(p4, Callback)
-	-- upvalues: Array (copy), numColumnsOrDefault (copy)
+	-- upvalues: Array (copy)
 	return function(p5)
-		-- upvalues: p4 (copy), Callback (copy), Array (upval), numColumnsOrDefault (upval)
+		-- upvalues: p4 (copy), Callback (copy), Array (upval)
 		local NumColumns = p4.props.numColumns
-		local NumColumnsOrDefaultResult = numColumnsOrDefault(NumColumns)
+		local NumColumns1 = if NumColumns == nil then 1 else NumColumns
 		
 		if Callback ~= nil then
-			if NumColumnsOrDefaultResult > 1 then
+			if NumColumns1 > 1 then
 				local Changed = {}
 				local ViewableItems = {}
 				Array.forEach(p5.viewableItems, function(p6)
@@ -286,6 +276,8 @@ function FlatList._createOnViewableItemsChanged(p4, Callback)
 					return p4:_pushMultiColumnViewable(Changed, p6)
 				end)
 				Callback({ viewableItems = ViewableItems, changed = Changed })
+				
+				return
 			else
 				Callback(p5)
 			end
@@ -294,7 +286,7 @@ function FlatList._createOnViewableItemsChanged(p4, Callback)
 end
 
 function FlatList.render(p4)
-	-- upvalues: Object (copy), ReactModule (copy), VirtualizedListModule (copy), Config (copy)
+	-- upvalues: Object (copy), ReactModule (copy), VirtualizedListModule (copy), config (copy)
 	local Props = p4.props
 	local _ = Props.numColumns
 	local _ = Props.columnWrapperStyle
@@ -310,7 +302,7 @@ function FlatList.render(p4)
 		keyExtractor = p4._keyExtractor,
 		ref = p4._captureRef,
 		viewabilityConfigCallbackPairs = p4._virtualizedListPairs,
-		removeClippedSubviews = if RemoveClippedSubviews == nil then Config.OS == "android" else RemoveClippedSubviews
+		removeClippedSubviews = if RemoveClippedSubviews == nil then config.OS == "android" else RemoveClippedSubviews
 	}, p4._renderer()))
 end
 

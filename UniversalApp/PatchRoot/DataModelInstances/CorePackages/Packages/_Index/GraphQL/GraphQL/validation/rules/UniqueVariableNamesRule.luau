@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local GraphQLError = require(script.Parent.Parent.Parent.error.GraphQLError).GraphQLError
+﻿local GraphQLError = require(script.Parent.Parent.Parent.error.GraphQLError).GraphQLError
 
 return {
 	UniqueVariableNamesRule = function(p1)
@@ -19,6 +16,8 @@ return {
 				
 				if Names[Value] then
 					p1:reportError(GraphQLError.new(("There can be only one variable named \"$%s\"."):format(Value), { Names[Value], p2.variable.name }))
+					
+					return
 				else
 					Names[Value] = p2.variable.name
 				end

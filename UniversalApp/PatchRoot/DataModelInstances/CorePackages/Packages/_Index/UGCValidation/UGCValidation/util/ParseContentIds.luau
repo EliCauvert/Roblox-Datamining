@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local FailureReasonsAccumulatorModule = require(Parent.util.FailureReasonsAccumulator)
 local GetFFlagUGCValidateVersionedContentIdsModule = require(Parent.flags.getFFlagUGCValidateVersionedContentIds)
 
-local function getRbxAssetId(Text: string): string --[[ Line: 19 | Recovered 2 calls inlined by the compiler ]]
+local function _(Text: string): string
 	return (string.match(Text, "^rbxassetid://(%d+)$"))
 end
 
@@ -34,7 +31,7 @@ local function getAssetDeliveryAssetUrlId(Text: string)
 	end
 end
 
-local function splitVersionPin(Text: string)
+local _ = function(Text: string)
 	local Match, Match2, Match3 = string.match(Text, "^(.*)&(%a+)=(%d+)$")
 	
 	if Match == nil or string.lower(Match2) ~= "version" or #Match3 > 10 then
@@ -50,7 +47,7 @@ local function splitVersionPin(Text: string)
 end
 
 local function tryParseVersionedContentId(Text: string)
-	-- upvalues: getAssetUrlId (copy), getAssetDeliveryAssetUrlId (copy), getRbxAssetId (copy)
+	-- upvalues: getAssetUrlId (copy), getAssetDeliveryAssetUrlId (copy)
 	local Match, Match2, Match3 = string.match(Text, "^(.*)&(%a+)=(%d+)$")
 	local v1 = nil
 	local Text1 = nil
@@ -74,7 +71,7 @@ local function tryParseVersionedContentId(Text: string)
 	if Match1 ~= nil and v1 ~= nil then
 		return nil, nil
 	end
-	local Text2: string = Match1 or (getRbxAssetId(Text1) or (getAssetUrlId(Text1) or getAssetDeliveryAssetUrlId(Text1)))
+	local Text2: string = Match1 or (string.match(Text1, "^rbxassetid://(%d+)$") or (getAssetUrlId(Text1) or getAssetDeliveryAssetUrlId(Text1)))
 	
 	if Text2 == nil then
 		return nil, nil
@@ -83,25 +80,25 @@ local function tryParseVersionedContentId(Text: string)
 	end
 end
 
-local function tryGetAssetIdFromContentIdInternal(p1: string)
-	-- upvalues: GetFFlagUGCValidateVersionedContentIdsModule (copy), tryParseVersionedContentId (copy), getAssetUrlId (copy), getAssetDeliveryAssetUrlId (copy), getRbxAssetId (copy)
+local function tryGetAssetIdFromContentIdInternal(Text: string)
+	-- upvalues: GetFFlagUGCValidateVersionedContentIdsModule (copy), tryParseVersionedContentId (copy), getAssetUrlId (copy), getAssetDeliveryAssetUrlId (copy)
 	if GetFFlagUGCValidateVersionedContentIdsModule() then
-		return (tryParseVersionedContentId(p1))
+		return (tryParseVersionedContentId(Text))
 	end
-	local Number: number? = tonumber(p1)
+	local Number: number? = tonumber(Text)
 	
 	if Number ~= nil then
 		return Number
 	end
-	local RbxAssetId: string? = getRbxAssetId(p1)
+	local Match: string? = string.match(Text, "^rbxassetid://(%d+)$")
 	
-	if RbxAssetId ~= nil then
-		return RbxAssetId
+	if Match ~= nil then
+		return Match
 	end
-	local AssetUrlId = getAssetUrlId(p1)
+	local AssetUrlId = getAssetUrlId(Text)
 	
 	if AssetUrlId == nil then
-		local AssetDeliveryAssetUrlId = getAssetDeliveryAssetUrlId(p1)
+		local AssetDeliveryAssetUrlId = getAssetDeliveryAssetUrlId(Text)
 		
 		return if AssetDeliveryAssetUrlId == nil then nil else AssetDeliveryAssetUrlId
 	else
@@ -109,31 +106,47 @@ local function tryGetAssetIdFromContentIdInternal(p1: string)
 	end
 end
 
-local function hasInExpCreatedEditableInstance(p1, FieldName, p2): boolean --[[ Line: 116 | Recovered 1 call inlined by the compiler ]]
-	if not p2 then
+local _ = function(p1, p2, p3): boolean
+	if not p3 then
 		return false
-	elseif not p2.allowEditableInstances then
+	elseif not p3.allowEditableInstances then
 		return false
 	else
-		local EditableImage = p2.editableImages[p1]
+		local EditableImage = p3.editableImages[p1]
 		
-		if EditableImage and EditableImage[FieldName] and EditableImage[FieldName].instance then
+		if EditableImage and EditableImage[p2] and EditableImage[p2].instance then
 			return true
 		else
-			local EditableMesh = p2.editableMeshes[p1]
+			local EditableMesh = p3.editableMeshes[p1]
 			
-			return if EditableMesh and EditableMesh[FieldName] and EditableMesh[FieldName].instance then true else false
+			return if EditableMesh and EditableMesh[p2] and EditableMesh[p2].instance then true else false
 		end
 	end
 end
 
 local function parseContentId(List1, p1, List, Object, FieldName, p2, p3)
-	-- upvalues: tryGetAssetIdFromContentIdInternal (copy), hasInExpCreatedEditableInstance (copy)
+	-- upvalues: tryGetAssetIdFromContentIdInternal (copy)
 	local Entry = Object[FieldName]
 	
 	if Entry == "" then
-		local HasInExpCreatedEditableInstance: boolean = hasInExpCreatedEditableInstance(Object, FieldName, p3)
-		if HasInExpCreatedEditableInstance then
+		local Flag = nil
+		if p3 then
+			if p3.allowEditableInstances then
+				local EditableImage = p3.editableImages[Object]
+				
+				if EditableImage and EditableImage[FieldName] and EditableImage[FieldName].instance then
+					Flag = true
+				else
+					local EditableMesh = p3.editableMeshes[Object]
+					Flag = if EditableMesh and EditableMesh[FieldName] and EditableMesh[FieldName].instance then true else false
+				end
+			else
+				Flag = false
+			end
+		else
+			Flag = false
+		end
+		if Flag then
 			if List then
 				table.insert(List, { fieldName = FieldName, instance = Object })
 			end
@@ -168,66 +181,61 @@ end
 
 local function parseWithErrorCheckInternal(p1, p2, p3, Object, p4, p5, p6)
 	-- upvalues: ConstantsModule (copy), FailureReasonsAccumulatorModule (copy), parseContentId (copy)
-	local p7 = p4 or ConstantsModule.CONTENT_ID_FIELDS
+	local P12 = p4 or ConstantsModule.CONTENT_ID_FIELDS
 	local NewFailureReasonsAccumulator = FailureReasonsAccumulatorModule.new()
 	local Descendants = Object:GetDescendants()
 	table.insert(Descendants, Object)
 	
-	for _, Descendant in pairs(Descendants) do
-		local Entry = p7[Descendant.ClassName]
+	for _, descendant in pairs(Descendants) do
+		local Entry = P12[descendant.ClassName]
 		
 		if Entry then
-			local v1 = p5 and p5[Descendant.ClassName]
-			
-			for _, Value in ipairs(Entry) do
-				NewFailureReasonsAccumulator:updateReasons(parseContentId(p1, p2, p3, Descendant, Value, v1 and v1[Value], p6))
+			local v1 = p5 and p5[descendant.ClassName]
+			for _, value in ipairs(Entry) do
+				NewFailureReasonsAccumulator:updateReasons(parseContentId(p1, p2, p3, descendant, value, v1 and v1[value], p6))
 			end
 		end
 	end
 	return NewFailureReasonsAccumulator:getFinalResults()
 end
 
-local Module = {
-	tryGetAssetIdFromContentId = function(p8)
+local ParseContentIdsModule = {
+	tryGetAssetIdFromContentId = function(p7)
 		-- upvalues: tryGetAssetIdFromContentIdInternal (copy)
-		return (tryGetAssetIdFromContentIdInternal(p8))
+		return (tryGetAssetIdFromContentIdInternal(p7))
 	end,
-	tryParseContentId = function(p8)
+	tryParseContentId = function(p7)
 		-- upvalues: GetFFlagUGCValidateVersionedContentIdsModule (copy), tryParseVersionedContentId (copy), tryGetAssetIdFromContentIdInternal (copy)
 		if GetFFlagUGCValidateVersionedContentIdsModule() then
-			return tryParseVersionedContentId(p8)
+			return tryParseVersionedContentId(p7)
 		else
-			return tryGetAssetIdFromContentIdInternal(p8), nil
+			return tryGetAssetIdFromContentIdInternal(p7), nil
 		end
 	end,
 	getReferenceKey = function(AssetId, Version)
-		if Version == nil then
-			return AssetId
-		else
-			return string.format("%s&version=%d", AssetId, Version)
-		end
+		return if Version == nil then AssetId else string.format("%s&version=%d", AssetId, Version)
 	end
 }
 
-function Module.toAssetUri(AssetId, Version): string
-	-- upvalues: Module (copy)
-	return "rbxassetid://" .. Module.getReferenceKey(AssetId, Version)
+function ParseContentIdsModule.toAssetUri(AssetId, Version): string
+	-- upvalues: ParseContentIdsModule (copy)
+	return "rbxassetid://" .. ParseContentIdsModule.getReferenceKey(AssetId, Version)
 end
 
-function Module.getDistinctReferences(List)
-	-- upvalues: Module (copy)
+function ParseContentIdsModule.getDistinctReferences(List)
+	-- upvalues: ParseContentIdsModule (copy)
 	local List1 = {}
-	local T = {}
+	local t = {}
 	
-	for AssetId, Value in List do
-		for _, Entry in Value do
-			local ReferenceKey = Module.getReferenceKey(AssetId, Entry.version)
+	for AssetId, value in List do
+		for _, Entry in value do
+			local ReferenceKey = ParseContentIdsModule.getReferenceKey(AssetId, Entry.version)
 			
-			if not T[ReferenceKey] then
-				T[ReferenceKey] = true
+			if not t[ReferenceKey] then
+				t[ReferenceKey] = true
 				table.insert(List1, {
 					key = ReferenceKey,
-					uri = Module.toAssetUri(AssetId, Entry.version),
+					uri = ParseContentIdsModule.toAssetUri(AssetId, Entry.version),
 					assetId = AssetId,
 					entry = Entry
 				})
@@ -237,17 +245,17 @@ function Module.getDistinctReferences(List)
 	return List1
 end
 
-function Module.parseWithErrorCheck(p8, p9, p10, p11, p12, p13)
+function ParseContentIdsModule.parseWithErrorCheck(p7, p8, p9, p10, p11, p12)
 	-- upvalues: parseWithErrorCheckInternal (copy)
-	return parseWithErrorCheckInternal(p8, p9, nil, p10, p11, p12, p13)
+	return parseWithErrorCheckInternal(p7, p8, nil, p9, p10, p11, p12)
 end
 
-function Module.parse(p8, p9, p10)
+function ParseContentIdsModule.parse(p7, p8, p9)
 	-- upvalues: parseWithErrorCheckInternal (copy)
-	local T = {}
-	assert((parseWithErrorCheckInternal({}, {}, T, p8, p9, nil, p10)))
+	local t = {}
+	assert((parseWithErrorCheckInternal({}, {}, t, p7, p8, nil, p9)))
 	
-	return T
+	return t
 end
 
-return Module
+return ParseContentIdsModule

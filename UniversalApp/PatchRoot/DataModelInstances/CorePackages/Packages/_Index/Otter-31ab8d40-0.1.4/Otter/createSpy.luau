@@ -1,34 +1,31 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-return function(Callback)
-	local Config = { callCount = 0, valuesLength = 0, values = {} }
+﻿return function(Callback)
+	local config = { callCount = 0, valuesLength = 0, values = {} }
 	
-	function Config.value(...)
-		-- upvalues: Config (copy), Callback (copy)
-		Config.callCount += 1
-		Config.values = { ... }
-		Config.valuesLength = select("#", ...)
+	function config.value(...)
+		-- upvalues: config (copy), Callback (copy)
+		config.callCount += 1
+		config.values = { ... }
+		config.valuesLength = select("#", ...)
 		
 		if Callback == nil then return end
 		return Callback(...)
 	end
 	
-	function Config:assertCalledWith(...)
-		-- upvalues: Config (copy)
+	function config:assertCalledWith(...)
+		-- upvalues: config (copy)
 		local Selected = select("#", ...)
-		assert(Config.valuesLength, Selected, "length of expected values differs from stored values")
+		assert(config.valuesLength, Selected, "length of expected values differs from stored values")
 		
 		for i = 1, Selected do
-			assert(Config.values[i], select(i, ...), "value differs")
+			assert(config.values[i], select(i, ...), "value differs")
 		end
 	end
 	
-	setmetatable(Config, {
+	setmetatable(config, {
 		__index = function(_, p1)
 			error(("%q is not a valid member of spy"):format(p1))
 		end
 	})
 	
-	return Config
+	return config
 end

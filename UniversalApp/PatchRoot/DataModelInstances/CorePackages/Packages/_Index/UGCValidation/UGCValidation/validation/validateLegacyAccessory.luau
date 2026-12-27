@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local AnalyticsModule = require(Parent.Analytics)
 local ConstantsModule = require(Parent.Constants)
@@ -31,14 +28,14 @@ return function(p1)
 			string.format("Asset type '%s' is not a rigid accessory category. It can only be used with layered clothing.", AssetTypeEnum.Name)
 		}
 	end
-	local AssetType = ConstantsModule.ASSET_TYPE_INFO[AssetTypeEnum]
+	local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[AssetTypeEnum]
 	local ValidateSingleInstanceModuleResult, ValidateSingleInstanceModuleResult2 = ValidateSingleInstanceModule(Instances, p1)
 	
 	if not ValidateSingleInstanceModuleResult then
 		return false, ValidateSingleInstanceModuleResult2
 	end
 	local InstancesEntry = Instances[1]
-	local ValidateInstanceTreeModuleResult, ValidateInstanceTreeModuleResult2 = ValidateInstanceTreeModule(CreateAccessorySchemaModule(AssetType.attachmentNames), InstancesEntry, p1)
+	local ValidateInstanceTreeModuleResult, ValidateInstanceTreeModuleResult2 = ValidateInstanceTreeModule(CreateAccessorySchemaModule(ASSETTYPE.attachmentNames), InstancesEntry, p1)
 	
 	if not ValidateInstanceTreeModuleResult then
 		return false, ValidateInstanceTreeModuleResult2
@@ -57,21 +54,21 @@ return function(p1)
 	end
 	local Handle = InstancesEntry:FindFirstChild("Handle")
 	local SpecialMesh = Handle:FindFirstChildOfClass("SpecialMesh")
-	local Data = {
+	local config = {
 		fieldName = "MeshId",
 		fullName = SpecialMesh:GetFullName(),
 		contentId = SpecialMesh.MeshId,
 		context = InstancesEntry.Name
 	}
 	local Scale = SpecialMesh.Scale
-	local AttachmentModule = GetAttachmentModule(Handle, AssetType.attachmentNames)
-	assert(AssetType.bounds[AttachmentModule.Name], "Could not find bounds for " .. AttachmentModule.Name)
+	local AttachmentModule = GetAttachmentModule(Handle, ASSETTYPE.attachmentNames)
+	assert(ASSETTYPE.bounds[AttachmentModule.Name], "Could not find bounds for " .. AttachmentModule.Name)
 	local Flag = true
 	local List = {}
 	local MeshId, MeshId2 = GetEditableMeshFromContextModule(SpecialMesh, "MeshId", p1)
 	
 	if not MeshId then
-		if Data.contentId then
+		if config.contentId then
 			return false, {
 				string.format("Failed to load mesh for legacy accessory '%s'. Make sure mesh exists and try again.", InstancesEntry.Name)
 			}
@@ -81,8 +78,8 @@ return function(p1)
 			string.format("Missing meshId on legacy accessory '%s'. Make sure you are using a valid meshId and try again.\n", InstancesEntry.Name)
 		})
 	end
-	Data.editableMesh = MeshId2
-	local Data1 = {
+	config.editableMesh = MeshId2
+	local config1 = {
 		fieldName = "TextureId",
 		fullName = SpecialMesh:GetFullName(),
 		contentId = SpecialMesh.TextureId
@@ -94,7 +91,7 @@ return function(p1)
 			string.format("Failed to load texture for legacy accessory '%s'. Make sure texture exists and try again.", InstancesEntry.Name)
 		}
 	end
-	Data1.editableImage = TextureId2
+	config1.editableImage = TextureId2
 	local ValidateTagsModuleResult, ValidateTagsModuleResult2 = ValidateTagsModule(InstancesEntry, p1)
 	
 	if not ValidateTagsModuleResult then
@@ -111,7 +108,7 @@ return function(p1)
 			Flag = false
 		end
 	end
-	local ValidateThumbnailConfigurationModuleResult, ValidateThumbnailConfigurationModuleResult2 = ValidateThumbnailConfigurationModule(InstancesEntry, Handle, Data, Scale, p1)
+	local ValidateThumbnailConfigurationModuleResult, ValidateThumbnailConfigurationModuleResult2 = ValidateThumbnailConfigurationModule(InstancesEntry, Handle, config, Scale, p1)
 	
 	if not ValidateThumbnailConfigurationModuleResult then
 		table.insert(List, table.concat(ValidateThumbnailConfigurationModuleResult2, "\n"))

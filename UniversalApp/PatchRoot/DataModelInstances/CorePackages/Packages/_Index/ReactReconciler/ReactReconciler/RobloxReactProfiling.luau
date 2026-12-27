@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local GetComponentNameFunction = require(script.Parent.Parent.Shared).getComponentName
+﻿local GetComponentNameFunction = require(script.Parent.Parent.Shared).getComponentName
 local ReactWorkTagsModule = require(script.Parent.ReactWorkTags)
 local _ = require(script.Parent.ReactInternalTypes)
 local Success, Result = pcall(function()
@@ -23,7 +20,7 @@ if Result >= 5 then
 		Count = 0
 	end)
 end
-local Methods = if Result >= 5 then {
+local Config = if Result >= 5 then {
 	profilebegin = function(...)
 		-- upvalues: Count (ref)
 		debug.profilebegin(...)
@@ -81,7 +78,7 @@ function endTimer(p1)
 end
 
 function profileRootBeforeUnitOfWork(p1)
-	-- upvalues: Methods (copy)
+	-- upvalues: Config (copy)
 	local Current = p1.current
 	local FirstStringKey = nil
 	
@@ -107,24 +104,24 @@ function profileRootBeforeUnitOfWork(p1)
 	if FirstStringKey == nil then
 		return nil
 	else
-		local Data = { startTime = 0, endTime = 0, id = FirstStringKey }
-		startTimer(Data)
-		Methods.profilebegin(FirstStringKey)
+		local config = { startTime = 0, endTime = 0, id = FirstStringKey }
+		startTimer(config)
+		Config.profilebegin(FirstStringKey)
 		
-		return Data
+		return config
 	end
 end
 
 function profileRootAfterYielding(p1)
-	-- upvalues: Methods (copy)
+	-- upvalues: Config (copy)
 	if p1 then
 		endTimer(p1)
-		Methods.profileend()
+		Config.profileend()
 	end
 end
 
 function profileUnitOfWorkBefore(p1): boolean
-	-- upvalues: GetComponentNameFunction (copy), ReactWorkTagsModule (copy), Methods (copy)
+	-- upvalues: GetComponentNameFunction (copy), ReactWorkTagsModule (copy), Config (copy)
 	local ComponentName = GetComponentNameFunction(p1.type)
 	
 	if p1.key then
@@ -145,27 +142,27 @@ function profileUnitOfWorkBefore(p1): boolean
 	if ComponentName == nil then
 		return false
 	else
-		Methods.profilebegin(ComponentName)
+		Config.profilebegin(ComponentName)
 		
 		return true
 	end
 end
 
 function profileUnitOfWorkAfter(p1)
-	-- upvalues: Methods (copy)
+	-- upvalues: Config (copy)
 	if p1 then
-		Methods.profileend()
+		Config.profileend()
 	end
 end
 
 function profileCommitBefore()
-	-- upvalues: Methods (copy)
-	Methods.profilebegin("Commit")
+	-- upvalues: Config (copy)
+	Config.profilebegin("Commit")
 end
 
 function profileCommitAfter()
-	-- upvalues: Methods (copy)
-	Methods.profileend()
+	-- upvalues: Config (copy)
+	Config.profileend()
 end
 
 return {

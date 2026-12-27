@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.8ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -27,34 +24,34 @@ local IconSizeModule = require(Parent3.App.ImageSet.Enum.IconSize)
 local ImagesModule = require(Parent3.App.ImageSet.Images)
 local UIBloxConfigModule = require(Parent3.UIBloxConfig)
 
-local function product(Vector, Vector1): Vector2
+local function _(Vector, Vector1): Vector2
 	return Vector2.new(Vector.X * Vector1.X, Vector.Y * Vector1.Y)
 end
 
 function getOffsetPosition(p1, p2, p3, X): Vector2
 	-- upvalues: ConstantsModule (copy)
-	local OrientationVectorEntry = ConstantsModule.ORIENTATION_VECTOR[p3]
+	local ORIENTATIONVECTOREntry = ConstantsModule.ORIENTATION_VECTOR[p3]
 	local NewVector = p2 + Vector2.new(X, X)
 	
-	return p1 + Vector2.new(OrientationVectorEntry.X * NewVector.X, OrientationVectorEntry.Y * NewVector.Y)
+	return p1 + Vector2.new(ORIENTATIONVECTOREntry.X * NewVector.X, ORIENTATIONVECTOREntry.Y * NewVector.Y)
 end
 
-local function vectorToPosition(Vector): UDim2
+local _ = function(Vector): UDim2
 	return UDim2.fromOffset(Vector.X, Vector.Y)
 end
 
-local function getContentAnchorPoint(Orientation): Vector2 --[[ Line: 50 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1): Vector2
 	-- upvalues: ConstantsModule (copy)
-	return Vector2.new(0.5, 0.5) - 0.5 * ConstantsModule.ORIENTATION_VECTOR[Orientation]
+	return Vector2.new(0.5, 0.5) - 0.5 * ConstantsModule.ORIENTATION_VECTOR[p1]
 end
 
-local function convertPadding(p1, p2): UDim
+local _ = function(p1, p2): UDim
 	return UDim.new(0, p1 or p2)
 end
 
-local function addOffsets(Vector, Offset): Vector2 --[[ Line: 60 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p1, p2): Vector2
 	-- upvalues: TooltipOrientationModule (copy)
-	return Vector + Vector2.new(Offset[TooltipOrientationModule.Left] + Offset[TooltipOrientationModule.Right], Offset[TooltipOrientationModule.Top] + Offset[TooltipOrientationModule.Bottom])
+	return p1 + Vector2.new(p2[TooltipOrientationModule.Left] + p2[TooltipOrientationModule.Right], p2[TooltipOrientationModule.Top] + p2[TooltipOrientationModule.Bottom])
 end
 
 local function getHotkeysAndWidth(HotkeyCodes, Largest: number, p1)
@@ -65,9 +62,9 @@ local function getHotkeysAndWidth(HotkeyCodes, Largest: number, p1)
 	local Elements = {}
 	local Total = 0
 	
-	for LayoutOrder, HotkeyCode in ipairs(HotkeyCodes) do
-		Elements[LayoutOrder] = ReactModule.createElement(KeyLabelModule, { keyCode = HotkeyCode, LayoutOrder = LayoutOrder })
-		Total += GetKeyLabelWidthFunction(HotkeyCode, p1)
+	for LayoutOrder, hotkeyCode in ipairs(HotkeyCodes) do
+		Elements[LayoutOrder] = ReactModule.createElement(KeyLabelModule, { keyCode = hotkeyCode, LayoutOrder = LayoutOrder })
+		Total += GetKeyLabelWidthFunction(hotkeyCode, p1)
 	end
 	local Largest1 = math.max(Total + ConstantsModule.HOTKEY_PADDING * (#HotkeyCodes - 1), Largest)
 	Elements.Layout = ReactModule.createElement("UIListLayout", {
@@ -87,7 +84,7 @@ local function getHotkeysAndWidth(HotkeyCodes, Largest: number, p1)
 end
 
 return ReactModule.forwardRef(function(UIPadding, Ref)
-	-- upvalues: ReactModule (copy), UseStyleModule (copy), ConstantsModule (copy), GetTextSizeModule (copy), UIBloxConfigModule (copy), getHotkeysAndWidth (copy), LuauPolyfillModule (copy), ButtonTypeModule (copy), StandardButtonSizeModule (copy), ButtonModule (copy), TooltipOrientationModule (copy), Label (copy), StyledTextLabelModule (copy), IconButtonModule (copy), ImagesModule (copy), IconSizeModule (copy), addOffsets (copy), getContentAnchorPoint (copy)
+	-- upvalues: ReactModule (copy), UseStyleModule (copy), ConstantsModule (copy), GetTextSizeModule (copy), UIBloxConfigModule (copy), getHotkeysAndWidth (copy), LuauPolyfillModule (copy), ButtonTypeModule (copy), StandardButtonSizeModule (copy), ButtonModule (copy), TooltipOrientationModule (copy), Label (copy), StyledTextLabelModule (copy), IconButtonModule (copy), ImagesModule (copy), IconSizeModule (copy)
 	assert(UIPadding.headerText or UIPadding.bodyText, "Must supply either header or body")
 	assert(not (UIPadding.renderCustomComponents and UIPadding.buttonProps), "renderCustomComponents and buttonProps are not compatible")
 	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.zero)
@@ -100,19 +97,19 @@ return ReactModule.forwardRef(function(UIPadding, Ref)
 	local BaseSize = UseStyleModuleResultFont.BaseSize
 	local CaptionHeader = UseStyleModuleResultFont.CaptionHeader
 	local ScaledBaseSize = BaseSize * CaptionHeader.RelativeSize
-	local MaxWidthDelta = ConstantsModule.MAX_WIDTH - (UIPadding.PaddingLeft or ConstantsModule.DEFAULT_PADDING) - (UIPadding.PaddingRight or ConstantsModule.DEFAULT_PADDING)
-	local _Vector2 = Vector2.new(MaxWidthDelta, math.huge)
+	local MAXWIDTHDelta = ConstantsModule.MAX_WIDTH - (UIPadding.PaddingLeft or ConstantsModule.DEFAULT_PADDING) - (UIPadding.PaddingRight or ConstantsModule.DEFAULT_PADDING)
+	local _Vector2 = Vector2.new(MAXWIDTHDelta, 1e999)
 	local Largest = 0
 	local MinResult = nil
 	
 	if UIPadding.headerText then
-		local _Vector2_1 = Vector2.new(MaxWidthDelta, 2 * ScaledBaseSize)
-		local _Vector: Vector2 = _Vector2_1
+		local _Vector2_1 = Vector2.new(MAXWIDTHDelta, 2 * ScaledBaseSize)
+		local Total: Vector2 = _Vector2_1
 		
 		if UIPadding.onClose then
-			_Vector -= Vector2.new(ConstantsModule.CLOSE_BUTTON_SIZE, 0)
+			Total -= Vector2.new(ConstantsModule.CLOSE_BUTTON_SIZE, 0)
 		end
-		MinResult = GetTextSizeModule(UIPadding.headerText, ScaledBaseSize, CaptionHeader.Font, _Vector):Min(_Vector2_1)
+		MinResult = GetTextSizeModule(UIPadding.headerText, ScaledBaseSize, CaptionHeader.Font, Total):Min(_Vector2_1)
 		Largest = math.max(Largest, MinResult.X)
 	end
 	local BodySmall = if UIBloxConfigModule.enableTooltipV2BodyFontFix then UseStyleModuleResultFont.BodySmall else UseStyleModuleResultFont.CaptionBody
@@ -126,39 +123,32 @@ return ReactModule.forwardRef(function(UIPadding, Ref)
 		Largest = math.max(Largest, UIPadding.minContentWidth)
 	end
 	local HotkeysAndWidth, HotkeysAndWidth2 = getHotkeysAndWidth(UIPadding.hotkeyCodes, Largest, UseStyleModuleResultFont)
-	local Data = nil
-	
-	if UIPadding.renderCustomComponents then
-		Data = {
-			Content = UIPadding.renderCustomComponents(HotkeysAndWidth2),
-			SizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = _Vector2 })
-		}
-	elseif UIPadding.buttonProps then
-		local AssignResult = LuauPolyfillModule.Object.assign({}, UIPadding.buttonProps, {
+	local Config = if UIPadding.renderCustomComponents then {
+		Content = UIPadding.renderCustomComponents(HotkeysAndWidth2),
+		SizeConstraint = ReactModule.createElement("UISizeConstraint", { MaxSize = _Vector2 })
+	} elseif UIPadding.buttonProps then {
+		Layout = ReactModule.createElement("UIListLayout", {
+			FillDirection = Enum.FillDirection.Horizontal,
+			HorizontalAlignment = Enum.HorizontalAlignment.Right
+		}),
+		SizeContraint = ReactModule.createElement("UISizeConstraint", { MinSize = Vector2.new(0, 28) }),
+		Button = ReactModule.createElement(ButtonModule, (LuauPolyfillModule.Object.assign({}, UIPadding.buttonProps, {
 			buttonType = ButtonTypeModule.PrimarySystem,
 			standardSize = StandardButtonSizeModule.XSmall,
 			fontStyle = CaptionHeader
-		})
-		Data = {
-			Layout = ReactModule.createElement("UIListLayout", {
-				FillDirection = Enum.FillDirection.Horizontal,
-				HorizontalAlignment = Enum.HorizontalAlignment.Right
-			}),
-			SizeContraint = ReactModule.createElement("UISizeConstraint", { MinSize = Vector2.new(0, 28) }),
-			Button = ReactModule.createElement(ButtonModule, AssignResult)
-		}
-	end
-	local Frame = Data and ReactModule.createElement("Frame", {
+		})))
+	} else nil
+	local Frame = Config and ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		LayoutOrder = 4,
 		AutomaticSize = Enum.AutomaticSize.XY,
 		Size = UDim2.new(0, HotkeysAndWidth2, 0, 0),
 		Name = if UIPadding.renderCustomComponents then "CustomComponents" else "ButtonFrame"
-	}, Data)
+	}, Config)
 	local HotkeysAndWidth1 = nil
 	
 	if HotkeysAndWidth and Frame then
-		local DefaultListPadding = ConstantsModule.DEFAULT_LIST_PADDING
+		local DEFAULTLISTPADDING = ConstantsModule.DEFAULT_LIST_PADDING
 		HotkeysAndWidth1 = ReactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			LayoutOrder = 3,
@@ -168,7 +158,7 @@ return ReactModule.forwardRef(function(UIPadding, Ref)
 			Layout = ReactModule.createElement("UIListLayout", {
 				FillDirection = Enum.FillDirection.Vertical,
 				HorizontalAlignment = Enum.HorizontalAlignment.Center,
-				Padding = UDim.new(0, UIPadding.listPadding or DefaultListPadding),
+				Padding = UDim.new(0, UIPadding.listPadding or DEFAULTLISTPADDING),
 				SortOrder = Enum.SortOrder.LayoutOrder
 			}),
 			Hotkeys = HotkeysAndWidth,
@@ -178,67 +168,46 @@ return ReactModule.forwardRef(function(UIPadding, Ref)
 		HotkeysAndWidth1 = HotkeysAndWidth or Frame
 	end
 	local Large = if UIPadding.useLargeDropShadow then ConstantsModule.DropShadow.Large else ConstantsModule.DropShadow.Small
-	local OppositeOrientationEntry = ConstantsModule.OPPOSITE_ORIENTATION[UIPadding.orientation]
-	local Offset = Large.OFFSET
-	local AddOffsetsResult = addOffsets(UseStateResult, Offset)
+	local OPPOSITEORIENTATIONEntry = ConstantsModule.OPPOSITE_ORIENTATION[UIPadding.orientation]
+	local OFFSET = Large.OFFSET
+	local NewUseStateResult = UseStateResult + Vector2.new(OFFSET[TooltipOrientationModule.Left] + OFFSET[TooltipOrientationModule.Right], OFFSET[TooltipOrientationModule.Top] + OFFSET[TooltipOrientationModule.Bottom])
 	local Copy = table.clone(Large.OFFSET)
-	local ContentToCaretTipDelta = ConstantsModule.CONTENT_TO_CARET_TIP - Copy[OppositeOrientationEntry]
-	local Largest1 = math.max(0, ContentToCaretTipDelta)
-	Copy[OppositeOrientationEntry] += Largest1
+	local CONTENTTOCARETTIPDelta = ConstantsModule.CONTENT_TO_CARET_TIP - Copy[OPPOSITEORIENTATIONEntry]
+	local Largest1 = math.max(0, CONTENTTOCARETTIPDelta)
+	Copy[OPPOSITEORIENTATIONEntry] += Largest1
 	local _Vector21 = Vector2.new(Copy[TooltipOrientationModule.Left], Copy[TooltipOrientationModule.Top])
 	local MaxResult = Vector2.zero:Max(ConstantsModule.ORIENTATION_VECTOR[UIPadding.orientation] * Largest1)
-	local ContentAnchorPoint = getContentAnchorPoint(UIPadding.orientation)
-	local NewVector = _Vector21 + Vector2.new(UseStateResult.X * ContentAnchorPoint.X, UseStateResult.Y * ContentAnchorPoint.Y) - UIPadding.contentOffsetVector + ConstantsModule.ORIENTATION_VECTOR[OppositeOrientationEntry] * ConstantsModule.CONTENT_TO_CARET_CENTER
-	local AddOffsetsResult1 = addOffsets(UseStateResult, Copy)
-	local NewOffsetPosition = getOffsetPosition(UIPadding.triggerPointCenter, UIPadding.triggerPointRadius, UIPadding.orientation, ConstantsModule.CARET_DISTANCE + math.min(0, ContentToCaretTipDelta) + math.floor(UIPadding.distanceOffset + 0.5)) + UIPadding.contentOffsetVector
+	local VectorDelta = Vector2.new(0.5, 0.5) - 0.5 * ConstantsModule.ORIENTATION_VECTOR[UIPadding.orientation]
+	local NewVector = _Vector21 + Vector2.new(UseStateResult.X * VectorDelta.X, UseStateResult.Y * VectorDelta.Y) - UIPadding.contentOffsetVector + ConstantsModule.ORIENTATION_VECTOR[OPPOSITEORIENTATIONEntry] * ConstantsModule.CONTENT_TO_CARET_CENTER
+	local NewUseStateResult1 = UseStateResult + Vector2.new(Copy[TooltipOrientationModule.Left] + Copy[TooltipOrientationModule.Right], Copy[TooltipOrientationModule.Top] + Copy[TooltipOrientationModule.Bottom])
+	local NewOffsetPosition = getOffsetPosition(UIPadding.triggerPointCenter, UIPadding.triggerPointRadius, UIPadding.orientation, ConstantsModule.CARET_DISTANCE + math.min(0, CONTENTTOCARETTIPDelta) + math.floor(UIPadding.distanceOffset + 0.5)) + UIPadding.contentOffsetVector
 	local BackgroundUIDefault = Theme.BackgroundUIDefault
 	local BackgroundColor = UIPadding.backgroundColor or BackgroundUIDefault.Color
 	local ScaledPreferredTransparency = (UIPadding.backgroundTransparency or BackgroundUIDefault.Transparency) * Settings.PreferredTransparency
-	local CreateElementFunction = ReactModule.createElement
-	local Properties = {
-		BorderSizePixel = 0,
-		GroupTransparency = UIPadding.transparency,
-		Position = UDim2.fromOffset(NewOffsetPosition.X, NewOffsetPosition.Y),
-		Size = UDim2.fromOffset(AddOffsetsResult1.X, AddOffsetsResult1.Y),
-		AnchorPoint = getContentAnchorPoint(UIPadding.orientation),
-		BackgroundTransparency = if UIPadding.canvasBackground then UIPadding.canvasBackground.Transparency else 1,
-		BackgroundColor3 = if UIPadding.canvasBackground then UIPadding.canvasBackground.Color else nil
-	}
-	local CreateElementFunction1 = ReactModule.createElement
-	local Map = {
-		AutomaticSize = Enum.AutomaticSize.XY,
-		Position = UDim2.fromOffset(_Vector21.X, _Vector21.Y),
-		BackgroundColor3 = BackgroundColor,
-		BackgroundTransparency = ScaledPreferredTransparency,
-		[ReactModule.Change.AbsoluteSize] = function(Frame: Frame)
-			-- upvalues: UseStateResult2 (copy), UIPadding (copy)
-			UseStateResult2(Frame.AbsoluteSize)
-			
-			if UIPadding.onContentSizeChanged then
-				UIPadding.onContentSizeChanged(Frame.AbsoluteSize)
-			end
-		end,
-		ref = Ref,
-		ZIndex = 2
-	}
-	local CreateElementFunction3 = ReactModule.createElement
-	local DefaultListPadding = ConstantsModule.DEFAULT_LIST_PADDING
-	local Data1 = {
+	local DEFAULTLISTPADDING = ConstantsModule.DEFAULT_LIST_PADDING
+	local config = {
 		FillDirection = Enum.FillDirection.Vertical,
 		HorizontalAlignment = HorizontalAlignmentEntry,
 		SortOrder = Enum.SortOrder.LayoutOrder,
-		Padding = UDim.new(0, UIPadding.listPadding or DefaultListPadding)
+		Padding = UDim.new(0, UIPadding.listPadding or DEFAULTLISTPADDING)
 	}
-	local CreateElementFunction2 = ReactModule.createElement
-	local DefaultPadding = ConstantsModule.DEFAULT_PADDING
-	local _UDim = UDim.new(0, UIPadding.PaddingTop or DefaultPadding)
-	local DefaultPadding1 = ConstantsModule.DEFAULT_PADDING
-	local _UDim1 = UDim.new(0, UIPadding.PaddingBottom or DefaultPadding1)
-	local DefaultPadding2 = ConstantsModule.DEFAULT_PADDING
-	local _UDim2 = UDim.new(0, UIPadding.PaddingLeft or DefaultPadding2)
-	local DefaultPadding3 = ConstantsModule.DEFAULT_PADDING
+	local DEFAULTPADDING = ConstantsModule.DEFAULT_PADDING
+	local _UDim = UDim.new(0, UIPadding.PaddingTop or DEFAULTPADDING)
+	local DEFAULTPADDING1 = ConstantsModule.DEFAULT_PADDING
+	local _UDim1 = UDim.new(0, UIPadding.PaddingBottom or DEFAULTPADDING1)
+	local DEFAULTPADDING2 = ConstantsModule.DEFAULT_PADDING
+	local _UDim2 = UDim.new(0, UIPadding.PaddingLeft or DEFAULTPADDING2)
+	local DEFAULTPADDING3 = ConstantsModule.DEFAULT_PADDING
 	
-	return CreateElementFunction("CanvasGroup", Properties, {
+	return ReactModule.createElement("CanvasGroup", {
+		BorderSizePixel = 0,
+		GroupTransparency = UIPadding.transparency,
+		Position = UDim2.fromOffset(NewOffsetPosition.X, NewOffsetPosition.Y),
+		Size = UDim2.fromOffset(NewUseStateResult1.X, NewUseStateResult1.Y),
+		AnchorPoint = Vector2.new(0.5, 0.5) - 0.5 * ConstantsModule.ORIENTATION_VECTOR[UIPadding.orientation],
+		BackgroundTransparency = if UIPadding.canvasBackground then UIPadding.canvasBackground.Transparency else 1,
+		BackgroundColor3 = if UIPadding.canvasBackground then UIPadding.canvasBackground.Color else nil
+	}, {
 		Caret = ReactModule.createElement(Label, {
 			BackgroundTransparency = 1,
 			ZIndex = 2,
@@ -257,17 +226,32 @@ return ReactModule.forwardRef(function(UIPadding, Ref)
 			ImageColor3 = Theme.DropShadow.Color,
 			ImageTransparency = Theme.DropShadow.Transparency,
 			Position = UDim2.fromOffset(MaxResult.X, MaxResult.Y),
-			Size = UDim2.fromOffset(AddOffsetsResult.X, AddOffsetsResult.Y),
+			Size = UDim2.fromOffset(NewUseStateResult.X, NewUseStateResult.Y),
 			ScaleType = Enum.ScaleType.Slice,
 			SliceCenter = Large.SLICE_CENTER
 		}),
-		Box = CreateElementFunction1("Frame", Map, {
-			Layout = CreateElementFunction3("UIListLayout", Data1),
-			Padding = CreateElementFunction2("UIPadding", {
+		Box = ReactModule.createElement("Frame", {
+			AutomaticSize = Enum.AutomaticSize.XY,
+			Position = UDim2.fromOffset(_Vector21.X, _Vector21.Y),
+			BackgroundColor3 = BackgroundColor,
+			BackgroundTransparency = ScaledPreferredTransparency,
+			[ReactModule.Change.AbsoluteSize] = function(Frame: Frame)
+				-- upvalues: UseStateResult2 (copy), UIPadding (copy)
+				UseStateResult2(Frame.AbsoluteSize)
+				
+				if UIPadding.onContentSizeChanged then
+					UIPadding.onContentSizeChanged(Frame.AbsoluteSize)
+				end
+			end,
+			ref = Ref,
+			ZIndex = 2
+		}, {
+			Layout = ReactModule.createElement("UIListLayout", config),
+			Padding = ReactModule.createElement("UIPadding", {
 				PaddingTop = _UDim,
 				PaddingBottom = _UDim1,
 				PaddingLeft = _UDim2,
-				PaddingRight = UDim.new(0, UIPadding.PaddingRight or DefaultPadding3)
+				PaddingRight = UDim.new(0, UIPadding.PaddingRight or DEFAULTPADDING3)
 			}),
 			Corner = ReactModule.createElement("UICorner", { CornerRadius = ConstantsModule.CORNER_RADIUS }),
 			Header = UIPadding.headerText and ReactModule.createElement(StyledTextLabelModule, {

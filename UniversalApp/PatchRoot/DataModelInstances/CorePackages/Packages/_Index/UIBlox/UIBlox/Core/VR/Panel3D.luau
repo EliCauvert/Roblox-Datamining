@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local ConstantsModule = require(Parent.Constants)
 local UsePanel3DRenderStepModule = require(Parent.usePanel3DRenderStep)
 local Parent1 = Parent.Parent.Parent
@@ -10,7 +7,7 @@ local ReactModule = require(Parent2.React)
 local RoactModule = require(Parent2.Roact)
 local Object = require(Parent2.LuauPolyfill).Object
 local CurvedSurfaceGuisEnabled = require(Parent1.Core.Utility.GetEngineFeatureSafe)("CurvedSurfaceGuisEnabled")
-local Data = {
+local config = {
 	lerp = false,
 	tilt = 0,
 	faceCamera = false,
@@ -31,8 +28,8 @@ local Data = {
 }
 
 return function(p1)
-	-- upvalues: Object (copy), Data (copy), ReactModule (copy), UsePanel3DRenderStepModule (copy), ConstantsModule (copy), RoactModule (copy), CurvedSurfaceGuisEnabled (copy)
-	local AssignResult = Object.assign({}, Data, p1)
+	-- upvalues: Object (copy), config (copy), ReactModule (copy), UsePanel3DRenderStepModule (copy), ConstantsModule (copy), RoactModule (copy), CurvedSurfaceGuisEnabled (copy)
+	local AssignResult = Object.assign({}, config, p1)
 	local PartRef = AssignResult.partRef or ReactModule.useRef(nil)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseRefResult1 = ReactModule.useRef(nil)

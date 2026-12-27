@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Parent.RbxDesignFoundations)
 local ColorModeModule = require(Foundation.Enums.ColorMode)
 local DeprecatedTokenUtilitiesModule = require(script.DeprecatedTokenUtilities)
@@ -12,7 +9,7 @@ local TokenProcessingUtilitiesModule = require(script.TokenProcessingUtilities)
 local _ = require(Foundation.Components.Types)
 local ThemeGeneratorsModule = require(script.themeGenerators)
 
-local function getPlatformScale(Console, Value: number): number
+local function _(Console, Value: number): number
 	-- upvalues: FlagsModule (copy), DeviceModule (copy)
 	if FlagsModule.FoundationDisableTokenScaling then
 		return 1
@@ -20,13 +17,13 @@ local function getPlatformScale(Console, Value: number): number
 	if Value == nil then
 		Value = 1
 	end
-	return (if Console == DeviceModule.Console then 1.5 else 1) * math.clamp(Value, 0, math.huge)
+	return (if Console == DeviceModule.Console then 1.5 else 1) * math.clamp(Value, 0, 1e999)
 end
 
 local function applyTokenOverrides(p1, List)
 	-- upvalues: TokenProcessingUtilitiesModule (copy)
-	for i, Value in List do
-		local ResolveTokenOverrideResult = TokenProcessingUtilitiesModule.resolveTokenOverride(p1, i, Value)
+	for i, value in List do
+		local ResolveTokenOverrideResult = TokenProcessingUtilitiesModule.resolveTokenOverride(p1, i, value)
 		
 		if ResolveTokenOverrideResult ~= nil then
 			TokenProcessingUtilitiesModule.setTokenValue(p1, i, ResolveTokenOverrideResult)
@@ -38,7 +35,7 @@ end
 local function buildTokens(Callback, ScaledClampedValue, p2)
 	-- upvalues: applyTokenOverrides (copy), FlagsModule (copy), DeprecatedTokenUtilitiesModule (copy)
 	local CallbackResult = Callback(ScaledClampedValue)
-	local Data = {
+	local config = {
 		Assets = CallbackResult.Assets,
 		Color = CallbackResult.Color,
 		Config = CallbackResult.Config,
@@ -61,23 +58,23 @@ local function buildTokens(Callback, ScaledClampedValue, p2)
 	}
 	
 	if p2 then
-		applyTokenOverrides(Data, p2)
+		applyTokenOverrides(config, p2)
 	end
 	if FlagsModule.FoundationRemoveDeprecatedSemanticTokens then
-		Data.Semantic = nil
+		config.Semantic = nil
 		
-		return Data
+		return config
 	else
-		Data.Semantic = DeprecatedTokenUtilitiesModule.getDeprecatedSemanticTokens(Data, ScaledClampedValue)
+		config.Semantic = DeprecatedTokenUtilitiesModule.getDeprecatedSemanticTokens(config, ScaledClampedValue)
 		
-		return Data
+		return config
 	end
 end
 
-local T = {}
+local t = {}
 
 local function getTokens(Dark, Desktop, p2, p3, p4)
-	-- upvalues: DeviceModule (copy), FlagsModule (copy), ThemeNameModule (copy), T (copy), buildTokens (copy), ThemeGeneratorsModule (copy)
+	-- upvalues: DeviceModule (copy), FlagsModule (copy), ThemeNameModule (copy), t (copy), buildTokens (copy), ThemeGeneratorsModule (copy)
 	local Desktop1 = Desktop or DeviceModule.Desktop
 	local Value: number = p2
 	local ScaledClampedValue = nil
@@ -88,18 +85,18 @@ local function getTokens(Dark, Desktop, p2, p3, p4)
 		if Value == nil then
 			Value = 1
 		end
-		ScaledClampedValue = (if Desktop1 == DeviceModule.Console then 1.5 else 1) * math.clamp(Value, 0, math.huge)
+		ScaledClampedValue = (if Desktop1 == DeviceModule.Console then 1.5 else 1) * math.clamp(Value, 0, 1e999)
 	end
 	if not FlagsModule.FoundationShareTokenSets or p3 ~= nil then
 		return (buildTokens(ThemeGeneratorsModule.getGenerator(p4 or ThemeNameModule.Default, Dark), ScaledClampedValue, p3))
 	end
-	local p5 = p4 or ThemeNameModule.Default
-	local Text: string = `{p5}|{Dark}|{ScaledClampedValue}`
-	local Entry = T[Text]
+	local P9 = p4 or ThemeNameModule.Default
+	local Text: string = `{P9}|{Dark}|{ScaledClampedValue}`
+	local Entry = t[Text]
 	
 	if Entry == nil then
-		Entry = buildTokens(ThemeGeneratorsModule.getGenerator(p5, Dark), ScaledClampedValue, nil)
-		T[Text] = Entry
+		Entry = buildTokens(ThemeGeneratorsModule.getGenerator(P9, Dark), ScaledClampedValue, nil)
+		t[Text] = Entry
 	end
 	return Entry
 end

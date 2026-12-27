@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ActionAffordanceModule = require(Foundation.Components.ActionAffordance)
 local ActionAffordanceActionModule = require(Foundation.Enums.ActionAffordanceAction)
@@ -35,11 +32,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local UseInternalNoticeLayoutModuleResult = UseInternalNoticeLayoutModule(p1.onAbsoluteSizeChanged)
 	local IsStacked = UseInternalNoticeLayoutModuleResult.isStacked
 	local UseInternalNoticeVariantsPropsModuleResult = UseInternalNoticeVariantsPropsModule(p1.variantProps, IsStacked, p1.truncation == true)
-	local Data = if typeof(p1.icon) == "string" then { variant = nil, name = p1.icon } else p1.icon
-	local Element = if Data then ReactModule.createElement(IconModule, {
+	local Config = if typeof(p1.icon) == "string" then { variant = nil, name = p1.icon } else p1.icon
+	local Element = if Config then ReactModule.createElement(IconModule, {
 		LayoutOrder = 1,
-		name = Data.name,
-		variant = Data.variant,
+		name = Config.name,
+		variant = Config.variant,
 		size = UseInternalNoticeVariantsPropsModuleResult.icon.size,
 		style = UseInternalNoticeVariantsPropsModuleResult.icon.style,
 		testId = `{TestId}--icon`

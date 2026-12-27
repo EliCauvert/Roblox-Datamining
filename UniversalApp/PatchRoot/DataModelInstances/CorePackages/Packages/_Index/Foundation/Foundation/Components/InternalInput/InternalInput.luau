@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local UseMotionFunction = require(Parent.Motion).useMotion
 local DashModule = require(Parent.Dash)
@@ -19,18 +16,17 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local ConstantsModule = require(Foundation.Constants)
-local InputSizeModule = require(Foundation.Enums.InputSize)
 local _ = require(Foundation.Enums.CursorType)
 local _ = require(Foundation.Providers.Style.Tokens)
-local Data = {
+local config = {
 	Selectable = true,
 	testId = "--foundation-internal-input",
-	size = InputSizeModule.Medium
+	size = require(Foundation.Enums.InputSize).Medium
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseInputVariantsModule (copy), ReactModule (copy), UseInputMotionStatesModule (copy), UseMotionFunction (copy), ConstantsModule (copy), StateLayerAffordanceModule (copy), ViewModule (copy), WithCommonPropsModule (copy), DashModule (copy), InputLabelModule (copy), GetInputTextSizeModule (copy), InputHintModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseInputVariantsModule (copy), ReactModule (copy), UseInputMotionStatesModule (copy), UseMotionFunction (copy), ConstantsModule (copy), StateLayerAffordanceModule (copy), ViewModule (copy), WithCommonPropsModule (copy), DashModule (copy), InputLabelModule (copy), GetInputTextSizeModule (copy), InputHintModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local Text = WithDefaultsModuleResult.label.text
 	local Position = WithDefaultsModuleResult.label.position or Enum.HorizontalAlignment.Right
 	local HasText: boolean = if typeof(Text) == "string" then #Text > 0 else Text ~= nil
@@ -55,6 +51,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: IsChecked (copy), UseMotionResult2 (copy), UseInputMotionStatesModuleResult (copy)
 		if IsChecked then
 			UseMotionResult2(UseInputMotionStatesModuleResult.Checked)
+			
+			return
 		else
 			UseMotionResult2(UseInputMotionStatesModuleResult.Default)
 		end
@@ -63,31 +61,33 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: WithDefaultsModuleResult (copy)
 		if not WithDefaultsModuleResult.isDisabled then
 			WithDefaultsModuleResult.onActivated(not WithDefaultsModuleResult.isChecked)
+			
+			return
 		end
 	end, {
 		WithDefaultsModuleResult.isDisabled,
 		WithDefaultsModuleResult.isChecked,
 		WithDefaultsModuleResult.onActivated
 	})
-	local NextSelectionInfo = {
+	local Selection = {
 		Selectable = not WithDefaultsModuleResult.isDisabled and WithDefaultsModuleResult.Selectable,
 		NextSelectionUp = WithDefaultsModuleResult.NextSelectionUp,
 		NextSelectionDown = WithDefaultsModuleResult.NextSelectionDown,
 		NextSelectionLeft = WithDefaultsModuleResult.NextSelectionLeft,
 		NextSelectionRight = WithDefaultsModuleResult.NextSelectionRight
 	}
-	local Data1 = {
+	local config1 = {
 		Active = not WithDefaultsModuleResult.isDisabled,
 		GroupTransparency = if WithDefaultsModuleResult.isDisabled then ConstantsModule.DISABLED_TRANSPARENCY else 0,
 		onActivated = UseResult,
 		stateLayer = { affordance = StateLayerAffordanceModule.None },
-		selection = if HasText then { Selectable = false } else NextSelectionInfo,
+		selection = if HasText then { Selectable = false } else Selection,
 		cursor = if HasText then nil else UseMemoResult,
 		isDisabled = WithDefaultsModuleResult.isDisabled,
 		ref = Ref
 	}
 	local Thickness = if WithDefaultsModuleResult.customVariantProps.stroke and WithDefaultsModuleResult.customVariantProps.stroke.thickness ~= nil then WithDefaultsModuleResult.customVariantProps.stroke.thickness else UseInputVariantsModuleResult.input.stroke.thickness
-	local Data2 = {
+	local config2 = {
 		tag = WithDefaultsModuleResult.customVariantProps.tag,
 		Size = WithDefaultsModuleResult.customVariantProps.size - UDim2.fromOffset(Thickness, Thickness),
 		backgroundStyle = UseMotionResult.backgroundStyle,
@@ -111,22 +111,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			Thickness = Thickness,
 			BorderStrokePosition = Enum.BorderStrokePosition.Inner
 		},
-		selection = NextSelectionInfo,
+		selection = Selection,
 		cursor = if HasText then UseMemoResult else nil,
 		LayoutOrder = if HasText then if Position == Enum.HorizontalAlignment.Left then 1 else -1 else nil,
 		testId = `{WithDefaultsModuleResult.testId}--container`
 	}
 	
 	if HasText then
-		local Data3 = {
-			tag = UseInputVariantsModuleResult.container.tag,
-			padding = {
-				top = UseInputVariantsModuleResult.container.padding,
-				bottom = UseInputVariantsModuleResult.container.padding,
-				left = if Position == Enum.HorizontalAlignment.Right then UseInputVariantsModuleResult.container.padding else nil,
-				right = if Position == Enum.HorizontalAlignment.Left then UseInputVariantsModuleResult.container.padding else nil
-			}
-		}
 		local Element = if typeof(Text) == "string" then ReactModule.createElement(InputLabelModule, {
 			Text = Text,
 			textStyle = UseMotionResult.labelStyle,
@@ -134,8 +125,16 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			testId = `{WithDefaultsModuleResult.testId}--label`
 		}) else Text
 		
-		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, DashModule.union(Data3, Data1)), {
-			Input = ReactModule.createElement(ViewModule, Data2, WithDefaultsModuleResult.children),
+		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, DashModule.union({
+			tag = UseInputVariantsModuleResult.container.tag,
+			padding = {
+				top = UseInputVariantsModuleResult.container.padding,
+				bottom = UseInputVariantsModuleResult.container.padding,
+				left = if Position == Enum.HorizontalAlignment.Right then UseInputVariantsModuleResult.container.padding else nil,
+				right = if Position == Enum.HorizontalAlignment.Left then UseInputVariantsModuleResult.container.padding else nil
+			}
+		}, config1)), {
+			Input = ReactModule.createElement(ViewModule, config2, WithDefaultsModuleResult.children),
 			InputLabel = if WithDefaultsModuleResult.label.hint == nil or WithDefaultsModuleResult.label.hint == "" then Element else ReactModule.createElement(ViewModule, { tag = "col gap-xxsmall auto-xy" }, {
 				InputLabel = Element,
 				Hint = ReactModule.createElement(InputHintModule, {
@@ -147,6 +146,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			})
 		})
 	else
-		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, DashModule.union(Data1, Data2)), WithDefaultsModuleResult.children)
+		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, DashModule.union(config1, config2)), WithDefaultsModuleResult.children)
 	end
 end))

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Core = Parent1.Core
 local Parent2 = Parent1.Parent
@@ -31,7 +28,7 @@ local GetTextSizeModule = require(Parent1.Core.Text.GetTextSize)
 local MigrateBadgeVariantModule = require(Parent1.Utility.migrateBadgeVariant)
 local _UDim = UDim.new(0, 12)
 local _UDim1 = UDim.new(0, 8)
-local Config = { frequency = 6, dampingRatio = 1 }
+local config = { frequency = 6, dampingRatio = 1 }
 local MenuTile = RoactModule.Component:extend("MenuTile")
 MenuTile.defaultProps = { size = UDim2.fromScale(1, 1), styleProps = {} }
 MenuTile.validateProps = TModule.strictInterface({
@@ -75,9 +72,7 @@ end
 
 function MenuTile.init(p1)
 	-- upvalues: RoactModule (copy), OtterModule (copy)
-	local Binding, Binding2 = RoactModule.createBinding(1)
-	p1.hoverTransparency = Binding
-	p1.updateHoverTransparency = Binding2
+	p1.hoverTransparency, p1.updateHoverTransparency = RoactModule.createBinding(1)
 	p1.hoverTransparencyMotor = OtterModule.createSingleMotor(1)
 	p1.hoverTransparencyMotor:onStep(p1.updateHoverTransparency)
 	p1.hoverTransparencyMotor:onComplete(function(p2)
@@ -95,7 +90,7 @@ function MenuTile.init(p1)
 end
 
 function MenuTile.render(p1)
-	-- upvalues: withProviders (copy), getStyleProps (copy), GetTextSizeModule (copy), ControlStateModule (copy), OtterModule (copy), Config (copy), DivideTransparencyModule (copy), RoactModule (copy), InteractableModule (copy), _UDim (copy), _UDim1 (copy), ImageSetComponentModule (copy), NormalizeFontFaceFunction (copy), StatusIndicator (copy), MigrateBadgeVariantModule (copy)
+	-- upvalues: withProviders (copy), getStyleProps (copy), GetTextSizeModule (copy), ControlStateModule (copy), OtterModule (copy), config (copy), DivideTransparencyModule (copy), RoactModule (copy), InteractableModule (copy), _UDim (copy), _UDim1 (copy), ImageSetComponentModule (copy), NormalizeFontFaceFunction (copy), StatusIndicator (copy), MigrateBadgeVariantModule (copy)
 	local BackgroundTransparency = p1.state.backgroundTransparency
 	local IconTransparency = p1.state.iconTransparency
 	local TitleTransparency = p1.state.titleTransparency
@@ -108,7 +103,7 @@ function MenuTile.render(p1)
 	local Title = p1.props.title
 	
 	return withProviders(function(p2, _, SelectionImageObject)
-		-- upvalues: getStyleProps (upval), p1 (copy), GetTextSizeModule (upval), Title (copy), ControlStateModule (upval), OtterModule (upval), Config (upval), DivideTransparencyModule (upval), RoactModule (upval), InteractableModule (upval), Size (copy), Position (copy), LayoutOrder (copy), OnActivated (copy), BackgroundTransparency (copy), _UDim (upval), _UDim1 (upval), Icon (copy), ImageSetComponentModule (upval), IconTransparency (copy), NormalizeFontFaceFunction (upval), TitleTransparency (copy), BadgeValue (copy), StatusIndicator (upval), MigrateBadgeVariantModule (upval)
+		-- upvalues: getStyleProps (upval), p1 (copy), GetTextSizeModule (upval), Title (copy), ControlStateModule (upval), OtterModule (upval), config (upval), DivideTransparencyModule (upval), RoactModule (upval), InteractableModule (upval), Size (copy), Position (copy), LayoutOrder (copy), OnActivated (copy), BackgroundTransparency (copy), _UDim (upval), _UDim1 (upval), Icon (copy), ImageSetComponentModule (upval), IconTransparency (copy), NormalizeFontFaceFunction (upval), TitleTransparency (copy), BadgeValue (copy), StatusIndicator (upval), MigrateBadgeVariantModule (upval)
 		local Theme = p2.Theme
 		local StyleProps = getStyleProps(p1.props.styleProps, p2)
 		local BackgroundUIDefault = Theme.BackgroundUIDefault
@@ -127,7 +122,7 @@ function MenuTile.render(p1)
 			SelectionImageObject = SelectionImageObject,
 			LayoutOrder = LayoutOrder,
 			onStateChanged = function(_, Default)
-				-- upvalues: ControlStateModule (upval), p1 (upval), BackgroundUIDefault (copy), IconStyle (copy), TitleStyle (copy), OtterModule (upval), BackgroundOnHover (copy), Config (upval), DivideTransparencyModule (upval)
+				-- upvalues: ControlStateModule (upval), p1 (upval), BackgroundUIDefault (copy), IconStyle (copy), TitleStyle (copy), OtterModule (upval), BackgroundOnHover (copy), config (upval), DivideTransparencyModule (upval)
 				if Default == ControlStateModule.Hover then
 					p1:setState({
 						showHoverMask = true,
@@ -135,7 +130,7 @@ function MenuTile.render(p1)
 						iconTransparency = IconStyle.Transparency,
 						titleTransparency = TitleStyle.Transparency
 					})
-					p1.hoverTransparencyMotor:setGoal(OtterModule.spring(BackgroundOnHover.Transparency, Config))
+					p1.hoverTransparencyMotor:setGoal(OtterModule.spring(BackgroundOnHover.Transparency, config))
 					
 					return
 				end
@@ -145,7 +140,7 @@ function MenuTile.render(p1)
 						iconTransparency = IconStyle.Transparency,
 						titleTransparency = TitleStyle.Transparency
 					})
-					p1.hoverTransparencyMotor:setGoal(OtterModule.spring(1, Config))
+					p1.hoverTransparencyMotor:setGoal(OtterModule.spring(1, config))
 					
 					return
 				end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 22.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -20,7 +17,7 @@ local Callback5 = nil
 local IsBlank = nil
 local Callback6 = nil
 local String = LuauPolyfillModule.String
-local T = {}
+local t = {}
 
 local function collectComment(p1)
 	-- upvalues: Callback (ref), Boolean (copy), Callback1 (ref)
@@ -32,19 +29,20 @@ local function collectComment(p1)
 	
 	if Kind == "EnumTypeDefinition" then
 		if Boolean.toJSBoolean(p1.values) then
-			for _, Value1 in p1.values do
-				Callback(Value1, Value, Value1.name.value)
+			for _, value in p1.values do
+				Callback(value, Value, value.name.value)
 			end
+			return
 		end
 	elseif (Kind == "ObjectTypeDefinition" or Kind == "InputObjectTypeDefinition" or Kind == "InterfaceTypeDefinition") and Boolean.toJSBoolean(p1.fields) then
-		for _, Field in p1.fields do
-			Callback(Field, Value, Field.name.value)
+		for _, field in p1.fields do
+			Callback(field, Value, field.name.value)
 			local ToJSBooleanFunction = Boolean.toJSBoolean
-			local CallbackResult = Callback1(Field)
+			local CallbackResult = Callback1(field)
 			
-			if ToJSBooleanFunction(if Boolean.toJSBoolean(CallbackResult) then Field.arguments else CallbackResult) then
-				for _, Argument in Field.arguments do
-					Callback(Argument, Value, Field.name.value, Argument.name.value)
+			if ToJSBooleanFunction(if Boolean.toJSBoolean(CallbackResult) then field.arguments else CallbackResult) then
+				for _, argument in field.arguments do
+					Callback(argument, Value, field.name.value, argument.name.value)
 				end
 			end
 		end
@@ -52,7 +50,7 @@ local function collectComment(p1)
 end
 
 Callback = function(p2, p3, p4, p5)
-	-- upvalues: Callback2 (ref), Boolean (copy), Array (copy), T (ref)
+	-- upvalues: Callback2 (ref), Boolean (copy), Array (copy), t (ref)
 	local CallbackResult = Callback2(p2)
 	
 	if typeof(CallbackResult) ~= "string" or #CallbackResult == 0 then return end
@@ -67,10 +65,10 @@ Callback = function(p2, p3, p4, p5)
 	end
 	local v1 = Array.join(List, ".")
 	
-	if not Boolean.toJSBoolean(T[tostring(v1)]) then
-		T[tostring(v1)] = {}
+	if not Boolean.toJSBoolean(t[tostring(v1)]) then
+		t[tostring(v1)] = {}
 	end
-	table.insert(T[v1], CallbackResult)
+	table.insert(t[v1], CallbackResult)
 end
 
 local function printComment(Text: string): string
@@ -85,7 +83,7 @@ local function join(Directives, p2)
 	end), Boolean.toJSBoolean(p2) and p2 or "") else ""
 end
 
-local function hasMultilineItems(p2)
+local function _(p2)
 	-- upvalues: Array (copy), String (copy)
 	local SomeResult = if typeof(p2) == "table" then Array.some(p2, function(p3)
 		-- upvalues: String (upval)
@@ -95,10 +93,10 @@ local function hasMultilineItems(p2)
 	return SomeResult ~= nil and SomeResult
 end
 
-local function addDescription(p2)
-	-- upvalues: Array (copy), Object (copy), Boolean (copy), String (copy), T (ref), join (copy), printComment (copy)
+local _ = function(p2)
+	-- upvalues: Array (copy), Object (copy), Boolean (copy), String (copy), t (ref), join (copy), printComment (copy)
 	return function(p3, p4, p5, p6, p7, Entry)
-		-- upvalues: Array (upval), Object (upval), Boolean (upval), String (upval), T (upval), join (upval), printComment (upval), p2 (copy)
+		-- upvalues: Array (upval), Object (upval), Boolean (upval), String (upval), t (upval), join (upval), printComment (upval), p2 (copy)
 		local List = {}
 		local ReduceResult = Array.reduce(p7, function(None, None1)
 			-- upvalues: Object (upval), Array (upval), Boolean (upval), List (copy)
@@ -112,8 +110,8 @@ local function addDescription(p2)
 		}), Boolean.toJSBoolean), ".")
 		local ConcatResult = {}
 		
-		if String.includes(p4.kind, "Definition") and Boolean.toJSBoolean(T[v1]) then
-			ConcatResult = Array.concat(ConcatResult, T[v1])
+		if String.includes(p4.kind, "Definition") and Boolean.toJSBoolean(t[v1]) then
+			ConcatResult = Array.concat(ConcatResult, t[v1])
 		end
 		return (join(Array.concat({}, Array.map(ConcatResult, printComment), {
 			p4.description or "",
@@ -124,36 +122,32 @@ end
 
 local function indent(Text: string): string
 	-- upvalues: Boolean (copy)
-	if Boolean.toJSBoolean(Text) then
-		return ("  %s"):format((Text:gsub("\n", "\n  ")))
-	else
-		return Text
-	end
+	return if Boolean.toJSBoolean(Text) then ("  %s"):format((Text:gsub("\n", "\n  "))) else Text
 end
 
-local function block(Fields): string --[[ Line: 344 | Recovered 7 calls inlined by the compiler ]]
+local _ = function(p3): string
 	-- upvalues: indent (copy), join (copy)
-	return if Fields and #Fields ~= 0 then ("{\n%s\n}"):format(indent((join(Fields, "\n")))) else ""
+	return if p3 and #p3 ~= 0 then ("{\n%s\n}"):format(indent((join(p3, "\n")))) else ""
 end
 
-local function wrap(Text, p3, p4): string
+local _ = function(Text, p3, p4): string
 	-- upvalues: Boolean (copy)
 	return if Boolean.toJSBoolean(p3) then Text .. tostring(p3) .. (Boolean.toJSBoolean(p4) and p4 or "") else ""
 end
 
 local function printBlockString(Text: string, p3): string
 	-- upvalues: String (copy), Boolean (copy)
-	local p4 = p3 ~= nil and p3
+	local P25 = p3 ~= nil and p3
 	local Text1: string = Text:gsub("\"", "\\\"\"\"")
 	
 	if (Text:sub(1, 1) == " " or Text:sub(1, 1) == "\t") and String.indexOf(Text, "\n") == -1 then
 		return ("\"\"\"%s\"\"\""):format((Text1:gsub("\"$", "\"\n")))
 	else
-		return ("\"\"\"\n%s\n\"\"\""):format(if Boolean.toJSBoolean(p4) then Text1 elseif Boolean.toJSBoolean(Text1) then ("  %s"):format((Text1:gsub("\n", "\n  "))) else Text1)
+		return ("\"\"\"\n%s\n\"\"\""):format(if Boolean.toJSBoolean(P25) then Text1 elseif Boolean.toJSBoolean(Text1) then ("  %s"):format((Text1:gsub("\n", "\n  "))) else Text1)
 	end
 end
 
-local Data = {
+local config = {
 	Name = {
 		leave = function(_, p3)
 			return p3.value
@@ -188,12 +182,11 @@ local Data = {
 	VariableDefinition = {
 		leave = function(_, p3): string
 			-- upvalues: Boolean (copy), join (copy)
-			local Type = p3.type
 			local DefaultValue = p3.defaultValue
 			local Directives = p3.directives
 			local Text = tostring(p3.variable)
-			local Str = ": "
-			local Text1 = tostring(Type)
+			local v1 = ": "
+			local Text1 = tostring(p3.type)
 			local Text2 = nil
 			
 			if Boolean.toJSBoolean(DefaultValue) then
@@ -203,24 +196,24 @@ local Data = {
 				Text2 = ""
 			end
 			local Text3 = tostring(Text2)
-			local v1 = join(Directives, " ")
+			local v2 = join(Directives, " ")
 			local Text4 = nil
 			
-			if Boolean.toJSBoolean(v1) then
+			if Boolean.toJSBoolean(v2) then
 				local _ = Boolean.toJSBoolean(nil)
-				Text4 = " " .. tostring(v1) .. ""
+				Text4 = " " .. tostring(v2) .. ""
 			else
 				Text4 = ""
 			end
-			return Text .. Str .. Text1 .. Text3 .. tostring(Text4)
+			return Text .. v1 .. Text1 .. Text3 .. tostring(Text4)
 		end
 	},
 	SelectionSet = {
 		leave = function(_, p3): string
-			-- upvalues: indent (copy), join (copy), block (copy)
+			-- upvalues: indent (copy), join (copy)
 			local Selections = p3.selections
 			
-			return block(Selections)
+			return if Selections and #Selections ~= 0 then ("{\n%s\n}"):format(indent((join(Selections, "\n")))) else ""
 		end
 	},
 	Field = {
@@ -250,19 +243,18 @@ local Data = {
 	FragmentSpread = {
 		leave = function(_, p3): string
 			-- upvalues: join (copy), Boolean (copy)
-			local Directives = p3.directives
-			local Str = "..."
+			local v1 = "..."
 			local Text = tostring(p3.name)
-			local v1 = join(Directives, " ")
+			local v2 = join(p3.directives, " ")
 			local Text1 = nil
 			
-			if Boolean.toJSBoolean(v1) then
+			if Boolean.toJSBoolean(v2) then
 				local _ = Boolean.toJSBoolean(nil)
-				Text1 = " " .. tostring(v1) .. ""
+				Text1 = " " .. tostring(v2) .. ""
 			else
 				Text1 = ""
 			end
-			return Str .. Text .. tostring(Text1)
+			return v1 .. Text .. tostring(Text1)
 		end
 	},
 	InlineFragment = {
@@ -272,7 +264,7 @@ local Data = {
 			local Directives = p3.directives
 			local SelectionSet = p3.selectionSet
 			local SelectionSets = {}
-			local Str = "..."
+			local v1 = "..."
 			local Text = nil
 			
 			if Boolean.toJSBoolean(TypeCondition) then
@@ -281,7 +273,7 @@ local Data = {
 			else
 				Text = ""
 			end
-			SelectionSets[1] = Str
+			SelectionSets[1] = v1
 			SelectionSets[2] = Text
 			SelectionSets[3] = join(Directives, " ")
 			SelectionSets[4] = SelectionSet
@@ -293,11 +285,10 @@ local Data = {
 		leave = function(_, p3): string
 			-- upvalues: join (copy), Boolean (copy)
 			local TypeCondition = p3.typeCondition
-			local VariableDefinitions = p3.variableDefinitions
 			local Directives = p3.directives
 			local SelectionSet = p3.selectionSet
 			local Text = tostring(p3.name)
-			local v1 = join(VariableDefinitions, ", ")
+			local v1 = join(p3.variableDefinitions, ", ")
 			local FragmentName: string = ("fragment %s%s "):format(Text, if Boolean.toJSBoolean(v1) then "(" .. tostring(v1) .. (if Boolean.toJSBoolean(")") then ")" else "") else "")
 			local Text1 = tostring(TypeCondition)
 			local v2 = join(Directives, " ")
@@ -320,11 +311,7 @@ local Data = {
 			-- upvalues: Boolean (copy), printBlockString (copy)
 			local Value: string = p3.value
 			
-			if Boolean.toJSBoolean(p3.block) then
-				return printBlockString(Value)
-			else
-				return "'" .. Value:gsub("'", "\\'") .. "'"
-			end
+			return if Boolean.toJSBoolean(p3.block) then printBlockString(Value) else "'" .. Value:gsub("'", "\\'") .. "'"
 		end
 	},
 	BooleanValue = {
@@ -363,9 +350,8 @@ local Data = {
 	Directive = {
 		leave = function(_, p3): string
 			-- upvalues: join (copy), Boolean (copy)
-			local Arguments = p3.arguments
 			local Text = tostring(p3.name)
-			local v1 = join(Arguments, ", ")
+			local v1 = join(p3.arguments, ", ")
 			
 			return "@" .. Text .. tostring(if Boolean.toJSBoolean(v1) then "(" .. tostring(v1) .. (if Boolean.toJSBoolean(")") then ")" else "") else "")
 		end
@@ -387,13 +373,13 @@ local Data = {
 	},
 	SchemaDefinition = {
 		leave = function(_, p3)
-			-- upvalues: join (copy), indent (copy), block (copy)
+			-- upvalues: join (copy), indent (copy)
 			local OperationTypes = p3.operationTypes
 			
 			return (join({
 				"schema",
 				join(p3.directives, " "),
-				block(OperationTypes)
+				if OperationTypes and #OperationTypes ~= 0 then ("{\n%s\n}"):format(indent((join(OperationTypes, "\n")))) else ""
 			}, " "))
 		end
 	},
@@ -414,18 +400,18 @@ local Data = {
 			local Directives = p3.directives
 			local Fields = p3.fields
 			local Names = {}
-			local Str = "type"
+			local v1 = "type"
 			local Name = p3.name
-			local v1 = join(p3.interfaces, " & ")
+			local v2 = join(p3.interfaces, " & ")
 			local Text = nil
 			
-			if Boolean.toJSBoolean(v1) then
+			if Boolean.toJSBoolean(v2) then
 				local _ = Boolean.toJSBoolean(nil)
-				Text = "implements " .. tostring(v1) .. ""
+				Text = "implements " .. tostring(v2) .. ""
 			else
 				Text = ""
 			end
-			Names[1] = Str
+			Names[1] = v1
 			Names[2] = Name
 			Names[3] = Text
 			Names[4] = join(Directives, " ")
@@ -455,18 +441,18 @@ local Data = {
 				local v1 = join(Arguments, ", ")
 				Text3 = if Boolean.toJSBoolean(v1) then "(" .. tostring(v1) .. (if Boolean.toJSBoolean(")") then ")" else "") else ""
 			end
-			local Str = ": "
+			local v2 = ": "
 			local Text4 = tostring(Type)
-			local v2 = join(Directives, " ")
+			local v3 = join(Directives, " ")
 			local Text5 = nil
 			
-			if Boolean.toJSBoolean(v2) then
+			if Boolean.toJSBoolean(v3) then
 				local _ = Boolean.toJSBoolean(nil)
-				Text5 = " " .. tostring(v2) .. ""
+				Text5 = " " .. tostring(v3) .. ""
 			else
 				Text5 = ""
 			end
-			return Text .. Text3 .. Str .. Text4 .. Text5
+			return Text .. Text3 .. v2 .. Text4 .. Text5
 		end
 	},
 	InputValueDefinition = {
@@ -474,7 +460,7 @@ local Data = {
 			-- upvalues: join (copy), Boolean (copy)
 			local DefaultValue = p3.defaultValue
 			local Directives = p3.directives
-			local T = {}
+			local t = {}
 			local Text = tostring(p3.name) .. ": " .. tostring(p3.type)
 			local Text1 = nil
 			
@@ -484,11 +470,11 @@ local Data = {
 			else
 				Text1 = ""
 			end
-			T[1] = Text
-			T[2] = Text1
-			T[3] = join(Directives, " ")
+			t[1] = Text
+			t[2] = Text1
+			t[3] = join(Directives, " ")
 			
-			return (join(T, " "))
+			return (join(t, " "))
 		end
 	},
 	InterfaceTypeDefinition = {
@@ -497,18 +483,18 @@ local Data = {
 			local Directives = p3.directives
 			local Fields = p3.fields
 			local Names = {}
-			local Str = "interface"
+			local v1 = "interface"
 			local Name = p3.name
-			local v1 = join(p3.interfaces, " & ")
+			local v2 = join(p3.interfaces, " & ")
 			local Text = nil
 			
-			if Boolean.toJSBoolean(v1) then
+			if Boolean.toJSBoolean(v2) then
 				local _ = Boolean.toJSBoolean(nil)
-				Text = "implements " .. tostring(v1) .. ""
+				Text = "implements " .. tostring(v2) .. ""
 			else
 				Text = ""
 			end
-			Names[1] = Str
+			Names[1] = v1
 			Names[2] = Name
 			Names[3] = Text
 			Names[4] = join(Directives, " ")
@@ -522,21 +508,21 @@ local Data = {
 			-- upvalues: join (copy), Boolean (copy)
 			local Types = p3.types
 			local Names = {}
-			local Str = "union"
+			local v1 = "union"
 			local Name = p3.name
-			local v1 = join(p3.directives, " ")
-			local v2 = join(Types, " | ")
+			local v2 = join(p3.directives, " ")
+			local v3 = join(Types, " | ")
 			local Text = nil
 			
-			if Boolean.toJSBoolean(v2) then
+			if Boolean.toJSBoolean(v3) then
 				local _ = Boolean.toJSBoolean(nil)
-				Text = "= " .. tostring(v2) .. ""
+				Text = "= " .. tostring(v3) .. ""
 			else
 				Text = ""
 			end
-			Names[1] = Str
+			Names[1] = v1
 			Names[2] = Name
-			Names[3] = v1
+			Names[3] = v2
 			Names[4] = Text
 			
 			return (join(Names, " "))
@@ -544,14 +530,14 @@ local Data = {
 	},
 	EnumTypeDefinition = {
 		leave = function(_, p3)
-			-- upvalues: join (copy), indent (copy), block (copy)
+			-- upvalues: join (copy), indent (copy)
 			local Values = p3.values
 			
 			return (join({
 				"enum",
 				p3.name,
 				join(p3.directives, " "),
-				block(Values)
+				if Values and #Values ~= 0 then ("{\n%s\n}"):format(indent((join(Values, "\n")))) else ""
 			}, " "))
 		end
 	},
@@ -563,14 +549,14 @@ local Data = {
 	},
 	InputObjectTypeDefinition = {
 		leave = function(_, p3)
-			-- upvalues: join (copy), indent (copy), block (copy)
+			-- upvalues: join (copy), indent (copy)
 			local Fields = p3.fields
 			
 			return (join({
 				"input",
 				p3.name,
 				join(p3.directives, " "),
-				block(Fields)
+				if Fields and #Fields ~= 0 then ("{\n%s\n}"):format(indent((join(Fields, "\n")))) else ""
 			}, " "))
 		end
 	},
@@ -580,35 +566,34 @@ local Data = {
 			local Arguments = p3.arguments
 			local Repeatable = p3.repeatable
 			local Locations = p3.locations
-			local Str = "directive @"
+			local v1 = "directive @"
 			local Text = tostring(p3.name)
-			local ToJSBooleanFunction = Boolean.toJSBoolean
 			local SomeResult = if typeof(Arguments) == "table" then Array.some(Arguments, function(p4)
 				-- upvalues: String (upval)
 				return String.includes(p4, "\n")
 			end) else nil
 			local Text3 = nil
 			
-			if ToJSBooleanFunction(SomeResult ~= nil and SomeResult) then
+			if Boolean.toJSBoolean(SomeResult ~= nil and SomeResult) then
 				local Text1: string = join(Arguments, "\n")
 				local Text2 = if Boolean.toJSBoolean(Text1) then ("  %s"):format((Text1:gsub("\n", "\n  "))) else Text1
 				Text3 = if Boolean.toJSBoolean(Text2) then "(\n" .. tostring(Text2) .. (if Boolean.toJSBoolean("\n)") then "\n)" else "") else ""
 			else
-				local v1 = join(Arguments, ", ")
-				Text3 = if Boolean.toJSBoolean(v1) then "(" .. tostring(v1) .. (if Boolean.toJSBoolean(")") then ")" else "") else ""
+				local v2 = join(Arguments, ", ")
+				Text3 = if Boolean.toJSBoolean(v2) then "(" .. tostring(v2) .. (if Boolean.toJSBoolean(")") then ")" else "") else ""
 			end
-			return Str .. Text .. tostring(Text3) .. (if Boolean.toJSBoolean(Repeatable) then " repeatable" else "") .. " on " .. tostring((join(Locations, " | ")))
+			return v1 .. Text .. tostring(Text3) .. (if Boolean.toJSBoolean(Repeatable) then " repeatable" else "") .. " on " .. tostring((join(Locations, " | ")))
 		end
 	},
 	SchemaExtension = {
 		leave = function(_, p3)
-			-- upvalues: join (copy), indent (copy), block (copy)
+			-- upvalues: join (copy), indent (copy)
 			local OperationTypes = p3.operationTypes
 			
 			return (join({
 				"extend schema",
 				join(p3.directives, " "),
-				block(OperationTypes)
+				if OperationTypes and #OperationTypes ~= 0 then ("{\n%s\n}"):format(indent((join(OperationTypes, "\n")))) else ""
 			}, " "))
 		end
 	},
@@ -624,18 +609,18 @@ local Data = {
 			local Directives = p3.directives
 			local Fields = p3.fields
 			local Names = {}
-			local Str = "extend type"
+			local v1 = "extend type"
 			local Name = p3.name
-			local v1 = join(p3.interfaces, " & ")
+			local v2 = join(p3.interfaces, " & ")
 			local Text = nil
 			
-			if Boolean.toJSBoolean(v1) then
+			if Boolean.toJSBoolean(v2) then
 				local _ = Boolean.toJSBoolean(nil)
-				Text = "implements " .. tostring(v1) .. ""
+				Text = "implements " .. tostring(v2) .. ""
 			else
 				Text = ""
 			end
-			Names[1] = Str
+			Names[1] = v1
 			Names[2] = Name
 			Names[3] = Text
 			Names[4] = join(Directives, " ")
@@ -650,18 +635,18 @@ local Data = {
 			local Directives = p3.directives
 			local Fields = p3.fields
 			local Names = {}
-			local Str = "extend interface"
+			local v1 = "extend interface"
 			local Name = p3.name
-			local v1 = join(p3.interfaces, " & ")
+			local v2 = join(p3.interfaces, " & ")
 			local Text = nil
 			
-			if Boolean.toJSBoolean(v1) then
+			if Boolean.toJSBoolean(v2) then
 				local _ = Boolean.toJSBoolean(nil)
-				Text = "implements " .. tostring(v1) .. ""
+				Text = "implements " .. tostring(v2) .. ""
 			else
 				Text = ""
 			end
-			Names[1] = Str
+			Names[1] = v1
 			Names[2] = Name
 			Names[3] = Text
 			Names[4] = join(Directives, " ")
@@ -675,21 +660,21 @@ local Data = {
 			-- upvalues: join (copy), Boolean (copy)
 			local Types = p3.types
 			local Names = {}
-			local Str = "extend union"
+			local v1 = "extend union"
 			local Name = p3.name
-			local v1 = join(p3.directives, " ")
-			local v2 = join(Types, " | ")
+			local v2 = join(p3.directives, " ")
+			local v3 = join(Types, " | ")
 			local Text = nil
 			
-			if Boolean.toJSBoolean(v2) then
+			if Boolean.toJSBoolean(v3) then
 				local _ = Boolean.toJSBoolean(nil)
-				Text = "= " .. tostring(v2) .. ""
+				Text = "= " .. tostring(v3) .. ""
 			else
 				Text = ""
 			end
-			Names[1] = Str
+			Names[1] = v1
 			Names[2] = Name
-			Names[3] = v1
+			Names[3] = v2
 			Names[4] = Text
 			
 			return (join(Names, " "))
@@ -697,39 +682,39 @@ local Data = {
 	},
 	EnumTypeExtension = {
 		leave = function(_, p3)
-			-- upvalues: join (copy), indent (copy), block (copy)
+			-- upvalues: join (copy), indent (copy)
 			local Values = p3.values
 			
 			return (join({
 				"extend enum",
 				p3.name,
 				join(p3.directives, " "),
-				block(Values)
+				if Values and #Values ~= 0 then ("{\n%s\n}"):format(indent((join(Values, "\n")))) else ""
 			}, " "))
 		end
 	},
 	InputObjectTypeExtension = {
 		leave = function(_, p3)
-			-- upvalues: join (copy), indent (copy), block (copy)
+			-- upvalues: join (copy), indent (copy)
 			local Fields = p3.fields
 			
 			return (join({
 				"extend input",
 				p3.name,
 				join(p3.directives, " "),
-				block(Fields)
+				if Fields and #Fields ~= 0 then ("{\n%s\n}"):format(indent((join(Fields, "\n")))) else ""
 			}, " "))
 		end
 	}
 }
-local ReduceResult = Array.reduce(Object.keys(Data), function(p3, p4)
-	-- upvalues: Object (copy), Data (copy), Array (copy), Boolean (copy), String (copy), T (ref), join (copy), printComment (copy)
-	local LeaveFunction = Data[p4].leave
+local ReduceResult = Array.reduce(Object.keys(config), function(p3, p4)
+	-- upvalues: Object (copy), config (copy), Array (copy), Boolean (copy), String (copy), t (ref), join (copy), printComment (copy)
+	local LeaveFunction = config[p4].leave
 	
 	return (Object.assign({}, p3, {
 		[p4] = {
 			leave = function(p5, p6, p7, p8, p9, Entry)
-				-- upvalues: Array (upval), Object (upval), Boolean (upval), String (upval), T (upval), join (upval), printComment (upval), LeaveFunction (copy)
+				-- upvalues: Array (upval), Object (upval), Boolean (upval), String (upval), t (upval), join (upval), printComment (upval), LeaveFunction (copy)
 				local List = {}
 				local ReduceResult = Array.reduce(p9, function(None, None1)
 					-- upvalues: Object (upval), Array (upval), Boolean (upval), List (copy)
@@ -743,8 +728,8 @@ local ReduceResult = Array.reduce(Object.keys(Data), function(p3, p4)
 				}), Boolean.toJSBoolean), ".")
 				local ConcatResult = {}
 				
-				if String.includes(p6.kind, "Definition") and Boolean.toJSBoolean(T[v1]) then
-					ConcatResult = Array.concat(ConcatResult, T[v1])
+				if String.includes(p6.kind, "Definition") and Boolean.toJSBoolean(t[v1]) then
+					ConcatResult = Array.concat(ConcatResult, t[v1])
 				end
 				return (join(Array.concat({}, Array.map(ConcatResult, printComment), {
 					p6.description or "",
@@ -763,11 +748,7 @@ Callback2 = function(p5)
 	-- upvalues: Callback3 (ref), Callback4 (ref)
 	local CallbackResult = Callback3(p5)
 	
-	if CallbackResult == nil then
-		return nil
-	else
-		return Callback4(("\n%s"):format((tostring(CallbackResult))))
-	end
+	return if CallbackResult == nil then nil else Callback4(("\n%s"):format((tostring(CallbackResult))))
 end
 
 Callback3 = function(p5)
@@ -790,10 +771,10 @@ Callback4 = function(p6)
 	local CallbackResult: number = Callback5(SplitResult)
 	
 	if CallbackResult ~= 0 then
-		local Index = 2
-		while Index <= #SplitResult do
-			SplitResult[Index] = String.slice(SplitResult[Index], CallbackResult + 1)
-			Index += 1
+		local Count = 2
+		while Count <= #SplitResult do
+			SplitResult[Count] = String.slice(SplitResult[Count], CallbackResult + 1)
+			Count += 1
 		end
 	end
 	while #SplitResult > 0 and IsBlank(SplitResult[1]) do
@@ -808,20 +789,20 @@ end
 Callback5 = function(SplitResult)
 	-- upvalues: Callback6 (ref)
 	local v1 = nil
-	local Index = 2
-	while Index <= #SplitResult do
-		local SplitResultEntry = SplitResult[Index]
+	local Count = 2
+	while Count <= #SplitResult do
+		local SplitResultEntry = SplitResult[Count]
 		local CallbackResult = Callback6(SplitResultEntry)
 		
 		if CallbackResult == #SplitResultEntry then
-			Index += 1
+			Count += 1
 		else
 			if v1 == nil or CallbackResult < v1 then
 				v1 = CallbackResult
 				
 				if v1 == 0 then break end
 			end
-			Index += 1
+			Count += 1
 		end
 	end
 	return if v1 == nil then 0 else v1
@@ -842,8 +823,8 @@ end
 
 return {
 	resetComments = function()
-		-- upvalues: T (ref)
-		T = {}
+		-- upvalues: t (ref)
+		t = {}
 	end,
 	collectComment = collectComment,
 	pushComment = Callback,
@@ -854,13 +835,7 @@ return {
 	end,
 	getDescription = function(p7, p8)
 		-- upvalues: Boolean (copy), Callback2 (ref)
-		if p7.description ~= nil then
-			return p7.description.value
-		elseif Boolean.toJSBoolean(if typeof(p8) == "table" then p8.commentDescriptions else nil) then
-			return Callback2(p7)
-		else
-			return nil
-		end
+		return if p7.description == nil then if Boolean.toJSBoolean(if typeof(p8) == "table" then p8.commentDescriptions else nil) then Callback2(p7) else nil else p7.description.value
 	end,
 	getComment = Callback2,
 	getLeadingCommentBlock = Callback3,

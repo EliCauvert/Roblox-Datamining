@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Responsive = Parent.Parent.Responsive
 local RoactModule = require(Parent.Parent.Parent.Parent.Parent.Roact)
 local ResponsiveLayoutContextModule = require(Responsive.ResponsiveLayoutContext)
@@ -14,20 +11,20 @@ return function(p1, p2)
 		return RoactModule.createElement(ResponsiveLayoutContextModule.Consumer, {
 			render = function(p3)
 				-- upvalues: p1 (upval), ResponsiveLayoutConfigReaderModule (upval), p2 (upval), Callback (copy)
-				local T = {}
+				local t = {}
 				
-				for i, Value in pairs(p1) do
-					T[i] = ResponsiveLayoutConfigReaderModule.getValue({
+				for i, value in pairs(p1) do
+					t[i] = ResponsiveLayoutConfigReaderModule.getValue({
 						config = p3.config,
 						breakpoint = p3.breakpoint,
 						kind = p2 or p3.kind
 					}, i)
 					
-					if T[i] == nil then
-						T[i] = Value
+					if t[i] == nil then
+						t[i] = value
 					end
 				end
-				return Callback(T)
+				return Callback(t)
 			end
 		})
 	end

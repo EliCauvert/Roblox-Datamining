@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local ConstantsModule = require(script.Parent.Parent.Constants)
+﻿local ConstantsModule = require(script.Parent.Parent.Constants)
 
 return {
 	fixUploadInstance = function(Object)
@@ -9,8 +6,8 @@ return {
 		local HumanoidRigDescription = Object:FindFirstChildWhichIsA("HumanoidRigDescription")
 		
 		if not HumanoidRigDescription then return end
-		for _, R15BodyPart in ConstantsModule.R15_BODY_PARTS do
-			local Child = Object:FindFirstChild(R15BodyPart)
+		for _, r15BODYPART in ConstantsModule.R15_BODY_PARTS do
+			local Child = Object:FindFirstChild(r15BODYPART)
 			
 			if Child then
 				local HumanoidRigDescription1 = Child:FindFirstChildWhichIsA("HumanoidRigDescription")
@@ -25,27 +22,27 @@ return {
 				if Child.Name == "LowerTorso" then
 					HumanoidRigDescription2.OriginOffset = HumanoidRigDescription.OriginOffset
 				end
-				for _, ContainedJointLabel in HumanoidRigDescription2:GetContainedJointLabels(R15BodyPart) do
-					local Joint = HumanoidRigDescription:GetJoint(ContainedJointLabel)
+				for _, containedJointLabel in HumanoidRigDescription2:GetContainedJointLabels(r15BODYPART) do
+					local Joint = HumanoidRigDescription:GetJoint(containedJointLabel)
 					
 					if Joint then
 						if Joint:IsA("AnimationConstraint") then
 							if not Joint.Attachment0 or not Joint.Attachment0:IsDescendantOf(Child) then
 								if Joint.Attachment1 and Joint.Attachment1:IsDescendantOf(Child) then
-									HumanoidRigDescription2:SetJoint(ContainedJointLabel, Joint.Attachment1)
+									HumanoidRigDescription2:SetJoint(containedJointLabel, Joint.Attachment1)
 								else
 									continue
 								end
 							else
-								HumanoidRigDescription2:SetJoint(ContainedJointLabel, Joint.Attachment0)
+								HumanoidRigDescription2:SetJoint(containedJointLabel, Joint.Attachment0)
 							end
 						else
-							HumanoidRigDescription2:SetJoint(ContainedJointLabel, Joint)
+							HumanoidRigDescription2:SetJoint(containedJointLabel, Joint)
 						end
-						HumanoidRigDescription2:SetTposeAdjustment(ContainedJointLabel, HumanoidRigDescription:GetTposeAdjustment(ContainedJointLabel))
-						HumanoidRigDescription2:SetJointSize(ContainedJointLabel, HumanoidRigDescription:GetJointSize(ContainedJointLabel))
-						HumanoidRigDescription2:SetJointRangeMin(ContainedJointLabel, HumanoidRigDescription:GetJointRangeMin(ContainedJointLabel))
-						HumanoidRigDescription2:SetJointRangeMax(ContainedJointLabel, HumanoidRigDescription:GetJointRangeMax(ContainedJointLabel))
+						HumanoidRigDescription2:SetTposeAdjustment(containedJointLabel, HumanoidRigDescription:GetTposeAdjustment(containedJointLabel))
+						HumanoidRigDescription2:SetJointSize(containedJointLabel, HumanoidRigDescription:GetJointSize(containedJointLabel))
+						HumanoidRigDescription2:SetJointRangeMin(containedJointLabel, HumanoidRigDescription:GetJointRangeMin(containedJointLabel))
+						HumanoidRigDescription2:SetJointRangeMax(containedJointLabel, HumanoidRigDescription:GetJointRangeMax(containedJointLabel))
 					end
 				end
 			end

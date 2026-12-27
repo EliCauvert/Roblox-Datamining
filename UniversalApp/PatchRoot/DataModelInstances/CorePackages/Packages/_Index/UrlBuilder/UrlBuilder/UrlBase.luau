@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Replaced = string.gsub(string.gsub(string.gsub(game:GetService("ContentProvider").BaseUrl, ".*://", ""), "/.*", ""), "^www%.", "")
-local Module = {
+﻿local Replaced = string.gsub(string.gsub(string.gsub(game:GetService("ContentProvider").BaseUrl, ".*://", ""), "/.*", ""), "^www%.", "")
+local UrlBaseModule = {
 	new = function(Text, Version): string
 		-- upvalues: Replaced (ref)
 		assert(type(Text) == "string", "UrlBase.new: `name` should be a string")
@@ -43,35 +40,35 @@ local Module = {
 	end
 }
 local IsQqCom = string.sub(Replaced, -6) == "qq.com"
-Module.API = Module.new("api")
-Module.APIS = Module.new("apis")
-Module.APIS_RBXCDN = "https://apis.rbxcdn.com"
-Module.AUTH = Module.new("auth")
-Module.CHAT = Module.new("chat")
-Module.CREATE = Module.new("create")
-Module.FRIENDS = Module.new("friends", 1)
-Module.ASSETGAME = Module.new("assetgame")
-Module.GAMES = Module.new("games", 1)
-Module.NOTIFICATION = Module.new("notification", 2)
-Module.NOTIFICATIONS = Module.new("notifications", 2)
-Module.PRESENCE = Module.new("presence", 1)
-Module.REALTIME = Module.new("realtime")
-Module.WEB = Module.new("web")
-Module.WWW = Module.new("www")
-Module.ADS = Module.new("ads", 1)
-Module.ADCONFIGURATION = Module.new("adconfiguration", 2)
-Module.FOLLOWINGS = Module.new("followings", 1)
-Module.PREMIUM = Module.new("premiumfeatures", 1)
-Module.BLOG = "https://blog.roblox.com"
-Module.CORP = if IsQqCom then "https://roblox.qq.com" else "https://corp.roblox.com"
-Module.USERMODERATION = Module.new("usermoderation")
-Module.ACCOUNTINFORMATION = Module.new("accountinformation", 1)
-Module.ACCOUNTSETTINGS = Module.new("accountsettings")
-Module.BADGES = Module.new("badges", 1)
-Module.INVENTORY = Module.new("inventory", 1)
-Module.CATALOG = Module.new("catalog", 1)
-Module.AVATAR = Module.new("avatar", 1)
-Module.MOBILENAV = "roblox://navigation"
-Module.APPSFLYER = "https://ro.blox.com"
+UrlBaseModule.API = UrlBaseModule.new("api")
+UrlBaseModule.APIS = UrlBaseModule.new("apis")
+UrlBaseModule.APIS_RBXCDN = "https://apis.rbxcdn.com"
+UrlBaseModule.AUTH = UrlBaseModule.new("auth")
+UrlBaseModule.CHAT = UrlBaseModule.new("chat")
+UrlBaseModule.CREATE = UrlBaseModule.new("create")
+UrlBaseModule.FRIENDS = UrlBaseModule.new("friends", 1)
+UrlBaseModule.ASSETGAME = UrlBaseModule.new("assetgame")
+UrlBaseModule.GAMES = UrlBaseModule.new("games", 1)
+UrlBaseModule.NOTIFICATION = UrlBaseModule.new("notification", 2)
+UrlBaseModule.NOTIFICATIONS = UrlBaseModule.new("notifications", 2)
+UrlBaseModule.PRESENCE = UrlBaseModule.new("presence", 1)
+UrlBaseModule.REALTIME = UrlBaseModule.new("realtime")
+UrlBaseModule.WEB = UrlBaseModule.new("web")
+UrlBaseModule.WWW = UrlBaseModule.new("www")
+UrlBaseModule.ADS = UrlBaseModule.new("ads", 1)
+UrlBaseModule.ADCONFIGURATION = UrlBaseModule.new("adconfiguration", 2)
+UrlBaseModule.FOLLOWINGS = UrlBaseModule.new("followings", 1)
+UrlBaseModule.PREMIUM = UrlBaseModule.new("premiumfeatures", 1)
+UrlBaseModule.BLOG = "https://blog.roblox.com"
+UrlBaseModule.CORP = if IsQqCom then "https://roblox.qq.com" else "https://corp.roblox.com"
+UrlBaseModule.USERMODERATION = UrlBaseModule.new("usermoderation")
+UrlBaseModule.ACCOUNTINFORMATION = UrlBaseModule.new("accountinformation", 1)
+UrlBaseModule.ACCOUNTSETTINGS = UrlBaseModule.new("accountsettings")
+UrlBaseModule.BADGES = UrlBaseModule.new("badges", 1)
+UrlBaseModule.INVENTORY = UrlBaseModule.new("inventory", 1)
+UrlBaseModule.CATALOG = UrlBaseModule.new("catalog", 1)
+UrlBaseModule.AVATAR = UrlBaseModule.new("avatar", 1)
+UrlBaseModule.MOBILENAV = "roblox://navigation"
+UrlBaseModule.APPSFLYER = "https://ro.blox.com"
 
-return Module
+return UrlBaseModule

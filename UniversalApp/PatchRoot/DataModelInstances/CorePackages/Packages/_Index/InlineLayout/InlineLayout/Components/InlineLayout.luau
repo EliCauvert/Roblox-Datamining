@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local Parent = script:FindFirstAncestor("Components").Parent
+﻿local Parent = script:FindFirstAncestor("Components").Parent
 local Parent1 = Parent.Parent
 local FoundationModule = require(Parent1.Foundation)
 local ReactModule = require(Parent1.React)
@@ -27,75 +24,75 @@ local function layoutElements(Elements, X)
 	local Count: number = if Flags.FFlagMarkdownAssistantParity then #Elements * 4 + 100 else 100
 	local List = {}
 	local List1 = {}
-	local X1 = X
+	local Total = X
 	local v1: string? = nil
-	local Index = 1
-	local Count1 = 0
+	local Count1 = 1
+	local Count2 = 0
 	local Flag = false
 	
-	local function flushRow()
-		-- upvalues: List (copy), List1 (ref), X1 (ref), X (copy)
+	local function _()
+		-- upvalues: List (copy), List1 (ref), Total (ref), X (copy)
 		table.insert(List, List1)
 		List1 = {}
-		X1 = X
+		Total = X
 	end
-	while (Index <= #Elements or v1) and Count1 < Count do
-		local v2 = v1 or Elements[Index]
+	while (Count1 <= #Elements or v1) and Count2 < Count do
+		local V17 = v1 or Elements[Count1]
 		
-		if v2 == HardBreakElementModule then
-			Index += 1
+		if V17 == HardBreakElementModule then
+			Count1 += 1
 			table.insert(List, List1)
 			List1 = {}
-			X1 = X
+			Total = X
 			Flag = false
 		else
-			if #List1 == 0 and Flag and v2.trimStart then
-				local TrimStartResult = v2:trimStart()
+			if #List1 == 0 and Flag and V17.trimStart then
+				local TrimStartResult = V17:trimStart()
 				
 				if TrimStartResult == nil then
 					v1 = nil
-					Index += 1
 					Count1 += 1
+					Count2 += 1
 					continue
 				else
-					v2 = TrimStartResult
+					V17 = TrimStartResult
 				end
 			end
-			local Width = v2:getWidth()
+			local Width = V17:getWidth()
 			local CountList1 = #List1
 			
-			if Width <= X1 then
-				table.insert(List1, RenderInMeasuredFrameModule(v2:render(Index, CountList1), Width, CountList1))
-				X1 -= Width
+			if Width <= Total then
+				table.insert(List1, RenderInMeasuredFrameModule(V17:render(Count1, CountList1), Width, CountList1))
+				Total -= Width
 				v1 = nil
-				Index += 1
+				Count1 += 1
 			else
-				local Parts, Parts2 = v2:split(X1)
+				local Parts, Parts2 = V17:split(Total)
 				
-				if Parts:getWidth() <= X1 then
-					table.insert(List1, RenderInMeasuredFrameModule(Parts:render(Index, CountList1), Parts:getWidth(), CountList1))
+				if Parts:getWidth() <= Total then
+					table.insert(List1, RenderInMeasuredFrameModule(Parts:render(Count1, CountList1), Parts:getWidth(), CountList1))
 					v1 = Parts2
 				elseif #List1 == 0 then
-					if v2.canForceSplit then
-						Parts, Parts2 = v2:split(X1, true)
+					if V17.canForceSplit then
+						Parts, Parts2 = V17:split(Total, true)
 					end
-					table.insert(List1, RenderInMeasuredFrameModule(Parts:render(Index, CountList1), Parts:getWidth(), CountList1))
+					table.insert(List1, RenderInMeasuredFrameModule(Parts:render(Count1, CountList1), Parts:getWidth(), CountList1))
 					v1 = Parts2
 				else
-					v1 = v2
+					v1 = V17
 				end
 				if Flags.FFlagMarkdownAssistantParity and v1 == nil then
-					Index += 1
+					Count1 += 1
 				end
 				table.insert(List, List1)
 				List1 = {}
-				X1 = X
+				Total = X
 				Flag = true
 			end
-			Count1 += 1
+			Count2 += 1
 		end
 	end
-	if Count1 == Count and FFlagDebugInlineLayout then
+	if Count2 == Count and FFlagDebugInlineLayout then
 		warn("InlineLayout: trying to wrap text across multiple lines and iterations cap is reached. Layout may be imperfect", `Desired width: {X}, elements: {#Elements}`, debug.traceback())
 	end
 	if #List1 > 0 then
@@ -121,6 +118,8 @@ return function(p1)
 		if UseRefResult.current == nil then return end
 		if UseRefResult.current.AbsoluteSize.X ~= 0 then
 			UseStateResult2(layoutElements(p1.Elements, UseRefResult.current.AbsoluteSize.X))
+			
+			return
 		end
 	end, { p1.Elements })
 	UseEffectFunction(UseCallbackResult, { UseCallbackResult })

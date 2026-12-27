@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ConstantsInterfaceModule = require(Parent.ConstantsInterface)
@@ -17,14 +14,14 @@ local GetAttachmentCFrameInPartSpaceModule = require(Parent.util.getAttachmentCF
 local function orientSingleAssetToWorldAxes(AllTransformsForAsset, AssetType, FindMeshHandle)
 	-- upvalues: AssetCalculatorModule (copy)
 	if AssetType ~= Enum.AssetType.LeftArm and AssetType ~= Enum.AssetType.RightArm and AssetType ~= Enum.AssetType.LeftLeg and AssetType ~= Enum.AssetType.RightLeg then return end
-	for i, Value in AssetCalculatorModule.calculateStraightenedLimb(AssetType, AllTransformsForAsset, FindMeshHandle) do
-		AllTransformsForAsset[i] = Value
+	for i, value in AssetCalculatorModule.calculateStraightenedLimb(AssetType, AllTransformsForAsset, FindMeshHandle) do
+		AllTransformsForAsset[i] = value
 	end
 end
 
 local function orientFullBodyArmsLegsToWorldAxes(AllTransformsForFullBody, Callback)
 	-- upvalues: orientSingleAssetToWorldAxes (copy), GetPartNamesInHierarchyOrderModule (copy), ConstantsInterfaceModule (copy), R15plusUtilsModule (copy), GetAttachmentCFrameInPartSpaceModule (copy)
-	local function orientAndMoveParts(AssetType, Str)
+	local function orientAndMoveParts(AssetType, p1)
 		-- upvalues: orientSingleAssetToWorldAxes (upval), AllTransformsForFullBody (copy), Callback (copy), GetPartNamesInHierarchyOrderModule (upval), ConstantsInterfaceModule (upval), R15plusUtilsModule (upval), GetAttachmentCFrameInPartSpaceModule (upval)
 		orientSingleAssetToWorldAxes(AllTransformsForFullBody, AssetType, Callback)
 		local PartNamesInHierarchyOrderModule = GetPartNamesInHierarchyOrderModule(AssetType)
@@ -33,14 +30,14 @@ local function orientFullBodyArmsLegsToWorldAxes(AllTransformsForFullBody, Callb
 		local RigAttachmentToParent1 = CallbackResult:FindFirstChild(RigAttachmentToParent, R15plusUtilsModule.checkFlagEnabledForAllowHrd())
 		assert(RigAttachmentToParent1)
 		local ScaledAllTransformsForFullBodyEntry = AllTransformsForFullBody[CallbackResult.Name] * GetAttachmentCFrameInPartSpaceModule(RigAttachmentToParent1)
-		local CallbackResult1 = Callback(Str)
+		local CallbackResult1 = Callback(p1)
 		assert(CallbackResult1)
 		local RigAttachmentToParent2 = CallbackResult1:FindFirstChild(RigAttachmentToParent, R15plusUtilsModule.checkFlagEnabledForAllowHrd())
 		assert(RigAttachmentToParent2)
 		local PositionDelta = (AllTransformsForFullBody[CallbackResult1.Name] * GetAttachmentCFrameInPartSpaceModule(RigAttachmentToParent2)).Position - ScaledAllTransformsForFullBodyEntry.Position
 		
-		for _, Value in PartNamesInHierarchyOrderModule do
-			AllTransformsForFullBody[Value] = CFrame.new(AllTransformsForFullBody[Value].Position + PositionDelta) * AllTransformsForFullBody[Value].Rotation
+		for _, value in PartNamesInHierarchyOrderModule do
+			AllTransformsForFullBody[value] = CFrame.new(AllTransformsForFullBody[value].Position + PositionDelta) * AllTransformsForFullBody[value].Rotation
 		end
 	end
 	
@@ -52,7 +49,7 @@ end
 
 local function calculateBoundsDataForPart(p1, Object, CF, p2, p3)
 	-- upvalues: GetExpectedPartSizeModule (copy), GetMeshVertsModule (copy), BoundsDataUtilsModule (copy), ConstantsInterfaceModule (copy), R15plusUtilsModule (copy), GetAttachmentCFrameInPartSpaceModule (copy)
-	assert((p1 ~= nil) ~= (p3 ~= nil))
+	assert(p1 ~= nil ~= (p3 ~= nil))
 	local ExpectedPartSizeModuleRatio = GetExpectedPartSizeModule(Object, p2) / Object.MeshSize
 	local v1 = nil
 	
@@ -76,21 +73,21 @@ local function calculateBoundsDataForPart(p1, Object, CF, p2, p3)
 		end
 		v1 = MeshVertsModule3
 	end
-	local T = {}
+	local t = {}
 	
-	for _, Value in v1 do
-		BoundsDataUtilsModule.expandMeshBounds(T, CF:PointToWorldSpace(Value * ExpectedPartSizeModuleRatio))
+	for _, value in v1 do
+		BoundsDataUtilsModule.expandMeshBounds(t, CF:PointToWorldSpace(value * ExpectedPartSizeModuleRatio))
 	end
 	for _, ChildName in ConstantsInterfaceModule.getAttachments(nil, Object.Name) do
 		if string.match(ChildName, "RigAttachment$") ~= nil then
 			local ChildName1 = Object:FindFirstChild(ChildName, R15plusUtilsModule.checkFlagEnabledForAllowHrd())
 			assert(ChildName1)
-			BoundsDataUtilsModule.expandRigAttachmentBounds(T, (CF * GetAttachmentCFrameInPartSpaceModule(ChildName1)).Position)
+			BoundsDataUtilsModule.expandRigAttachmentBounds(t, (CF * GetAttachmentCFrameInPartSpaceModule(ChildName1)).Position)
 		end
 	end
-	BoundsDataUtilsModule.setOverallBounds(T)
+	BoundsDataUtilsModule.setOverallBounds(t)
 	
-	return true, nil, T
+	return true, nil, t
 end
 
 local function buildValidationContextFromRenderMeshes(Parent, AssetTypeEnum, p4)
@@ -98,11 +95,11 @@ local function buildValidationContextFromRenderMeshes(Parent, AssetTypeEnum, p4)
 	local Descendants = Parent:GetDescendants()
 	table.insert(Descendants, Parent)
 	
-	for _, Descendant in Descendants do
-		local v2 = p4[Descendant.Name]
+	for _, descendant in Descendants do
+		local v2 = p4[descendant.Name]
 		
 		if v2 and v2.editable then
-			EditableMeshes[Descendant] = {
+			EditableMeshes[descendant] = {
 				MeshId = {
 					instance = v2.editable,
 					created = v2.createdInValidation or false
@@ -118,13 +115,13 @@ end
 
 local function calculateAllPartsBoundsData(AllTransformsForAsset, Callback, p5, p6)
 	-- upvalues: GetMeshInfoModule (copy), ConstantsModule (copy), calculateBoundsDataForPart (copy)
-	local T = {}
+	local t = {}
 	local MeshInfoModule = nil
 	local BoundsDataForPart = nil
 	local MeshInfoModule2 = nil
 	local BoundsDataForPart2 = nil
 	
-	for i, Value in AllTransformsForAsset do
+	for i, value in AllTransformsForAsset do
 		local CallbackResult = Callback(i)
 		local v3 = nil
 		
@@ -138,14 +135,14 @@ local function calculateAllPartsBoundsData(AllTransformsForAsset, Callback, p5, 
 			v3 = MeshInfoModule3
 		end
 		local BoundsDataForPart3
-		BoundsDataForPart, BoundsDataForPart2, BoundsDataForPart3 = calculateBoundsDataForPart(v3, CallbackResult, Value, p5, p6)
+		BoundsDataForPart, BoundsDataForPart2, BoundsDataForPart3 = calculateBoundsDataForPart(v3, CallbackResult, value, p5, p6)
 		
 		if not BoundsDataForPart then
 			return BoundsDataForPart, BoundsDataForPart2
 		end
-		T[i] = BoundsDataForPart3
+		t[i] = BoundsDataForPart3
 	end
-	return true, nil, T
+	return true, nil, t
 end
 
 local function calculateTotalBoundsForAsset(AllTransformsForAsset, FindMeshHandle, p7)
@@ -157,8 +154,8 @@ local function calculateTotalBoundsForAsset(AllTransformsForAsset, FindMeshHandl
 	end
 	local CombineBoundsResult = {}
 	
-	for _, Value in AllPartsBoundsData3 do
-		CombineBoundsResult = BoundsDataUtilsModule.combineBounds(CombineBoundsResult, Value)
+	for _, value in AllPartsBoundsData3 do
+		CombineBoundsResult = BoundsDataUtilsModule.combineBounds(CombineBoundsResult, value)
 	end
 	return true, nil, CombineBoundsResult
 end
@@ -179,7 +176,7 @@ local function calculatePartBounds(p8, p9)
 	end
 end
 
-local Module = {
+local BoundsCalculatorModule = {
 	calculateAssetBounds = function(Object, p8)
 		-- upvalues: calculatePartBounds (copy), AssetCalculatorModule (copy), orientSingleAssetToWorldAxes (copy), calculateTotalBoundsForAsset (copy)
 		local AssetTypeEnum = p8.assetTypeEnum
@@ -221,15 +218,15 @@ local Module = {
 		if not AllPartsBoundsData then
 			return AllPartsBoundsData, AllPartsBoundsData2
 		end
-		local T = {}
+		local t = {}
 		
 		for i, BoundsData in AllPartsBoundsData3 do
-			T[i] = {
+			t[i] = {
 				boundsData = BoundsData,
 				cframe = AllTransformsForAsset[i]
 			}
 		end
-		return true, nil, T
+		return true, nil, t
 	end,
 	calculateIndividualFullBodyPartsData = function(p9, p10, p11, p12)
 		-- upvalues: AssetCalculatorModule (copy), orientFullBodyArmsLegsToWorldAxes (copy), calculateAllPartsBoundsData (copy)
@@ -248,15 +245,15 @@ local Module = {
 		if not AllPartsBoundsData then
 			return AllPartsBoundsData, AllPartsBoundsData2
 		end
-		local T = {}
+		local t = {}
 		
 		for i, BoundsData in AllPartsBoundsData3 do
-			T[i] = {
+			t[i] = {
 				boundsData = BoundsData,
 				cframe = AllTransformsForFullBody[i]
 			}
 		end
-		return true, nil, T
+		return true, nil, t
 	end,
 	calculateFullBodyBounds = function(p13, p14)
 		-- upvalues: AssetCalculatorModule (copy), orientFullBodyArmsLegsToWorldAxes (copy), calculateTotalBoundsForAsset (copy)
@@ -277,36 +274,36 @@ local Module = {
 	end
 }
 
-function Module.calculateAssetBoundsFromData(p13, AssetTypeEnum, p14)
-	-- upvalues: buildValidationContextFromRenderMeshes (copy), Module (copy)
-	return Module.calculateAssetBounds(p13, (buildValidationContextFromRenderMeshes(p13, AssetTypeEnum, p14)))
+function BoundsCalculatorModule.calculateAssetBoundsFromData(p13, AssetTypeEnum, p14)
+	-- upvalues: buildValidationContextFromRenderMeshes (copy), BoundsCalculatorModule (copy)
+	return BoundsCalculatorModule.calculateAssetBounds(p13, (buildValidationContextFromRenderMeshes(p13, AssetTypeEnum, p14)))
 end
 
-function Module.calculateFullBodyBoundsFromData(p13, p14)
-	-- upvalues: buildValidationContextFromRenderMeshes (copy), Module (copy)
+function BoundsCalculatorModule.calculateFullBodyBoundsFromData(p13, p14)
+	-- upvalues: buildValidationContextFromRenderMeshes (copy), BoundsCalculatorModule (copy)
 	local NextEntry = next(p13)
 	
 	if NextEntry then
-		return Module.calculateFullBodyBounds(p13, (buildValidationContextFromRenderMeshes(p13[NextEntry].Parent, nil, p14)))
+		return BoundsCalculatorModule.calculateFullBodyBounds(p13, (buildValidationContextFromRenderMeshes(p13[NextEntry].Parent, nil, p14)))
 	else
 		return false, { "No body parts provided" }
 	end
 end
 
-function Module.calculateIndividualAssetPartsDataFromData(p13, AssetTypeEnum, p14)
-	-- upvalues: buildValidationContextFromRenderMeshes (copy), Module (copy)
-	return Module.calculateIndividualAssetPartsData(p13, (buildValidationContextFromRenderMeshes(p13, AssetTypeEnum, p14)))
+function BoundsCalculatorModule.calculateIndividualAssetPartsDataFromData(p13, AssetTypeEnum, p14)
+	-- upvalues: buildValidationContextFromRenderMeshes (copy), BoundsCalculatorModule (copy)
+	return BoundsCalculatorModule.calculateIndividualAssetPartsData(p13, (buildValidationContextFromRenderMeshes(p13, AssetTypeEnum, p14)))
 end
 
-function Module.calculateIndividualFullBodyPartsDataFromData(p13, p14)
-	-- upvalues: buildValidationContextFromRenderMeshes (copy), Module (copy)
+function BoundsCalculatorModule.calculateIndividualFullBodyPartsDataFromData(p13, p14)
+	-- upvalues: buildValidationContextFromRenderMeshes (copy), BoundsCalculatorModule (copy)
 	local NextEntry = next(p13)
 	
 	if NextEntry then
-		return Module.calculateIndividualFullBodyPartsData(p13, buildValidationContextFromRenderMeshes(p13[NextEntry].Parent, nil, p14), nil, true)
+		return BoundsCalculatorModule.calculateIndividualFullBodyPartsData(p13, buildValidationContextFromRenderMeshes(p13[NextEntry].Parent, nil, p14), nil, true)
 	else
 		return false, { "No body parts provided" }
 	end
 end
 
-return Module
+return BoundsCalculatorModule

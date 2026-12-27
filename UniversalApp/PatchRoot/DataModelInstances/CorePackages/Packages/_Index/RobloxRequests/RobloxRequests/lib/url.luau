@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
-
-local Module = {
+﻿local UrlModule = {
 	version = "0.9.0",
 	options = { separator = "&" },
 	services = {
@@ -35,7 +32,7 @@ local Module = {
 		videotex = 516
 	}
 }
-local Set = {
+local config = {
 	["-"] = true,
 	_ = true,
 	["."] = true,
@@ -55,7 +52,7 @@ local Set = {
 	[";"] = true
 }
 
-local function decode(p1, p2)
+local function _(p1, p2)
 	local Text = p1
 	
 	if not p2 then
@@ -66,23 +63,23 @@ local function decode(p1, p2)
 	end))
 end
 
-local function encode(Text: string): string
+local _ = function(Text: string): string
 	return (Text:gsub("([^A-Za-z0-9%_%.%-%~])", function(Text: string): string
 		return string.upper(string.format("%%%02x", string.byte(Text)))
 	end))
 end
 
-local function encodeValue(Text: string)
+local _ = function(Text: string)
 	return Text:gsub("([^A-Za-z0-9%_%.%-%~])", function(Text: string): string
 		return string.upper(string.format("%%%02x", string.byte(Text)))
 	end):gsub("%%20", "+")
 end
 
 local function encodeSegment(Text: string): string
-	-- upvalues: Set (copy)
+	-- upvalues: config (copy)
 	return Text:gsub("([^a-zA-Z0-9])", function(Text: string): string
-		-- upvalues: Set (upval)
-		return if Set[Text] then Text else Text:gsub("([^A-Za-z0-9%_%.%-%~])", function(Text: string): string
+		-- upvalues: config (upval)
+		return if config[Text] then Text else Text:gsub("([^A-Za-z0-9%_%.%-%~])", function(Text: string): string
 			return string.upper(string.format("%%%02x", string.byte(Text)))
 		end)
 	end)
@@ -92,8 +89,8 @@ local function concat(Text, p1): string
 	return Text .. p1:build()
 end
 
-function Module.build(p1): string
-	-- upvalues: encodeSegment (copy), Module (copy)
+function UrlModule.build(p1): string
+	-- upvalues: encodeSegment (copy), UrlModule (copy)
 	local Text = ""
 	
 	if p1.path then
@@ -114,7 +111,7 @@ function Module.build(p1): string
 	if p1.host then
 		local Host = p1.host
 		
-		if p1.port and p1.scheme and Module.services[p1.scheme] ~= p1.port then
+		if p1.port and p1.scheme and UrlModule.services[p1.scheme] ~= p1.port then
 			Host ..= ":" .. p1.port
 		end
 		local User = nil
@@ -146,12 +143,12 @@ function Module.build(p1): string
 	return Text
 end
 
-function Module.buildQuery(Query, Separator, AZaZ): string
-	-- upvalues: Module (copy)
+function UrlModule.buildQuery(Query, Separator, AZaZ): string
+	-- upvalues: UrlModule (copy)
 	local AZaZes = {}
 	
 	if not Separator then
-		Separator = Module.options.separator or "&"
+		Separator = UrlModule.options.separator or "&"
 	end
 	local List = {}
 	
@@ -160,9 +157,9 @@ function Module.buildQuery(Query, Separator, AZaZ): string
 	end
 	table.sort(List)
 	
-	for _, Value in ipairs(List) do
-		local QueryEntry = Query[Value]
-		local AZaZ09 = tostring(Value):gsub("([^A-Za-z0-9%_%.%-%~])", function(Text: string): string
+	for _, value in ipairs(List) do
+		local QueryEntry = Query[value]
+		local AZaZ09 = tostring(value):gsub("([^A-Za-z0-9%_%.%-%~])", function(Text: string): string
 			return string.upper(string.format("%%%02x", string.byte(Text)))
 		end)
 		
@@ -170,7 +167,7 @@ function Module.buildQuery(Query, Separator, AZaZ): string
 			AZaZ09 = string.format("%s[%s]", tostring(AZaZ), (tostring(AZaZ09)))
 		end
 		if type(QueryEntry) == "table" then
-			AZaZes[#AZaZes + 1] = Module.buildQuery(QueryEntry, Separator, AZaZ09)
+			AZaZes[#AZaZes + 1] = UrlModule.buildQuery(QueryEntry, Separator, AZaZ09)
 		else
 			local _20 = tostring(QueryEntry):gsub("([^A-Za-z0-9%_%.%-%~])", function(Text: string): string
 				return string.upper(string.format("%%%02x", string.byte(Text)))
@@ -186,20 +183,20 @@ function Module.buildQuery(Query, Separator, AZaZ): string
 	return table.concat(AZaZes, Separator)
 end
 
-function Module.parseQuery(Text: string, p1)
-	-- upvalues: Module (copy)
+function UrlModule.parseQuery(Text: string, p1)
+	-- upvalues: UrlModule (copy)
 	if not p1 then
-		p1 = Module.options.separator or "&"
+		p1 = UrlModule.options.separator or "&"
 	end
 	local XXes = {}
 	
 	for Text2, Text3 in Text:gmatch(string.format("([^%q=]+)(=*[^%q=]*)", p1, p1)) do
-		local Numbers = {}
+		local List = {}
 		local S = Text2:gsub("+", " "):gsub("%%(%x%x)", function(p2): string
 			return (string.char((tonumber(p2, 16))))
 		end):gsub("%[([^%]]*)%]", function(Text: string): string
-			-- upvalues: Numbers (copy)
-			table.insert(Numbers, if string.find(Text, "^-?%d+$") then tonumber(Text) else Text:gsub("+", " "):gsub("%%(%x%x)", function(p2): string
+			-- upvalues: List (copy)
+			table.insert(List, if string.find(Text, "^-?%d+$") then tonumber(Text) else Text:gsub("+", " "):gsub("%%(%x%x)", function(p2): string
 				return (string.char((tonumber(p2, 16))))
 			end))
 			
@@ -210,51 +207,51 @@ function Module.parseQuery(Text: string, p1)
 		if not XXes[S] then
 			XXes[S] = {}
 		end
-		if #Numbers > 0 and type(XXes[S]) ~= "table" then
+		if #List > 0 and type(XXes[S]) ~= "table" then
 			XXes[S] = {}
-		elseif #Numbers == 0 and type(XXes[S]) == "table" then
+		elseif #List == 0 and type(XXes[S]) == "table" then
 			XXes[S] = Text1:gsub("+", " "):gsub("%%(%x%x)", function(p2): string
 				return (string.char((tonumber(p2, 16))))
 			end)
 		end
 		local XX = XXes[S]
 		
-		for i, Number in ipairs(Numbers) do
+		for i, value in ipairs(List) do
 			if type(XX) ~= "table" then
 				XX = {}
 			end
-			if Number == "" then
-				Number = #XX + 1
+			if value == "" then
+				value = #XX + 1
 			end
-			if not XX[Number] then
-				XX[Number] = {}
+			if not XX[value] then
+				XX[value] = {}
 			end
-			if i == #Numbers then
-				XX[Number] = Text1:gsub("+", " "):gsub("%%(%x%x)", function(p2): string
+			if i == #List then
+				XX[value] = Text1:gsub("+", " "):gsub("%%(%x%x)", function(p2): string
 					return (string.char((tonumber(p2, 16))))
 				end)
 			end
-			XX = XX[Number]
+			XX = XX[value]
 		end
 	end
-	setmetatable(XXes, { __tostring = Module.buildQuery })
+	setmetatable(XXes, { __tostring = UrlModule.buildQuery })
 	
 	return XXes
 end
 
-function Module.setQuery(p2, Query)
-	-- upvalues: Module (copy)
+function UrlModule.setQuery(p2, Query)
+	-- upvalues: UrlModule (copy)
 	local Query1 = Query
 	
 	if type(Query1) == "table" then
-		Query1 = Module.buildQuery(Query1)
+		Query1 = UrlModule.buildQuery(Query1)
 	end
-	p2.query = Module.parseQuery(Query1)
+	p2.query = UrlModule.parseQuery(Query1)
 	
 	return Query1
 end
 
-function Module.setAuthority(p2, Authority: string): string
+function UrlModule.setAuthority(p2, Authority: string): string
 	p2.authority = Authority
 	p2.port = nil
 	p2.host = nil
@@ -292,44 +289,44 @@ function Module.setAuthority(p2, Authority: string): string
 	return Text
 end
 
-function Module.parse(ParseResult)
-	-- upvalues: Module (copy), concat (copy)
-	local T = {}
-	Module.setAuthority(T, "")
-	Module.setQuery(T, "")
-	T.path = tostring(ParseResult or ""):gsub("#(.*)$", function(Fragment): string
-		-- upvalues: T (copy)
-		T.fragment = Fragment
+function UrlModule.parse(ParseResult)
+	-- upvalues: UrlModule (copy), concat (copy)
+	local t = {}
+	UrlModule.setAuthority(t, "")
+	UrlModule.setQuery(t, "")
+	t.path = tostring(ParseResult or ""):gsub("#(.*)$", function(Fragment): string
+		-- upvalues: t (copy)
+		t.fragment = Fragment
 		
 		return ""
 	end):gsub("^([%w][%w%+%-%.]*)%:", function(Text: string): string
-		-- upvalues: T (copy)
-		T.scheme = Text:lower()
+		-- upvalues: t (copy)
+		t.scheme = Text:lower()
 		
 		return ""
 	end):gsub("%?(.*)", function(p2): string
-		-- upvalues: Module (upval), T (copy)
-		Module.setQuery(T, p2)
+		-- upvalues: UrlModule (upval), t (copy)
+		UrlModule.setQuery(t, p2)
 		
 		return ""
 	end):gsub("^//([^/]*)", function(p2): string
-		-- upvalues: Module (upval), T (copy)
-		Module.setAuthority(T, p2)
+		-- upvalues: UrlModule (upval), t (copy)
+		UrlModule.setAuthority(t, p2)
 		
 		return ""
 	end):gsub("%%(%x%x)", function(p2): string
 		return (string.char((tonumber(p2, 16))))
 	end)
-	setmetatable(T, {
-		__index = Module,
+	setmetatable(t, {
+		__index = UrlModule,
 		__concat = concat,
-		__tostring = Module.build
+		__tostring = UrlModule.build
 	})
 	
-	return T
+	return t
 end
 
-function Module.removeDotSegments(Text: string): string
+function UrlModule.removeDotSegments(Text: string): string
 	local List = {}
 	
 	if string.len(Text) == 0 then
@@ -349,19 +346,19 @@ function Module.removeDotSegments(Text: string): string
 		table.insert(List, p2)
 	end)
 	local List1 = {}
-	local Index = 0
+	local Count = 0
 	
-	for _, Value in ipairs(List) do
-		if Value == ".." then
-			if Index > 0 then
-				Index -= 1
+	for _, value in ipairs(List) do
+		if value == ".." then
+			if Count > 0 then
+				Count -= 1
 			end
-		elseif Value ~= "." then
-			Index += 1
-			List1[Index] = Value
+		elseif value ~= "." then
+			Count += 1
+			List1[Count] = value
 		end
 	end
-	local Joined: string = if #List1 > 0 and Index > 0 then table.concat(List1, "/", 1, Index) else ""
+	local Joined: string = if #List1 > 0 and Count > 0 then table.concat(List1, "/", 1, Count) else ""
 	
 	if Enabled then
 		Joined = "/" .. Joined
@@ -402,13 +399,13 @@ local function absolutePath(Path, Text: string): string
 	return "/" .. Replaced1
 end
 
-function Module.resolve(p2, p3)
-	-- upvalues: Module (copy), absolutePath (copy)
+function UrlModule.resolve(p2, p3)
+	-- upvalues: UrlModule (copy), absolutePath (copy)
 	if type(p2) == "string" then
-		p2 = Module.parse(p2)
+		p2 = UrlModule.parse(p2)
 	end
 	if type(p3) == "string" then
-		p3 = Module.parse(p3)
+		p3 = UrlModule.parse(p3)
 	end
 	if p3.scheme then
 		return p3
@@ -434,10 +431,10 @@ function Module.resolve(p2, p3)
 	return p3
 end
 
-function Module.normalize(p2)
-	-- upvalues: Module (copy), absolutePath (copy)
+function UrlModule.normalize(p2)
+	-- upvalues: UrlModule (copy), absolutePath (copy)
 	if type(p2) == "string" then
-		p2 = Module.parse(p2)
+		p2 = UrlModule.parse(p2)
 	end
 	if p2.path then
 		p2.path = string.gsub(absolutePath(p2.path, ""), "//+", "/")
@@ -445,4 +442,4 @@ function Module.normalize(p2)
 	return p2
 end
 
-return Module
+return UrlModule

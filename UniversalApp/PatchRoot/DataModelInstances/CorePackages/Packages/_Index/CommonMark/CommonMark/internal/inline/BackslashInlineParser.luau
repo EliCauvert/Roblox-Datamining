@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local CommonMark = script:FindFirstAncestor("CommonMark")
-local EscapingModule = require(CommonMark.internal.util.Escaping)
+﻿local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.parser.beta.InlineContentParser)
 local _ = require(CommonMark.parser.beta.InlineContentParserFactory)
 local _ = require(CommonMark.parser.beta.InlineParserState)
@@ -11,16 +7,16 @@ local ParsedInlineModule = require(CommonMark.parser.beta.ParsedInline)
 local _ = string.byte
 local CharFunction = string.char
 local FindFunction = string.find
-local Module = {}
-Module.__index = Module
-local Text = "^" .. EscapingModule.ESCAPABLE .. "$"
+local BackslashInlineParserModule = {}
+BackslashInlineParserModule.__index = BackslashInlineParserModule
+local Text = "^" .. require(CommonMark.internal.util.Escaping).ESCAPABLE .. "$"
 
-function Module.new(Enabled)
-	-- upvalues: Module (copy)
-	return (setmetatable({ _hardLineBreakEnabled = Enabled ~= false }, Module))
+function BackslashInlineParserModule.new(Enabled)
+	-- upvalues: BackslashInlineParserModule (copy)
+	return (setmetatable({ _hardLineBreakEnabled = Enabled ~= false }, BackslashInlineParserModule))
 end
 
-function Module:tryParse(p1)
+function BackslashInlineParserModule:tryParse(p1)
 	-- upvalues: ParsedInlineModule (copy), NodesModule (copy), FindFunction (copy), CharFunction (copy), Text (copy)
 	local ScannerResult = p1:scanner()
 	ScannerResult:next()
@@ -39,23 +35,23 @@ function Module:tryParse(p1)
 	end
 end
 
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module1.new(_hardLineBreakEnabled)
-	-- upvalues: Module1 (copy)
-	return (setmetatable({ _hardLineBreakEnabled = _hardLineBreakEnabled }, Module1))
+function Module.new(_hardLineBreakEnabled)
+	-- upvalues: Module (copy)
+	return (setmetatable({ _hardLineBreakEnabled = _hardLineBreakEnabled }, Module))
 end
 
-function Module1:getTriggerCharacters()
+function Module:getTriggerCharacters()
 	return { [92] = true }
 end
 
-function Module1:create()
-	-- upvalues: Module (copy)
-	return Module.new(self._hardLineBreakEnabled)
+function Module:create()
+	-- upvalues: BackslashInlineParserModule (copy)
+	return BackslashInlineParserModule.new(self._hardLineBreakEnabled)
 end
 
-Module.Factory = Module1
+BackslashInlineParserModule.Factory = Module
 
-return Module
+return BackslashInlineParserModule

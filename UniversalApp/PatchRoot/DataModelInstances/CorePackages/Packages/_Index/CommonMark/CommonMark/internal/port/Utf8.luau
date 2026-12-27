@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
+﻿local ByteFunction = string.byte
 
-local ByteFunction = string.byte
-
-local function isContinuation(A: number): boolean --[[ Line: 15 | Recovered 2 calls inlined by the compiler ]]
-	return A ~= nil and (A >= 128 and A <= 191)
+local function _(p1: number): boolean
+	return p1 ~= nil and (p1 >= 128 and p1 <= 191)
 end
 
-local function decode(p1, p2: number)
-	-- upvalues: ByteFunction (copy), isContinuation (copy)
-	local ByteResult: number = ByteFunction(p1, p2 + 1)
+local function decode(p1, Count: number)
+	-- upvalues: ByteFunction (copy)
+	local ByteResult: number = ByteFunction(p1, Count + 1)
 	
 	if ByteResult < 128 then
 		return ByteResult, 1
@@ -26,21 +23,21 @@ local function decode(p1, p2: number)
 		v1 = 3
 		v2 = ByteResult - 224
 		v3 = 2048
-	elseif ByteResult >= 240 and ByteResult <= 244 then
+	else
+		if ByteResult < 240 or ByteResult > 244 then
+			return -1, 1
+		end
 		v1 = 4
 		v2 = ByteResult - 240
 		v3 = 65536
-	else
-		return -1, 1
 	end
 	for i = 1, v1 - 1 do
-		local ByteResult1: number = ByteFunction(p1, p2 + 1 + i)
+		local ByteResult1: number = ByteFunction(p1, Count + 1 + i)
 		
-		if isContinuation(ByteResult1) then
-			v2 = v2 * 64 + (ByteResult1 - 128)
-		else
+		if ByteResult1 == nil or (ByteResult1 < 128 or ByteResult1 > 191) then
 			return -1, 1
 		end
+		v2 = v2 * 64 + (ByteResult1 - 128)
 	end
 	if v2 < v3 or v2 > 1114111 or v2 >= 55296 and v2 <= 57343 then
 		return -1, 1
@@ -51,21 +48,21 @@ end
 
 return {
 	INVALID = -1,
-	codePointAt = function(p3, p4)
+	codePointAt = function(p2, p3)
 		-- upvalues: decode (copy)
-		return (decode(p3, p4))
+		return (decode(p2, p3))
 	end,
-	codePointBefore = function(p3, p4: number)
-		-- upvalues: ByteFunction (copy), decode (copy), isContinuation (copy)
-		local A = p4 - 1
-		while A > 0 and p4 - 4 < A do
-			local ByteResult: number = ByteFunction(p3, A + 1)
+	codePointBefore = function(p2, p3: number)
+		-- upvalues: ByteFunction (copy), decode (copy)
+		local Count = p3 - 1
+		while Count > 0 and p3 - 4 < Count do
+			local ByteResult: number = ByteFunction(p2, Count + 1)
 			
-			if not isContinuation(ByteResult) then break end
-			A -= 1
+			if ByteResult == nil or (ByteResult < 128 or ByteResult > 191) then break end
+			Count -= 1
 		end
-		local DecodeResult, DecodeResult2 = decode(p3, A)
+		local DecodeResult, DecodeResult2 = decode(p2, Count)
 		
-		return if A + DecodeResult2 == p4 then DecodeResult else -1
+		return if Count + DecodeResult2 == p3 then DecodeResult else -1
 	end
 }

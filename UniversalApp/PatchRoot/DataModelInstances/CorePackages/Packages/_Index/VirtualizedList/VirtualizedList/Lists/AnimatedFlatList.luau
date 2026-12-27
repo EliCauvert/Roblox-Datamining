@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local ReactModule = require(Parent.React)
 local Object = require(Parent.LuauPolyfill).Object
 local FlatListModule = require(script.Parent.FlatList)
@@ -19,14 +16,13 @@ return function(Tbl)
 		animated = Tbl.animated,
 		data = Tbl.data
 	})
-	local AssignResult = Object.assign(table.clone(Tbl), {
+	
+	return ReactModule.createElement(FlatListModule, (Object.assign(table.clone(Tbl), {
 		viewOffset = Object.None,
 		animated = Object.None,
 		onSelectedIndexChanged = Object.None,
 		ref = Tbl.listRef or UseRefResult,
 		onScrollToIndexFailed = if Tbl.getItemLayout then nil else UseFocusNavigationScrollingResult2,
 		onSelectionChanged = UseFocusNavigationScrollingResult
-	})
-	
-	return ReactModule.createElement(FlatListModule, AssignResult)
+	})))
 end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local InputTypeModule = require(Parent1.Enums.InputType)
 local CryoModule = require(Parent1.Parent.Cryo)
@@ -16,9 +13,7 @@ local function _(p1)
 		if typeof(Icon) == "string" or typeof(Icon) == "table" and Icon.Image then return end
 		if typeof(Icon) == "EnumItem" or #Icon > 0 and typeof(Icon[1]) == "EnumItem" and p1 == InputTypeModule.MouseAndKeyboard then
 			return p2
-		elseif not Icon[p1] then
-			return
-		end
+		elseif not Icon[p1] then return end
 		return CryoModule.Dictionary.join(p2, { icon = Icon[p1] })
 	end
 end
@@ -42,9 +37,7 @@ return {
 				if typeof(Icon) == "string" or typeof(Icon) == "table" and Icon.Image then return end
 				if typeof(Icon) == "EnumItem" or #Icon > 0 and typeof(Icon[1]) == "EnumItem" and MouseAndKeyboard == InputTypeModule.MouseAndKeyboard then
 					return p2
-				elseif not Icon[MouseAndKeyboard] then
-					return
-				end
+				elseif not Icon[MouseAndKeyboard] then return end
 				return CryoModule.Dictionary.join(p2, { icon = Icon[MouseAndKeyboard] })
 			end)))
 		else

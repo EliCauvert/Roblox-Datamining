@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local ViewRecyclerModule = require(script:FindFirstAncestor("ViewRecyclerRoblox").Parent.ViewRecycler)
+﻿local ViewRecyclerModule = require(script:FindFirstAncestor("ViewRecyclerRoblox").Parent.ViewRecycler)
 
 return {
 	connect = function(Object, p1, X)
@@ -14,6 +11,8 @@ return {
 				local ScrollBarThickness = Object.ScrollBarThickness
 				p1.Position = UDim2.fromOffset(if X == ViewRecyclerModule.Axis.Y and Object.VerticalScrollBarPosition == Enum.VerticalScrollBarPosition.Left then ScrollBarThickness else 0, 0)
 				p1.Size = if X == ViewRecyclerModule.Axis.X then UDim2.new(1, 0, 1, -ScrollBarThickness) else UDim2.new(1, -ScrollBarThickness, 1, 0)
+				
+				return
 			end
 		end
 		
@@ -27,6 +26,8 @@ return {
 				Flag = true
 				Connection:Disconnect()
 				Connection1:Disconnect()
+				
+				return
 			end
 		end
 	end

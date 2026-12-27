@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local AccessoryTypeModule = require(Foundation.Enums.AccessoryType)
@@ -23,13 +20,13 @@ local Uiblox = BuilderIconsModule.Migration.uiblox
 return {
 	resolve = function(IconName, IconName1, IconName2, p1)
 		-- upvalues: AccessoryTypeModule (copy)
-		local Data = if IconName2 == nil then if typeof(IconName) == "string" then { iconName = IconName } else IconName elseif typeof(IconName2) == "string" then { iconName = IconName2 } else {
+		local Config = if IconName2 == nil then if typeof(IconName) == "string" then { iconName = IconName } else IconName elseif typeof(IconName2) == "string" then { iconName = IconName2 } else {
 			iconName = IconName2.name,
 			iconVariant = IconName2.variant
 		}
 		
 		if p1 ~= nil then
-			return Data, {
+			return Config, {
 				type = AccessoryTypeModule.StatusIndicator,
 				variant = p1.variant,
 				shape = p1.shape,
@@ -37,9 +34,9 @@ return {
 				max = p1.max
 			}
 		elseif typeof(IconName1) == "string" then
-			return Data, { iconName = IconName1 }
+			return Config, { iconName = IconName1 }
 		else
-			return Data, IconName1
+			return Config, IconName1
 		end
 	end,
 	TabItemAccessory = function(Frame: Frame)
@@ -79,18 +76,14 @@ return {
 		else
 			local IconScaleModule, IconScaleModule2 = GetIconScaleModule(Accessory.iconName, Frame.iconSize)
 			
-			if IconScaleModule then
-				return ReactModule.createElement(ImageModule, {
-					Image = Accessory.iconName,
-					Size = UDim2.fromOffset(IconScaleModule.X, IconScaleModule.Y),
-					imageStyle = Frame.contentStyle,
-					scale = IconScaleModule2,
-					LayoutOrder = Frame.LayoutOrder,
-					testId = Frame.testId
-				})
-			else
-				return nil
-			end
+			return if IconScaleModule then ReactModule.createElement(ImageModule, {
+				Image = Accessory.iconName,
+				Size = UDim2.fromOffset(IconScaleModule.X, IconScaleModule.Y),
+				imageStyle = Frame.contentStyle,
+				scale = IconScaleModule2,
+				LayoutOrder = Frame.LayoutOrder,
+				testId = Frame.testId
+			}) else nil
 		end
 	end
 }

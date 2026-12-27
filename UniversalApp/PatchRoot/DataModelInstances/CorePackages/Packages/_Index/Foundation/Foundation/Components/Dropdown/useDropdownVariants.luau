@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local DashModule = require(Foundation.Parent.Dash)
 local _ = require(Foundation.Components.Types)
 local ControlStateModule = require(Foundation.Enums.ControlState)
@@ -16,7 +13,7 @@ local GetInputVariantsFactoryModule = require(Foundation.Components.InputField.g
 
 local function variantsFactory()
 	-- upvalues: InputSizeModule (copy), IconSizeModule (copy), ControlStateModule (copy), DashModule (copy)
-	local Map = {
+	local States = {
 		[ControlStateModule.Disabled] = { container = nil, text = { tag = "content-muted" } },
 		[ControlStateModule.Initialize] = { container = nil, text = { tag = "content-default" } },
 		[ControlStateModule.Default] = nil,
@@ -61,8 +58,8 @@ local function variantsFactory()
 				arrow = { size = IconSizeModule.Large }
 			}
 		},
-		states = Map,
-		placeholderStates = DashModule.map(Map, function(p1)
+		states = States,
+		placeholderStates = DashModule.map(States, function(p1)
 			-- upvalues: DashModule (upval)
 			return DashModule.join(p1, { text = { tag = "content-muted" } })
 		end)

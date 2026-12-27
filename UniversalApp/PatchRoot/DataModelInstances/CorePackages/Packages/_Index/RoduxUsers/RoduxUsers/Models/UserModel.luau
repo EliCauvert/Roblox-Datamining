@@ -1,33 +1,30 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-game:DefineFastFlag("EnableHasVerifiedBadgeUserModelValidation", false)
+﻿game:DefineFastFlag("EnableHasVerifiedBadgeUserModelValidation", false)
 local MockIdModule = require(script.Parent.MockId)
-local Module = {}
+local UserModelModule = {}
 
-function Module.new(p1)
-	-- upvalues: Module (copy)
-	assert(Module.isValid(p1))
-	Module.__index = Module
-	setmetatable(p1, Module)
+function UserModelModule.new(p1)
+	-- upvalues: UserModelModule (copy)
+	assert(UserModelModule.isValid(p1))
+	UserModelModule.__index = UserModelModule
+	setmetatable(p1, UserModelModule)
 	
 	return p1
 end
 
-function Module.mock(p1)
-	-- upvalues: Module (copy), MockIdModule (copy)
-	local p2 = p1 or {}
+function UserModelModule.mock(p1)
+	-- upvalues: UserModelModule (copy), MockIdModule (copy)
+	local P1 = p1 or {}
 	
-	return (Module.new({
-		id = p2.id or MockIdModule(),
-		username = p2.username or "UN_" .. tostring(math.random(100000, 99999999)),
-		displayName = p2.displayName or "DN_" .. tostring(math.random(100000, 99999999)),
-		hasVerifiedBadge = p2.hasVerifiedBadge or false,
-		created = p2.created or ""
+	return (UserModelModule.new({
+		id = P1.id or MockIdModule(),
+		username = P1.username or "UN_" .. tostring(math.random(100000, 99999999)),
+		displayName = P1.displayName or "DN_" .. tostring(math.random(100000, 99999999)),
+		hasVerifiedBadge = P1.hasVerifiedBadge or false,
+		created = P1.created or ""
 	}))
 end
 
-function Module.isValid(p1)
+function UserModelModule.isValid(p1)
 	if not p1 then
 		return false, "Expected user information to be given"
 	elseif not p1.id then
@@ -43,8 +40,8 @@ function Module.isValid(p1)
 	end
 end
 
-function Module.isEqual(p1, p2): boolean
+function UserModelModule.isEqual(p1, p2): boolean
 	return if game:GetFastFlag("EnableHasVerifiedBadgeUserModelValidation") then p1.id == p2.id and (p1.username == p2.username and p1.displayName == p2.displayName) and p1.hasVerifiedBadge == p2.hasVerifiedBadge else p1.id == p2.id and p1.username == p2.username and p1.displayName == p2.displayName
 end
 
-return Module
+return UserModelModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CryoModule = require(Parent.Cryo)
 local RoactModule = require(Parent.Roact)
 local Result1 = nil
@@ -43,7 +40,7 @@ FitTextLabel.defaultProps = {
 	Text = "Label",
 	TextSize = 12,
 	TextWrapped = true,
-	maximumWidth = math.huge,
+	maximumWidth = 1e999,
 	Font = Enum.Font.SourceSans
 }
 
@@ -62,6 +59,8 @@ function FitTextLabel.init(p1)
 		if not p1.frameRef.current then return end
 		if typeof(p1.props.Font) == "Font" then
 			p1:__resizeForFont(p1.frameRef.current)
+			
+			return
 		else
 			p1.measurementId += 1
 			p1.frameRef.current.Size = p1:__getSize(p1.frameRef.current)
@@ -90,7 +89,7 @@ end
 
 function FitTextLabel.__getFilteredProps(p1)
 	-- upvalues: CryoModule (copy), RoactModule (copy)
-	local Map = {
+	local Label = {
 		width = CryoModule.None,
 		maximumWidth = CryoModule.None,
 		onActivated = CryoModule.None,
@@ -98,7 +97,7 @@ function FitTextLabel.__getFilteredProps(p1)
 		Size = UDim2.new(typeof(p1.props.width) == "UDim" and p1.props.width or UDim.new(0, 0), UDim.new(0, 0)),
 		[RoactModule.Ref] = p1.frameRef,
 		[RoactModule.Children] = CryoModule.Dictionary.join(p1.props[RoactModule.Children] or {}, {
-			sizeConstraint = p1.props.maximumWidth < math.huge and RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(p1.props.maximumWidth, math.huge) })
+			sizeConstraint = p1.props.maximumWidth < 1e999 and RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(p1.props.maximumWidth, 1e999) })
 		}),
 		[RoactModule.Event.Activated] = p1.props.onActivated,
 		[RoactModule.Change.AbsoluteSize] = function(p2)
@@ -111,10 +110,10 @@ function FitTextLabel.__getFilteredProps(p1)
 	}
 	
 	if typeof(p1.props.Font) == "Font" then
-		Map.Font = CryoModule.None
-		Map.FontFace = p1.props.Font
+		Label.Font = CryoModule.None
+		Label.FontFace = p1.props.Font
 	end
-	return CryoModule.Dictionary.join(p1.props, Map)
+	return CryoModule.Dictionary.join(p1.props, Label)
 end
 
 function FitTextLabel.__resizeForFont(p1, Frame)
@@ -126,7 +125,7 @@ function FitTextLabel.__resizeForFont(p1, Frame)
 	local PropsFont = p1.props.Font
 	local MaximumWidth: number = p1.props.maximumWidth
 	local Width1 = p1.props.width
-	local Largest = math.max(MaximumWidth < math.huge and MaximumWidth or 0, Frame.AbsoluteSize.X)
+	local Largest = math.max(MaximumWidth < 1e999 and MaximumWidth or 0, Frame.AbsoluteSize.X)
 	task.spawn(function()
 		-- upvalues: Width1 (ref), Width (upval), getFontTextBoundsAsync (upval), Text (copy), TextSize (copy), PropsFont (copy), MaximumWidth (copy), p1 (copy), MeasurementId (copy), Largest (copy)
 		if Width1 == Width.FitToText then
@@ -135,10 +134,12 @@ function FitTextLabel.__resizeForFont(p1, Frame)
 		end
 		if not p1.mounted or p1.measurementId ~= MeasurementId then return end
 		local FontTextBoundsAsync = getFontTextBoundsAsync(Text, TextSize, PropsFont, Largest)
-		local CeiledY = FontTextBoundsAsync and math.ceil(FontTextBoundsAsync.Y) or TextSize
+		local Ceiled = FontTextBoundsAsync and math.ceil(FontTextBoundsAsync.Y) or TextSize
 		
 		if p1.mounted and p1.measurementId == MeasurementId and p1.frameRef.current then
-			p1.frameRef.current.Size = UDim2.new(Width1, UDim.new(0, CeiledY))
+			p1.frameRef.current.Size = UDim2.new(Width1, UDim.new(0, Ceiled))
+			
+			return
 		end
 	end)
 end
@@ -151,7 +152,7 @@ function FitTextLabel.__getSize(p1, Frame): UDim2
 	if Width1 == Width.FitToText then
 		Width1 = UDim.new(0, (math.min(getTextWidth(p1.props.Text, p1.props.TextSize, p1.props.Font), MaximumWidth)))
 	end
-	return UDim2.new(Width1, UDim.new(0, (getTextHeight(p1.props.Text, p1.props.TextSize, p1.props.Font, (math.max(MaximumWidth < math.huge and MaximumWidth or 0, Frame.AbsoluteSize.X))))))
+	return UDim2.new(Width1, UDim.new(0, (getTextHeight(p1.props.Text, p1.props.TextSize, p1.props.Font, (math.max(MaximumWidth < 1e999 and MaximumWidth or 0, Frame.AbsoluteSize.X))))))
 end
 
 local ForwardRefResult = if RoactModule.Ref == "ref" then RoactModule.forwardRef(function(p1, ForwardedRef)

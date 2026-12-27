@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ControlStateModule = require(Foundation.Enums.ControlState)
 local IconSizeModule = require(Foundation.Enums.IconSize)
@@ -18,7 +15,7 @@ local UseSettledRailCollapseModule = require(script.Parent.Parent.useSettledRail
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Config = {
+local config = {
 	collapsedLabels = false,
 	hasDivider = false,
 	isActive = false,
@@ -27,8 +24,8 @@ local Config = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), ReactModule (copy), NavigationRailItemContextModule (copy), ControlStateModule (copy), UseSettledRailCollapseModule (copy), NavigationRailItemIconModule (copy), IconSizeModule (copy), GetIndicatorRingModule (copy), ViewModule (copy), WithCommonPropsModule (copy), SectionHeaderModule (copy), MorphingRowModule (copy), NavigationRailTooltipModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), NavigationRailItemContextModule (copy), ControlStateModule (copy), UseSettledRailCollapseModule (copy), NavigationRailItemIconModule (copy), IconSizeModule (copy), GetIndicatorRingModule (copy), ViewModule (copy), WithCommonPropsModule (copy), SectionHeaderModule (copy), MorphingRowModule (copy), NavigationRailTooltipModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseContextResult = ReactModule.useContext(NavigationRailItemContextModule)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(ControlStateModule.Default)
@@ -62,7 +59,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		WithDefaultsModuleResult.onRailActivated,
 		WithDefaultsModuleResult.id
 	})
-	local Value = WithDefaultsModuleResult.indicator and WithDefaultsModuleResult.indicator.value
 	local Element = ReactModule.createElement(NavigationRailItemIconModule, {
 		icon = if WithDefaultsModuleResult.isActive and WithDefaultsModuleResult.selectedIcon then WithDefaultsModuleResult.selectedIcon else WithDefaultsModuleResult.icon,
 		isActive = WithDefaultsModuleResult.isActive,
@@ -70,7 +66,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		style = if WithDefaultsModuleResult.isActive then UseTokensModuleResult.Color.Content.Emphasis else UseTokensModuleResult.Color.Content.Default,
 		testId = `{WithDefaultsModuleResult.testId}--icon`
 	})
-	local IndicatorRingModule, IndicatorRingModule2 = GetIndicatorRingModule(UseTokensModuleResult, UseContextResult.backgroundStyle or UseTokensModuleResult.Color.Common.NavigationBar, Value, WithDefaultsModuleResult.collapsedLabels, WithDefaultsModuleResult.isActive, if HasOnActivated then UseStateResult else ControlStateModule.Default)
+	local IndicatorRingModule, IndicatorRingModule2 = GetIndicatorRingModule(UseTokensModuleResult, UseContextResult.backgroundStyle or UseTokensModuleResult.Color.Common.NavigationBar, WithDefaultsModuleResult.indicator and WithDefaultsModuleResult.indicator.value, WithDefaultsModuleResult.collapsedLabels, WithDefaultsModuleResult.isActive, if HasOnActivated then UseStateResult else ControlStateModule.Default)
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, { tag = "col size-full-0 auto-y" }), {
 		SectionHeader = ReactModule.createElement(SectionHeaderModule, {

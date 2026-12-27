@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Module = {
+﻿local MockLoggerModule = {
 	Levels = {
 		Error = "MockError",
 		Warning = "MockWarning",
@@ -13,27 +10,27 @@ local Module = {
 		end
 	}
 }
-Module.__index = Module
+MockLoggerModule.__index = MockLoggerModule
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({}, Module))
+function MockLoggerModule.new()
+	-- upvalues: MockLoggerModule (copy)
+	return (setmetatable({}, MockLoggerModule))
 end
 
-function Module.setParent() end
+function MockLoggerModule.setParent() end
 
-function Module.setContext() end
+function MockLoggerModule.setContext() end
 
-function Module.addSink() end
+function MockLoggerModule.addSink() end
 
-function Module.error() end
+function MockLoggerModule.error() end
 
-function Module.warning() end
+function MockLoggerModule.warning() end
 
-function Module.info() end
+function MockLoggerModule.info() end
 
-function Module.debug() end
+function MockLoggerModule.debug() end
 
-function Module.trace() end
+function MockLoggerModule.trace() end
 
-return Module
+return MockLoggerModule

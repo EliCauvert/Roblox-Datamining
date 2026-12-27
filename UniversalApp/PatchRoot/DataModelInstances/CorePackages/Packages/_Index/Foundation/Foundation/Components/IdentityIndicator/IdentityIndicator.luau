@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -14,7 +11,7 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local Icon = BuilderIconsModule.Icon
-local Data = {
+local config = {
 	isTrusted = false,
 	isVerified = false,
 	isPlus = false,
@@ -22,7 +19,7 @@ local Data = {
 	testId = "--foundation-identity-indicator",
 	size = IdentityIndicatorSizeModule.Medium
 }
-local List = {
+local list = {
 	{
 		key = "Trusted",
 		testIdSuffix = "trusted",
@@ -46,10 +43,10 @@ local List = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseIdentityIndicatorVariantsModule (copy), List (copy), ReactModule (copy), IconModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseIdentityIndicatorVariantsModule (copy), list (copy), ReactModule (copy), IconModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseIdentityIndicatorVariantsModuleResult = UseIdentityIndicatorVariantsModule(UseTokensModule(), WithDefaultsModuleResult.size)
-	local Data1 = {
+	local config1 = {
 		Trusted = WithDefaultsModuleResult.isTrusted == true,
 		Verified = WithDefaultsModuleResult.isVerified == true,
 		Plus = WithDefaultsModuleResult.isPlus == true,
@@ -57,24 +54,20 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	}
 	local Elements = {}
 	
-	for LayoutOrder, Value in List do
-		if Data1[Value.key] then
-			Elements[Value.key] = ReactModule.createElement(IconModule, {
-				name = Value.icon,
+	for LayoutOrder, value in list do
+		if config1[value.key] then
+			Elements[value.key] = ReactModule.createElement(IconModule, {
+				name = value.icon,
 				size = UseIdentityIndicatorVariantsModuleResult.icon.size,
 				style = UseIdentityIndicatorVariantsModuleResult.icon.style,
 				LayoutOrder = LayoutOrder,
-				testId = `{WithDefaultsModuleResult.testId}--{Value.testIdSuffix}`
+				testId = `{WithDefaultsModuleResult.testId}--{value.testIdSuffix}`
 			})
 		end
 	end
-	if next(Elements) == nil then
-		return nil
-	else
-		return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
-			tag = UseIdentityIndicatorVariantsModuleResult.container.tag,
-			padding = UseIdentityIndicatorVariantsModuleResult.container.padding,
-			ref = Ref
-		}), Elements)
-	end
+	return if next(Elements) == nil then nil else ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
+		tag = UseIdentityIndicatorVariantsModuleResult.container.tag,
+		padding = UseIdentityIndicatorVariantsModuleResult.container.padding,
+		ref = Ref
+	}), Elements)
 end))

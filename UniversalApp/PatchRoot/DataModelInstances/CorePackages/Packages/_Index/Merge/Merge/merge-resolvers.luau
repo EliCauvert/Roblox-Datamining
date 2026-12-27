@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -21,19 +18,19 @@ local function mergeResolvers(Entry, p1)
 	end
 	local List = {}
 	
-	for _, Value in Entry do
-		if Boolean.toJSBoolean(Array.isArray(Value)) then
-			Value = mergeResolvers(Value)
+	for _, value in Entry do
+		if Boolean.toJSBoolean(Array.isArray(value)) then
+			value = mergeResolvers(value)
 		end
-		if Boolean.toJSBoolean(typeof(Value) == "table" and Value) then
-			table.insert(List, Value)
+		if Boolean.toJSBoolean(typeof(value) == "table" and value) then
+			table.insert(List, value)
 		end
 	end
 	local MergeDeepResult = MergeDeepFunction(List, true)
 	
 	if Boolean.toJSBoolean(if typeof(p1) == "table" then p1.exclusions else nil) then
-		for _, Exclusion in p1.exclusions do
-			local Unpacked, Unpacked2 = table.unpack(String.split(Exclusion, "."), 1, 2)
+		for _, exclusion in p1.exclusions do
+			local Unpacked, Unpacked2 = table.unpack(String.split(exclusion, "."), 1, 2)
 			
 			if not Boolean.toJSBoolean(Unpacked2) or Unpacked2 == "*" then
 				MergeDeepResult[Unpacked] = nil

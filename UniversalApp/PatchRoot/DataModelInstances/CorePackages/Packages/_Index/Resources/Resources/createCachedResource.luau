@@ -1,15 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
+﻿local _ = require(script.Parent.types)
 
-local _ = require(script.Parent.types)
-
-local function once(p1)
-	local Enabled = false
+local function _(p1)
+	local v1 = false
 	
 	return function()
-		-- upvalues: Enabled (ref), p1 (copy)
-		if not Enabled then
-			Enabled = true
+		-- upvalues: v1 (ref), p1 (copy)
+		if not v1 then
+			v1 = true
 			p1()
 		end
 	end
@@ -20,7 +17,7 @@ return function(Callback)
 	local v2 = nil
 	local Count = 0
 	
-	local function disposeResource() --[[ Line: 21 | Recovered 1 call inlined by the compiler ]]
+	local function disposeResource()
 		-- upvalues: Count (ref), v1 (ref), v2 (ref)
 		Count -= 1
 		
@@ -41,9 +38,19 @@ return function(Callback)
 	end
 	
 	local function handleError(Success, ...)
-		-- upvalues: Count (ref), v1 (ref), v2 (ref), disposeResource (copy)
+		-- upvalues: Count (ref), v1 (ref), v2 (ref)
 		if not Success then
-			disposeResource()
+			Count -= 1
+			
+			if Count == 0 then
+				v1 = nil
+				
+				if v2 ~= nil then
+					local Callback: () -> () = v2
+					v2 = nil
+					Callback()
+				end
+			end
 			error(...)
 		end
 	end
@@ -55,12 +62,12 @@ return function(Callback)
 		if Count == 1 then
 			handleError(pcall(constructResource))
 		end
-		local Enabled = false
+		local v3 = false
 		
 		return function()
-			-- upvalues: Enabled (ref), disposeResource (copy)
-			if not Enabled then
-				Enabled = true
+			-- upvalues: v3 (ref), disposeResource (copy)
+			if not v3 then
+				v3 = true
 				disposeResource()
 			end
 		end, v1

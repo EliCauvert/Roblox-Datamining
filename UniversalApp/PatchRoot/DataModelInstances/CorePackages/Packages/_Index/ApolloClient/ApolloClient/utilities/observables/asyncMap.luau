@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Boolean = require(Parent.LuauPolyfill).Boolean
 local PromiseModule = require(Parent.Promise)
 local Observable = require(script.Parent.Observable).Observable
@@ -17,7 +14,7 @@ return {
 			local CompleteFunction = p4.complete
 			local Count = 0
 			local Flag = false
-			local Methods = {
+			local Promise = {
 				andThen = function(_, Callback)
 					-- upvalues: PromiseModule (upval)
 					return PromiseModule.new(function(Callback1)
@@ -27,10 +24,10 @@ return {
 				end
 			}
 			
-			local function makeCallback(Callback, Callback1)
-				-- upvalues: Boolean (upval), Count (ref), Methods (ref), PromiseModule (upval), NextFunction (copy), p4 (copy), Flag (ref), v1 (ref), ErrorFunction (copy)
+			local function _(Callback, Callback1)
+				-- upvalues: Boolean (upval), Count (ref), Promise (ref), PromiseModule (upval), NextFunction (copy), p4 (copy), Flag (ref), v1 (ref), ErrorFunction (copy)
 				return if Boolean.toJSBoolean(Callback) then function(_, p5)
-					-- upvalues: Count (upval), Callback (copy), Methods (upval), PromiseModule (upval), Boolean (upval), NextFunction (upval), p4 (upval), Flag (upval), v1 (upval), ErrorFunction (upval)
+					-- upvalues: Count (upval), Callback (copy), Promise (upval), PromiseModule (upval), Boolean (upval), NextFunction (upval), p4 (upval), Flag (upval), v1 (upval), ErrorFunction (upval)
 					Count += 1
 					
 					local function both()
@@ -38,7 +35,7 @@ return {
 						return Callback(p5)
 					end
 					
-					Methods = Methods:andThen(function()
+					Promise = Promise:andThen(function()
 						-- upvalues: PromiseModule (upval)
 						return PromiseModule.delay(0)
 					end):andThen(both, both):andThen(function(Result)
@@ -70,7 +67,7 @@ return {
 			
 			v1 = {
 				next = if Boolean.toJSBoolean(p2) then function(_, p5)
-					-- upvalues: Count (ref), p2 (copy), Methods (ref), PromiseModule (upval), Boolean (upval), NextFunction (copy), p4 (copy), Flag (ref), v1 (ref), ErrorFunction (copy)
+					-- upvalues: Count (ref), p2 (copy), Promise (ref), PromiseModule (upval), Boolean (upval), NextFunction (copy), p4 (copy), Flag (ref), v1 (ref), ErrorFunction (copy)
 					Count += 1
 					
 					local function both()
@@ -78,7 +75,7 @@ return {
 						return p2(p5)
 					end
 					
-					Methods = Methods:andThen(function()
+					Promise = Promise:andThen(function()
 						-- upvalues: PromiseModule (upval)
 						return PromiseModule.delay(0)
 					end):andThen(both, both):andThen(function(Result)
@@ -107,7 +104,7 @@ return {
 					end
 				end,
 				error = if Boolean.toJSBoolean(p3) then function(_, p5)
-					-- upvalues: Count (ref), p3 (copy), Methods (ref), PromiseModule (upval), Boolean (upval), NextFunction (copy), p4 (copy), Flag (ref), v1 (ref), ErrorFunction (copy)
+					-- upvalues: Count (ref), p3 (copy), Promise (ref), PromiseModule (upval), Boolean (upval), NextFunction (copy), p4 (copy), Flag (ref), v1 (ref), ErrorFunction (copy)
 					Count += 1
 					
 					local function both()
@@ -115,7 +112,7 @@ return {
 						return p3(p5)
 					end
 					
-					Methods = Methods:andThen(function()
+					Promise = Promise:andThen(function()
 						-- upvalues: PromiseModule (upval)
 						return PromiseModule.delay(0)
 					end):andThen(both, both):andThen(function(Result)

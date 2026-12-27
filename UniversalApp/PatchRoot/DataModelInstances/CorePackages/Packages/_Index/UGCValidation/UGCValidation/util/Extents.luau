@@ -1,93 +1,90 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
+﻿local ExtentsModule = {}
+ExtentsModule.__index = ExtentsModule
 
-local Module = {}
-Module.__index = Module
-
-function Module.new()
-	-- upvalues: Module (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.min = Vector3.new(1e999, 1e999, 1e999)
-	Meta.max = Vector3.new(-1e999, -1e999, -1e999)
+function ExtentsModule.new()
+	-- upvalues: ExtentsModule (copy)
+	local self = setmetatable({}, ExtentsModule)
+	self.min = vector.create(1e999, 1e999, 1e999)
+	self.max = vector.create(-1e999, -1e999, -1e999)
 	
-	return Meta
+	return self
 end
 
-function Module:fromMinMax(Vector1)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new()
-	local Data = { X = self.X, Y = self.Y, Z = self.Z }
-	local Data1 = { X = Vector1.X, Y = Vector1.Y, Z = Vector1.Z }
+function ExtentsModule:fromMinMax(Vector1)
+	-- upvalues: ExtentsModule (copy)
+	local NewExtents = ExtentsModule.new()
+	local config = { X = self.X, Y = self.Y, Z = self.Z }
+	local config1 = { X = Vector1.X, Y = Vector1.Y, Z = Vector1.Z }
 	
-	for _, Value in { "X", "Y", "Z" } do
-		if Data1[Value] ~= -math.huge and Data[Value] ~= math.huge and Data1[Value] < Data[Value] then
-			local Entry = Data[Value]
-			Data[Value] = Data1[Value]
-			Data1[Value] = Entry
+	for _, value in { "X", "Y", "Z" } do
+		if config1[value] ~= -1e999 and config[value] ~= 1e999 and config1[value] < config[value] then
+			local Entry = config[value]
+			config[value] = config1[value]
+			config1[value] = Entry
 		end
 	end
-	NewModule.min = Vector3.new(Data.X, Data.Y, Data.Z)
-	NewModule.max = Vector3.new(Data1.X, Data1.Y, Data1.Z)
+	NewExtents.min = Vector3.new(config.X, config.Y, config.Z)
+	NewExtents.max = Vector3.new(config1.X, config1.Y, config1.Z)
 	
-	return NewModule
+	return NewExtents
 end
 
-function Module:unionExtents(p1)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new()
-	NewModule.min = self.min:Min(p1.min)
-	NewModule.max = self.max:Max(p1.max)
+function ExtentsModule:unionExtents(p1)
+	-- upvalues: ExtentsModule (copy)
+	local NewExtents = ExtentsModule.new()
+	NewExtents.min = self.min:Min(p1.min)
+	NewExtents.max = self.max:Max(p1.max)
 	
-	return NewModule
+	return NewExtents
 end
 
-function Module:intersectExtents(p1)
-	-- upvalues: Module (copy)
-	local Config = { X = math.huge, Y = math.huge, Z = math.huge }
-	local Config1 = { X = -math.huge, Y = -math.huge, Z = -math.huge }
+function ExtentsModule:intersectExtents(p1)
+	-- upvalues: ExtentsModule (copy)
+	local config = { X = 1e999, Y = 1e999, Z = 1e999 }
+	local config1 = { X = -1e999, Y = -1e999, Z = -1e999 }
 	
-	for _, Value in { "X", "Y", "Z" } do
-		if not (self.max[Value] < self.min[Value] or p1.max[Value] < p1.min[Value]) then
-			local Largest = math.max(self.min[Value], p1.min[Value])
-			local Smallest = math.min(self.max[Value], p1.max[Value])
+	for _, value in { "X", "Y", "Z" } do
+		if self.max[value] >= self.min[value] and p1.max[value] >= p1.min[value] then
+			local Largest = math.max(self.min[value], p1.min[value])
+			local Smallest = math.min(self.max[value], p1.max[value])
 			
 			if Largest <= Smallest then
-				Config[Value] = Largest
-				Config1[Value] = Smallest
+				config[value] = Largest
+				config1[value] = Smallest
 			end
 		end
 	end
-	local NewModule = Module.new()
-	NewModule.min = Vector3.new(Config.X, Config.Y, Config.Z)
-	NewModule.max = Vector3.new(Config1.X, Config1.Y, Config1.Z)
+	local NewExtents = ExtentsModule.new()
+	NewExtents.min = Vector3.new(config.X, config.Y, config.Z)
+	NewExtents.max = Vector3.new(config1.X, config1.Y, config1.Z)
 	
-	return NewModule
+	return NewExtents
 end
 
-function Module:expandToInclude(p2)
-	-- upvalues: Module (copy)
-	local NewModule = Module.new()
-	NewModule.min = self.min:Min(p2)
-	NewModule.max = self.max:Max(p2)
+function ExtentsModule:expandToInclude(p2)
+	-- upvalues: ExtentsModule (copy)
+	local NewExtents = ExtentsModule.new()
+	NewExtents.min = self.min:Min(p2)
+	NewExtents.max = self.max:Max(p2)
 	
-	return NewModule
+	return NewExtents
 end
 
-function Module:isValid(): boolean
-	for _, Value in { "X", "Y", "Z" } do
-		if self.max[Value] < self.min[Value] then
+function ExtentsModule:isValid(): boolean
+	for _, value in { "X", "Y", "Z" } do
+		if self.max[value] < self.min[value] then
 			return false
 		end
 	end
 	return true
 end
 
-function Module.size(p2)
+function ExtentsModule.size(p2)
 	return if p2:isValid() then p2.max - p2.min else nil
 end
 
-function Module.center(p2)
+function ExtentsModule.center(p2)
 	return if p2:isValid() then (p2.max + p2.min) / 2 else nil
 end
 
-return Module
+return ExtentsModule

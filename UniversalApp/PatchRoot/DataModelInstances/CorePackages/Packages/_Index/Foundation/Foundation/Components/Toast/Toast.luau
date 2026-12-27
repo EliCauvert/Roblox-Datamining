@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -19,11 +16,11 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local _ = require(Foundation.Enums.ButtonVariant)
 local FillBehaviorModule = require(Foundation.Enums.FillBehavior)
 local InputSizeModule = require(Foundation.Enums.InputSize)
-local Config = { testId = "--foundation-toast" }
+local config = { testId = "--foundation-toast" }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), UseCursorModule (copy), ReactModule (copy), LoggerModule (copy), InputSizeModule (copy), FillBehaviorModule (copy), DashModule (copy), ButtonModule (copy), UseScaledValueModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy), TextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseCursorModule (copy), ReactModule (copy), LoggerModule (copy), InputSizeModule (copy), FillBehaviorModule (copy), DashModule (copy), ButtonModule (copy), UseScaledValueModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy), TextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseCursorModuleResult = UseCursorModule({
 		radius = UDim.new(0, UseTokensModuleResult.Radius.Medium),
@@ -36,13 +33,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		local Elements = {}
 		
 		if Actions then
-			for i, Action in Actions do
+			for i, action in Actions do
 				if i > 2 then
 					LoggerModule:warning(`Toast only supports up to {2} actions`)
 					
 					return Elements
 				end
-				Elements["ToastButton" .. i] = ReactModule.createElement(ButtonModule, (DashModule.union(Action, {
+				Elements["ToastButton" .. i] = ReactModule.createElement(ButtonModule, (DashModule.union(action, {
 					LayoutOrder = #Actions - i,
 					size = InputSizeModule.Medium,
 					fillBehavior = FillBehaviorModule.Fill

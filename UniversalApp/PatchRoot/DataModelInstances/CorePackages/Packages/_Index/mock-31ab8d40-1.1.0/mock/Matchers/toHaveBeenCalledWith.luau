@@ -1,21 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local MagicMockModule = require(Parent.MagicMock)
 local SpyModule = require(Parent.Spy)
 local AnyCallMatchesModule = require(Parent.AnyCallMatches)
 local FmtArgsModule = require(Parent.fmtArgs)
 local SymbolsModule = require(Parent.symbols)
 
-local function getLiteralPredicate(p1)
+local function _(p1)
 	return function(p2): boolean
 		-- upvalues: p1 (copy)
 		return p2 == p1
 	end
 end
 
-local function isPredicate(p1): boolean?
+local _ = function(p1): boolean?
 	-- upvalues: SymbolsModule (copy), MagicMockModule (copy)
 	if type(p1) ~= "table" or not p1[SymbolsModule.isPredicate] then return end
 	return not MagicMockModule.is(p1)
@@ -32,13 +29,13 @@ return function(p1, ...)
 	local Packed = table.pack(...)
 	local List = {}
 	
-	for _, Value in ipairs(Packed) do
-		if if type(Value) == "table" and Value[SymbolsModule.isPredicate] then not MagicMockModule.is(Value) else nil then
-			table.insert(List, Value.predicate)
+	for _, value in ipairs(Packed) do
+		if if type(value) == "table" and value[SymbolsModule.isPredicate] then not MagicMockModule.is(value) else nil then
+			table.insert(List, value.predicate)
 		else
 			table.insert(List, function(p2): boolean
-				-- upvalues: Value (copy)
-				return p2 == Value
+				-- upvalues: value (copy)
+				return p2 == value
 			end)
 		end
 	end

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local AsFocusableModule = require(script.Parent.asFocusable)
+﻿local AsFocusableModule = require(script.Parent.asFocusable)
 
 local function checkHostProperties(p1)
 	assert(Instance.new(p1):IsA("GuiObject"))
 end
 
-local function isValidFocusable(p1)
+local function _(p1)
 	-- upvalues: checkHostProperties (copy)
 	local ValueType = typeof(p1)
 	
@@ -22,10 +19,10 @@ end
 
 return function()
 	-- upvalues: checkHostProperties (copy), AsFocusableModule (copy)
-	local T = {}
-	setmetatable(T, {
+	local t = {}
+	setmetatable(t, {
 		__index = function(_, Key)
-			-- upvalues: checkHostProperties (upval), AsFocusableModule (upval), T (copy)
+			-- upvalues: checkHostProperties (upval), AsFocusableModule (upval), t (copy)
 			local ValueType = typeof(Key)
 			local Success = nil
 			
@@ -39,19 +36,19 @@ return function()
 				error("Component " .. tostring(Key) .. " (" .. typeof(Key) .. ") is not a valid focusable component", 2)
 			end
 			local AsFocusableModuleResult = AsFocusableModule(Key)
-			T[Key] = AsFocusableModuleResult
+			t[Key] = AsFocusableModuleResult
 			
 			return AsFocusableModuleResult
 		end,
 		__tostring = function(List): string
 			local Message = "{"
 			
-			for i, Value in pairs(List) do
-				Message = ("%s\n\t%s -> %s"):format(Message, tostring(i), (tostring(Value)))
+			for i, value in pairs(List) do
+				Message = ("%s\n\t%s -> %s"):format(Message, tostring(i), (tostring(value)))
 			end
 			return Message .. "\n}"
 		end
 	})
 	
-	return T
+	return t
 end

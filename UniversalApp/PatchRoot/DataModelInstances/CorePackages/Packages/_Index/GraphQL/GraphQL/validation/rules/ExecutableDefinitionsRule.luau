@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local GraphQLError = require(Parent.error.GraphQLError).GraphQLError
 local Language = Parent.language
 local Kind = require(Language.kinds).Kind
@@ -13,9 +10,9 @@ return {
 		return {
 			Document = function(_, p2): boolean
 				-- upvalues: IsExecutableDefinitionNodeFunction (upval), Kind (upval), p1 (copy), GraphQLError (upval)
-				for _, Definition in ipairs(p2.definitions) do
-					if not IsExecutableDefinitionNodeFunction(Definition) then
-						p1:reportError(GraphQLError.new(("The %s definition is not executable."):format(if Definition.kind == Kind.SCHEMA_DEFINITION or Definition.kind == Kind.SCHEMA_EXTENSION then "schema" else "\"" .. Definition.name.value .. "\""), Definition))
+				for _, definition in ipairs(p2.definitions) do
+					if not IsExecutableDefinitionNodeFunction(definition) then
+						p1:reportError(GraphQLError.new(("The %s definition is not executable."):format(if definition.kind == Kind.SCHEMA_DEFINITION or definition.kind == Kind.SCHEMA_EXTENSION then "schema" else "\"" .. definition.name.value .. "\""), definition))
 					end
 				end
 				return false

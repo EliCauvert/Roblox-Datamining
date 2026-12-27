@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local ReactOtterModule = require(Parent1.ReactOtter)
 local _ = require(Parent.Types)
 
-local function validateNumber(p1, p2)
+local function _(p1, p2)
 	return if type(p1) == "number" then p1 else p2 or 0
 end
 
@@ -29,11 +26,10 @@ return function(Vector)
 	end, { UseRefResult })
 	
 	if typeof(Vector) == "UDim" then
-		local UseAnimatedBindingFunction = ReactOtterModule.useAnimatedBinding
 		local Scale = Vector.Scale
 		local Scale1 = if type(Scale) == "number" then Scale else 0
 		local Offset = Vector.Offset
-		local UseAnimatedBindingResult, UseAnimatedBindingResult2 = UseAnimatedBindingFunction({
+		local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding({
 			scale = Scale1,
 			offset = if type(Offset) == "number" then Offset else 0
 		}, UseResult)
@@ -45,24 +41,24 @@ return function(Vector)
 			if not p1 then return end
 			if typeof(p1) == "UDim" then
 				UseRefResult.current = p2 and p2.onComplete or nil
-				local Data = if p2 then {
+				local Config = if p2 then {
 					duration = p2.duration or 0.3,
 					easingStyle = p2.easingStyle
 				} else nil
-				local EaseFunction = ReactOtterModule.ease
 				local Scale = p1.Scale
 				local Scale1 = if type(Scale) == "number" then Scale else 0
 				local Offset = p1.Offset
 				UseAnimatedBindingResult2({
-					scale = EaseFunction(Scale1, Data),
-					offset = ReactOtterModule.ease(if type(Offset) == "number" then Offset else 0, Data)
+					scale = ReactOtterModule.ease(Scale1, Config),
+					offset = ReactOtterModule.ease(if type(Offset) == "number" then Offset else 0, Config)
 				})
+				
+				return
 			else
 				warn("Expected UDim target but got", (typeof(p1)))
 			end
 		end
 	elseif typeof(Vector) == "UDim2" then
-		local UseAnimatedBindingFunction2 = ReactOtterModule.useAnimatedBinding
 		local Scale = Vector.X.Scale
 		local Scale2 = if type(Scale) == "number" then Scale else 0
 		local Offset = Vector.X.Offset
@@ -70,7 +66,7 @@ return function(Vector)
 		local Scale3 = Vector.Y.Scale
 		local Scale31 = if type(Scale3) == "number" then Scale3 else 0
 		local Offset2 = Vector.Y.Offset
-		local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = UseAnimatedBindingFunction2({
+		local UseAnimatedBindingResult1, UseAnimatedBindingResult2_1 = ReactOtterModule.useAnimatedBinding({
 			xScale = Scale2,
 			xOffset = Offset1,
 			yScale = Scale31,
@@ -84,36 +80,34 @@ return function(Vector)
 			if not Vector then return end
 			if typeof(Vector) == "UDim2" then
 				UseRefResult.current = p1 and p1.onComplete or nil
-				local Data = if p1 then {
+				local Config = if p1 then {
 					duration = p1.duration or 0.3,
 					easingStyle = p1.easingStyle
 				} else nil
-				local EaseFunction2 = ReactOtterModule.ease
 				local Scale = Vector.X.Scale
 				local Scale1 = if type(Scale) == "number" then Scale else 0
-				local EaseFunction1 = ReactOtterModule.ease
 				local Offset = Vector.X.Offset
 				local Offset1 = if type(Offset) == "number" then Offset else 0
-				local EaseFunction = ReactOtterModule.ease
 				local Scale2 = Vector.Y.Scale
 				local Scale21 = if type(Scale2) == "number" then Scale2 else 0
 				local Offset2 = Vector.Y.Offset
 				UseAnimatedBindingResult2_1({
-					xScale = EaseFunction2(Scale1, Data),
-					xOffset = EaseFunction1(Offset1, Data),
-					yScale = EaseFunction(Scale21, Data),
-					yOffset = ReactOtterModule.ease(if type(Offset2) == "number" then Offset2 else 0, Data)
+					xScale = ReactOtterModule.ease(Scale1, Config),
+					xOffset = ReactOtterModule.ease(Offset1, Config),
+					yScale = ReactOtterModule.ease(Scale21, Config),
+					yOffset = ReactOtterModule.ease(if type(Offset2) == "number" then Offset2 else 0, Config)
 				})
+				
+				return
 			else
 				warn("Expected UDim2 target but got", (typeof(Vector)))
 			end
 		end
 	elseif typeof(Vector) == "Vector2" then
-		local UseAnimatedBindingFunction1 = ReactOtterModule.useAnimatedBinding
 		local X = Vector.X
 		local X1 = if type(X) == "number" then X else 0
 		local Y = Vector.Y
-		local UseAnimatedBindingResult3, UseAnimatedBindingResult2_2 = UseAnimatedBindingFunction1({ x = X1, y = if type(Y) == "number" then Y else 0 }, UseResult)
+		local UseAnimatedBindingResult3, UseAnimatedBindingResult2_2 = ReactOtterModule.useAnimatedBinding({ x = X1, y = if type(Y) == "number" then Y else 0 }, UseResult)
 		
 		return UseAnimatedBindingResult3:map(function(Vector): Vector2
 			return Vector2.new(Vector.x, Vector.y)
@@ -122,30 +116,30 @@ return function(Vector)
 			if not Vector then return end
 			if typeof(Vector) == "Vector2" then
 				UseRefResult.current = p1 and p1.onComplete or nil
-				local Data = if p1 then {
+				local Config = if p1 then {
 					duration = p1.duration or 0.3,
 					easingStyle = p1.easingStyle
 				} else nil
-				local EaseFunction = ReactOtterModule.ease
 				local X = Vector.X
 				local X1 = if type(X) == "number" then X else 0
 				local Y = Vector.Y
 				UseAnimatedBindingResult2_2({
-					x = EaseFunction(X1, Data),
-					y = ReactOtterModule.ease(if type(Y) == "number" then Y else 0, Data)
+					x = ReactOtterModule.ease(X1, Config),
+					y = ReactOtterModule.ease(if type(Y) == "number" then Y else 0, Config)
 				})
+				
+				return
 			else
 				warn("Expected Vector2 target but got", (typeof(Vector)))
 			end
 		end
 	elseif typeof(Vector) == "Color3" then
-		local UseAnimatedBindingFunction3 = ReactOtterModule.useAnimatedBinding
 		local R = Vector.R
 		local R1 = if type(R) == "number" then R else 0
 		local G = Vector.G
 		local G1 = if type(G) == "number" then G else 0
 		local B = Vector.B
-		local UseAnimatedBindingResult4, UseAnimatedBindingResult2_3 = UseAnimatedBindingFunction3({ r = R1, g = G1, b = if type(B) == "number" then B else 0 }, UseResult)
+		local UseAnimatedBindingResult4, UseAnimatedBindingResult2_3 = ReactOtterModule.useAnimatedBinding({ r = R1, g = G1, b = if type(B) == "number" then B else 0 }, UseResult)
 		
 		return UseAnimatedBindingResult4:map(function(p1): Color3
 			return Color3.new(p1.r, p1.g, p1.b)
@@ -154,22 +148,22 @@ return function(Vector)
 			if not p1 then return end
 			if typeof(p1) == "Color3" then
 				UseRefResult.current = p2 and p2.onComplete or nil
-				local Data = if p2 then {
+				local Config = if p2 then {
 					duration = p2.duration or 0.3,
 					easingStyle = p2.easingStyle
 				} else nil
-				local EaseFunction = ReactOtterModule.ease
 				local R = p1.R
 				local R1 = if type(R) == "number" then R else 0
-				local EaseFunction1 = ReactOtterModule.ease
 				local G = p1.G
 				local G1 = if type(G) == "number" then G else 0
 				local B = p1.B
 				UseAnimatedBindingResult2_3({
-					r = EaseFunction(R1, Data),
-					g = EaseFunction1(G1, Data),
-					b = ReactOtterModule.ease(if type(B) == "number" then B else 0, Data)
+					r = ReactOtterModule.ease(R1, Config),
+					g = ReactOtterModule.ease(G1, Config),
+					b = ReactOtterModule.ease(if type(B) == "number" then B else 0, Config)
 				})
+				
+				return
 			else
 				warn("Expected Color3 target but got", (typeof(p1)))
 			end
@@ -187,6 +181,8 @@ return function(Vector)
 					duration = p2.duration or 0.3,
 					easingStyle = p2.easingStyle
 				} else nil))
+				
+				return
 			end
 		end
 	else

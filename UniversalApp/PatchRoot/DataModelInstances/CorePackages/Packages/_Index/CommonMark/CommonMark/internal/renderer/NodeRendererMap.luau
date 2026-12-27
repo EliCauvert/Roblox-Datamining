@@ -1,28 +1,25 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿local CommonMark = script:FindFirstAncestor("CommonMark")
 local _ = require(CommonMark.node.Node)
 local _ = require(CommonMark.renderer.NodeRenderer)
-local Module = {}
-Module.__index = Module
+local NodeRendererMapModule = {}
+NodeRendererMapModule.__index = NodeRendererMapModule
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({ _nodeRenderers = {}, _renderers = {} }, Module))
+function NodeRendererMapModule.new()
+	-- upvalues: NodeRendererMapModule (copy)
+	return (setmetatable({ _nodeRenderers = {}, _renderers = {} }, NodeRendererMapModule))
 end
 
-function Module:add(p1)
+function NodeRendererMapModule:add(p1)
 	table.insert(self._nodeRenderers, p1)
 	
-	for _, NodeType in ipairs(p1:getNodeTypes()) do
-		if self._renderers[NodeType] == nil then
-			self._renderers[NodeType] = p1
+	for _, nodeType in ipairs(p1:getNodeTypes()) do
+		if self._renderers[nodeType] == nil then
+			self._renderers[nodeType] = p1
 		end
 	end
 end
 
-function Module:render(p2)
+function NodeRendererMapModule:render(p2)
 	local Renderer = self._renderers[p2.kind]
 	
 	if Renderer ~= nil then
@@ -30,24 +27,24 @@ function Module:render(p2)
 	end
 end
 
-function Module.beforeRoot(p2, p3)
-	for _, NodeRenderer in ipairs(p2._nodeRenderers) do
-		local BeforeRootFunction: (any, any) -> () = NodeRenderer.beforeRoot
+function NodeRendererMapModule.beforeRoot(p2, p3)
+	for _, nodeRenderer in ipairs(p2._nodeRenderers) do
+		local BeforeRootFunction: (any, any) -> () = nodeRenderer.beforeRoot
 		
 		if BeforeRootFunction ~= nil then
-			BeforeRootFunction(NodeRenderer, p3)
+			BeforeRootFunction(nodeRenderer, p3)
 		end
 	end
 end
 
-function Module.afterRoot(p4, p5)
-	for _, NodeRenderer in ipairs(p4._nodeRenderers) do
-		local AfterRootFunction: (any, any) -> () = NodeRenderer.afterRoot
+function NodeRendererMapModule.afterRoot(p4, p5)
+	for _, nodeRenderer in ipairs(p4._nodeRenderers) do
+		local AfterRootFunction: (any, any) -> () = nodeRenderer.afterRoot
 		
 		if AfterRootFunction ~= nil then
-			AfterRootFunction(NodeRenderer, p5)
+			AfterRootFunction(nodeRenderer, p5)
 		end
 	end
 end
 
-return Module
+return NodeRendererMapModule

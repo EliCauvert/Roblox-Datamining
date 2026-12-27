@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local NoneModule = require(script.Parent.Parent.None)
+﻿local NoneModule = require(script.Parent.Parent.None)
 local CopyDeepModule = require(script.Parent.copyDeep)
 
 local function joinDeep(...)
@@ -12,15 +9,15 @@ local function joinDeep(...)
 		local Selected = select(i, ...)
 		
 		if Selected then
-			for i1, Value in pairs(Selected) do
-				if Value == NoneModule then
+			for i1, value in pairs(Selected) do
+				if value == NoneModule then
 					NoneModules[i1] = nil
-				elseif type(Value) ~= "table" then
-					NoneModules[i1] = Value
+				elseif type(value) ~= "table" then
+					NoneModules[i1] = value
 				elseif NoneModules[i1] == nil or type(NoneModules[i1] ~= "table") then
-					NoneModules[i1] = CopyDeepModule(Value)
+					NoneModules[i1] = CopyDeepModule(value)
 				else
-					NoneModules[i1] = joinDeep(NoneModules[i1], Value)
+					NoneModules[i1] = joinDeep(NoneModules[i1], value)
 				end
 			end
 		end

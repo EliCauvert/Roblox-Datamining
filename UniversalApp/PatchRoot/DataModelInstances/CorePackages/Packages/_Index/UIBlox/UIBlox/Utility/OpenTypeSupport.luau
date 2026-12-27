@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.3ms ]]
+﻿local OpenTypeSupportModule = {}
+OpenTypeSupportModule.__index = OpenTypeSupportModule
 
-local Module = {}
-Module.__index = Module
-
-function Module:getSupportedFeatures(): string
+function OpenTypeSupportModule:getSupportedFeatures(): string
 	return "zero, ss03"
 end
 
-function Module:getPasswordStylisticAlternative(): string
+function OpenTypeSupportModule:getPasswordStylisticAlternative(): string
 	return "zero, ss03"
 end
 
-function Module:getUserNameStylisticAlternative(): string
+function OpenTypeSupportModule:getUserNameStylisticAlternative(): string
 	return "zero, ss03"
 end
 
-return Module
+return OpenTypeSupportModule

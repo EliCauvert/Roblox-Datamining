@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local GuiService = game:GetService("GuiService")
+﻿local GuiService = game:GetService("GuiService")
 local UserInputService = game:GetService("UserInputService")
 local MockableWarnFunction = require(script.Parent.Parent.FocusNavigationUtils).mockableWarn
 local _ = require(script.Parent.types)
@@ -12,7 +9,7 @@ end)
 local Success1, Result1 = pcall(function()
 	return game:GetService("CoreGui")
 end)
-local Methods = {
+local config = {
 	Connect = function()
 		error("Could not access SelectedCoreObject signal; you may not have the correct permissions")
 	end
@@ -31,11 +28,13 @@ return {
 			end
 			if Object and not Object.Selectable then
 				GuiService:Select(Object)
+				
+				return
 			else
 				GuiService.SelectedCoreObject = Object
 			end
 		end,
-		SelectionChanged = if Success then Result else Methods,
+		SelectionChanged = if Success then Result else config,
 		InputBegan = UserInputService.InputBegan,
 		InputChanged = UserInputService.InputChanged,
 		InputEnded = UserInputService.InputEnded,
@@ -53,6 +52,8 @@ return {
 			end
 			if Object and not Object.Selectable then
 				GuiService:Select(Object)
+				
+				return
 			else
 				GuiService.SelectedObject = Object
 			end

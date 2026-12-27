@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("MomentsCommon").Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("MomentsCommon").Parent.React)
 
 return function()
 	-- upvalues: ReactModule (copy)
-	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.new(math.huge, math.huge))
+	local UseStateResult, UseStateResult2 = ReactModule.useState(Vector2.new(1e999, 1e999))
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(workspace.CurrentCamera)
 	ReactModule.useEffect(function()
 		-- upvalues: UseStateResult2_1 (copy), UseStateResult1 (copy), UseStateResult2 (copy)

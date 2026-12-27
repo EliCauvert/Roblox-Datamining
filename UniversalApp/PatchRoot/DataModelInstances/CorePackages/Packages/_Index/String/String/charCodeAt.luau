@@ -1,19 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
+﻿local NaN = require(script.Parent.Parent.Number).NaN
 
-local NaN = require(script.Parent.Parent.Number).NaN
-
-return function(Text: string, A: number)
+return function(Text: string, p1: number)
 	-- upvalues: NaN (copy)
-	if type(A) ~= "number" then
-		A = 1
+	if type(p1) ~= "number" then
+		p1 = 1
 	end
 	local Length = string.len(Text)
 	
-	if A < 1 or Length < A then
+	if p1 < 1 or Length < p1 then
 		return NaN
 	end
-	local OffsetResult = utf8.offset(Text, A)
+	local OffsetResult = utf8.offset(Text, p1)
 	
 	if OffsetResult == nil or Length < OffsetResult then
 		return NaN

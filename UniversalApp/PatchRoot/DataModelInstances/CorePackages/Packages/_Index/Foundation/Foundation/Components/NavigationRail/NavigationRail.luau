@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.3ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local DividerModule = require(Foundation.Components.Divider)
 local NavigationRailBreakModule = require(script.Parent.NavigationRailBreak)
@@ -19,7 +16,7 @@ local UseNavigationRailVariantsModule = require(script.Parent.useNavigationRailV
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Config = {
+local config = {
 	collapsedLabels = false,
 	isCollapsed = false,
 	stickyFooter = false,
@@ -31,31 +28,31 @@ local function renderItems(p1)
 	-- upvalues: ReactModule (copy), NavigationRailBreakModule (copy), NavigationRailItemModule (copy)
 	local Elements = {}
 	
-	for LayoutOrder, Item in p1.items do
-		if Item.text == nil then
-			Elements[tostring(Item.id)] = ReactModule.createElement(NavigationRailBreakModule, {
-				hasDivider = Item.hasDivider,
-				sectionTitle = Item.sectionTitle,
+	for LayoutOrder, item in p1.items do
+		if item.text == nil then
+			Elements[tostring(item.id)] = ReactModule.createElement(NavigationRailBreakModule, {
+				hasDivider = item.hasDivider,
+				sectionTitle = item.sectionTitle,
 				isCollapsed = p1.isCollapsed,
 				LayoutOrder = LayoutOrder,
-				testId = Item.testId or `{p1.testId}--break-{Item.id}`
+				testId = item.testId or `{p1.testId}--break-{item.id}`
 			})
 		else
-			Elements[tostring(Item.id)] = ReactModule.createElement(NavigationRailItemModule, {
-				text = Item.text,
-				icon = Item.icon,
-				selectedIcon = Item.selectedIcon,
-				indicator = Item.indicator,
-				hasDivider = Item.hasDivider,
-				sectionTitle = Item.sectionTitle,
-				isActive = Item.id == p1.activeItemId,
+			Elements[tostring(item.id)] = ReactModule.createElement(NavigationRailItemModule, {
+				text = item.text,
+				icon = item.icon,
+				selectedIcon = item.selectedIcon,
+				indicator = item.indicator,
+				hasDivider = item.hasDivider,
+				sectionTitle = item.sectionTitle,
+				isActive = item.id == p1.activeItemId,
 				isCollapsed = p1.isCollapsed,
 				collapsedLabels = p1.collapsedLabels,
-				id = Item.id,
-				onActivated = Item.onActivated,
+				id = item.id,
+				onActivated = item.onActivated,
 				onRailActivated = p1.onActivated,
 				LayoutOrder = LayoutOrder,
-				testId = Item.testId or `{p1.testId}--item-{Item.id}`
+				testId = item.testId or `{p1.testId}--item-{item.id}`
 			})
 		end
 	end
@@ -63,8 +60,8 @@ local function renderItems(p1)
 end
 
 return ReactModule.memo(ReactModule.forwardRef(function(p2, Ref)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), UseNavigationRailVariantsModule (copy), UseEasedProgressModule (copy), ReactModule (copy), ViewModule (copy), renderItems (copy), WithCommonPropsModule (copy), NavigationRailItemContextModule (copy), ScrollViewModule (copy), VisibilityModule (copy), PaneModule (copy), DividerModule (copy), OrientationModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p2, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseNavigationRailVariantsModule (copy), UseEasedProgressModule (copy), ReactModule (copy), ViewModule (copy), renderItems (copy), WithCommonPropsModule (copy), NavigationRailItemContextModule (copy), ScrollViewModule (copy), VisibilityModule (copy), PaneModule (copy), DividerModule (copy), OrientationModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p2, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseNavigationRailVariantsModuleResult = UseNavigationRailVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.isCollapsed)
 	local NavigationBar = UseTokensModuleResult.Color.Common.NavigationBar
@@ -124,17 +121,6 @@ return ReactModule.memo(ReactModule.forwardRef(function(p2, Ref)
 		WithDefaultsModuleResult.isCollapsed, UseEasedProgressModuleResult
 	})
 	local UseBindingResult, UseBindingResult2 = ReactModule.useBinding(0)
-	local UseResult = ReactModule.useCallback(function(p3)
-		-- upvalues: UseBindingResult2 (copy)
-		UseBindingResult2(p3.AbsoluteWindowSize.Y)
-	end, {})
-	local UseMemoResult5 = ReactModule.useMemo(function()
-		-- upvalues: UseBindingResult (copy)
-		return UseBindingResult:map(function(YOffset): UDim2
-			return UDim2.new(1, 0, 0, YOffset)
-		end)
-	end, { UseBindingResult })
-	local Tag = if WithDefaultsModuleResult.collapsedLabels then UseNavigationRailVariantsModuleResult.labeledList.tag else UseNavigationRailVariantsModuleResult.items.tag
 	local FooterItems = WithDefaultsModuleResult.footerItems
 	local Element = if FooterItems == nil or #FooterItems <= 0 then nil else ReactModule.createElement(ViewModule, {
 		LayoutOrder = 2,
@@ -153,19 +139,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p2, Ref)
 		tag = UseNavigationRailVariantsModuleResult.header.tag,
 		testId = `{WithDefaultsModuleResult.testId}--header`
 	}, WithDefaultsModuleResult.header)
-	local Element2 = ReactModule.createElement(ViewModule, {
-		LayoutOrder = 2,
-		tag = Tag,
-		testId = `{WithDefaultsModuleResult.testId}--items`
-	}, (renderItems({
-		items = WithDefaultsModuleResult.items,
-		activeItemId = WithDefaultsModuleResult.activeItemId,
-		isCollapsed = NoUseEasedProgressModuleResult2,
-		collapsedLabels = WithDefaultsModuleResult.collapsedLabels,
-		onActivated = WithDefaultsModuleResult.onActivated,
-		testId = WithDefaultsModuleResult.testId
-	})))
-	local Element3 = if WithDefaultsModuleResult.footer == nil and Element == nil then nil else ReactModule.createElement(ViewModule, {
+	local Element2 = if WithDefaultsModuleResult.footer == nil and Element == nil then nil else ReactModule.createElement(ViewModule, {
 		LayoutOrder = 3,
 		tag = UseNavigationRailVariantsModuleResult.block.tag,
 		testId = `{WithDefaultsModuleResult.testId}--footer-block`
@@ -201,12 +175,20 @@ return ReactModule.memo(ReactModule.forwardRef(function(p2, Ref)
 						ScrollingDirection = Enum.ScrollingDirection.Y,
 						scrollBarVisibility = if WithDefaultsModuleResult.isCollapsed then VisibilityModule.None else nil
 					},
-					onAbsoluteWindowSizeChanged = UseResult,
+					onAbsoluteWindowSizeChanged = ReactModule.useCallback(function(p3)
+						-- upvalues: UseBindingResult2 (copy)
+						UseBindingResult2(p3.AbsoluteWindowSize.Y)
+					end, {}),
 					testId = `{WithDefaultsModuleResult.testId}--body`
 				}, {
 					Column = ReactModule.createElement(ViewModule, {
 						tag = UseNavigationRailVariantsModuleResult.column.tag,
-						Size = UseMemoResult5,
+						Size = ReactModule.useMemo(function()
+							-- upvalues: UseBindingResult (copy)
+							return UseBindingResult:map(function(YOffset): UDim2
+								return UDim2.new(1, 0, 0, YOffset)
+							end)
+						end, { UseBindingResult }),
 						testId = `{WithDefaultsModuleResult.testId}--column`
 					}, {
 						Top = ReactModule.createElement(ViewModule, {
@@ -214,12 +196,23 @@ return ReactModule.memo(ReactModule.forwardRef(function(p2, Ref)
 							tag = UseNavigationRailVariantsModuleResult.block.tag
 						}, {
 							Header = if WithDefaultsModuleResult.stickyHeader then nil else Element1,
-							Items = Element2
+							Items = ReactModule.createElement(ViewModule, {
+								LayoutOrder = 2,
+								tag = if WithDefaultsModuleResult.collapsedLabels then UseNavigationRailVariantsModuleResult.labeledList.tag else UseNavigationRailVariantsModuleResult.items.tag,
+								testId = `{WithDefaultsModuleResult.testId}--items`
+							}, (renderItems({
+								items = WithDefaultsModuleResult.items,
+								activeItemId = WithDefaultsModuleResult.activeItemId,
+								isCollapsed = NoUseEasedProgressModuleResult2,
+								collapsedLabels = WithDefaultsModuleResult.collapsedLabels,
+								onActivated = WithDefaultsModuleResult.onActivated,
+								testId = WithDefaultsModuleResult.testId
+							})))
 						}),
-						Bottom = if WithDefaultsModuleResult.stickyFooter then nil else Element3
+						Bottom = if WithDefaultsModuleResult.stickyFooter then nil else Element2
 					})
 				}),
-				Footer = if WithDefaultsModuleResult.stickyFooter then Element3 else nil
+				Footer = if WithDefaultsModuleResult.stickyFooter then Element2 else nil
 			})
 		}),
 		Pane = if Pane == nil then nil else ReactModule.createElement(PaneModule, {

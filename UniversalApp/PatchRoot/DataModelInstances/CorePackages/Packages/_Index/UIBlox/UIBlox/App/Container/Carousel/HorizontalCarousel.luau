@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.3ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -74,9 +71,9 @@ local function updateScrollState(Index, MaxNumOfItemsVisible: number, NumOfItems
 	}
 end
 
-local function v16(LoadNext) --[[ Line: 165 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: PromiseModule (copy)
-	return if LoadNext then PromiseModule.is(LoadNext) and LoadNext or PromiseModule.promisify(LoadNext) else nil
+	return if p1 then PromiseModule.is(p1) and p1 or PromiseModule.promisify(p1) else nil
 end
 
 function HorizontalCarousel.getDerivedStateFromProps(p1, p2)
@@ -90,7 +87,7 @@ function HorizontalCarousel.init(p1)
 	-- upvalues: RoactModule (copy), LuauPolyfillModule (copy), updateScrollState (copy)
 	p1.frameRef = RoactModule.createRef()
 	p1.listRef = RoactModule.createRef()
-	local Config = { anchorIndex = 1 }
+	local config = { anchorIndex = 1 }
 	p1:setState({
 		index = 1,
 		hovering = false,
@@ -101,11 +98,11 @@ function HorizontalCarousel.init(p1)
 	})
 	
 	function p1:onMouseEnter(Input)
-		-- upvalues: p1 (copy), Config (ref), LuauPolyfillModule (upval), updateScrollState (upval)
+		-- upvalues: p1 (copy), config (ref), LuauPolyfillModule (upval), updateScrollState (upval)
 		if Input.UserInputType == Enum.UserInputType.MouseMovement then
 			p1:setState(function(p2)
-				-- upvalues: Config (upval), LuauPolyfillModule (upval), updateScrollState (upval)
-				return LuauPolyfillModule.Object.assign(updateScrollState(Config.anchorIndex, p2.maxNumOfItemsVisible, p2.numOfItems), { hovering = true })
+				-- upvalues: config (upval), LuauPolyfillModule (upval), updateScrollState (upval)
+				return LuauPolyfillModule.Object.assign(updateScrollState(config.anchorIndex, p2.maxNumOfItemsVisible, p2.numOfItems), { hovering = true })
 			end)
 		end
 	end
@@ -129,19 +126,19 @@ function HorizontalCarousel.init(p1)
 	end
 	
 	function p1.onScrollUpdate(ScrollFrame)
-		-- upvalues: p1 (copy), Config (ref)
-		Config = {
+		-- upvalues: p1 (copy), config (ref)
+		config = {
 			animationActive = false,
 			anchorIndex = math.floor((ScrollFrame.CanvasPosition.X > 0 and ScrollFrame.CanvasPosition.X or 0) / (p1.props.itemSize.X + p1.props.itemPadding)) + 1
 		}
 	end
 	
 	function p1.scrollLeft()
-		-- upvalues: Config (ref), p1 (copy), updateScrollState (upval)
-		if not Config.animationActive then
+		-- upvalues: config (ref), p1 (copy), updateScrollState (upval)
+		if not config.animationActive then
 			p1:setState(function(p2, DefaultProps)
-				-- upvalues: Config (upval), p1 (upval), updateScrollState (upval)
-				local AnchorIndexDelta = Config.anchorIndex - p2.maxNumOfItemsVisible
+				-- upvalues: config (upval), p1 (upval), updateScrollState (upval)
+				local AnchorIndexDelta = config.anchorIndex - p2.maxNumOfItemsVisible
 				
 				if p1.listRef then
 					p1.listRef.current:scrollToIndex({
@@ -152,15 +149,17 @@ function HorizontalCarousel.init(p1)
 				end
 				return (updateScrollState(AnchorIndexDelta, p2.maxNumOfItemsVisible, p2.numOfItems))
 			end)
+			
+			return
 		end
 	end
 	
 	function p1.scrollRight()
-		-- upvalues: Config (ref), p1 (copy), updateScrollState (upval)
-		if not Config.animationActive then
+		-- upvalues: config (ref), p1 (copy), updateScrollState (upval)
+		if not config.animationActive then
 			p1:setState(function(p2, DefaultProps)
-				-- upvalues: Config (upval), p1 (upval), updateScrollState (upval)
-				local NewAnchorIndex = Config.anchorIndex + p2.maxNumOfItemsVisible
+				-- upvalues: config (upval), p1 (upval), updateScrollState (upval)
+				local NewAnchorIndex = config.anchorIndex + p2.maxNumOfItemsVisible
 				
 				if p1.listRef then
 					p1.listRef.current:scrollToIndex({
@@ -171,6 +170,8 @@ function HorizontalCarousel.init(p1)
 				end
 				return (updateScrollState(NewAnchorIndex, p2.maxNumOfItemsVisible, p2.numOfItems))
 			end)
+			
+			return
 		end
 	end
 	
@@ -200,25 +201,18 @@ function HorizontalCarousel.init(p1)
 end
 
 function HorizontalCarousel.render(p1)
-	-- upvalues: RoactModule (copy), ScrollButtonModule (copy), IconsActionsCycleLeft (copy), IconsActionsCycleRight (copy), BidirectionalFlatList (copy), PromiseModule (copy), v16 (copy)
+	-- upvalues: RoactModule (copy), ScrollButtonModule (copy), IconsActionsCycleLeft (copy), IconsActionsCycleRight (copy), BidirectionalFlatList (copy), PromiseModule (copy)
 	local Props = p1.props
 	local State = p1.state
 	local ItemList = Props.itemList
-	local ItemSize = Props.itemSize
 	local ItemPadding = Props.itemPadding
 	local CarouselMargin = Props.carouselMargin
-	local LayoutOrder = Props.layoutOrder
 	local LoadNext = Props.loadNext
 	local LoadPrevious = Props.loadPrevious
-	local Element = if State.hovering and State.showLeftButton then RoactModule.createElement(ScrollButtonModule, { icon = IconsActionsCycleLeft, callback = p1.scrollLeft }) else nil
-	local Element1 = if State.hovering and State.showRightButton then RoactModule.createElement(ScrollButtonModule, {
-		icon = IconsActionsCycleRight,
-		callback = p1.scrollRight
-	}) else nil
 	
 	return RoactModule.createElement("Frame", {
-		Size = UDim2.new(1, 0, 0, ItemSize.Y),
-		LayoutOrder = LayoutOrder,
+		Size = UDim2.new(1, 0, 0, Props.itemSize.Y),
+		LayoutOrder = Props.layoutOrder,
 		BackgroundTransparency = 1,
 		[RoactModule.Ref] = p1.frameRef,
 		[RoactModule.Event.InputBegan] = p1.onMouseEnter,
@@ -231,7 +225,9 @@ function HorizontalCarousel.render(p1)
 			Position = UDim2.fromScale(0, 0),
 			AnchorPoint = Vector2.new(0, 0),
 			Size = UDim2.new(0, CarouselMargin, 1, 0)
-		}, { ScrollLeftButton = Element }),
+		}, {
+			ScrollLeftButton = if State.hovering and State.showLeftButton then RoactModule.createElement(ScrollButtonModule, { icon = IconsActionsCycleLeft, callback = p1.scrollLeft }) else nil
+		}),
 		ScrollerCarousel = State.maxNumOfItemsVisible > 0 and RoactModule.createElement(BidirectionalFlatList, {
 			[RoactModule.Ref] = p1.listRef,
 			data = ItemList,
@@ -243,9 +239,9 @@ function HorizontalCarousel.render(p1)
 			windowSize = 5,
 			onScroll = p1.onScrollUpdate,
 			onStartReachedThreshold = 1,
-			onStartReached = v16(LoadPrevious),
+			onStartReached = if LoadPrevious then PromiseModule.is(LoadPrevious) and LoadPrevious or PromiseModule.promisify(LoadPrevious) else nil,
 			onEndReachedThreshold = 1,
-			onEndReached = v16(LoadNext),
+			onEndReached = if LoadNext then PromiseModule.is(LoadNext) and LoadNext or PromiseModule.promisify(LoadNext) else nil,
 			overrideAutomaticCanvasSize = true,
 			getItemLayout = p1.getItemLayout,
 			viewabilityConfigCallbackPairs = Props.viewabilityConfigCallbackPairs,
@@ -292,7 +288,12 @@ function HorizontalCarousel.render(p1)
 			Position = UDim2.fromScale(1, 0),
 			AnchorPoint = Vector2.new(1, 0),
 			Size = UDim2.new(0, CarouselMargin, 1, 0)
-		}, { ScrollRightButton = Element1 })
+		}, {
+			ScrollRightButton = if State.hovering and State.showRightButton then RoactModule.createElement(ScrollButtonModule, {
+				icon = IconsActionsCycleRight,
+				callback = p1.scrollRight
+			}) else nil
+		})
 	})
 end
 

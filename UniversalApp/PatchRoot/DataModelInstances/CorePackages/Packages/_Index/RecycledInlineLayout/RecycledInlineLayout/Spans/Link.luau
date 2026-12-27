@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
+﻿local RecycledInlineLayout = script:FindFirstAncestor("RecycledInlineLayout")
 local Parent = RecycledInlineLayout.Parent
 local FoundationModule = require(Parent.Foundation)
 local ReactModule = require(Parent.React)
@@ -37,13 +34,13 @@ local LinkDecoration = ToolkitModule.defineDecoration({
 		end)
 		local TextButtons = {}
 		
-		for i = 1, p1.rowCapacity or 1 do
+		for i1 = 1, p1.rowCapacity or 1 do
 			local MapResult1 = p1.rows:map(function(p2)
-				-- upvalues: i (copy)
-				return p2 and p2[i]
+				-- upvalues: i1 (copy)
+				return p2 and p2[i1]
 			end)
-			TextButtons[`Row{i}`] = ReactModule.createElement("TextButton", {
-				ref = Current[i],
+			TextButtons[`Row{i1}`] = ReactModule.createElement("TextButton", {
+				ref = Current[i1],
 				Text = "",
 				AutoButtonColor = false,
 				BorderSizePixel = 0,

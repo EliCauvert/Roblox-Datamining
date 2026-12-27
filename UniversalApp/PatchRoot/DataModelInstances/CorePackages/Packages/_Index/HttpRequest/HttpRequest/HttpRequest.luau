@@ -1,50 +1,47 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local CryoModule = require(script:FindFirstAncestor("HttpRequest").Parent.Cryo)
+﻿local CryoModule = require(script:FindFirstAncestor("HttpRequest").Parent.Cryo)
 local HttpService = game:GetService("HttpService")
 local StatusCodeModule = require(script.Parent.StatusCode)
 local HttpSessionModule = require(script.Parent.HttpSession)
 local HttpResponseModule = require(script.Parent.HttpResponse)
-local Set = {
+local config = {
 	[StatusCodeModule.REQUEST_TIMEOUT] = true,
 	[StatusCodeModule.SERVICE_UNAVAILABLE] = true,
 	[StatusCodeModule.GATEWAY_TIMEOUT] = true
 }
-local Module = {}
-Module.__index = Module
+local HttpRequestModule = {}
+HttpRequestModule.__index = HttpRequestModule
 
-function Module.new(p1, Url, RequestMethod, p2)
-	-- upvalues: CryoModule (copy), HttpSessionModule (copy), Module (copy)
-	local p3 = p1 or {}
-	local Data = {
+function HttpRequestModule.new(p1, Url, RequestMethod, p2)
+	-- upvalues: CryoModule (copy), HttpSessionModule (copy), HttpRequestModule (copy)
+	local P0 = p1 or {}
+	local config = {
 		resolve = nil,
 		reject = nil,
 		retryCount = 0,
 		httpRequest = nil,
 		canceled = false,
-		requestFunction = p3.requestFunction,
-		postRequestFunction = p3.postRequestFunction,
+		requestFunction = P0.requestFunction,
+		postRequestFunction = P0.postRequestFunction,
 		url = Url,
 		requestMethod = RequestMethod,
-		options = CryoModule.Dictionary.join(p3.defaultOptions or {}, p2 or {}),
-		waitImpl = p3.waitImpl or delay,
-		maxRetryCount = p3.maxRetryCount or 4,
-		maxWaitTime = p3.maxWaitTime or 16,
+		options = CryoModule.Dictionary.join(P0.defaultOptions or {}, p2 or {}),
+		waitImpl = P0.waitImpl or delay,
+		maxRetryCount = P0.maxRetryCount or 4,
+		maxWaitTime = P0.maxWaitTime or 16,
 		session = HttpSessionModule.currentSession()
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, HttpRequestModule)
 	
-	return Data
+	return config
 end
 
-function Module:start(Resolve, Reject)
+function HttpRequestModule:start(Resolve, Reject)
 	self.resolve = Resolve
 	self.reject = Reject
 	self:makeRequest()
 end
 
-function Module:processResponse(p1)
+function HttpRequestModule:processResponse(p1)
 	-- upvalues: HttpService (copy), HttpResponseModule (copy)
 	local Success, Result = pcall(HttpService.JSONDecode, HttpService, p1.Body)
 	
@@ -64,29 +61,31 @@ function Module:processResponse(p1)
 	self.resolve(HttpResponseModule.success(p1.StatusCode, Result))
 end
 
-function Module:retry(p1, Number)
+function HttpRequestModule:retry(p1, Number)
 	self.retryCount += 1
 	
 	if self.maxRetryCount < self.retryCount then
 		self.reject(p1)
+		
+		return
 	else
 		self:wait(Number or math.pow(2, self.retryCount))
 	end
 end
 
-function Module:wait(p1)
+function HttpRequestModule:wait(p1)
 	self.waitImpl(p1, function()
 		-- upvalues: self (copy)
 		self:makeRequest()
 	end)
 end
 
-function Module:makeRequest()
-	-- upvalues: HttpSessionModule (copy), Set (copy), StatusCodeModule (copy), HttpResponseModule (copy)
+function HttpRequestModule:makeRequest()
+	-- upvalues: HttpSessionModule (copy), config (copy), StatusCodeModule (copy), HttpResponseModule (copy)
 	if not self.canceled then
 		self.httpRequest = self.requestFunction(self.url, self.requestMethod, self.options)
 		self.httpRequest:Start(function(p1, p2)
-			-- upvalues: self (copy), HttpSessionModule (upval), Set (upval), StatusCodeModule (upval), HttpResponseModule (upval)
+			-- upvalues: self (copy), HttpSessionModule (upval), config (upval), StatusCodeModule (upval), HttpResponseModule (upval)
 			if self.session ~= HttpSessionModule.currentSession() then
 				warn("Http request aborted", self.url)
 				
@@ -98,7 +97,7 @@ function Module:makeRequest()
 					
 					return
 				end
-				if Set[p2.StatusCode] then
+				if config[p2.StatusCode] then
 					self:retry(p2)
 					
 					return
@@ -110,19 +109,25 @@ function Module:makeRequest()
 				end
 				local Number: number? = tonumber(p2.Headers["Retry-After"])
 				
-				if Number ~= nil and Number <= self.maxWaitTime then
-					self:retry(p2, Number)
-				else
+				if Number == nil or Number > self.maxWaitTime then
 					self.reject(p2)
+					
+					return
+				else
+					self:retry(p2, Number)
+					
+					return
 				end
 			elseif not self.canceled then
 				self:retry(HttpResponseModule.error(p2.HttpError))
 			end
 		end)
+		
+		return
 	end
 end
 
-function Module:cancel()
+function HttpRequestModule:cancel()
 	-- upvalues: HttpResponseModule (copy)
 	self.canceled = true
 	self.reject(HttpResponseModule.error(Enum.HttpError.Aborted))
@@ -132,4 +137,4 @@ function Module:cancel()
 	end
 end
 
-return Module
+return HttpRequestModule

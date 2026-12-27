@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local FlagsModule = require(Foundation.Utility.Flags)
 local MetadataSizeModule = require(Foundation.Enums.MetadataSize)
@@ -16,7 +13,7 @@ local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local MetadataAccessoryModule = require(script.Parent.MetadataAccessory)
 local MetadataItemsModule = require(script.Parent.MetadataItems)
 local UseMetadataVariantsModule = require(script.Parent.useMetadataVariants)
-local Data = {
+local config = {
 	maxLines = 1,
 	hasSeparator = true,
 	testId = "--foundation-metadata",
@@ -24,8 +21,8 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseTextSizeOffsetModule (copy), UseMetadataVariantsModule (copy), GetMultiLineTextHeightModule (copy), FlagsModule (copy), ReactModule (copy), MetadataItemsModule (copy), TextModule (copy), MetadataAccessoryModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseTextSizeOffsetModule (copy), UseMetadataVariantsModule (copy), GetMultiLineTextHeightModule (copy), FlagsModule (copy), ReactModule (copy), MetadataItemsModule (copy), TextModule (copy), MetadataAccessoryModule (copy), ViewModule (copy), WithCommonPropsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseTextSizeOffsetModuleResult = UseTextSizeOffsetModule()
 	local UseMetadataVariantsModuleResult = UseMetadataVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, not WithDefaultsModuleResult.hasSeparator)
@@ -37,7 +34,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		table.insert(Items, if type(Text) == "string" then { text = Text } else Text)
 	end
 	local CountItems = #Items
-	local ClampedTruncateIndex = math.clamp(WithDefaultsModuleResult.truncateIndex or CountItems, 1, (math.max(CountItems, 1)))
+	local ClampedValue = math.clamp(WithDefaultsModuleResult.truncateIndex or CountItems, 1, (math.max(CountItems, 1)))
 	local Largest: number = if IsString then math.max(WithDefaultsModuleResult.maxLines, 1) else 1
 	local MultiLineTextHeightModule = GetMultiLineTextHeightModule((FontStyle.FontSize or 0) + UseTextSizeOffsetModuleResult, Largest, FontStyle.LineHeight or 1)
 	local Elements = {}
@@ -46,7 +43,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 		Elements.Items = ReactModule.createElement(MetadataItemsModule, {
 			items = Items,
 			trailing = WithDefaultsModuleResult.trailing,
-			truncateIndex = ClampedTruncateIndex,
+			truncateIndex = ClampedValue,
 			maxLines = Largest,
 			textHeight = MultiLineTextHeightModule,
 			hasSeparator = WithDefaultsModuleResult.hasSeparator,
@@ -55,46 +52,42 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			testId = WithDefaultsModuleResult.testId
 		})
 	else
-		for ClampedTruncateIndex1, Item in Items do
-			if ClampedTruncateIndex1 > 1 and WithDefaultsModuleResult.hasSeparator then
-				Elements[`Separator{ClampedTruncateIndex1 - 1}`] = ReactModule.createElement(TextModule, {
+		for ClampedValue1, item in Items do
+			if ClampedValue1 > 1 and WithDefaultsModuleResult.hasSeparator then
+				Elements[`Separator{ClampedValue1 - 1}`] = ReactModule.createElement(TextModule, {
 					Text = "·",
 					fontStyle = UseMetadataVariantsModuleResult.text.fontStyleOverride,
 					tag = UseMetadataVariantsModuleResult.text.tag,
-					LayoutOrder = ClampedTruncateIndex1 * 2 - 1,
-					testId = `{WithDefaultsModuleResult.testId}--separator-{ClampedTruncateIndex1 - 1}`
+					LayoutOrder = ClampedValue1 * 2 - 1,
+					testId = `{WithDefaultsModuleResult.testId}--separator-{ClampedValue1 - 1}`
 				})
 			end
-			local Element = if Item.leading then ReactModule.createElement(MetadataAccessoryModule, {
-				LayoutOrder = 1,
-				config = Item.leading,
-				variant = UseMetadataVariantsModuleResult.accessory,
-				testId = `{WithDefaultsModuleResult.testId}--item-{ClampedTruncateIndex1}--leading`
-			}) else nil
-			local Element1 = if ClampedTruncateIndex1 == CountItems and WithDefaultsModuleResult.trailing then ReactModule.createElement(MetadataAccessoryModule, {
-				LayoutOrder = 4,
-				config = WithDefaultsModuleResult.trailing,
-				variant = UseMetadataVariantsModuleResult.accessory,
-				testId = `{WithDefaultsModuleResult.testId}--trailing`
-			}) else nil
-			Elements[`Item{ClampedTruncateIndex1}`] = ReactModule.createElement(ViewModule, {
-				tag = if ClampedTruncateIndex1 == ClampedTruncateIndex then UseMetadataVariantsModuleResult.truncatedItem.tag else UseMetadataVariantsModuleResult.item.tag,
-				LayoutOrder = ClampedTruncateIndex1 * 2,
-				testId = `{WithDefaultsModuleResult.testId}--item-{ClampedTruncateIndex1}`
+			Elements[`Item{ClampedValue1}`] = ReactModule.createElement(ViewModule, {
+				tag = if ClampedValue1 == ClampedValue then UseMetadataVariantsModuleResult.truncatedItem.tag else UseMetadataVariantsModuleResult.item.tag,
+				LayoutOrder = ClampedValue1 * 2,
+				testId = `{WithDefaultsModuleResult.testId}--item-{ClampedValue1}`
 			}, {
-				Leading = Element,
+				Leading = if item.leading then ReactModule.createElement(MetadataAccessoryModule, {
+					LayoutOrder = 1,
+					config = item.leading,
+					variant = UseMetadataVariantsModuleResult.accessory,
+					testId = `{WithDefaultsModuleResult.testId}--item-{ClampedValue1}--leading`
+				}) else nil,
 				Text = ReactModule.createElement(TextModule, {
 					LayoutOrder = 3,
-					Text = Item.text,
+					Text = item.text,
 					fontStyle = UseMetadataVariantsModuleResult.text.fontStyleOverride,
 					OpenTypeFeatures = UseMetadataVariantsModuleResult.text.openTypeFeatures,
-					tag = if Largest > 1 then UseMetadataVariantsModuleResult.wrappedText.tag elseif ClampedTruncateIndex1 == ClampedTruncateIndex then UseMetadataVariantsModuleResult.truncatedText.tag else UseMetadataVariantsModuleResult.text.tag,
-					sizeConstraint = if Largest > 1 then {
-						MaxSize = Vector2.new(math.huge, MultiLineTextHeightModule)
-					} else nil,
-					testId = `{WithDefaultsModuleResult.testId}--text-{ClampedTruncateIndex1}`
+					tag = if Largest > 1 then UseMetadataVariantsModuleResult.wrappedText.tag elseif ClampedValue1 == ClampedValue then UseMetadataVariantsModuleResult.truncatedText.tag else UseMetadataVariantsModuleResult.text.tag,
+					sizeConstraint = if Largest > 1 then { MaxSize = Vector2.new(1e999, MultiLineTextHeightModule) } else nil,
+					testId = `{WithDefaultsModuleResult.testId}--text-{ClampedValue1}`
 				}),
-				Trailing = Element1
+				Trailing = if ClampedValue1 == CountItems and WithDefaultsModuleResult.trailing then ReactModule.createElement(MetadataAccessoryModule, {
+					LayoutOrder = 4,
+					config = WithDefaultsModuleResult.trailing,
+					variant = UseMetadataVariantsModuleResult.accessory,
+					testId = `{WithDefaultsModuleResult.testId}--trailing`
+				}) else nil
 			})
 		end
 	end

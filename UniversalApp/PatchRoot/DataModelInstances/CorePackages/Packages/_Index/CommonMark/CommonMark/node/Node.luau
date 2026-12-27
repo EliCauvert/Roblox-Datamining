@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local _ = require(script:FindFirstAncestor("CommonMark").node.SourceSpan)
-local Module = {}
-Module.__index = Module
+﻿local _ = require(script:FindFirstAncestor("CommonMark").node.SourceSpan)
+local NodeModule = {}
+NodeModule.__index = NodeModule
 local Frozen = table.freeze({})
 
-function Module.new(Kind, IsBlock)
-	-- upvalues: Module (copy)
+function NodeModule.new(Kind, IsBlock)
+	-- upvalues: NodeModule (copy)
 	return (setmetatable({
 		_parent = nil,
 		_firstChild = nil,
@@ -17,10 +14,10 @@ function Module.new(Kind, IsBlock)
 		_sourceSpans = nil,
 		kind = Kind,
 		isBlock = IsBlock
-	}, Module))
+	}, NodeModule))
 end
 
-function Module:accept(p1)
+function NodeModule:accept(p1)
 	local Callback: (any, any) -> () = p1["visit" .. self.kind]
 	
 	if Callback == nil then
@@ -29,34 +26,34 @@ function Module:accept(p1)
 	Callback(p1, self)
 end
 
-function Module:getNext()
+function NodeModule:getNext()
 	return self._next
 end
 
-function Module:getPrevious()
+function NodeModule:getPrevious()
 	return self._prev
 end
 
-function Module:getFirstChild()
+function NodeModule:getFirstChild()
 	return self._firstChild
 end
 
-function Module:getLastChild()
+function NodeModule:getLastChild()
 	return self._lastChild
 end
 
-function Module:getParent()
+function NodeModule:getParent()
 	return self._parent
 end
 
-function Module:setParent(Parent)
+function NodeModule:setParent(Parent)
 	if self.isBlock and not Parent.isBlock then
 		error("Parent of block must also be block (can not be inline)")
 	end
 	self._parent = Parent
 end
 
-function Module:appendChild(_firstChild)
+function NodeModule:appendChild(_firstChild)
 	_firstChild:unlink()
 	_firstChild:setParent(self)
 	
@@ -69,13 +66,15 @@ function Module:appendChild(_firstChild)
 	self._lastChild = _firstChild
 end
 
-function Module:prependChild(_firstChild)
+function NodeModule:prependChild(_firstChild)
 	_firstChild:unlink()
 	_firstChild:setParent(self)
 	
 	if self._firstChild == nil then
 		self._firstChild = _firstChild
 		self._lastChild = _firstChild
+		
+		return
 	else
 		self._firstChild._prev = _firstChild
 		_firstChild._next = self._firstChild
@@ -83,7 +82,7 @@ function Module:prependChild(_firstChild)
 	end
 end
 
-function Module:unlink()
+function NodeModule:unlink()
 	if self._prev == nil then
 		if self._parent ~= nil then
 			self._parent._firstChild = self._next
@@ -103,7 +102,7 @@ function Module:unlink()
 	self._prev = nil
 end
 
-function Module:insertAfter(_lastChild)
+function NodeModule:insertAfter(_lastChild)
 	_lastChild:unlink()
 	_lastChild._next = self._next
 	
@@ -119,7 +118,7 @@ function Module:insertAfter(_lastChild)
 	end
 end
 
-function Module:insertBefore(_firstChild)
+function NodeModule:insertBefore(_firstChild)
 	_firstChild:unlink()
 	_firstChild._prev = self._prev
 	
@@ -135,37 +134,39 @@ function Module:insertBefore(_firstChild)
 	end
 end
 
-function Module.getSourceSpans(p1)
+function NodeModule.getSourceSpans(p1)
 	-- upvalues: Frozen (copy)
 	return if p1._sourceSpans == nil then Frozen else p1._sourceSpans
 end
 
-function Module:setSourceSpans(Tbl)
+function NodeModule:setSourceSpans(Tbl)
 	if #Tbl == 0 then
 		self._sourceSpans = nil
+		
+		return
 	else
 		self._sourceSpans = table.clone(Tbl)
 	end
 end
 
-function Module:addSourceSpan(p1)
+function NodeModule:addSourceSpan(p1)
 	if self._sourceSpans == nil then
 		self._sourceSpans = {}
 	end
 	table.insert(self._sourceSpans, p1)
 end
 
-function Module:toString(): string
+function NodeModule:toString(): string
 	return `{self.kind}\{{self:toStringAttributes()}}`
 end
 
-Module.toStringAttributesByKind = {}
+NodeModule.toStringAttributesByKind = {}
 
-function Module:toStringAttributes()
-	-- upvalues: Module (copy)
-	local ToStringAttributesByKindEntry = Module.toStringAttributesByKind[self.kind]
+function NodeModule:toStringAttributes()
+	-- upvalues: NodeModule (copy)
+	local ToStringAttributesByKindEntry = NodeModule.toStringAttributesByKind[self.kind]
 	
 	return if ToStringAttributesByKindEntry == nil then "" else ToStringAttributesByKindEntry(self)
 end
 
-return Module
+return NodeModule

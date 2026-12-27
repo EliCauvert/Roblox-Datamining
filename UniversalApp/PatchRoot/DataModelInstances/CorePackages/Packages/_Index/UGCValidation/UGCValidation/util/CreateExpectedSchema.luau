@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local ConstantsModule = require(Parent.Constants)
 local CreateIndividualBodyPartSchemaModule = require(Parent.util.createIndividualBodyPartSchema)
@@ -15,62 +12,58 @@ local CreateEmoteSchemaModule = require(Parent.util.createEmoteSchema)
 local CreateAnimationSchemaModule = require(Parent.util.createAnimationSchema)
 local GetUploadCategoryModule = require(Parent.util.getUploadCategory)
 local GetFFlagUGCValidationEyebrowEyelashCategoryModule = require(Parent.flags.getFFlagUGCValidationEyebrowEyelashCategory)
-local Module = {}
+local CreateExpectedSchemaModule = {}
 
-local function getRootInstance(Entry)
+local function _(Entry)
 	-- upvalues: ConstantsModule (copy)
-	for _, Value in Entry do
-		if Value.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
-			return Value
+	for _, value in Entry do
+		if value.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
+			return value
 		end
 	end
 	return Entry[1]
 end
 
-function Module.generateBundleSchema(List)
-	-- upvalues: ConstantsModule (copy), GetUploadCategoryModule (copy), Module (copy)
-	local Config = { ClassName = "Folder", _children = {} }
-	local AllSelectedInstance1 = nil
-	local Flag = nil
+function CreateExpectedSchemaModule.generateBundleSchema(List)
+	-- upvalues: ConstantsModule (copy), GetUploadCategoryModule (copy), CreateExpectedSchemaModule (copy)
+	local config = { ClassName = "Folder", _children = {} }
 	
-	for _, Value in List do
-		local AllSelectedInstances = Value.allSelectedInstances
-		Flag = false
+	for _, value in List do
+		local AllSelectedInstances = value.allSelectedInstances
+		local allSelectedInstance1 = nil
 		
-		for _, AllSelectedInstance in AllSelectedInstances do
-			if AllSelectedInstance.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
-				AllSelectedInstance1 = AllSelectedInstance
-				Flag = true
-				break
+		for _, allSelectedInstance in AllSelectedInstances do
+			if allSelectedInstance.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
+				allSelectedInstance1 = allSelectedInstance
+				local AssetSchema = CreateExpectedSchemaModule.generateAssetSchema(GetUploadCategoryModule(allSelectedInstance1, value.assetTypeEnum, nil), value.assetTypeEnum, allSelectedInstance1)
+				
+				if AssetSchema.ClassName == "Folder" then
+					for _, child in AssetSchema._children do
+						table.insert(config._children, child)
+					end
+				else
+					table.insert(config._children, AssetSchema)
+				end
+			else
+				continue
 			end
 		end
-		if not Flag then
-			AllSelectedInstance1 = AllSelectedInstances[1]
-		end
-		local AssetSchema = Module.generateAssetSchema(GetUploadCategoryModule(AllSelectedInstance1, Value.assetTypeEnum, nil), Value.assetTypeEnum, AllSelectedInstance1)
-		
-		if AssetSchema.ClassName == "Folder" then
-			for _, Child in AssetSchema._children do
-				table.insert(Config._children, Child)
-			end
-		else
-			table.insert(Config._children, AssetSchema)
-		end
+		allSelectedInstance1 = AllSelectedInstances[1]
 	end
-	return Config
+	return config
 end
 
 local function createBodyPartSchema(p1)
 	-- upvalues: ConstantsModule (copy), CreateIndividualBodyPartSchemaModule (copy)
-	local Config = { ClassName = "Folder", _children = {} }
+	local config = { ClassName = "Folder", _children = {} }
 	
-	for SubPart in pairs(ConstantsModule.ASSET_TYPE_INFO[p1].subParts) do
-		table.insert(Config._children, (CreateIndividualBodyPartSchemaModule(p1, SubPart)))
+	for subPart in pairs(ConstantsModule.ASSET_TYPE_INFO[p1].subParts) do
+		table.insert(config._children, (CreateIndividualBodyPartSchemaModule(p1, subPart)))
 	end
-	return Config
+	return config
 end
 
-local Methods = {
+local config = {
 	EMOTE_ANIMATION = function(_, _)
 		-- upvalues: CreateEmoteSchemaModule (copy)
 		return CreateEmoteSchemaModule()
@@ -85,11 +78,7 @@ local Methods = {
 	end,
 	LAYERED_CLOTHING = function(AssetType, _)
 		-- upvalues: GetFFlagUGCValidationEyebrowEyelashCategoryModule (copy), CreateEyebrowEyelashSchemaModule (copy), ConstantsModule (copy), CreateLayeredClothingSchemaModule (copy)
-		if GetFFlagUGCValidationEyebrowEyelashCategoryModule() or AssetType ~= Enum.AssetType.EyebrowAccessory and AssetType ~= Enum.AssetType.EyelashAccessory then
-			return CreateLayeredClothingSchemaModule(ConstantsModule.ASSET_TYPE_INFO[AssetType].attachmentNames)
-		else
-			return CreateEyebrowEyelashSchemaModule(ConstantsModule.ASSET_TYPE_INFO[AssetType].attachmentNames)
-		end
+		return if GetFFlagUGCValidationEyebrowEyelashCategoryModule() or AssetType ~= Enum.AssetType.EyebrowAccessory and AssetType ~= Enum.AssetType.EyelashAccessory then CreateLayeredClothingSchemaModule(ConstantsModule.ASSET_TYPE_INFO[AssetType].attachmentNames) else CreateEyebrowEyelashSchemaModule(ConstantsModule.ASSET_TYPE_INFO[AssetType].attachmentNames)
 	end,
 	EYEBROW_EYELASH = function(p2, _)
 		-- upvalues: CreateEyebrowEyelashSchemaModule (copy), ConstantsModule (copy)
@@ -97,13 +86,9 @@ local Methods = {
 	end,
 	RIGID_ACCESSORY = function(p2, Object)
 		-- upvalues: ConstantsModule (copy), CreateMeshPartAccessorySchemaModule (copy), CreateAccessorySchemaModule (copy)
-		local AssetType = ConstantsModule.ASSET_TYPE_INFO[p2]
+		local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[p2]
 		
-		if Object:FindFirstChildOfClass("MeshPart") then
-			return CreateMeshPartAccessorySchemaModule(AssetType.attachmentNames)
-		else
-			return CreateAccessorySchemaModule(AssetType.attachmentNames)
-		end
+		return if Object:FindFirstChildOfClass("MeshPart") then CreateMeshPartAccessorySchemaModule(ASSETTYPE.attachmentNames) else CreateAccessorySchemaModule(ASSETTYPE.attachmentNames)
 	end,
 	MAKEUP = function(_, _)
 		-- upvalues: CreateMakeupSchemaModule (copy)
@@ -115,23 +100,23 @@ local Methods = {
 	end
 }
 
-function Module.generateAssetSchema(p2, AssetTypeEnum, p3)
-	-- upvalues: Methods (copy)
-	return Methods[p2](AssetTypeEnum, p3)
+function CreateExpectedSchemaModule.generateAssetSchema(p2, AssetTypeEnum, p3)
+	-- upvalues: config (copy)
+	return config[p2](AssetTypeEnum, p3)
 end
 
-function Module.generateAnimationPackBundleSchema()
+function CreateExpectedSchemaModule.generateAnimationPackBundleSchema()
 	-- upvalues: ConstantsModule (copy)
-	local Config = { ClassName = "Model", _children = {} }
+	local config = { ClassName = "Model", _children = {} }
 	
 	for _ in ConstantsModule.ANIMATION_ASSET_INFO do
-		table.insert(Config._children, {
+		table.insert(config._children, {
 			ClassName = "Folder",
 			Name = "R15Anim",
 			_ignoreDescendants = true
 		})
 	end
-	return Config
+	return config
 end
 
-return Module
+return CreateExpectedSchemaModule

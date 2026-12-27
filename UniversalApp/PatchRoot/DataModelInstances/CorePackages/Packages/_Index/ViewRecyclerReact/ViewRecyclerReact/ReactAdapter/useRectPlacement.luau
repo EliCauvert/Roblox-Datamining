@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
+﻿local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local ReactModule = require(ViewRecyclerReact.Parent.React)
 local RectPlacementModule = require(ViewRecyclerReact.ReactAdapter.Private.RectPlacement)
 local UseRecyclingScopeModule = require(ViewRecyclerReact.ReactAdapter.Private.useRecyclingScope)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local UserInputService = require(Foundation.Utility.Wrappers).Services.UserInputService
 local ReactModule = require(Parent.React)
@@ -17,18 +14,19 @@ local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
 local ViewModule = require(Foundation.Components.View)
 local EventConnection = ReactUtilsModule.EventConnection
-local Config = { holdTime = 1, resetTime = 0.5 }
-local Config1 = { testId = "--foundation-key-label" }
+local config = { holdTime = 1, resetTime = 0.5 }
+local config1 = { testId = "--foundation-key-label" }
 local _Rect = Rect.new(Vector2.new(10, 9), Vector2.new(25, 25))
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Config1 (copy), Config (copy), UseTokensModule (copy), ReactModule (copy), ReactOtterModule (copy), GetVisualForKeyModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy), _Rect (copy), TextModule (copy), CircularProgressBarModule (copy), EventConnection (copy), UserInputService (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config1)
-	local WithDefaultsModuleResult1 = if WithDefaultsModuleResult.holdBehavior then WithDefaultsModule(WithDefaultsModuleResult.holdBehavior, Config) else nil
+	-- upvalues: WithDefaultsModule (copy), config1 (copy), config (copy), UseTokensModule (copy), ReactModule (copy), ReactOtterModule (copy), GetVisualForKeyModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ImageModule (copy), _Rect (copy), TextModule (copy), CircularProgressBarModule (copy), EventConnection (copy), UserInputService (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
+	local WithDefaultsModuleResult1 = if WithDefaultsModuleResult.holdBehavior then WithDefaultsModule(WithDefaultsModuleResult.holdBehavior, config) else nil
 	local UseTokensModuleResult = UseTokensModule()
 	local UseStateResult, UseStateResult2 = ReactModule.useState(nil)
 	local UseAnimatedBindingResult = nil
 	local Callback = nil
+	local Callback
 	UseAnimatedBindingResult, Callback = ReactOtterModule.useAnimatedBinding(0, function(p2)
 		-- upvalues: WithDefaultsModuleResult1 (copy), UseStateResult (copy), Callback (ref), ReactOtterModule (upval), UseStateResult2 (copy)
 		if WithDefaultsModuleResult1 and p2 == 1 and UseStateResult then

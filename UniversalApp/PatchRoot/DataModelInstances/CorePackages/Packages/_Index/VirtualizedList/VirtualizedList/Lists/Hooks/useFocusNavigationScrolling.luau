@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local ReactModule = require(script.Parent.Parent.Parent.Parent.React)
+﻿local ReactModule = require(script.Parent.Parent.Parent.Parent.React)
 local _ = require(script.Parent.Parent.FlatList)
 
 return function(p1)
@@ -13,16 +10,6 @@ return function(p1)
 	local NoAnimated = p1.animated == nil or p1.animated
 	local UseRefResult = ReactModule.useRef(if p1.initialIndex then p1.initialIndex else 1)
 	local Data = p1.data
-	local UseResult = ReactModule.useCallback(function(p2)
-		-- upvalues: ListRef (copy)
-		local ScaledIndex = p2.index * p2.averageItemLength
-		
-		if ListRef and ListRef.current then
-			ListRef.current:scrollToOffset({ offset = ScaledIndex })
-		else
-			warn("Animated scrolling failed, the ref to the ScrollView is nil.This could indicate that you are selecting focus before the ScrollView has mounted.")
-		end
-	end, { ListRef })
 	
 	return ReactModule.useCallback(function(Ancestor, _, _, Object)
 		-- upvalues: CellRendererKey (copy), UseRefResult (copy), Data (copy), OnSelectedIndexChangedFunction (copy), ListRef (copy), NoAnimated (copy), ViewOffset (copy)
@@ -53,5 +40,16 @@ return function(p1)
 	end, {
 		ListRef, UseRefResult, CellRendererKey, OnSelectedIndexChangedFunction,
 		NoAnimated, ViewOffset, Data
-	}), UseResult
+	}), (ReactModule.useCallback(function(p2)
+		-- upvalues: ListRef (copy)
+		local ScaledIndex = p2.index * p2.averageItemLength
+		
+		if ListRef and ListRef.current then
+			ListRef.current:scrollToOffset({ offset = ScaledIndex })
+			
+			return
+		else
+			warn("Animated scrolling failed, the ref to the ScrollView is nil.This could indicate that you are selecting focus before the ScrollView has mounted.")
+		end
+	end, { ListRef }))
 end

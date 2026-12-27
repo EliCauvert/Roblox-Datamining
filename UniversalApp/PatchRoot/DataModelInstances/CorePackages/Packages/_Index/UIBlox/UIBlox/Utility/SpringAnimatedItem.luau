@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local OtterModule = require(Parent.Otter)
 local RoactModule = require(Parent.Roact)
 local CryoModule = require(Parent.Cryo)
@@ -21,7 +18,7 @@ local IntersectionResult = TModule.intersection(TModule.strictInterface({
 		return false, "Children must be specified in one place, but the [Roact.Children] key was found in both props and props.regularProps on SpringAnimatedItem."
 	end
 end)
-local Module = {
+local SpringAnimatedItemModule = {
 	wrap = function(p1)
 		-- upvalues: RoactModule (copy), OtterModule (copy), IntersectionResult (copy), CryoModule (copy)
 		local ExtendResult = RoactModule.PureComponent:extend(string.format("SpringAnimatedItem(%s)", (tostring(p1))))
@@ -36,8 +33,8 @@ local Module = {
 				local Current = p2.ref.current
 				
 				if Current == nil then return end
-				for i, Value in pairs((p2.props.mapValuesToProps(AnimatedValues))) do
-					Current[i] = Value
+				for i, value in pairs((p2.props.mapValuesToProps(AnimatedValues))) do
+					Current[i] = value
 				end
 			end
 			
@@ -74,12 +71,11 @@ local Module = {
 		function ExtendResult.render(p3)
 			-- upvalues: IntersectionResult (upval), CryoModule (upval), RoactModule (upval), p1 (copy)
 			assert(IntersectionResult(p3.props))
-			local JoinResult = CryoModule.Dictionary.join(p3.props.regularProps, {
+			
+			return RoactModule.createElement(p1, (CryoModule.Dictionary.join(p3.props.regularProps, {
 				[RoactModule.Ref] = p3.ref,
 				[RoactModule.Children] = p3.props[RoactModule.Children]
-			})
-			
-			return RoactModule.createElement(p1, JoinResult)
+			})))
 		end
 		
 		function ExtendResult.didUpdate(p3, p4)
@@ -88,10 +84,10 @@ local Module = {
 				local SpringResults = {}
 				local Flag = false
 				
-				for i, AnimatedValue in pairs(p3.props.animatedValues) do
-					SpringResults[i] = OtterModule.spring(AnimatedValue, p3.props.springOptions)
+				for i, animatedValue in pairs(p3.props.animatedValues) do
+					SpringResults[i] = OtterModule.spring(animatedValue, p3.props.springOptions)
 					
-					if AnimatedValue ~= p4.animatedValues[i] then
+					if animatedValue ~= p4.animatedValues[i] then
 						Flag = true
 					end
 				end
@@ -111,10 +107,10 @@ local Module = {
 		return ExtendResult
 	end
 }
-Module.AnimatedFrame = Module.wrap("Frame")
-Module.AnimatedScrollingFrame = Module.wrap("ScrollingFrame")
-Module.AnimatedImageLabel = Module.wrap("ImageLabel")
-Module.AnimatedTextButton = Module.wrap("TextButton")
-Module.AnimatedUIScale = Module.wrap("UIScale")
+SpringAnimatedItemModule.AnimatedFrame = SpringAnimatedItemModule.wrap("Frame")
+SpringAnimatedItemModule.AnimatedScrollingFrame = SpringAnimatedItemModule.wrap("ScrollingFrame")
+SpringAnimatedItemModule.AnimatedImageLabel = SpringAnimatedItemModule.wrap("ImageLabel")
+SpringAnimatedItemModule.AnimatedTextButton = SpringAnimatedItemModule.wrap("TextButton")
+SpringAnimatedItemModule.AnimatedUIScale = SpringAnimatedItemModule.wrap("UIScale")
 
-return Module
+return SpringAnimatedItemModule

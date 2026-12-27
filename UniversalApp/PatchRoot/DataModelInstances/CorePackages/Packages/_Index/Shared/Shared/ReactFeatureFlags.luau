@@ -1,16 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local SafeFlagsModule = require(Parent.SafeFlags)
-local ReactEnableSchedulingProfiler = SafeFlagsModule.createGetFFlag("ReactEnableSchedulingProfiler")
 local ReactCatchYieldingInDEV = SafeFlagsModule.createGetFFlag("ReactCatchYieldingInDEV")
 local ReactFilterInternalStackFrames = SafeFlagsModule.createGetFFlag("ReactFilterInternalStackFrames")
 
 return {
 	enableDebugTracing = false,
-	enableSchedulingProfiler = ReactEnableSchedulingProfiler() or ReactGlobalsModule.__PROFILE__ and ReactGlobalsModule.__EXPERIMENTAL__,
+	enableSchedulingProfiler = SafeFlagsModule.createGetFFlag("ReactEnableSchedulingProfiler")() or ReactGlobalsModule.__PROFILE__ and ReactGlobalsModule.__EXPERIMENTAL__,
 	catchYieldingInDEV = ReactGlobalsModule.__DEV__ and ReactCatchYieldingInDEV(),
 	debugRenderPhaseSideEffectsForStrictMode = ReactGlobalsModule.__DEV__,
 	replayFailedUnitOfWorkWithInvokeGuardedCallback = ReactGlobalsModule.__DEV__,

@@ -1,34 +1,31 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.8ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local AssignModule = require(script.Parent.assign)
 local CreateSignalModule = require(script.Parent.createSignal)
-local Config = { prototype = {} }
-Config.__index = Config.prototype
+local config = { prototype = {} }
+config.__index = config.prototype
 
 local function createGroupMotor(List)
-	-- upvalues: CreateSignalModule (copy), Config (copy)
+	-- upvalues: CreateSignalModule (copy), config (copy)
 	assert(typeof(List) == "table")
-	local T = {}
+	local t = {}
 	
 	for i, Value in pairs(List) do
-		T[i] = { complete = true, value = Value }
+		t[i] = { complete = true, value = Value }
 	end
-	local Metatable = {
+	local config1 = {
 		__allComplete = true,
 		__running = false,
 		__goals = {},
-		__states = T,
+		__states = t,
 		__onComplete = CreateSignalModule(),
 		__onStep = CreateSignalModule()
 	}
-	setmetatable(Metatable, Config)
+	setmetatable(config1, config)
 	
-	return Metatable
+	return config1
 end
 
-function Config.prototype.start(p1)
+function config.prototype.start(p1)
 	-- upvalues: RunService (copy)
 	if not p1.__running then
 		p1.__connection = RunService.Heartbeat:Connect(function(DeltaTime)
@@ -36,54 +33,56 @@ function Config.prototype.start(p1)
 			p1:step(DeltaTime)
 		end)
 		p1.__running = true
+		
+		return
 	end
 end
 
-function Config.prototype.stop(p1)
+function config.prototype.stop(p1)
 	if p1.__connection ~= nil then
 		p1.__connection:Disconnect()
 		p1.__running = false
 	end
 end
 
-function Config.prototype.step(p1, StepResult)
+function config.prototype.step(p1, StepResult)
 	assert(typeof(StepResult) == "number")
 	
 	if p1.__allComplete then return end
 	local Flag = true
-	local T = {}
+	local t = {}
 	
-	for i, State in pairs(p1.__states) do
-		if not State.complete then
+	for i, state in pairs(p1.__states) do
+		if not state.complete then
 			local Goal = p1.__goals[i]
 			
 			if Goal == nil then
-				State.complete = true
+				state.complete = true
 			else
-				local StepResult1 = Goal:step(State, StepResult)
+				local StepResult1 = Goal:step(state, StepResult)
 				
 				if StepResult1 ~= nil then
-					State = StepResult1
+					state = StepResult1
 					p1.__states[i] = StepResult1
 				end
 			end
-			if not State.complete then
+			if not state.complete then
 				Flag = false
 			end
 		end
-		T[i] = State.value
+		t[i] = state.value
 	end
 	local AllComplete = p1.__allComplete
 	p1.__allComplete = Flag
-	p1.__onStep:fire(T)
+	p1.__onStep:fire(t)
 	
 	if p1.__allComplete and not AllComplete and p1.__running then
 		p1:stop()
-		p1.__onComplete:fire(T)
+		p1.__onComplete:fire(t)
 	end
 end
 
-function Config.prototype.setGoal(p2, List)
+function config.prototype.setGoal(p2, List)
 	-- upvalues: AssignModule (copy)
 	assert(typeof(List) == "table")
 	p2.__goals = AssignModule({}, p2.__goals, List)
@@ -100,19 +99,19 @@ function Config.prototype.setGoal(p2, List)
 	p2:start()
 end
 
-function Config.prototype.onStep(p3, p4)
+function config.prototype.onStep(p3, p4)
 	assert(typeof(p4) == "function")
 	
 	return p3.__onStep:subscribe(p4)
 end
 
-function Config.prototype.onComplete(p3, p4)
+function config.prototype.onComplete(p3, p4)
 	assert(typeof(p4) == "function")
 	
 	return p3.__onComplete:subscribe(p4)
 end
 
-function Config.prototype.destroy(p3)
+function config.prototype.destroy(p3)
 	p3:stop()
 end
 

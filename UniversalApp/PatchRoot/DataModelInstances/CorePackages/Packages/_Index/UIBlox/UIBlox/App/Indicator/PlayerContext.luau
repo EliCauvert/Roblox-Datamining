@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local App = script:FindFirstAncestor("App")
+﻿local App = script:FindFirstAncestor("App")
 local Parent = App.Parent
 local Core = Parent.Core
 local Parent1 = Parent.Parent
@@ -18,8 +15,8 @@ local ValidateFontInfoModule = require(Parent.Core.Style.Validator.validateFontI
 local ValidateTypographyInfoModule = require(Parent.Core.Style.Validator.validateTypographyInfo)
 local ValidateColorInfoModule = require(Parent.Core.Style.Validator.validateColorInfo)
 local PlayerContext = RoactModule.PureComponent:extend("PlayerContext")
-local Map = { [ControlStateModule.Default] = "TextDefault" }
-local Map1 = {
+local config = { [ControlStateModule.Default] = "TextDefault" }
+local config1 = {
 	[ControlStateModule.Default] = "IconOnHover",
 	[ControlStateModule.Hover] = "IconDefault"
 }
@@ -64,7 +61,7 @@ function PlayerContext.init(p1)
 end
 
 function PlayerContext.render(p1)
-	-- upvalues: WithStyleModule (copy), GetContentStyleModule (copy), Map1 (copy), Map (copy), RoactModule (copy), ImageSetComponentModule (copy), GenericTextLabelModule (copy)
+	-- upvalues: WithStyleModule (copy), GetContentStyleModule (copy), config1 (copy), config (copy), RoactModule (copy), ImageSetComponentModule (copy), GenericTextLabelModule (copy)
 	local ControlState = p1.state.controlState
 	local Text = p1.props.text
 	local Icon = p1.props.icon
@@ -73,9 +70,9 @@ function PlayerContext.render(p1)
 	local OnActivated = p1.props.onActivated
 	
 	return WithStyleModule(function(p2)
-		-- upvalues: GetContentStyleModule (upval), Map1 (upval), ControlState (copy), Map (upval), OnActivated (copy), p1 (copy), IconSize (copy), RoactModule (upval), HorizontalAlignment (copy), Icon (copy), ImageSetComponentModule (upval), Text (copy), GenericTextLabelModule (upval)
-		local ContentStyleModule = GetContentStyleModule(Map1, ControlState, p2)
-		local ContentStyleModule1 = GetContentStyleModule(Map, ControlState, p2)
+		-- upvalues: GetContentStyleModule (upval), config1 (upval), ControlState (copy), config (upval), OnActivated (copy), p1 (copy), IconSize (copy), RoactModule (upval), HorizontalAlignment (copy), Icon (copy), ImageSetComponentModule (upval), Text (copy), GenericTextLabelModule (upval)
+		local ContentStyleModule = GetContentStyleModule(config1, ControlState, p2)
+		local ContentStyleModule1 = GetContentStyleModule(config, ControlState, p2)
 		local ContentStyleModule2 = OnActivated and ContentStyleModule or ContentStyleModule1
 		local IconTransparency = if p1.props.iconTransparency then p1.props.iconTransparency elseif p1.props.iconColor then 0 else ContentStyleModule2.Transparency
 		local IconColor = if p1.props.iconColor then p1.props.iconColor else ContentStyleModule2.Color

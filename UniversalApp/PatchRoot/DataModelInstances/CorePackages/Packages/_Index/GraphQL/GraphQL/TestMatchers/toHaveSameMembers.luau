@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local InspectFunction = require(script.Parent.Parent.Parent.LuauPolyfill).util.inspect
+﻿local InspectFunction = require(script.Parent.Parent.Parent.LuauPolyfill).util.inspect
 local ArrayContainsModule = require(script.Parent.Parent.luaUtils.arrayContains)
 
 return function(p1, List, p2)
@@ -12,11 +9,11 @@ return function(p1, List, p2)
 			message = ("Received array length %s / expected length %s"):format(tostring(#p1), (tostring(#List)))
 		}
 	end
-	for _, Value in ipairs(List) do
-		if not ArrayContainsModule(p1, Value, p2) then
+	for _, value in ipairs(List) do
+		if not ArrayContainsModule(p1, value, p2) then
 			return {
 				pass = false,
-				message = ("Expected item %s to be in Array %s"):format(InspectFunction(Value), InspectFunction(p1))
+				message = ("Expected item %s to be in Array %s"):format(InspectFunction(value), InspectFunction(p1))
 			}
 		end
 	end

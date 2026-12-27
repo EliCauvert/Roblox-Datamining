@@ -1,24 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local LoggerModule = require(Foundation.Utility.Logger)
 local _ = require(Foundation.Components.Types)
 
-local function getRoundedNumber(Scale: number): number --[[ Line: 27 | Recovered 7 calls inlined by the compiler ]]
-	return math.round(Scale * 1000) / 1000
+local function _(p1: number): number
+	return math.round(p1 * 1000) / 1000
 end
 
-local function getRGBAValues(p1, p2: number)
-	-- upvalues: getRoundedNumber (copy)
-	local RoundedR = math.round(p1.R * 255)
-	local RoundedG = math.round(p1.G * 255)
-	local RoundedB = math.round(p1.B * 255)
+local _ = function(p1, p2: number)
+	local Rounded = math.round(p1.R * 255)
+	local Rounded1 = math.round(p1.G * 255)
+	local Rounded2 = math.round(p1.B * 255)
 	
 	if p2 then
-		return RoundedR, RoundedG, RoundedB, getRoundedNumber(1 - p2)
+		return Rounded, Rounded1, Rounded2, math.round((1 - p2) * 1000) / 1000
 	else
-		return RoundedR, RoundedG, RoundedB
+		return Rounded, Rounded1, Rounded2
 	end
 end
 
@@ -38,8 +34,8 @@ local function collectTokens(List, Category, FullPath, p1)
 			})
 			continue
 		end
-		for _, Value1 in collectTokens(Value, Category, Text, p1) do
-			table.insert(List1, Value1)
+		for _, value in collectTokens(Value, Category, Text, p1) do
+			table.insert(List1, value)
 		end
 	end
 	return List1
@@ -48,11 +44,11 @@ end
 local function getTokenValue(p2, Text: string)
 	local v1 = p2
 	
-	for _, Value in string.split(Text, ".") do
+	for _, value in string.split(Text, ".") do
 		if v1 == nil or type(v1) ~= "table" then
 			return nil
 		end
-		v1 = v1[Value]
+		v1 = v1[value]
 	end
 	return v1
 end
@@ -65,8 +61,8 @@ local function tokenOverrideValuesCompatible(List, List1): boolean
 	if type(List) ~= "table" or type(List1) ~= "table" then
 		return typeof(List) == typeof(List1)
 	end
-	for i, Value in List do
-		if not tokenOverrideValuesCompatible(Value, List1[i]) then
+	for i, value in List do
+		if not tokenOverrideValuesCompatible(value, List1[i]) then
 			return false
 		end
 	end
@@ -83,121 +79,118 @@ return {
 		return type(p3) == "table" and (p3.Color3 ~= nil and (typeof(p3.Color3) == "Color3" and (p3.Transparency ~= nil and typeof(p3.Transparency) == "number")))
 	end,
 	formatColorPreviewHTML = function(p3, p4: number): string
-		-- upvalues: getRoundedNumber (copy)
-		local RoundedR = math.round(p3.R * 255)
-		local RoundedG = math.round(p3.G * 255)
-		local RoundedB = math.round(p3.B * 255)
-		local RoundedNumber = nil
-		local RoundedG1 = nil
-		local RoundedR1 = nil
-		local RoundedB1 = nil
+		local Rounded = math.round(p3.R * 255)
+		local Rounded1 = math.round(p3.G * 255)
+		local Rounded2 = math.round(p3.B * 255)
+		local RoundedRatio = nil
+		local Rounded4 = nil
+		local Rounded3 = nil
+		local Rounded5 = nil
 		
 		if p4 then
-			RoundedR1 = RoundedR
-			RoundedG1 = RoundedG
-			RoundedB1 = RoundedB
-			RoundedNumber = getRoundedNumber(1 - p4)
+			Rounded3 = Rounded
+			Rounded4 = Rounded1
+			Rounded5 = Rounded2
+			RoundedRatio = math.round((1 - p4) * 1000) / 1000
 		else
-			RoundedR1 = RoundedR
-			RoundedG1 = RoundedG
-			RoundedB1 = RoundedB
-			RoundedNumber = nil
+			Rounded3 = Rounded
+			Rounded4 = Rounded1
+			Rounded5 = Rounded2
+			RoundedRatio = nil
 		end
-		return `<span class="color-preview" style="background-color: rgba({RoundedR1},{RoundedG1},{RoundedB1},{RoundedNumber or 1});"></span>`
+		return `<span class="color-preview" style="background-color: rgba({Rounded3},{Rounded4},{Rounded5},{RoundedRatio or 1});"></span>`
 	end,
-	formatTokenValue = function(A: number): string
-		-- upvalues: getRoundedNumber (copy)
-		if typeof(A) == "Color3" then
-			return `rgb({math.round(A.R * 255)}, {math.round(A.G * 255)}, {math.round(A.B * 255)})`
+	formatTokenValue = function(p3: number): string
+		if typeof(p3) == "Color3" then
+			return `rgb({math.round(p3.R * 255)}, {math.round(p3.G * 255)}, {math.round(p3.B * 255)})`
 		end
-		if typeof(A) == "number" then
-			return (tostring(getRoundedNumber(A)))
+		if typeof(p3) == "number" then
+			return (tostring(math.round(p3 * 1000) / 1000))
 		end
-		if type(A) ~= "table" or (A.Color3 == nil or (typeof(A.Color3) ~= "Color3" or (A.Transparency == nil or typeof(A.Transparency) ~= "number"))) then
-			return (tostring(A))
+		if type(p3) ~= "table" or (p3.Color3 == nil or (typeof(p3.Color3) ~= "Color3" or (p3.Transparency == nil or typeof(p3.Transparency) ~= "number"))) then
+			return (tostring(p3))
 		end
-		local _Color3 = A.Color3
-		local Transparency: number = A.Transparency
-		local RoundedR = math.round(_Color3.R * 255)
-		local RoundedG = math.round(_Color3.G * 255)
-		local RoundedB = math.round(_Color3.B * 255)
-		local RoundedB1 = nil
-		local RoundedG1 = nil
-		local RoundedR1 = nil
-		local RoundedNumber = nil
+		local _Color3 = p3.Color3
+		local Transparency: number = p3.Transparency
+		local Rounded = math.round(_Color3.R * 255)
+		local Rounded1 = math.round(_Color3.G * 255)
+		local Rounded2 = math.round(_Color3.B * 255)
+		local Rounded5 = nil
+		local Rounded4 = nil
+		local Rounded3 = nil
+		local RoundedRatio = nil
 		
 		if Transparency then
-			RoundedR1 = RoundedR
-			RoundedG1 = RoundedG
-			RoundedB1 = RoundedB
-			RoundedNumber = getRoundedNumber(1 - Transparency)
+			Rounded3 = Rounded
+			Rounded4 = Rounded1
+			Rounded5 = Rounded2
+			RoundedRatio = math.round((1 - Transparency) * 1000) / 1000
 		else
-			RoundedR1 = RoundedR
-			RoundedG1 = RoundedG
-			RoundedB1 = RoundedB
-			RoundedNumber = nil
+			Rounded3 = Rounded
+			Rounded4 = Rounded1
+			Rounded5 = Rounded2
+			RoundedRatio = nil
 		end
-		return `rgba({RoundedR1}, {RoundedG1}, {RoundedB1}, {RoundedNumber})`
+		return `rgba({Rounded3}, {Rounded4}, {Rounded5}, {RoundedRatio})`
 	end,
-	formatTokenValueHTML = function(A: number): string
-		-- upvalues: getRoundedNumber (copy)
-		if typeof(A) == "Color3" then
-			return `<span class="color">{`<span class="color-preview" style="background-color: rgba({math.round(A.R * 255)},{math.round(A.G * 255)},{math.round(A.B * 255)},{1});"></span>`} rgb({math.round(A.R * 255)}, {math.round(A.G * 255)}, {math.round(A.B * 255)})</span>`
+	formatTokenValueHTML = function(p3: number): string
+		if typeof(p3) == "Color3" then
+			return `<span class="color">{`<span class="color-preview" style="background-color: rgba({math.round(p7.R * 255)},{math.round(p7.G * 255)},{math.round(p7.B * 255)},{1});"></span>`} rgb({math.round(p3.R * 255)}, {math.round(p3.G * 255)}, {math.round(p3.B * 255)})</span>`
 		end
-		if typeof(A) == "number" then
-			return (tostring(getRoundedNumber(A)))
+		if typeof(p3) == "number" then
+			return (tostring(math.round(p3 * 1000) / 1000))
 		end
-		if type(A) ~= "table" or (A.Color3 == nil or (typeof(A.Color3) ~= "Color3" or (A.Transparency == nil or typeof(A.Transparency) ~= "number"))) then
-			return (tostring(A))
+		if type(p3) ~= "table" or (p3.Color3 == nil or (typeof(p3.Color3) ~= "Color3" or (p3.Transparency == nil or typeof(p3.Transparency) ~= "number"))) then
+			return (tostring(p3))
 		end
-		local _Color3 = A.Color3
-		local Transparency: number = A.Transparency
-		local RoundedR = math.round(_Color3.R * 255)
-		local RoundedG = math.round(_Color3.G * 255)
-		local RoundedB = math.round(_Color3.B * 255)
-		local RoundedR1 = nil
-		local RoundedG1 = nil
-		local RoundedB1 = nil
-		local RoundedNumber = nil
+		local _Color3 = p3.Color3
+		local Transparency: number = p3.Transparency
+		local Rounded = math.round(_Color3.R * 255)
+		local Rounded1 = math.round(_Color3.G * 255)
+		local Rounded2 = math.round(_Color3.B * 255)
+		local Rounded3 = nil
+		local Rounded4 = nil
+		local Rounded5 = nil
+		local RoundedRatio = nil
 		
 		if Transparency then
-			RoundedR1 = RoundedR
-			RoundedG1 = RoundedG
-			RoundedB1 = RoundedB
-			RoundedNumber = getRoundedNumber(1 - Transparency)
+			Rounded3 = Rounded
+			Rounded4 = Rounded1
+			Rounded5 = Rounded2
+			RoundedRatio = math.round((1 - Transparency) * 1000) / 1000
 		else
-			RoundedR1 = RoundedR
-			RoundedG1 = RoundedG
-			RoundedB1 = RoundedB
-			RoundedNumber = nil
+			Rounded3 = Rounded
+			Rounded4 = Rounded1
+			Rounded5 = Rounded2
+			RoundedRatio = nil
 		end
-		local _Color31 = A.Color3
-		local Transparency1: number = A.Transparency
-		local RoundedR2 = math.round(_Color31.R * 255)
-		local RoundedG2 = math.round(_Color31.G * 255)
-		local RoundedB2 = math.round(_Color31.B * 255)
-		local RoundedNumber1 = nil
-		local RoundedR21 = nil
-		local RoundedG21 = nil
-		local RoundedB21 = nil
+		local _Color31 = p3.Color3
+		local Transparency1: number = p3.Transparency
+		local Rounded6 = math.round(_Color31.R * 255)
+		local Rounded61 = math.round(_Color31.G * 255)
+		local Rounded7 = math.round(_Color31.B * 255)
+		local RoundedRatio1 = nil
+		local Rounded8 = nil
+		local Rounded9 = nil
+		local Rounded10 = nil
 		
 		if Transparency1 then
-			RoundedR21 = RoundedR2
-			RoundedG21 = RoundedG2
-			RoundedB21 = RoundedB2
-			RoundedNumber1 = getRoundedNumber(1 - Transparency1)
+			Rounded8 = Rounded6
+			Rounded9 = Rounded61
+			Rounded10 = Rounded7
+			RoundedRatio1 = math.round((1 - Transparency1) * 1000) / 1000
 		else
-			RoundedR21 = RoundedR2
-			RoundedG21 = RoundedG2
-			RoundedB21 = RoundedB2
-			RoundedNumber1 = nil
+			Rounded8 = Rounded6
+			Rounded9 = Rounded61
+			Rounded10 = Rounded7
+			RoundedRatio1 = nil
 		end
-		return `<span class="color">{`<span class="color-preview" style="background-color: rgba({RoundedR21},{RoundedG21},{RoundedB21},{RoundedNumber1 or 1});"></span>`} rgba({RoundedR1}, {RoundedG1}, {RoundedB1}, {RoundedNumber})</span>`
+		return `<span class="color">{`<span class="color-preview" style="background-color: rgba({Rounded8},{Rounded9},{Rounded10},{RoundedRatio1 or 1});"></span>`} rgba({Rounded3}, {Rounded4}, {Rounded5}, {RoundedRatio})</span>`
 	end,
 	collectTokens = collectTokens,
 	collectTokensWithSubcategories = function(List, Category, Text: string, p3)
 		-- upvalues: collectTokens (copy)
-		local T = {}
+		local t = {}
 		
 		for Key, Value in List do
 			local Text1 = if Text then `{Text}.{Key}` else Key
@@ -206,41 +199,43 @@ return {
 				if p3 and (type(Value) == "table" and (Value.Color3 ~= nil and (typeof(Value.Color3) == "Color3" and (Value.Transparency ~= nil and typeof(Value.Transparency) == "number")))) then
 					local Default1 = if Text then Text:split(".")[1] else "Default"
 					
-					if not T[Default1] then
-						T[Default1] = {}
+					if not t[Default1] then
+						t[Default1] = {}
 					end
-					table.insert(T[Default1], {
+					table.insert(t[Default1], {
 						key = Key,
 						value = Value,
 						category = Category,
 						fullPath = Text1
 					})
+					continue
 				else
 					if not Text then
 						local CollectTokensResult = collectTokens(Value, Category, Key, p3)
 						
 						if #CollectTokensResult > 0 then
-							T[Key] = CollectTokensResult
+							t[Key] = CollectTokensResult
+							continue
 						end
 						continue
 					end
 					local CollectTokensResult1 = collectTokens(Value, Category, Text1, p3)
 					local v2 = Text:split(".")[1]
 					
-					if not T[v2] then
-						T[v2] = {}
+					if not t[v2] then
+						t[v2] = {}
 					end
-					for _, Value1 in CollectTokensResult1 do
-						table.insert(T[v2], Value1)
+					for _, value in CollectTokensResult1 do
+						table.insert(t[v2], value)
 					end
 				end
 			else
 				local Default = if Text then Text:split(".")[1] else "Default"
 				
-				if not T[Default] then
-					T[Default] = {}
+				if not t[Default] then
+					t[Default] = {}
 				end
-				table.insert(T[Default], {
+				table.insert(t[Default], {
 					key = Key,
 					value = Value,
 					category = Category,
@@ -248,16 +243,16 @@ return {
 				})
 			end
 		end
-		return T
+		return t
 	end,
 	hasSubcategories = function(List): boolean
 		local Flag = nil
-		for _, Value in List do
-			if type(Value) == "table" then
+		for _, value in List do
+			if type(value) == "table" then
 				Flag = false
 				
-				for _, Value1 in Value do
-					if type(Value1) == "table" or typeof(Value1) == "Color3" or typeof(Value1) == "number" then
+				for _, value1 in value do
+					if type(value1) == "table" or typeof(value1) == "Color3" or typeof(value1) == "number" then
 						Flag = true
 						break
 					end

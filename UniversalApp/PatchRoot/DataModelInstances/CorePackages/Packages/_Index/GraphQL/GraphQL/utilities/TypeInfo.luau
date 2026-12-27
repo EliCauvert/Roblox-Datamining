@@ -1,15 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Array = require(Parent.Parent.LuauPolyfill).Array
 local NullModule = require(Parent.luaUtils.null)
 local Language = Parent.language
 local Type = Parent.type
 local VisitorModule = require(Language.visitor)
-local AstModule = require(Language.ast)
 local Kind = require(Language.kinds).Kind
-local IsNodeFunction = AstModule.isNode
+local IsNodeFunction = require(Language.ast).isNode
 local GetVisitFnFunction = VisitorModule.getVisitFn
 local _ = require(Type.schema)
 local _ = require(Type.directives)
@@ -30,104 +26,104 @@ local TypeMetaFieldDef = IntrospectionModule.TypeMetaFieldDef
 local TypeNameMetaFieldDef = IntrospectionModule.TypeNameMetaFieldDef
 local TypeFromASTFunction = require(Parent.utilities.typeFromAST).typeFromAST
 
-local function unwrapNull(InputTypeStackEntry) --[[ Line: 79 | Recovered 6 calls inlined by the compiler ]]
+local function _(NullModule1)
 	-- upvalues: NullModule (copy)
-	return if InputTypeStackEntry == NullModule then nil else InputTypeStackEntry
+	return if NullModule1 == NullModule then nil else NullModule1
 end
 
 local TypeInfo = {}
-local Metatable = { __index = TypeInfo }
+local config = { __index = TypeInfo }
 local GetFieldDef = nil
 
 function TypeInfo.new(_schema, p1, p2)
-	-- upvalues: Metatable (copy), GetFieldDef (ref), IsInputTypeFunction (copy), IsCompositeTypeFunction (copy), IsOutputTypeFunction (copy)
-	local Meta = setmetatable({}, Metatable)
-	Meta._schema = _schema
-	Meta._typeStack = {}
-	Meta._parentTypeStack = {}
-	Meta._inputTypeStack = {}
-	Meta._fieldDefStack = {}
-	Meta._defaultValueStack = {}
-	Meta._directive = nil
-	Meta._argument = nil
-	Meta._enumValue = nil
-	Meta._getFieldDef = p1 or GetFieldDef
+	-- upvalues: config (copy), GetFieldDef (ref), IsInputTypeFunction (copy), IsCompositeTypeFunction (copy), IsOutputTypeFunction (copy)
+	local self = setmetatable({}, config)
+	self._schema = _schema
+	self._typeStack = {}
+	self._parentTypeStack = {}
+	self._inputTypeStack = {}
+	self._fieldDefStack = {}
+	self._defaultValueStack = {}
+	self._directive = nil
+	self._argument = nil
+	self._enumValue = nil
+	self._getFieldDef = p1 or GetFieldDef
 	
 	if p2 then
 		if IsInputTypeFunction(p2) then
-			table.insert(Meta._inputTypeStack, p2)
+			table.insert(self._inputTypeStack, p2)
 		end
 		if IsCompositeTypeFunction(p2) then
-			table.insert(Meta._parentTypeStack, p2)
+			table.insert(self._parentTypeStack, p2)
 		end
 		if IsOutputTypeFunction(p2) then
-			table.insert(Meta._typeStack, p2)
+			table.insert(self._typeStack, p2)
 		end
 	end
-	return Meta
+	return self
 end
 
 function TypeInfo.getType(p1)
-	-- upvalues: NullModule (copy), unwrapNull (copy)
+	-- upvalues: NullModule (copy)
 	if #p1._typeStack > 0 then
 		local TypeStackEntry = p1._typeStack[#p1._typeStack]
 		
-		return unwrapNull(TypeStackEntry)
+		return if TypeStackEntry == NullModule then nil else TypeStackEntry
 	else
 		return nil
 	end
 end
 
 function TypeInfo.getParentType(p1)
-	-- upvalues: NullModule (copy), unwrapNull (copy)
+	-- upvalues: NullModule (copy)
 	if #p1._parentTypeStack > 0 then
 		local ParentTypeStackEntry = p1._parentTypeStack[#p1._parentTypeStack]
 		
-		return unwrapNull(ParentTypeStackEntry)
+		return if ParentTypeStackEntry == NullModule then nil else ParentTypeStackEntry
 	else
 		return nil
 	end
 end
 
 function TypeInfo.getInputType(p1)
-	-- upvalues: NullModule (copy), unwrapNull (copy)
+	-- upvalues: NullModule (copy)
 	if #p1._inputTypeStack > 0 then
 		local InputTypeStackEntry = p1._inputTypeStack[#p1._inputTypeStack]
 		
-		return unwrapNull(InputTypeStackEntry)
+		return if InputTypeStackEntry == NullModule then nil else InputTypeStackEntry
 	else
 		return nil
 	end
 end
 
 function TypeInfo.getParentInputType(p1)
-	-- upvalues: NullModule (copy), unwrapNull (copy)
+	-- upvalues: NullModule (copy)
 	if #p1._inputTypeStack > 1 then
 		local InputTypeStackEntry = p1._inputTypeStack[#p1._inputTypeStack - 1]
 		
-		return unwrapNull(InputTypeStackEntry)
+		return if InputTypeStackEntry == NullModule then nil else InputTypeStackEntry
 	else
 		return nil
 	end
 end
 
 function TypeInfo.getFieldDef(p1)
-	-- upvalues: NullModule (copy), unwrapNull (copy)
+	-- upvalues: NullModule (copy)
 	if #p1._fieldDefStack > 0 then
 		local FieldDefStackEntry = p1._fieldDefStack[#p1._fieldDefStack]
 		
-		return unwrapNull(FieldDefStackEntry)
+		return if FieldDefStackEntry == NullModule then nil else FieldDefStackEntry
 	else
 		return nil
 	end
 end
 
 function TypeInfo.getDefaultValue(p1)
-	-- upvalues: NullModule (copy), unwrapNull (copy)
+	-- upvalues: NullModule (copy)
 	if #p1._defaultValueStack > 0 then
 		local DefaultValueStackEntry = p1._defaultValueStack[#p1._defaultValueStack]
 		
-		return unwrapNull(DefaultValueStackEntry)
+		return if DefaultValueStackEntry == NullModule then nil else DefaultValueStackEntry
 	else
 		return nil
 	end
@@ -170,6 +166,8 @@ function TypeInfo.enter(p1, p2)
 		end
 		table.insert(p1._fieldDefStack, if FieldDef then FieldDef else NullModule)
 		table.insert(p1._typeStack, if IsOutputTypeFunction(Type) then Type else NullModule)
+		
+		return
 	else
 		if Kind1 == Kind.DIRECTIVE then
 			p1._directive = Schema:getDirective(p2.name.value)
@@ -188,6 +186,8 @@ function TypeInfo.enter(p1, p2)
 				MutationType = Schema:getSubscriptionType()
 			end
 			table.insert(p1._typeStack, if IsObjectTypeFunction(MutationType) then MutationType else NullModule)
+			
+			return
 		else
 			if Kind1 == Kind.INLINE_FRAGMENT or Kind1 == Kind.FRAGMENT_DEFINITION then
 				local TypeCondition = p2.typeCondition
@@ -221,6 +221,8 @@ function TypeInfo.enter(p1, p2)
 				p1._argument = FindResult
 				table.insert(p1._defaultValueStack, if FindResult then FindResult.defaultValue else NullModule)
 				table.insert(p1._inputTypeStack, if IsInputTypeFunction(Type1) then Type1 else NullModule)
+				
+				return
 			else
 				if Kind1 == Kind.LIST then
 					local NullableType = GetNullableTypeFunction(p1:getInputType())
@@ -244,9 +246,14 @@ function TypeInfo.enter(p1, p2)
 					end
 					table.insert(p1._defaultValueStack, if GetResult then GetResult.defaultValue else NullModule)
 					table.insert(p1._inputTypeStack, if IsInputTypeFunction(Type) then Type else NullModule)
+					
+					return
 				elseif Kind1 == Kind.ENUM then
 					local NamedType = GetNamedTypeFunction(p1:getInputType())
 					p1._enumValue = if IsEnumTypeFunction(NamedType) then NamedType:getValue(p2.value) else nil
+					
+					return
+				else
 				end
 			end
 		end
@@ -305,17 +312,7 @@ GetFieldDef = function(p1, QueryType, p2)
 	-- upvalues: SchemaMetaFieldDef (copy), TypeMetaFieldDef (copy), TypeNameMetaFieldDef (copy), IsCompositeTypeFunction (copy), IsObjectTypeFunction (copy), IsInterfaceTypeFunction (copy)
 	local Value = p2.name.value
 	
-	if Value == SchemaMetaFieldDef.name and p1:getQueryType() == QueryType then
-		return SchemaMetaFieldDef
-	elseif Value == TypeMetaFieldDef.name and p1:getQueryType() == QueryType then
-		return TypeMetaFieldDef
-	elseif Value == TypeNameMetaFieldDef.name and IsCompositeTypeFunction(QueryType) then
-		return TypeNameMetaFieldDef
-	elseif IsObjectTypeFunction(QueryType) or IsInterfaceTypeFunction(QueryType) then
-		return QueryType:getFields():get(Value)
-	else
-		return nil
-	end
+	return if Value == SchemaMetaFieldDef.name and p1:getQueryType() == QueryType then SchemaMetaFieldDef elseif Value == TypeMetaFieldDef.name and p1:getQueryType() == QueryType then TypeMetaFieldDef elseif Value == TypeNameMetaFieldDef.name and IsCompositeTypeFunction(QueryType) then TypeNameMetaFieldDef elseif IsObjectTypeFunction(QueryType) or IsInterfaceTypeFunction(QueryType) then QueryType:getFields():get(Value) else nil
 end
 
 return {

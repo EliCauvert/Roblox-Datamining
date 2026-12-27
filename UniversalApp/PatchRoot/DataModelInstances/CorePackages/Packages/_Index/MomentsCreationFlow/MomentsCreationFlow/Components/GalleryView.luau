@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local CryoModule = require(Parent.Cryo)
@@ -36,14 +33,10 @@ return function(p1)
 	local UseRefResult = ReactModule.useRef(false)
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: UseStateResult (copy), p1 (copy), CryoModule (upval)
-		if UseStateResult then
-			return CryoModule.List.filter(p1.captures, function(p2): boolean
-				-- upvalues: UseStateResult (upval)
-				return p2.CaptureType == UseStateResult
-			end)
-		else
-			return p1.captures
-		end
+		return if UseStateResult then CryoModule.List.filter(p1.captures, function(p2): boolean
+			-- upvalues: UseStateResult (upval)
+			return p2.CaptureType == UseStateResult
+		end) else p1.captures
 	end, { p1.captures, UseStateResult })
 	ReactModule.useEffect(function()
 		-- upvalues: p1 (copy), UseRefResult (copy), UseContextResult (copy), EventNamesModule (upval)
@@ -52,40 +45,6 @@ return function(p1)
 			UseContextResult.fireEvent(EventNamesModule.EditingFlowGalleryNoCapturesAvailable)
 		end
 	end, { p1.captures })
-	local UseCallbackResult = UseCallbackFunction(function(Capture, _)
-		-- upvalues: ReactModule (upval), CaptureItemModule (upval), p1 (copy)
-		return ReactModule.createElement(CaptureItemModule, {
-			zIndex = 1,
-			capture = Capture,
-			onActivated = p1.onCaptureSelected,
-			selected = p1.selectedCapture == Capture
-		})
-	end, { p1.selectedCapture, p1.onCaptureSelected })
-	local UseCallbackResult1 = UseCallbackFunction(function()
-		-- upvalues: ReactModule (upval), View (upval), Text (upval), UseContextResult (copy), CreationFlowLocalizationModule (upval)
-		return ReactModule.createElement(View, { tag = "shrink size-full-full" }, {
-			EmptyState = ReactModule.createElement(Text, {
-				tag = "anchor-top-center auto-xy content-action-emphasis padding-large position-top-center text-align-x-center text-align-y-center text-body-medium",
-				Text = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralEmptyStateText)
-			})
-		})
-	end, { UseContextResult })
-	local UseCallbackResult2 = UseCallbackFunction(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(nil)
-	end, {})
-	local UseCallbackResult3 = UseCallbackFunction(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(Enum.CaptureType.Screenshot)
-	end, {})
-	local UseCallbackResult4 = UseCallbackFunction(function()
-		-- upvalues: UseStateResult2 (copy)
-		UseStateResult2(Enum.CaptureType.Video)
-	end, {})
-	local UseCallbackResult5 = UseCallbackFunction(function()
-		-- upvalues: UseContextResult (copy)
-		UseContextResult.fetchAdditionalCaptures()
-	end, { UseContextResult })
 	
 	return ReactModule.createElement(View, {
 		tag = "align-x-center auto-y align-y-bottom anchor-bottom-center gap-large position-bottom-center col shrink size-full-0",
@@ -106,7 +65,10 @@ return function(p1)
 			AllChip = ReactModule.createElement(Chip, {
 				LayoutOrder = 1,
 				isChecked = UseStateResult == nil,
-				onActivated = UseCallbackResult2,
+				onActivated = UseCallbackFunction(function()
+					-- upvalues: UseStateResult2 (copy)
+					UseStateResult2(nil)
+				end, {}),
 				size = FoundationModule.Enums.ChipSize.Small,
 				text = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralAllChipLabel)
 			}),
@@ -114,7 +76,10 @@ return function(p1)
 				LayoutOrder = 2,
 				isChecked = UseStateResult == Enum.CaptureType.Screenshot,
 				leading = Image,
-				onActivated = UseCallbackResult3,
+				onActivated = UseCallbackFunction(function()
+					-- upvalues: UseStateResult2 (copy)
+					UseStateResult2(Enum.CaptureType.Screenshot)
+				end, {}),
 				size = FoundationModule.Enums.ChipSize.Small,
 				text = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralPhotosChipLabel)
 			}),
@@ -122,7 +87,10 @@ return function(p1)
 				LayoutOrder = 3,
 				isChecked = UseStateResult == Enum.CaptureType.Video,
 				leading = VideoCamera,
-				onActivated = UseCallbackResult4,
+				onActivated = UseCallbackFunction(function()
+					-- upvalues: UseStateResult2 (copy)
+					UseStateResult2(Enum.CaptureType.Video)
+				end, {}),
 				size = FoundationModule.Enums.ChipSize.Small,
 				text = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralVideosChipLabel)
 			})
@@ -145,10 +113,29 @@ return function(p1)
 					minItemWidth = 100
 				},
 				items = UseMemoResult,
-				onShowMoreCallback = UseCallbackResult5,
+				onShowMoreCallback = UseCallbackFunction(function()
+					-- upvalues: UseContextResult (copy)
+					UseContextResult.fetchAdditionalCaptures()
+				end, { UseContextResult }),
 				padding = { bottom = UDim.new(0, UseTokensResult.Padding.Large) },
-				renderEmptyState = UseCallbackResult1,
-				renderItem = UseCallbackResult,
+				renderEmptyState = UseCallbackFunction(function()
+					-- upvalues: ReactModule (upval), View (upval), Text (upval), UseContextResult (copy), CreationFlowLocalizationModule (upval)
+					return ReactModule.createElement(View, { tag = "shrink size-full-full" }, {
+						EmptyState = ReactModule.createElement(Text, {
+							tag = "anchor-top-center auto-xy content-action-emphasis padding-large position-top-center text-align-x-center text-align-y-center text-body-medium",
+							Text = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralEmptyStateText)
+						})
+					})
+				end, { UseContextResult }),
+				renderItem = UseCallbackFunction(function(Capture, _)
+					-- upvalues: ReactModule (upval), CaptureItemModule (upval), p1 (copy)
+					return ReactModule.createElement(CaptureItemModule, {
+						zIndex = 1,
+						capture = Capture,
+						onActivated = p1.onCaptureSelected,
+						selected = p1.selectedCapture == Capture
+					})
+				end, { p1.selectedCapture, p1.onCaptureSelected }),
 				shouldShowShowMoreButton = not UseContextResult.capturesPagesIsFinished(),
 				showMoreButtonText = UseContextResult.getLocalization(CreationFlowLocalizationModule.GeneralCtaShowMore)
 			})

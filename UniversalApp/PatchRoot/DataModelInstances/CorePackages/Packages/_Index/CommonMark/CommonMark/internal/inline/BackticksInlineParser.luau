@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local CommonMark = script:FindFirstAncestor("CommonMark")
+﻿local CommonMark = script:FindFirstAncestor("CommonMark")
 local CharactersModule = require(CommonMark.text.Characters)
 local _ = require(CommonMark.parser.beta.InlineContentParser)
 local _ = require(CommonMark.parser.beta.InlineContentParserFactory)
@@ -12,15 +9,15 @@ local _ = require(CommonMark.parser.beta.Position)
 local ByteFunction = string.byte
 local GsubFunction = string.gsub
 local SubFunction = string.sub
-local Module = {}
-Module.__index = Module
+local BackticksInlineParserModule = {}
+BackticksInlineParserModule.__index = BackticksInlineParserModule
 
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({ _scannedToEnd = false, _backtickPositions = {} }, Module))
+function BackticksInlineParserModule.new()
+	-- upvalues: BackticksInlineParserModule (copy)
+	return (setmetatable({ _scannedToEnd = false, _backtickPositions = {} }, BackticksInlineParserModule))
 end
 
-function Module:tryParse(p1)
+function BackticksInlineParserModule:tryParse(p1)
 	-- upvalues: NodesModule (copy), ParsedInlineModule (copy), GsubFunction (copy), ByteFunction (copy), CharactersModule (copy), SubFunction (copy)
 	local ScannerResult = p1:scanner()
 	local PositionResult = ScannerResult:position()
@@ -56,23 +53,23 @@ function Module:tryParse(p1)
 	return ParsedInlineModule.of(NodesModule.Text(ScannerResult:getSource(PositionResult, PositionResult1):getContent()), PositionResult1)
 end
 
-local Module1 = {}
-Module1.__index = Module1
+local Module = {}
+Module.__index = Module
 
-function Module1.new()
-	-- upvalues: Module1 (copy)
-	return (setmetatable({}, Module1))
+function Module.new()
+	-- upvalues: Module (copy)
+	return (setmetatable({}, Module))
 end
 
-function Module1:getTriggerCharacters()
+function Module:getTriggerCharacters()
 	return { [96] = true }
 end
 
-function Module1:create()
-	-- upvalues: Module (copy)
-	return Module.new()
+function Module:create()
+	-- upvalues: BackticksInlineParserModule (copy)
+	return BackticksInlineParserModule.new()
 end
 
-Module.Factory = Module1
+BackticksInlineParserModule.Factory = Module
 
-return Module
+return BackticksInlineParserModule

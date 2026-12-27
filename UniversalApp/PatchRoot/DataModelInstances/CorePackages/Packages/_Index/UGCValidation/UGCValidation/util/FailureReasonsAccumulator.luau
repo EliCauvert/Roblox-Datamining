@@ -1,22 +1,21 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
+﻿local FailureReasonsAccumulatorModule = {}
+FailureReasonsAccumulatorModule.__index = FailureReasonsAccumulatorModule
 
-local Module = {}
-Module.__index = Module
-
-function Module.new()
-	-- upvalues: Module (copy)
-	return (setmetatable({ passed = true, reasons = {} }, Module))
+function FailureReasonsAccumulatorModule.new()
+	-- upvalues: FailureReasonsAccumulatorModule (copy)
+	return (setmetatable({ passed = true, reasons = {} }, FailureReasonsAccumulatorModule))
 end
 
-function Module:updateReasons(p1, List)
+function FailureReasonsAccumulatorModule:updateReasons(p1, List)
 	if not p1 then
 		table.insert(self.reasons, table.concat(List, "\n"))
 		self.passed = false
+		
+		return
 	end
 end
 
-function Module:getFinalResults()
+function FailureReasonsAccumulatorModule:getFinalResults()
 	if self.passed then
 		return true
 	else
@@ -24,4 +23,4 @@ function Module:getFinalResults()
 	end
 end
 
-return Module
+return FailureReasonsAccumulatorModule

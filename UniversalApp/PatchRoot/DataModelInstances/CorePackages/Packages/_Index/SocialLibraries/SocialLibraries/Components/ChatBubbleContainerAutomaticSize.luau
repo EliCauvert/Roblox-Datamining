@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
+﻿local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
 local React = DependenciesModule.React
 local UIBlox = DependenciesModule.UIBlox
 local Object = DependenciesModule.LuauPolyfill.Object
 local _Rect = Rect.new(10, 10, 11, 11)
-local Map = {
+local Frame = {
 	isIncoming = false,
 	hasTail = false,
 	padding = 12,
@@ -16,35 +13,35 @@ local Map = {
 	overrideImageColor = false
 }
 
-return function(Frame: Frame)
-	-- upvalues: React (copy), Map (copy), UIBlox (copy), _Rect (copy), Object (copy)
+return function(Frame1: Frame)
+	-- upvalues: React (copy), Frame (copy), UIBlox (copy), _Rect (copy), Object (copy)
 	local UseStateResult, UseStateResult2 = React.useState(0)
-	local Callback = Frame[React.Change.AbsoluteSize] or Map[React.Change.AbsoluteSize]
+	local Callback = Frame1[React.Change.AbsoluteSize] or Frame[React.Change.AbsoluteSize]
 	
 	return UIBlox.Style.withStyle(function(p1)
-		-- upvalues: Frame (copy), Map (upval), React (upval), UseStateResult (copy), _Rect (upval), Callback (copy), Object (upval), UseStateResult2 (copy)
-		local Children = Frame.children or {}
-		local HasTail = Frame.hasTail or Map.hasTail
-		local IsIncoming = Frame.isIncoming or Map.isIncoming
-		local IsPending = Frame.isPending or Map.isPending
+		-- upvalues: Frame1 (copy), Frame (upval), React (upval), UseStateResult (copy), _Rect (upval), Callback (copy), Object (upval), UseStateResult2 (copy)
+		local Children = Frame1.children or {}
+		local HasTail = Frame1.hasTail or Frame.hasTail
+		local IsIncoming = Frame1.isIncoming or Frame.isIncoming
+		local IsPending = Frame1.isPending or Frame.isPending
 		local UIDefault = if IsIncoming then p1.Theme.UIDefault elseif IsPending then p1.Theme.UIMuted else p1.Theme.UIEmphasis
 		local Color = UIDefault.Color
 		local Transparency = UIDefault.Transparency
 		
-		if Frame.overrideImageColor or Map.overrideImageColor then
+		if Frame1.overrideImageColor or Frame.overrideImageColor then
 			Color = nil
 			
 			if not IsPending then
 				Transparency = nil
 			end
 		end
-		local _UDim = UDim.new(0, Frame.padding or Map.padding)
+		local _UDim = UDim.new(0, Frame1.padding or Frame.padding)
 		
 		return React.createElement("Frame", {
 			BackgroundTransparency = 1,
 			AutomaticSize = Enum.AutomaticSize.XY,
 			Size = UDim2.new(0, UseStateResult + 6, 0, 0),
-			LayoutOrder = Frame.LayoutOrder or Map.LayoutOrder
+			LayoutOrder = Frame1.LayoutOrder or Frame.LayoutOrder
 		}, {
 			bubble = React.createElement("ImageLabel", {
 				AutomaticSize = Enum.AutomaticSize.XY,

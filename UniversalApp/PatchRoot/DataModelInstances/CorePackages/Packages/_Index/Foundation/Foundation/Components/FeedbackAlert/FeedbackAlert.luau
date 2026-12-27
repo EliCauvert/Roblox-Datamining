@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.6ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
@@ -29,11 +26,11 @@ local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local IconVariant = BuilderIconsModule.IconVariant
 local UseFeedbackAlertVariantsModule = require(script.Parent.useFeedbackAlertVariants)
-local Config = { testId = "--foundation-feedback-alert" }
+local config = { testId = "--foundation-feedback-alert" }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), UseTokensModule (copy), UseFeedbackAlertVariantsModule (copy), ReactUtilsModule (copy), EscapeRichTextModule (copy), ReactModule (copy), ControlStateModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), AlertConstantsModule (copy), IconSizeModule (copy), IconVariant (copy), TextModule (copy), StateLayerAffordanceModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), AlertActionsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseFeedbackAlertVariantsModule (copy), ReactUtilsModule (copy), EscapeRichTextModule (copy), ReactModule (copy), ControlStateModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), AlertConstantsModule (copy), IconSizeModule (copy), IconVariant (copy), TextModule (copy), StateLayerAffordanceModule (copy), FlagsModule (copy), ActionAffordanceModule (copy), ActionAffordanceActionModule (copy), InputSizeModule (copy), ActionAffordanceVariantModule (copy), CloseAffordanceModule (copy), CloseAffordanceVariantModule (copy), AlertActionsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseFeedbackAlertVariantsModuleResult = UseFeedbackAlertVariantsModule(UseTokensModule(), WithDefaultsModuleResult.severity)
 	local UseComposedRefResult = ReactUtilsModule.useComposedRef(p2)
 	local EscapeRichTextModuleResult = if WithDefaultsModuleResult.link then EscapeRichTextModule(WithDefaultsModuleResult.link.text) else nil

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 29.8ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
 local _ = require(script.Parent.custom_options)
 local MarketplaceCatalogItemCommonModule = require(script.Parent.marketplace_catalog_item_common)
@@ -94,22 +91,22 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult11, WriteTagResult2_10, self.creating_universe_id)
 	end
 	if self.taxonomy ~= nil and #self.taxonomy > 0 then
-		for _, Value in self.taxonomy do
-			local EncodeResult = Value:encode()
+		for _, value in self.taxonomy do
+			local EncodeResult = value:encode()
 			local WriteTagResult12, WriteTagResult2_11 = ProtoModule.writeTag(Buf, Count, 11, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult12, WriteTagResult2_11, EncodeResult, buffer.len(EncodeResult))
 		end
 	end
 	if self.render_properties ~= nil and #self.render_properties > 0 then
-		for _, RenderProperty in self.render_properties do
+		for _, renderProperty in self.render_properties do
 			local WriteTagResult14, WriteTagResult2_13 = ProtoModule.writeTag(Buf, Count, 12, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult14, WriteTagResult2_13, RenderProperty)
+			Buf, Count = ProtoModule.writeString(WriteTagResult14, WriteTagResult2_13, renderProperty)
 		end
 	end
 	if self.item_restrictions ~= nil and #self.item_restrictions > 0 then
-		for _, ItemRestriction in self.item_restrictions do
+		for _, itemRestriction in self.item_restrictions do
 			local WriteTagResult15, WriteTagResult2_14 = ProtoModule.writeTag(Buf, Count, 13, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult15, WriteTagResult2_14, ItemRestriction)
+			Buf, Count = ProtoModule.writeString(WriteTagResult15, WriteTagResult2_14, itemRestriction)
 		end
 	end
 	if self.is_high_definition ~= nil then
@@ -145,8 +142,8 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult21, WriteTagResult2_20, self.favorite_count)
 	end
 	if self.timed_options ~= nil and #self.timed_options > 0 then
-		for _, TimedOption in self.timed_options do
-			local EncodeResult = TimedOption:encode()
+		for _, timedOption in self.timed_options do
+			local EncodeResult = timedOption:encode()
 			local WriteTagResult22, WriteTagResult2_21 = ProtoModule.writeTag(Buf, Count, 22, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult22, WriteTagResult2_21, EncodeResult, buffer.len(EncodeResult))
 		end
@@ -164,9 +161,9 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeString(WriteTagResult25, WriteTagResult2_24, self.sale_location_type)
 	end
 	if self.item_status ~= nil and #self.item_status > 0 then
-		for _, Value1 in self.item_status do
+		for _, value1 in self.item_status do
 			local WriteTagResult26, WriteTagResult2_25 = ProtoModule.writeTag(Buf, Count, 26, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult26, WriteTagResult2_25, Value1)
+			Buf, Count = ProtoModule.writeString(WriteTagResult26, WriteTagResult2_25, value1)
 		end
 	end
 	if self.price_status ~= nil then
@@ -186,16 +183,16 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult30, WriteTagResult2_29, if self.is_purchasable then 1 else 0)
 	end
 	if self.variant_attributes ~= nil and #self.variant_attributes > 0 then
-		for _, VariantAttribute in self.variant_attributes do
-			local EncodeResult = VariantAttribute:encode()
+		for _, variantAttribute in self.variant_attributes do
+			local EncodeResult = variantAttribute:encode()
 			local WriteTagResult31, WriteTagResult2_30 = ProtoModule.writeTag(Buf, Count, 31, ProtoModule.wireTypes.lengthDelimited)
 			Buf, Count = ProtoModule.writeBuffer(WriteTagResult31, WriteTagResult2_30, EncodeResult, buffer.len(EncodeResult))
 		end
 	end
 	if self.genres ~= nil and #self.genres > 0 then
-		for _, Genre in self.genres do
+		for _, genre in self.genres do
 			local WriteTagResult32, WriteTagResult2_31 = ProtoModule.writeTag(Buf, Count, 32, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult32, WriteTagResult2_31, Genre)
+			Buf, Count = ProtoModule.writeString(WriteTagResult32, WriteTagResult2_31, genre)
 		end
 	end
 	if self.licensing ~= nil then
@@ -216,149 +213,149 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy), MarketplaceCatalogItemCommonModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v81 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 4 then
 				local VarInt
-				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				VarInt, v81 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.creator_has_verified_badge = VarInt ~= 0
 			elseif Tag == 6 then
-				NewModule.price, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.price, v81 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 14 then
 				local VarInt1
-				VarInt1, A = ProtoModule.readVarInt(Buf, A)
+				VarInt1, v81 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_high_definition = VarInt1 ~= 0
 			elseif Tag == 15 then
 				local VarInt2
-				VarInt2, A = ProtoModule.readVarInt(Buf, A)
+				VarInt2, v81 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_pbr = VarInt2 ~= 0
 			elseif Tag == 16 then
 				local VarInt3
-				VarInt3, A = ProtoModule.readVarInt(Buf, A)
+				VarInt3, v81 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.has_resellers = VarInt3 ~= 0
 			elseif Tag == 17 then
-				NewModule.lowest_price, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.lowest_price, v81 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 18 then
-				NewModule.lowest_resale_price, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.lowest_resale_price, v81 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 19 then
-				NewModule.total_quantity, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.total_quantity, v81 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 20 then
-				NewModule.units_available_for_consumption, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.units_available_for_consumption, v81 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 21 then
-				NewModule.favorite_count, A = ProtoModule.readVarIntI32(Buf, A)
+				NewModule.favorite_count, v81 = ProtoModule.readVarIntI32(Buf, v1)
 			elseif Tag == 24 then
 				local VarInt4
-				VarInt4, A = ProtoModule.readVarInt(Buf, A)
+				VarInt4, v81 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_off_sale = VarInt4 ~= 0
 			elseif Tag == 29 then
 				local VarInt5
-				VarInt5, A = ProtoModule.readVarInt(Buf, A)
+				VarInt5, v81 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.owned = VarInt5 ~= 0
 			elseif Tag == 30 then
 				local VarInt6
-				VarInt6, A = ProtoModule.readVarInt(Buf, A)
+				VarInt6, v81 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.is_purchasable = VarInt6 ~= 0
 			elseif Tag == 36 then
-				NewModule.original_price, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.original_price, v81 = ProtoModule.readVarIntI64(Buf, v1)
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v81 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.id = buffer.tostring(Buffer1)
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.name = buffer.tostring(Buffer2)
 			elseif Tag == 3 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				Buffer3, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.creator_name = buffer.tostring(Buffer3)
 			elseif Tag == 5 then
 				local Buffer4
-				Buffer4, A = ProtoModule.readBuffer(Buf, A)
+				Buffer4, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.asset_type = buffer.tostring(Buffer4)
 			elseif Tag == 7 then
 				local Buffer5
-				Buffer5, A = ProtoModule.readBuffer(Buf, A)
+				Buffer5, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.description = buffer.tostring(Buffer5)
 			elseif Tag == 8 then
 				local Buffer6
-				Buffer6, A = ProtoModule.readBuffer(Buf, A)
+				Buffer6, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.creator_id = buffer.tostring(Buffer6)
 			elseif Tag == 9 then
 				local Buffer8
-				Buffer8, A = ProtoModule.readBuffer(Buf, A)
+				Buffer8, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.creator_type = buffer.tostring(Buffer8)
 			elseif Tag == 10 then
 				local Buffer9
-				Buffer9, A = ProtoModule.readBuffer(Buf, A)
+				Buffer9, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.creating_universe_id = buffer.tostring(Buffer9)
 			elseif Tag == 11 then
 				local Buffer10
-				Buffer10, A = ProtoModule.readBuffer(Buf, A)
+				Buffer10, v81 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.taxonomy, MarketplaceCatalogItemCommonModule.MarketplaceCatalogTaxonomyNode.decode(Buffer10))
 			elseif Tag == 12 then
 				local Buffer11
-				Buffer11, A = ProtoModule.readBuffer(Buf, A)
+				Buffer11, v81 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.render_properties, buffer.tostring(Buffer11))
 			elseif Tag == 13 then
 				local Buffer13
-				Buffer13, A = ProtoModule.readBuffer(Buf, A)
+				Buffer13, v81 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.item_restrictions, buffer.tostring(Buffer13))
 			elseif Tag == 22 then
 				local Buffer14
-				Buffer14, A = ProtoModule.readBuffer(Buf, A)
+				Buffer14, v81 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.timed_options, MarketplaceCatalogItemCommonModule.MarketplaceCatalogTimedOption.decode(Buffer14))
 			elseif Tag == 23 then
 				local Buffer15
-				Buffer15, A = ProtoModule.readBuffer(Buf, A)
+				Buffer15, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.collectible_item_id = buffer.tostring(Buffer15)
 			elseif Tag == 25 then
 				local Buffer16
-				Buffer16, A = ProtoModule.readBuffer(Buf, A)
+				Buffer16, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.sale_location_type = buffer.tostring(Buffer16)
 			elseif Tag == 26 then
 				local Buffer17
-				Buffer17, A = ProtoModule.readBuffer(Buf, A)
+				Buffer17, v81 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.item_status, buffer.tostring(Buffer17))
 			elseif Tag == 27 then
 				local Buffer7
-				Buffer7, A = ProtoModule.readBuffer(Buf, A)
+				Buffer7, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.price_status = buffer.tostring(Buffer7)
 			elseif Tag == 28 then
 				local Buffer12
-				Buffer12, A = ProtoModule.readBuffer(Buf, A)
+				Buffer12, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.product_id = buffer.tostring(Buffer12)
 			elseif Tag == 31 then
 				local Buffer18
-				Buffer18, A = ProtoModule.readBuffer(Buf, A)
+				Buffer18, v81 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.variant_attributes, MarketplaceCatalogItemCommonModule.MarketplaceCatalogVariantAttribute.decode(Buffer18))
 			elseif Tag == 32 then
 				local Buffer19
-				Buffer19, A = ProtoModule.readBuffer(Buf, A)
+				Buffer19, v81 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.genres, buffer.tostring(Buffer19))
 			elseif Tag == 33 then
 				local Buffer20
-				Buffer20, A = ProtoModule.readBuffer(Buf, A)
+				Buffer20, v81 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.licensing = MarketplaceCatalogItemCommonModule.MarketplaceCatalogItemLicensing.decode(Buffer20)
 			else
-				local VarInt7, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2_1 + VarInt7
+				local VarInt7, VarInt2_1 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2_1 + VarInt7
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v81 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v81 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -367,146 +364,146 @@ function Module.decode(Buf)
 end
 
 function Module:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.id ~= nil and self.id ~= "" then
-		T.id = self.id
+		t.id = self.id
 	end
 	if self.name ~= nil and self.name ~= "" then
-		T.name = self.name
+		t.name = self.name
 	end
 	if self.creator_name ~= nil and self.creator_name ~= "" then
-		T.creatorName = self.creator_name
+		t.creatorName = self.creator_name
 	end
 	if self.creator_has_verified_badge then
-		T.creatorHasVerifiedBadge = self.creator_has_verified_badge
+		t.creatorHasVerifiedBadge = self.creator_has_verified_badge
 	end
 	if self.asset_type ~= nil and self.asset_type ~= "" then
-		T.assetType = self.asset_type
+		t.assetType = self.asset_type
 	end
 	if self.price ~= nil and self.price ~= 0 then
-		T.price = self.price
+		t.price = self.price
 	end
 	if self.description ~= nil then
-		T.description = self.description
+		t.description = self.description
 	end
 	if self.creator_id ~= nil then
-		T.creatorId = self.creator_id
+		t.creatorId = self.creator_id
 	end
 	if self.creator_type ~= nil then
-		T.creatorType = self.creator_type
+		t.creatorType = self.creator_type
 	end
 	if self.creating_universe_id ~= nil then
-		T.creatingUniverseId = self.creating_universe_id
+		t.creatingUniverseId = self.creating_universe_id
 	end
 	if self.taxonomy ~= nil and #self.taxonomy > 0 then
 		local Taxonomy = {}
 		
-		for _, Value in self.taxonomy do
-			table.insert(Taxonomy, Value:jsonEncode())
+		for _, value in self.taxonomy do
+			table.insert(Taxonomy, value:jsonEncode())
 		end
-		T.taxonomy = Taxonomy
+		t.taxonomy = Taxonomy
 	end
 	if self.render_properties ~= nil and #self.render_properties > 0 then
 		local RenderProperties = {}
 		
-		for _, RenderProperty in self.render_properties do
-			table.insert(RenderProperties, RenderProperty)
+		for _, renderProperty in self.render_properties do
+			table.insert(RenderProperties, renderProperty)
 		end
-		T.renderProperties = RenderProperties
+		t.renderProperties = RenderProperties
 	end
 	if self.item_restrictions ~= nil and #self.item_restrictions > 0 then
 		local ItemRestrictions = {}
 		
-		for _, ItemRestriction in self.item_restrictions do
-			table.insert(ItemRestrictions, ItemRestriction)
+		for _, itemRestriction in self.item_restrictions do
+			table.insert(ItemRestrictions, itemRestriction)
 		end
-		T.itemRestrictions = ItemRestrictions
+		t.itemRestrictions = ItemRestrictions
 	end
 	if self.is_high_definition ~= nil then
-		T.isHighDefinition = self.is_high_definition
+		t.isHighDefinition = self.is_high_definition
 	end
 	if self.is_pbr ~= nil then
-		T.isPbr = self.is_pbr
+		t.isPbr = self.is_pbr
 	end
 	if self.has_resellers ~= nil then
-		T.hasResellers = self.has_resellers
+		t.hasResellers = self.has_resellers
 	end
 	if self.lowest_price ~= nil then
-		T.lowestPrice = self.lowest_price
+		t.lowestPrice = self.lowest_price
 	end
 	if self.lowest_resale_price ~= nil then
-		T.lowestResalePrice = self.lowest_resale_price
+		t.lowestResalePrice = self.lowest_resale_price
 	end
 	if self.total_quantity ~= nil then
-		T.totalQuantity = self.total_quantity
+		t.totalQuantity = self.total_quantity
 	end
 	if self.units_available_for_consumption ~= nil then
-		T.unitsAvailableForConsumption = self.units_available_for_consumption
+		t.unitsAvailableForConsumption = self.units_available_for_consumption
 	end
 	if self.favorite_count ~= nil then
-		T.favoriteCount = self.favorite_count
+		t.favoriteCount = self.favorite_count
 	end
 	if self.timed_options ~= nil and #self.timed_options > 0 then
 		local TimedOptions = {}
 		
-		for _, TimedOption in self.timed_options do
-			table.insert(TimedOptions, TimedOption:jsonEncode())
+		for _, timedOption in self.timed_options do
+			table.insert(TimedOptions, timedOption:jsonEncode())
 		end
-		T.timedOptions = TimedOptions
+		t.timedOptions = TimedOptions
 	end
 	if self.collectible_item_id ~= nil then
-		T.collectibleItemId = self.collectible_item_id
+		t.collectibleItemId = self.collectible_item_id
 	end
 	if self.is_off_sale ~= nil then
-		T.isOffSale = self.is_off_sale
+		t.isOffSale = self.is_off_sale
 	end
 	if self.sale_location_type ~= nil then
-		T.saleLocationType = self.sale_location_type
+		t.saleLocationType = self.sale_location_type
 	end
 	if self.item_status ~= nil and #self.item_status > 0 then
 		local ItemStatus = {}
 		
-		for _, Value1 in self.item_status do
-			table.insert(ItemStatus, Value1)
+		for _, value1 in self.item_status do
+			table.insert(ItemStatus, value1)
 		end
-		T.itemStatus = ItemStatus
+		t.itemStatus = ItemStatus
 	end
 	if self.price_status ~= nil then
-		T.priceStatus = self.price_status
+		t.priceStatus = self.price_status
 	end
 	if self.product_id ~= nil then
-		T.productId = self.product_id
+		t.productId = self.product_id
 	end
 	if self.owned ~= nil then
-		T.owned = self.owned
+		t.owned = self.owned
 	end
 	if self.is_purchasable ~= nil then
-		T.isPurchasable = self.is_purchasable
+		t.isPurchasable = self.is_purchasable
 	end
 	if self.variant_attributes ~= nil and #self.variant_attributes > 0 then
 		local VariantAttributes = {}
 		
-		for _, VariantAttribute in self.variant_attributes do
-			table.insert(VariantAttributes, VariantAttribute:jsonEncode())
+		for _, variantAttribute in self.variant_attributes do
+			table.insert(VariantAttributes, variantAttribute:jsonEncode())
 		end
-		T.variantAttributes = VariantAttributes
+		t.variantAttributes = VariantAttributes
 	end
 	if self.genres ~= nil and #self.genres > 0 then
 		local Genres = {}
 		
-		for _, Genre in self.genres do
-			table.insert(Genres, Genre)
+		for _, genre in self.genres do
+			table.insert(Genres, genre)
 		end
-		T.genres = Genres
+		t.genres = Genres
 	end
 	if self.licensing ~= nil then
-		T.licensing = self.licensing:jsonEncode()
+		t.licensing = self.licensing:jsonEncode()
 	end
 	if self.original_price ~= nil then
-		T.originalPrice = self.original_price
+		t.originalPrice = self.original_price
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
@@ -564,40 +561,40 @@ function Module:jsonDecode()
 	if self.taxonomy ~= nil then
 		local Taxonomy = {}
 		
-		for _, Value in self.taxonomy do
-			table.insert(Taxonomy, MarketplaceCatalogItemCommonModule.MarketplaceCatalogTaxonomyNode.jsonDecode(Value))
+		for _, value in self.taxonomy do
+			table.insert(Taxonomy, MarketplaceCatalogItemCommonModule.MarketplaceCatalogTaxonomyNode.jsonDecode(value))
 		end
 		NewModule.taxonomy = Taxonomy
 	end
 	if self.render_properties ~= nil then
 		local Render_properties = {}
 		
-		for _, RenderProperty in self.render_properties do
-			table.insert(Render_properties, RenderProperty)
+		for _, renderProperty in self.render_properties do
+			table.insert(Render_properties, renderProperty)
 		end
 		NewModule.render_properties = Render_properties
 	end
 	if self.renderProperties ~= nil then
 		local Render_properties = {}
 		
-		for _, RenderProperty1 in self.renderProperties do
-			table.insert(Render_properties, RenderProperty1)
+		for _, renderProperty1 in self.renderProperties do
+			table.insert(Render_properties, renderProperty1)
 		end
 		NewModule.render_properties = Render_properties
 	end
 	if self.item_restrictions ~= nil then
 		local Item_restrictions = {}
 		
-		for _, ItemRestriction in self.item_restrictions do
-			table.insert(Item_restrictions, ItemRestriction)
+		for _, itemRestriction in self.item_restrictions do
+			table.insert(Item_restrictions, itemRestriction)
 		end
 		NewModule.item_restrictions = Item_restrictions
 	end
 	if self.itemRestrictions ~= nil then
 		local Item_restrictions = {}
 		
-		for _, ItemRestriction1 in self.itemRestrictions do
-			table.insert(Item_restrictions, ItemRestriction1)
+		for _, itemRestriction1 in self.itemRestrictions do
+			table.insert(Item_restrictions, itemRestriction1)
 		end
 		NewModule.item_restrictions = Item_restrictions
 	end
@@ -652,16 +649,16 @@ function Module:jsonDecode()
 	if self.timed_options ~= nil then
 		local Timed_options = {}
 		
-		for _, TimedOption in self.timed_options do
-			table.insert(Timed_options, MarketplaceCatalogItemCommonModule.MarketplaceCatalogTimedOption.jsonDecode(TimedOption))
+		for _, timedOption in self.timed_options do
+			table.insert(Timed_options, MarketplaceCatalogItemCommonModule.MarketplaceCatalogTimedOption.jsonDecode(timedOption))
 		end
 		NewModule.timed_options = Timed_options
 	end
 	if self.timedOptions ~= nil then
 		local Timed_options = {}
 		
-		for _, TimedOption1 in self.timedOptions do
-			table.insert(Timed_options, MarketplaceCatalogItemCommonModule.MarketplaceCatalogTimedOption.jsonDecode(TimedOption1))
+		for _, timedOption1 in self.timedOptions do
+			table.insert(Timed_options, MarketplaceCatalogItemCommonModule.MarketplaceCatalogTimedOption.jsonDecode(timedOption1))
 		end
 		NewModule.timed_options = Timed_options
 	end
@@ -686,16 +683,16 @@ function Module:jsonDecode()
 	if self.item_status ~= nil then
 		local Item_status = {}
 		
-		for _, Value1 in self.item_status do
-			table.insert(Item_status, Value1)
+		for _, value1 in self.item_status do
+			table.insert(Item_status, value1)
 		end
 		NewModule.item_status = Item_status
 	end
 	if self.itemStatus ~= nil then
 		local Item_status = {}
 		
-		for _, Value2 in self.itemStatus do
-			table.insert(Item_status, Value2)
+		for _, value2 in self.itemStatus do
+			table.insert(Item_status, value2)
 		end
 		NewModule.item_status = Item_status
 	end
@@ -723,24 +720,24 @@ function Module:jsonDecode()
 	if self.variant_attributes ~= nil then
 		local Variant_attributes = {}
 		
-		for _, VariantAttribute in self.variant_attributes do
-			table.insert(Variant_attributes, MarketplaceCatalogItemCommonModule.MarketplaceCatalogVariantAttribute.jsonDecode(VariantAttribute))
+		for _, variantAttribute in self.variant_attributes do
+			table.insert(Variant_attributes, MarketplaceCatalogItemCommonModule.MarketplaceCatalogVariantAttribute.jsonDecode(variantAttribute))
 		end
 		NewModule.variant_attributes = Variant_attributes
 	end
 	if self.variantAttributes ~= nil then
 		local Variant_attributes1 = {}
 		
-		for _, VariantAttribute1 in self.variantAttributes do
-			table.insert(Variant_attributes1, MarketplaceCatalogItemCommonModule.MarketplaceCatalogVariantAttribute.jsonDecode(VariantAttribute1))
+		for _, variantAttribute1 in self.variantAttributes do
+			table.insert(Variant_attributes1, MarketplaceCatalogItemCommonModule.MarketplaceCatalogVariantAttribute.jsonDecode(variantAttribute1))
 		end
 		NewModule.variant_attributes = Variant_attributes1
 	end
 	if self.genres ~= nil then
 		local Genres = {}
 		
-		for _, Genre in self.genres do
-			table.insert(Genres, Genre)
+		for _, genre in self.genres do
+			table.insert(Genres, genre)
 		end
 		NewModule.genres = Genres
 	end
@@ -760,7 +757,7 @@ Module.descriptor = {
 	name = "MarketplaceAssetData",
 	fullName = "roblox.apppageplatform.shared.v1beta1.MarketplaceAssetData"
 }
-local Data = { MarketplaceAssetData = Module }
-TypeRegistryModule.default:register(Data.MarketplaceAssetData)
+local config = { MarketplaceAssetData = Module }
+TypeRegistryModule.default:register(config.MarketplaceAssetData)
 
-return { MarketplaceAssetData = Data.MarketplaceAssetData }
+return { MarketplaceAssetData = config.MarketplaceAssetData }

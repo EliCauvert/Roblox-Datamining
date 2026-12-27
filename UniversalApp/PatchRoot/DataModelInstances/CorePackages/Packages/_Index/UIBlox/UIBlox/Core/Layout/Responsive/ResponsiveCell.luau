@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent.Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -45,17 +42,17 @@ function ResponsiveCell.getOrder(p1, Breakpoint)
 	return if p1.props.layoutOrder then p1.props.layoutOrder else findProp(p1.props, "order", Breakpoint)
 end
 
-local function round(Value: number, p1): number --[[ Line: 75 | Recovered 1 call inlined by the compiler ]]
+local function _(Value: number, p1): number
 	local Floored = math.floor(Value)
 	p1.subPixelOffset += Value - Floored
-	local FlooredSubPixelOffset = math.floor(p1.subPixelOffset + 0.5)
-	p1.subPixelOffset -= FlooredSubPixelOffset
+	local Floored1 = math.floor(p1.subPixelOffset + 0.5)
+	p1.subPixelOffset -= Floored1
 	
-	return Floored + FlooredSubPixelOffset
+	return Floored + Floored1
 end
 
 function ResponsiveCell:getSize(XScale: number, YScale: number, p1)
-	-- upvalues: ResponsiveLayoutConfigReaderModule (copy), round (copy)
+	-- upvalues: ResponsiveLayoutConfigReaderModule (copy)
 	local GutterValue = ResponsiveLayoutConfigReaderModule.getValue(p1, "gutter") or 0
 	
 	if p1.multiLine then
@@ -69,8 +66,12 @@ function ResponsiveCell:getSize(XScale: number, YScale: number, p1)
 	local NewFunction = UDim2.new
 	local XScaleRatio = XScale / ColumnsValue
 	local ScaledXScale = (XScale / ColumnsValue - 1) * GutterValue
+	local Floored = math.floor(ScaledXScale)
+	p1.subPixelOffset += ScaledXScale - Floored
+	local Floored1 = math.floor(p1.subPixelOffset + 0.5)
+	p1.subPixelOffset -= Floored1
 	
-	return NewFunction(XScaleRatio, round(ScaledXScale, p1), 1, 0)
+	return NewFunction(XScaleRatio, Floored + Floored1, 1, 0)
 end
 
 function ResponsiveCell.render(p1)
@@ -95,15 +96,11 @@ function ResponsiveCell.render(p1)
 					[RoactModule.Ref] = p1.props.gridCellRef
 				}, p1.props[RoactModule.Children])
 				
-				if IsColspanAbove then
-					return RoactModule.createElement("Frame", {
-						BackgroundTransparency = 1,
-						Name = Formatted,
-						LayoutOrder = Order
-					}, { ResponsiveCellInner = Frame })
-				else
-					return Frame
-				end
+				return if IsColspanAbove then RoactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					Name = Formatted,
+					LayoutOrder = Order
+				}, { ResponsiveCellInner = Frame }) else Frame
 			else
 				return nil
 			end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Object = require(Parent2.LuauPolyfill).Object
@@ -10,7 +7,7 @@ local StackActionsModule = require(Parent1.routers.StackActions)
 local StackViewLayoutModule = require(Parent.StackViewLayout)
 local TransitionerModule = require(Parent.Transitioner)
 local StackViewTransitionConfigsModule = require(Parent.StackViewTransitionConfigs)
-local Data = { mode = require(Parent.StackPresentationStyle).Default }
+local config = { mode = require(Parent.StackPresentationStyle).Default }
 local StackView = ReactModule.Component:extend("StackView")
 
 function StackView.init(p1)
@@ -64,8 +61,8 @@ function StackView.didMount(p1)
 end
 
 function StackView._render(p1, TransitionProps, LastTransitionProps)
-	-- upvalues: Object (copy), Data (copy), ReactModule (copy), StackViewLayoutModule (copy)
-	return ReactModule.createElement(StackViewLayoutModule, Object.assign(Object.assign(table.clone(Data), p1.props.navigationConfig), {
+	-- upvalues: Object (copy), config (copy), ReactModule (copy), StackViewLayoutModule (copy)
+	return ReactModule.createElement(StackViewLayoutModule, Object.assign(Object.assign(table.clone(config), p1.props.navigationConfig), {
 		screenProps = p1.props.screenProps,
 		descriptors = p1.props.descriptors,
 		transitionProps = TransitionProps,

@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Methods = {
+﻿local config = {
 	cloneFrozen = function(Tbl)
 		return (table.freeze(table.clone(Tbl)))
 	end,
 	containsEqual = function(p1, p2, List): boolean
-		for _, Value in List do
-			if p1[Value] ~= p2[Value] then
+		for _, value in List do
+			if p1[value] ~= p2[value] then
 				return false
 			end
 		end
@@ -15,26 +12,26 @@ local Methods = {
 	end
 }
 
-function Methods.optionalContainsEqual(p3, p4, p5)
-	-- upvalues: Methods (copy)
-	return p3 == p4 or p3 ~= nil and (p4 ~= nil and Methods.containsEqual(p3, p4, p5))
+function config.optionalContainsEqual(p3, p4, p5)
+	-- upvalues: config (copy)
+	return p3 == p4 or p3 ~= nil and (p4 ~= nil and config.containsEqual(p3, p4, p5))
 end
 
-function Methods.equal(List, List1): boolean
+function config.equal(List, List1): boolean
 	if List == List1 then
 		return true
 	end
-	for i, Value in List do
-		if List1[i] ~= Value then
+	for i, value in List do
+		if List1[i] ~= value then
 			return false
 		end
 	end
-	for i1, Value1 in List1 do
-		if List[i1] ~= Value1 then
+	for i1, value1 in List1 do
+		if List[i1] ~= value1 then
 			return false
 		end
 	end
 	return true
 end
 
-return table.freeze(Methods)
+return table.freeze(config)

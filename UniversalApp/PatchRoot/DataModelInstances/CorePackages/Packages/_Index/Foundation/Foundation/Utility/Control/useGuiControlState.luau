@@ -1,20 +1,16 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ControlStateModule = require(Foundation.Enums.ControlState)
 local _ = require(Foundation.Enums.ControlStateEvent)
-local ReactModule = require(Parent.React)
+local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Components.Types)
-local Map = {
+local config = {
 	[Enum.GuiState.Idle] = ControlStateModule.Default,
 	[Enum.GuiState.Hover] = ControlStateModule.Hover,
 	[Enum.GuiState.Press] = ControlStateModule.Pressed,
 	[Enum.GuiState.NonInteractable] = ControlStateModule.Disabled
 }
 
-local function assignRef(Callback: (any) -> (), Current) --[[ Line: 27 | Recovered 1 call inlined by the compiler ]]
+local function _(Callback: (any) -> (), Current)
 	if typeof(Callback) == "function" then
 		Callback(Current)
 		
@@ -25,7 +21,7 @@ local function assignRef(Callback: (any) -> (), Current) --[[ Line: 27 | Recover
 	end
 end
 
-local function setControlState(Current, ControlState)
+local _ = function(Current, ControlState)
 	-- upvalues: ControlStateModule (copy)
 	if Current.isSelected then
 		if ControlState == ControlStateModule.Default or ControlState == ControlStateModule.Hover then
@@ -42,8 +38,8 @@ local function setControlState(Current, ControlState)
 	end
 end
 
-return function(p1, OnStateChanged)
-	-- upvalues: ReactModule (copy), ControlStateModule (copy), Map (copy), assignRef (copy)
+return function(Callback, OnStateChanged)
+	-- upvalues: ReactModule (copy), ControlStateModule (copy), config (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	
 	if UseRefResult.current == nil then
@@ -57,19 +53,24 @@ return function(p1, OnStateChanged)
 	UseRefResult.current.onStateChanged = OnStateChanged
 	
 	return ReactModule.useCallback(function(Current)
-		-- upvalues: UseRefResult (copy), p1 (copy), Map (upval), ControlStateModule (upval), assignRef (upval)
+		-- upvalues: UseRefResult (copy), Callback (copy), config (upval), ControlStateModule (upval)
 		local Current1 = UseRefResult.current
-		assignRef(p1, Current)
+		
+		if typeof(Callback) == "function" then
+			Callback(Current)
+		elseif Callback ~= nil then
+			Callback.current = Current
+		end
 		local Connections = Current1.connections
 		
 		if Connections ~= nil then
-			for _, Connection in Connections do
-				Connection:Disconnect()
+			for _, connection in Connections do
+				connection:Disconnect()
 			end
 			Current1.connections = nil
 		end
 		if Current == nil then return end
-		local Entry = Map[Current.GuiState]
+		local Entry = config[Current.GuiState]
 		
 		if Current1.isSelected then
 			if Entry == ControlStateModule.Default or Entry == ControlStateModule.Hover then
@@ -87,8 +88,8 @@ return function(p1, OnStateChanged)
 		end
 		Current1.connections = {
 			Current:GetPropertyChangedSignal("GuiState"):Connect(function()
-				-- upvalues: Current1 (copy), Map (upval), Current (copy), ControlStateModule (upval)
-				local Entry = Map[Current.GuiState]
+				-- upvalues: Current1 (copy), config (upval), Current (copy), ControlStateModule (upval)
+				local Entry = config[Current.GuiState]
 				
 				if Current1.isSelected then
 					if Entry == ControlStateModule.Default or Entry == ControlStateModule.Hover then
@@ -143,5 +144,5 @@ return function(p1, OnStateChanged)
 				end
 			end)
 		}
-	end, { p1 })
+	end, { Callback })
 end

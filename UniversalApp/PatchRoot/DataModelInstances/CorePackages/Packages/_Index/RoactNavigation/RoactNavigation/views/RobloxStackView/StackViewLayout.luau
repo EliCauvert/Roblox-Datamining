@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.6ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent.Parent
 local Object = require(Parent2.LuauPolyfill).Object
@@ -28,18 +25,16 @@ local Tbl = {
 	end
 }
 
-local function calculateTransitionValue(Index, PositionLastValue: number): number --[[ Line: 34 | Recovered 2 calls inlined by the compiler ]]
-	return (math.max(math.min(1 + PositionLastValue - Index, 1), 0))
+local function _(p1, p2: number): number
+	return (math.max(math.min(1 + p2 - p1, 1), 0))
 end
 
 local StackViewLayout = ReactModule.Component:extend("StackViewLayout")
 
 function StackViewLayout.init(p1)
-	-- upvalues: calculateTransitionValue (copy)
 	p1:setState({})
-	local Index = p1.props.transitionProps.navigation.state.index
 	p1._isMounted = false
-	p1._positionLastValue = Index
+	p1._positionLastValue = p1.props.transitionProps.navigation.state.index
 	
 	function p1._renderScene(p2)
 		-- upvalues: p1 (copy)
@@ -47,12 +42,12 @@ function StackViewLayout.init(p1)
 	end
 	
 	function p1._subscribeToOverlayUpdates(Callback)
-		-- upvalues: p1 (copy), calculateTransitionValue (upval)
+		-- upvalues: p1 (copy)
 		local Index = p1.props.transitionProps.scene.index
 		
-		return p1.props.transitionProps.position:onStep(function(A: number)
-			-- upvalues: Callback (copy), Index (copy), calculateTransitionValue (upval)
-			Callback(calculateTransitionValue(Index, A))
+		return p1.props.transitionProps.position:onStep(function(p2: number)
+			-- upvalues: Callback (copy), Index (copy)
+			Callback((math.max(math.min(1 + p2 - Index, 1), 0)))
 		end)
 	end
 end
@@ -65,13 +60,13 @@ function StackViewLayout._renderCard(p1, Scene, AssignResult)
 	local OverlayEnabled = AssignResult.overlayEnabled
 	local Transparent = AssignResult.transparent
 	local Index = if LastTransitionProps then LastTransitionProps.scene.index else TransitionProps.scene.index
-	local T = {}
+	local t = {}
 	local ScreenInterpolatorFunction = p1.state.transitionConfig.screenInterpolator
 	
 	if ScreenInterpolatorFunction then
-		T = ScreenInterpolatorFunction(Object.assign(table.clone(TransitionProps), { initialPositionValue = Index, scene = Scene }))
+		t = ScreenInterpolatorFunction(Object.assign(table.clone(TransitionProps), { initialPositionValue = Index, scene = Scene }))
 	end
-	return ReactModule.createElement(StackViewCardModule, Object.assign(table.clone(TransitionProps), T, {
+	return ReactModule.createElement(StackViewCardModule, Object.assign(table.clone(TransitionProps), t, {
 		key = "card_" .. tostring(Scene.key),
 		scene = Scene,
 		renderScene = p1._renderScene,
@@ -89,46 +84,44 @@ function StackViewLayout._renderInnerScene(p1, p2)
 end
 
 function StackViewLayout.render(p1)
-	-- upvalues: Object (copy), Tbl (copy), ReactModule (copy), calculateTransitionValue (copy)
+	-- upvalues: Object (copy), Tbl (copy), ReactModule (copy)
 	local TopMostOpaqueSceneIndex = p1.state.topMostOpaqueSceneIndex
 	local Elements = {}
 	
-	for _, Scene in p1.props.transitionProps.scenes do
-		local NoIsActive: boolean = Scene.index < TopMostOpaqueSceneIndex and not Scene.isActive
-		local AssignResult = if Scene.descriptor.options then Object.assign(table.clone(Tbl), Scene.descriptor.options) else table.clone(Tbl)
+	for _, scene in p1.props.transitionProps.scenes do
+		local NoIsActive: boolean = scene.index < TopMostOpaqueSceneIndex and not scene.isActive
+		local AssignResult = if scene.descriptor.options then Object.assign(table.clone(Tbl), scene.descriptor.options) else table.clone(Tbl)
 		local AbsorbInput = AssignResult.absorbInput
 		local AbsorbInputSelectable = AssignResult.absorbInputSelectable
 		local RenderOverlayFunction = AssignResult.renderOverlay
-		local Frame = if AssignResult.overlayEnabled then ReactModule.createElement("Frame", {
-			BackgroundTransparency = 1,
-			ClipsDescendants = true,
-			BorderSizePixel = 0,
-			ZIndex = 1,
-			Size = UDim2.new(1, 0, 1, 0)
-		}, {
-			Overlay = RenderOverlayFunction(AssignResult, calculateTransitionValue(Scene.index, p1._positionLastValue), p1._subscribeToOverlayUpdates)
-		}) else nil
-		local TextButton = if NoIsActive or not AbsorbInput then nil else ReactModule.createElement("TextButton", {
-			Active = true,
-			AutoButtonColor = false,
-			BackgroundTransparency = 1,
-			BorderSizePixel = 0,
-			Text = " ",
-			Selectable = AbsorbInputSelectable,
-			Size = UDim2.new(1, 0, 1, 0),
-			ZIndex = 2 * Scene.index - 1
-		})
-		Elements[tostring(Scene.key)] = ReactModule.createElement(ReactModule.Fragment, {}, {
-			AbsorbInput = TextButton,
-			[tostring(Scene.index)] = ReactModule.createElement("Frame", {
+		Elements[tostring(scene.key)] = ReactModule.createElement(ReactModule.Fragment, {}, {
+			AbsorbInput = if NoIsActive or not AbsorbInput then nil else ReactModule.createElement("TextButton", {
+				Active = true,
+				AutoButtonColor = false,
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				Text = " ",
+				Selectable = AbsorbInputSelectable,
+				Size = UDim2.new(1, 0, 1, 0),
+				ZIndex = 2 * scene.index - 1
+			}),
+			[tostring(scene.index)] = ReactModule.createElement("Frame", {
 				BackgroundTransparency = 1,
 				BorderSizePixel = 0,
 				ClipsDescendants = false,
 				Size = UDim2.new(1, 0, 1, 0),
-				ZIndex = 2 * Scene.index,
+				ZIndex = 2 * scene.index,
 				Visible = not NoIsActive
 			}, {
-				StationaryContent = Frame,
+				StationaryContent = if AssignResult.overlayEnabled then ReactModule.createElement("Frame", {
+					BackgroundTransparency = 1,
+					ClipsDescendants = true,
+					BorderSizePixel = 0,
+					ZIndex = 1,
+					Size = UDim2.new(1, 0, 1, 0)
+				}, {
+					Overlay = RenderOverlayFunction(AssignResult, math.max(math.min(1 + p1._positionLastValue - scene.index, 1), 0), p1._subscribeToOverlayUpdates)
+				}) else nil,
 				DynamicContent = ReactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					ClipsDescendants = false,
@@ -136,7 +129,7 @@ function StackViewLayout.render(p1)
 					ZIndex = 2,
 					Size = UDim2.new(1, 0, 1, 0)
 				}, {
-					["card_" .. Scene.key] = p1:_renderCard(Scene, AssignResult)
+					["card_" .. scene.key] = p1:_renderCard(scene, AssignResult)
 				})
 			})
 		})

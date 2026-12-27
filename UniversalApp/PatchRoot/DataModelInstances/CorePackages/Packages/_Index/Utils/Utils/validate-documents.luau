@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Error1 = LuauPolyfillModule.Error
@@ -26,33 +23,33 @@ local function validateGraphQlDocuments(p1, p2, p3)
 		local NewMap = Map.new()
 		local List = {}
 		
-		for _, Value in p2 do
-			if Value.document then
+		for _, value in p2 do
+			if value.document then
 				local Definitions = {}
 				
-				for _, Definition in Value.document.definitions do
-					if Definition.kind == Kind.FRAGMENT_DEFINITION then
-						NewMap:set(Definition.name.value, Definition)
+				for _, definition in value.document.definitions do
+					if definition.kind == Kind.FRAGMENT_DEFINITION then
+						NewMap:set(definition.name.value, definition)
 					else
-						table.insert(Definitions, Definition)
+						table.insert(Definitions, definition)
 					end
 				end
 				table.insert(List, {
-					location = Value.location,
+					location = value.location,
 					document = { kind = Kind.DOCUMENT, definitions = Definitions }
 				})
 			end
 		end
 		local List1 = {}
-		local Data = {
+		local config = {
 			kind = Kind.DOCUMENT,
 			definitions = Array.concat({}, NewMap:values())
 		}
 		PromiseModule.all(Array.map(List, function(p4)
-			-- upvalues: PromiseModule (upval), ConcatASTFunction (upval), Data (copy), ValidateFunction (upval), p1 (upval), CallbackResult (upval), List1 (copy)
+			-- upvalues: PromiseModule (upval), ConcatASTFunction (upval), config (copy), ValidateFunction (upval), p1 (upval), CallbackResult (upval), List1 (copy)
 			return PromiseModule.resolve():andThen(function()
-				-- upvalues: ConcatASTFunction (upval), Data (upval), p4 (copy), ValidateFunction (upval), p1 (upval), CallbackResult (upval), List1 (upval)
-				local ValidateResult = ValidateFunction(p1, ConcatASTFunction({ Data, p4.document }), CallbackResult)
+				-- upvalues: ConcatASTFunction (upval), config (upval), p4 (copy), ValidateFunction (upval), p1 (upval), CallbackResult (upval), List1 (upval)
+				local ValidateResult = ValidateFunction(p1, ConcatASTFunction({ config, p4.document }), CallbackResult)
 				
 				if #ValidateResult > 0 then
 					table.insert(List1, { filePath = p4.location, errors = ValidateResult })
@@ -88,24 +85,24 @@ return {
 	checkValidationErrors = function(List)
 		-- upvalues: Error1 (copy), AggregateError (copy), Array (copy)
 		if #List > 0 then
-			local NewResults = {}
+			local List1 = {}
 			
-			for _, Value in List do
-				for _, Error2 in Value.errors do
+			for _, value in List do
+				for _, _error in value.errors do
 					local NewError = Error1.new()
 					NewError.name = "GraphQLDocumentError"
-					NewError.message = ("%s: %s"):format(tostring(NewError.name), (tostring(Error2.message)))
+					NewError.message = ("%s: %s"):format(tostring(NewError.name), (tostring(_error.message)))
 					NewError.stack = NewError.message
 					
-					if Error2.locations then
-						for _, Location in Error2.locations do
-							NewError.stack = tostring(NewError.stack) .. ("\n    at %s:%s:%s"):format(tostring(Value.filePath), tostring(Location.line), (tostring(Location.column)))
+					if _error.locations then
+						for _, location in _error.locations do
+							NewError.stack = tostring(NewError.stack) .. ("\n    at %s:%s:%s"):format(tostring(value.filePath), tostring(location.line), (tostring(location.column)))
 						end
 					end
-					table.insert(NewResults, NewError)
+					table.insert(List1, NewError)
 				end
 			end
-			error(AggregateError.new(NewResults, ("GraphQL Document Validation failed with %s errors;\n  %s"):format(tostring(#NewResults), (tostring(Array.join(Array.map(NewResults, function(p4, p5): string
+			error(AggregateError.new(List1, ("GraphQL Document Validation failed with %s errors;\n  %s"):format(tostring(#List1), (tostring(Array.join(Array.map(List1, function(p4, p5): string
 				return ("Error %s: %s"):format(tostring(p5), (tostring(p4.stack)))
 			end), "\n\n"))))))
 		end

@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local InsertService = game:GetService("InsertService")
-local Set = { R6 = true, R15 = true, R15ArtistIntent = true }
-local Module = {
+﻿local InsertService = game:GetService("InsertService")
+local config = { R6 = true, R15 = true, R15ArtistIntent = true }
+local MannequinUtilityModule = {
 	CharacterPartNames = {
 		R6 = {
 			HumanoidRootPart = true,
@@ -52,31 +49,31 @@ local Module = {
 		RightHand = Enum.BodyPartR15.RightHand
 	}
 }
-Module.CharacterPartNames.All = {}
+MannequinUtilityModule.CharacterPartNames.All = {}
 
-for i, _ in pairs(Module.CharacterPartNames.R6) do
-	Module.CharacterPartNames.All[i] = true
+for i, _ in pairs(MannequinUtilityModule.CharacterPartNames.R6) do
+	MannequinUtilityModule.CharacterPartNames.All[i] = true
 end
-for i1, _ in pairs(Module.CharacterPartNames.R15) do
-	Module.CharacterPartNames.All[i1] = true
+for i1, _ in pairs(MannequinUtilityModule.CharacterPartNames.R15) do
+	MannequinUtilityModule.CharacterPartNames.All[i1] = true
 end
-local function loadMannequin(AssetPath, Enabled: boolean)
+local function _(AssetPath, p1: boolean)
 	-- upvalues: InsertService (copy)
-	if Enabled == nil then
-		Enabled = true
+	if p1 == nil then
+		p1 = true
 	end
 	local LocalAsset = InsertService:LoadLocalAsset(AssetPath)
 	local Humanoid = LocalAsset:FindFirstChild("Humanoid")
 	assert(Humanoid, "Assert Humanoid is not nil to silence type checker")
 	Humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	
-	if Enabled then
+	if p1 then
 		LocalAsset.Parent = workspace
 	end
 	return LocalAsset
 end
 
-function Module.LoadR15Mannequin(p1)
+function MannequinUtilityModule.LoadR15Mannequin(p1)
 	-- upvalues: InsertService (copy)
 	local Flag: boolean = p1
 	
@@ -94,7 +91,7 @@ function Module.LoadR15Mannequin(p1)
 	return R15Rbxm
 end
 
-function Module.LoadR6Mannequin(p1)
+function MannequinUtilityModule.LoadR6Mannequin(p1)
 	-- upvalues: InsertService (copy)
 	local Flag: boolean = p1
 	
@@ -112,7 +109,7 @@ function Module.LoadR6Mannequin(p1)
 	return R6Rbxm
 end
 
-function Module.LoadRthroMannequin(p1)
+function MannequinUtilityModule.LoadRthroMannequin(p1)
 	-- upvalues: InsertService (copy)
 	local Flag: boolean = p1
 	
@@ -130,7 +127,7 @@ function Module.LoadRthroMannequin(p1)
 	return RthroRbxm
 end
 
-function Module.LoadR15PlusMannequin(p1)
+function MannequinUtilityModule.LoadR15PlusMannequin(p1)
 	-- upvalues: InsertService (copy)
 	if game:GetEngineFeature("R15PlusMannequinContent") then
 		local Flag: boolean = p1
@@ -165,57 +162,53 @@ function Module.LoadR15PlusMannequin(p1)
 	end
 end
 
-function Module.LoadMannequinForScaleType(p1, p2)
-	-- upvalues: Module (copy)
-	if p1 == "Classic" then
-		return Module.LoadR15Mannequin(p2)
-	else
-		return Module.LoadRthroMannequin(p2)
-	end
+function MannequinUtilityModule.LoadMannequinForScaleType(p1, p2)
+	-- upvalues: MannequinUtilityModule (copy)
+	return if p1 == "Classic" then MannequinUtilityModule.LoadR15Mannequin(p2) else MannequinUtilityModule.LoadRthroMannequin(p2)
 end
 
-function Module.AssertObjectsFormat(Folders)
-	-- upvalues: Set (copy), Module (copy)
+function MannequinUtilityModule.AssertObjectsFormat(Folders)
+	-- upvalues: config (copy), MannequinUtilityModule (copy)
 	local Flag = false
 	
-	for _, Folder in Folders do
-		assert(Folder:IsA("Folder"), "object should always be a Folder")
+	for _, folder in Folders do
+		assert(folder:IsA("Folder"), "object should always be a Folder")
 		
-		if Set[Folder.Name] then
+		if config[folder.Name] then
 			Flag = true
 			
-			for _, Child in Folder:GetChildren() do
-				assert(Module.CharacterPartNames.All[Child.Name], string.format("Name of %s of Folder %s does not exist in CharacterParts", Child.Name, Folder.Name))
+			for _, child in folder:GetChildren() do
+				assert(MannequinUtilityModule.CharacterPartNames.All[child.Name], string.format("Name of %s of Folder %s does not exist in CharacterParts", child.Name, folder.Name))
 			end
 		end
 	end
 	assert(Flag, "objects does not have at least one of R15ArtistIntent, R15, and R6 folders")
 end
 
-function Module.CreateBodyPartMannequin(List, p1)
-	-- upvalues: Module (copy)
+function MannequinUtilityModule.CreateBodyPartMannequin(List, p1)
+	-- upvalues: MannequinUtilityModule (copy)
 	local Flag = false
 	local Flag1 = false
 	local v1 = "Classic"
-	Module.AssertObjectsFormat(List)
+	MannequinUtilityModule.AssertObjectsFormat(List)
 	
-	for _, Value in List do
-		if Value.Name == "R15" or Value.Name == "R15ArtistIntent" then
+	for _, value in List do
+		if value.Name == "R15" or value.Name == "R15ArtistIntent" then
 			Flag = true
-			local AvatarPartScaleType = Value:FindFirstChild("AvatarPartScaleType", true)
+			local AvatarPartScaleType = value:FindFirstChild("AvatarPartScaleType", true)
 			
 			if not AvatarPartScaleType then break end
 			v1 = AvatarPartScaleType.Value
 			break
 		end
 	end
-	for _, Value in List do
-		if Value.Name == "R15ArtistIntent" then
+	for _, value1 in List do
+		if value1.Name == "R15ArtistIntent" then
 			Flag1 = true
 			break
 		end
 	end
-	local MannequinForScaleType = if Flag then Module.LoadMannequinForScaleType(v1, p1) else Module.LoadR6Mannequin(p1)
+	local MannequinForScaleType = if Flag then MannequinUtilityModule.LoadMannequinForScaleType(v1, p1) else MannequinUtilityModule.LoadR6Mannequin(p1)
 	local Humanoid = MannequinForScaleType:FindFirstChildOfClass("Humanoid")
 	Humanoid.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None
 	local BodyTypeScale = Humanoid:FindFirstChild("BodyTypeScale")
@@ -244,50 +237,50 @@ function Module.CreateBodyPartMannequin(List, p1)
 	return Flag, Flag1, MannequinForScaleType
 end
 
-function Module.SetupBodyPartMannequin(p2, p3, Parent, List, Url)
-	-- upvalues: Module (copy)
-	Module.AssertObjectsFormat(List)
+function MannequinUtilityModule.SetupBodyPartMannequin(p2, p3, Parent, List, Url)
+	-- upvalues: MannequinUtilityModule (copy)
+	MannequinUtilityModule.AssertObjectsFormat(List)
 	local Flag = false
 	
 	if Url then
 		game:GetObjects(Url)[1].Parent = Parent
 	end
 	local function addFolderChildren(Object, List, List1)
-		-- upvalues: Flag (ref), Parent (copy), Module (upval)
+		-- upvalues: Flag (ref), Parent (copy), MannequinUtilityModule (upval)
 		for _, Part in pairs(Object:GetChildren()) do
 			assert(Part:IsA("BasePart"), "Only BaseParts should be in Folders")
 			
 			if string.find(Part.Name, "Right") then
 				Flag = true
 			end
-			Parent:FindFirstChild("Humanoid"):ReplaceBodyPartR15(Module.R15PartNameToEnum[Part.Name], Part)
+			Parent:FindFirstChild("Humanoid"):ReplaceBodyPartR15(MannequinUtilityModule.R15PartNameToEnum[Part.Name], Part)
 			table.insert(List, Part.Name)
 			table.insert(List1, Part)
 		end
 	end
 	
 	local R15ArtistIntent: string = if p2 and p3 then "R15ArtistIntent" else "R15"
-	local T = {}
-	local T1 = {}
+	local t = {}
+	local t1 = {}
 	
-	for _, Value in pairs(List) do
-		if p2 and Value.Name == R15ArtistIntent or not p2 and Value.Name == "R6" then
-			addFolderChildren(Value, T1, T)
-		elseif not string.find(Value.Name, "R15") then
-			Value.Parent = Parent
+	for _, value in pairs(List) do
+		if p2 and value.Name == R15ArtistIntent or not p2 and value.Name == "R6" then
+			addFolderChildren(value, t1, t)
+		elseif not string.find(value.Name, "R15") then
+			value.Parent = Parent
 		end
 	end
 	if p2 then
 		local HumanoidRootPart = Parent:FindFirstChild("HumanoidRootPart")
 		Parent.PrimaryPart = HumanoidRootPart
-		HumanoidRootPart.CFrame = CFrame.new(Vector3.new(0, 5, 0)) * CFrame.Angles(0, math.pi, 0)
+		HumanoidRootPart.CFrame = CFrame.new(vector.create(0, 5, 0)) * CFrame.Angles(0, 3.141592653589793, 0)
 		HumanoidRootPart.Anchored = true
 		Parent:FindFirstChildOfClass("Humanoid"):BuildRigFromAttachments()
 	end
-	return Flag, T1
+	return Flag, t1
 end
 
-function Module.CreateHeadModel(p4)
+function MannequinUtilityModule.CreateHeadModel(p4)
 	local Model = Instance.new("Model")
 	p4.Name = "Head"
 	p4.Parent = Model
@@ -299,4 +292,4 @@ function Module.CreateHeadModel(p4)
 	return Model
 end
 
-return Module
+return MannequinUtilityModule

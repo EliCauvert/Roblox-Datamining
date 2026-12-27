@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local IconSizeModule = require(Foundation.Enums.IconSize)
 local _ = require(Foundation.Enums.InputSize)
 local OptionSelectorGroupSizeModule = require(Foundation.Enums.OptionSelectorGroupSize)
@@ -14,7 +11,7 @@ local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext
 
 local function groupSizeVariantsFactory(p1)
 	-- upvalues: IconSizeModule (copy), OptionSelectorGroupSizeModule (copy), ComposeStyleVariantModule (copy)
-	local Config = {
+	local config = {
 		label = { tag = "size-full-0 auto-y" },
 		metadata = { tag = "size-full-0 auto-y" },
 		description = { tag = "size-full-0 auto-y" }
@@ -66,12 +63,12 @@ local function groupSizeVariantsFactory(p1)
 				container = { tag = "size-full-0 auto-y" },
 				itemInner = { tag = "row align-y-center gap-small size-full-0 auto-y" },
 				textContainer = { tag = "col fill gap-xsmall size-full-0 auto-y" }
-			}, Config),
+			}, config),
 			StackedFill = ComposeStyleVariantModule({
 				container = { tag = "fill auto-y" },
 				itemInner = { tag = "col gap-small size-full-0 auto-y" },
 				textContainer = { tag = "col gap-xsmall size-full-0 auto-y" }
-			}, Config),
+			}, config),
 			StackedFit = ComposeStyleVariantModule({
 				container = { tag = "auto-xy" },
 				itemInner = { tag = "col gap-small auto-xy" },

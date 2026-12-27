@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactRobloxModule = require(Parent.ReactRoblox)
@@ -36,13 +33,14 @@ return function(Frame: Frame, p1)
 	ReactModule.useLayoutEffect(function()
 		-- upvalues: IsNotInstance (copy), Frame (copy), UseStateResult2_1 (copy), UseStateResult2_2 (copy)
 		if not IsNotInstance or Frame == nil then return end
-		local function updateFromAnchor() --[[ Line: 56 | Recovered 1 call inlined by the compiler ]]
+		local function updateFromAnchor()
 			-- upvalues: UseStateResult2_1 (upval), Frame (copy), UseStateResult2_2 (upval)
 			UseStateResult2_1(Frame.AbsolutePosition)
 			UseStateResult2_2(Frame.AbsoluteSize)
 		end
 		
-		updateFromAnchor()
+		UseStateResult2_1(Frame.AbsolutePosition)
+		UseStateResult2_2(Frame.AbsoluteSize)
 		local Connection = Frame:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateFromAnchor)
 		local Connection1 = Frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(updateFromAnchor)
 		
@@ -68,12 +66,12 @@ return function(Frame: Frame, p1)
 			
 			return
 		end
-		local function updateOffset() --[[ Line: 89 | Recovered 1 call inlined by the compiler ]]
+		local function updateOffset()
 			-- upvalues: UseStateResult2_3 (upval), UseContextResultInstance (copy)
 			UseStateResult2_3(UseContextResultInstance.AbsolutePosition)
 		end
 		
-		updateOffset()
+		UseStateResult2_3(UseContextResultInstance.AbsolutePosition)
 		local Connection = UseContextResultInstance:GetPropertyChangedSignal("AbsolutePosition"):Connect(updateOffset)
 		
 		return function()

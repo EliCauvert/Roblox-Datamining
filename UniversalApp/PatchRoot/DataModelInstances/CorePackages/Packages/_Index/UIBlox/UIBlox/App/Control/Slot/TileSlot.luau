@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Core = Parent1.Core
@@ -19,29 +16,29 @@ local IconSizeModule = require(Parent.ImageSet.Enum.IconSize)
 local GetIconSizeModule = require(Parent.ImageSet.getIconSize)
 local ComponentAssetsCircle9 = ImagesModule["component_assets/circle_9"]
 local ComponentAssetsCircle9Stroke1 = ImagesModule["component_assets/circle_9_stroke_1"]
-local Map = {
+local config = {
 	[ControlStateModule.Default] = "SecondaryDefault",
 	[ControlStateModule.Hover] = "SecondaryOnHover"
 }
-local Map1 = {
+local config1 = {
 	[ControlStateModule.Default] = "SecondaryDefault",
 	[ControlStateModule.Hover] = "SecondaryDefault"
 }
-local Map2 = {
+local config2 = {
 	[ControlStateModule.Default] = "TextDefault",
 	[ControlStateModule.Hover] = "TextEmphasis"
 }
-local Map3 = {
+local config3 = {
 	[ControlStateModule.Default] = "TextEmphasis",
 	[ControlStateModule.Hover] = "TextEmphasis"
 }
-local Map4 = { [ControlStateModule.Default] = "BackgroundMuted" }
-local Map5 = { [ControlStateModule.Default] = "PlaceHolder" }
-local Map6 = { [ControlStateModule.Default] = "PlaceHolder" }
-local Map7 = { [ControlStateModule.Default] = "TextEmphasis" }
+local config4 = { [ControlStateModule.Default] = "BackgroundMuted" }
+local config5 = { [ControlStateModule.Default] = "PlaceHolder" }
+local config6 = { [ControlStateModule.Default] = "PlaceHolder" }
+local config7 = { [ControlStateModule.Default] = "TextEmphasis" }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ControlStateModule (copy), UseStyleModule (copy), GetContentStyleModule (copy), Map1 (copy), Map (copy), Map3 (copy), Map2 (copy), Map7 (copy), Map5 (copy), Map4 (copy), Map6 (copy), InteractableModule (copy), ImageSetComponentModule (copy), ComponentAssetsCircle9 (copy), ComponentAssetsCircle9Stroke1 (copy), GetIconSizeModule (copy), IconSizeModule (copy), GenericTextLabelModule (copy), Skeleton (copy)
+	-- upvalues: ReactModule (copy), ControlStateModule (copy), UseStyleModule (copy), GetContentStyleModule (copy), config1 (copy), config (copy), config3 (copy), config2 (copy), config7 (copy), config5 (copy), config4 (copy), config6 (copy), InteractableModule (copy), ImageSetComponentModule (copy), ComponentAssetsCircle9 (copy), ComponentAssetsCircle9Stroke1 (copy), GetIconSizeModule (copy), IconSizeModule (copy), GenericTextLabelModule (copy), Skeleton (copy)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(ControlStateModule.Initialize)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local UseResult = ReactModule.useCallback(function()
@@ -67,11 +64,11 @@ return function(p1)
 	local Disabled = IsDisabled and ControlStateModule.Disabled or UseStateResult
 	local IsSelected = p1.isSelected
 	local UseStateResult1_1 = UseStateResult1 or IsSelected
-	local ContentStyleModule = IsSelected and GetContentStyleModule(Map1, Disabled, UseStyleModuleResult) or GetContentStyleModule(Map, Disabled, UseStyleModuleResult)
-	local ContentStyleModule1 = IsSelected and GetContentStyleModule(Map3, Disabled, UseStyleModuleResult) or GetContentStyleModule(Map2, Disabled, UseStyleModuleResult)
-	local ContentStyleModule2 = GetContentStyleModule(Map7, Disabled, UseStyleModuleResult)
-	local ContentStyleModule3 = IsSelected and GetContentStyleModule(Map5, Disabled, UseStyleModuleResult) or GetContentStyleModule(Map4, Disabled, UseStyleModuleResult)
-	local ContentStyleModule4 = GetContentStyleModule(Map6, Disabled, UseStyleModuleResult)
+	local ContentStyleModule = IsSelected and GetContentStyleModule(config1, Disabled, UseStyleModuleResult) or GetContentStyleModule(config, Disabled, UseStyleModuleResult)
+	local ContentStyleModule1 = IsSelected and GetContentStyleModule(config3, Disabled, UseStyleModuleResult) or GetContentStyleModule(config2, Disabled, UseStyleModuleResult)
+	local ContentStyleModule2 = GetContentStyleModule(config7, Disabled, UseStyleModuleResult)
+	local ContentStyleModule3 = IsSelected and GetContentStyleModule(config5, Disabled, UseStyleModuleResult) or GetContentStyleModule(config4, Disabled, UseStyleModuleResult)
+	local ContentStyleModule4 = GetContentStyleModule(config6, Disabled, UseStyleModuleResult)
 	local SubHeader1 = UseStyleModuleResult.Font.SubHeader1
 	local Thumbnail = p1.thumbnail
 	local HasThumbnail = p1.thumbnail ~= nil

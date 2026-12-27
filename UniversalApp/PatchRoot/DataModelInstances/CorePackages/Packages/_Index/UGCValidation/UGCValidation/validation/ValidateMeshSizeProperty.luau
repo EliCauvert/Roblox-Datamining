@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local AnalyticsModule = require(Parent.Analytics)
 local Util = Parent.util
@@ -22,14 +19,14 @@ local function reportFailure(Formatted, ValidateMeshSizePropertyFailedToLoadMesh
 	return false, { Formatted }
 end
 
-local function vector3Equals(MeshSize, Vector) --[[ Line: 40 | Recovered 1 call inlined by the compiler ]]
+local function _(Vector, Vector1)
 	-- upvalues: FloatEqualsModule (copy)
-	return FloatEqualsModule(MeshSize.X, Vector.X, 0.00001) and (FloatEqualsModule(MeshSize.Y, Vector.Y, 0.00001) and FloatEqualsModule(MeshSize.Z, Vector.Z, 0.00001))
+	return FloatEqualsModule(Vector.X, Vector1.X, 0.00001) and (FloatEqualsModule(Vector.Y, Vector1.Y, 0.00001) and FloatEqualsModule(Vector.Z, Vector1.Z, 0.00001))
 end
 
 local function calculateMeshSize(Object, p1)
 	-- upvalues: GetEditableMeshFromContextModule (copy), reportFailure (copy), AnalyticsModule (copy), PcallDeferredModule (copy), GetMeshSizeModule (copy)
-	local Data = {
+	local config = {
 		fieldName = "MeshId",
 		fullName = Object:GetFullName(),
 		contentId = Object.MeshId,
@@ -40,10 +37,10 @@ local function calculateMeshSize(Object, p1)
 	if not MeshId then
 		return reportFailure(string.format("Mesh for '%s' failed to load. Make sure the mesh exists and try again.", Object.Name), AnalyticsModule.ErrorType.validateMeshSizeProperty_FailedToLoadMesh, p1, false)
 	end
-	Data.editableMesh = MeshId2
+	config.editableMesh = MeshId2
 	local PcallDeferredModuleResult, PcallDeferredModuleResult2 = PcallDeferredModule(function()
-		-- upvalues: GetMeshSizeModule (upval), Data (copy)
-		return GetMeshSizeModule(Data)
+		-- upvalues: GetMeshSizeModule (upval), config (copy)
+		return GetMeshSizeModule(config)
 	end, p1)
 	
 	if PcallDeferredModuleResult then
@@ -54,7 +51,7 @@ local function calculateMeshSize(Object, p1)
 end
 
 local function validateInternal(Child, p1)
-	-- upvalues: calculateMeshSize (copy), FloatEqualsModule (copy), reportFailure (copy), AnalyticsModule (copy), vector3Equals (copy)
+	-- upvalues: calculateMeshSize (copy), FloatEqualsModule (copy), reportFailure (copy), AnalyticsModule (copy)
 	local CurrentTime = tick()
 	local MeshSize, MeshSize2, MeshSize3 = calculateMeshSize(Child, p1)
 	
@@ -63,7 +60,7 @@ local function validateInternal(Child, p1)
 	end
 	local MeshSize1 = Child.MeshSize
 	
-	if vector3Equals(MeshSize1, MeshSize3) then
+	if FloatEqualsModule(MeshSize1.X, MeshSize3.X, 0.00001) and (FloatEqualsModule(MeshSize1.Y, MeshSize3.Y, 0.00001) and FloatEqualsModule(MeshSize1.Z, MeshSize3.Z, 0.00001)) then
 		AnalyticsModule.recordScriptTime(script.Name, CurrentTime, p1)
 		
 		return true
@@ -75,11 +72,7 @@ end
 return {
 	validateSingleMeshPart = function(p1, p2)
 		-- upvalues: validateInternal (copy)
-		if p2.allowEditableInstances then
-			return true
-		else
-			return validateInternal(p1, p2)
-		end
+		return if p2.allowEditableInstances then true else validateInternal(p1, p2)
 	end,
 	validateBodyAsset = function(Object, p1)
 		-- upvalues: validateInternal (copy), AnalyticsModule (copy), FailureReasonsAccumulatorModule (copy), ConstantsModule (copy)
@@ -98,8 +91,8 @@ return {
 		end
 		local NewFailureReasonsAccumulator = FailureReasonsAccumulatorModule.new()
 		
-		for SubPart in ConstantsModule.ASSET_TYPE_INFO[AssetTypeEnum].subParts do
-			local Child = Object:FindFirstChild(SubPart)
+		for subPart in ConstantsModule.ASSET_TYPE_INFO[AssetTypeEnum].subParts do
+			local Child = Object:FindFirstChild(subPart)
 			assert(Child)
 			NewFailureReasonsAccumulator:updateReasons(validateInternal(Child, p1))
 		end

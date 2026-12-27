@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local ClearTimeoutFunction = LuauPolyfillModule.clearTimeout
 local SetTimeoutFunction = LuauPolyfillModule.setTimeout
-local Methods = {
+local config = {
 	new = function(...)
 		return nil
 	end
 }
-local Methods1 = {
+local config1 = {
 	new = function(...)
 		return nil
 	end
@@ -84,11 +81,11 @@ function ScrollViewStickyHeader.UNSAFE_componentWillReceiveProps(p1, p2)
 end
 
 function ScrollViewStickyHeader.updateTranslateListener(p1, InterpolateResult, JSBoolean, NewResult)
-	-- upvalues: Boolean (copy), Methods (copy), ClearTimeoutFunction (copy), SetTimeoutFunction (copy)
+	-- upvalues: Boolean (copy), config (copy), ClearTimeoutFunction (copy), SetTimeoutFunction (copy)
 	if p1._translateY ~= nil and p1._animatedValueListenerId ~= nil then
 		p1._translateY:removeListener(p1._animatedValueListenerId)
 	end
-	p1.translateY = if Boolean.toJSBoolean(NewResult) then Methods.new(InterpolateResult, NewResult) else InterpolateResult
+	p1.translateY = if Boolean.toJSBoolean(NewResult) then config.new(InterpolateResult, NewResult) else InterpolateResult
 	p1._shouldRecreateTranslateY = false
 	
 	if not JSBoolean then return end
@@ -120,7 +117,7 @@ function ScrollViewStickyHeader.updateTranslateListener(p1, InterpolateResult, J
 end
 
 function ScrollViewStickyHeader.render(p1)
-	-- upvalues: Boolean (copy), Methods1 (copy), ReactModule (copy), CreateResult (ref)
+	-- upvalues: Boolean (copy), config1 (copy), ReactModule (copy), CreateResult (ref)
 	local JSBoolean = p1._ref and (p1._ref._internalInstanceHandle and (p1._ref._internalInstanceHandle.stateNode and Boolean.toJSBoolean(p1._ref._internalInstanceHandle.stateNode.canonical)))
 	
 	if p1._shouldRecreateTranslateY then
@@ -155,20 +152,20 @@ function ScrollViewStickyHeader.render(p1)
 			else
 				table.insert(List, LayoutY)
 				table.insert(List1, 0)
-				local A = (NextHeaderLayoutY or 0) - LayoutHeight
+				local v1 = (NextHeaderLayoutY or 0) - LayoutHeight
 				
-				if LayoutY <= A then
-					table.insert(List, A)
-					table.insert(List, A + 1)
-					table.insert(List1, A - LayoutY)
-					table.insert(List1, A - LayoutY)
+				if LayoutY <= v1 then
+					table.insert(List, v1)
+					table.insert(List, v1 + 1)
+					table.insert(List1, v1 - LayoutY)
+					table.insert(List1, v1 - LayoutY)
 				else
 					table.insert(List, LayoutY + 1)
 					table.insert(List1, 1)
 				end
 			end
 		end
-		p1:updateTranslateListener(p1.props.scrollAnimatedValue:interpolate({ inputRange = List, outputRange = List1 }), JSBoolean, if p1.props.hiddenOnScroll then Methods1.new(p1.props.scrollAnimatedValue:interpolate({
+		p1:updateTranslateListener(p1.props.scrollAnimatedValue:interpolate({ inputRange = List, outputRange = List1 }), JSBoolean, if p1.props.hiddenOnScroll then config1.new(p1.props.scrollAnimatedValue:interpolate({
 			extrapolateLeft = "clamp",
 			inputRange = { LayoutY, LayoutY + 1 },
 			outputRange = { 0, 1 }

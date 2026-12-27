@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Boolean = LuauPolyfillModule.Boolean
 local Error1 = LuauPolyfillModule.Error
@@ -11,7 +8,7 @@ local _ = require(script.Parent.types)
 local String = LuauPolyfillModule.String
 local JsonModule = require(script.Parent.json)
 
-local function stripBOM(p1) --[[ Line: 26 | Recovered 2 calls inlined by the compiler ]]
+local function _(p1)
 	-- upvalues: String (copy)
 	local Text = tostring(p1)
 	
@@ -21,17 +18,27 @@ local function stripBOM(p1) --[[ Line: 26 | Recovered 2 calls inlined by the com
 	return Text
 end
 
-local function parseBOM(p1)
-	-- upvalues: JsonModule (copy), String (copy), stripBOM (copy)
+local _ = function(p1)
+	-- upvalues: JsonModule (copy), String (copy)
 	local ParseFunction = JsonModule.parse
-	return ParseFunction(stripBOM(p1))
+	local Text = tostring(p1)
+	
+	if String.charCodeAt(Text, 1) == 65279 then
+		Text = String.slice(Text, 2)
+	end
+	return ParseFunction(Text)
 end
 
 return {
 	parseGraphQLJSON = function(Location, p1, p2)
-		-- upvalues: JsonModule (copy), String (copy), Boolean (copy), BuildClientSchemaFunction (copy), Error1 (copy), stripBOM (copy)
+		-- upvalues: JsonModule (copy), String (copy), Boolean (copy), BuildClientSchemaFunction (copy), Error1 (copy)
 		local ParseFunction = JsonModule.parse
-		local ParseResult = ParseFunction(stripBOM(p1))
+		local Text = tostring(p1)
+		
+		if String.charCodeAt(Text, 1) == 65279 then
+			Text = String.slice(Text, 2)
+		end
+		local ParseResult = ParseFunction(Text)
 		
 		if Boolean.toJSBoolean(ParseResult.data) then
 			ParseResult = ParseResult.data

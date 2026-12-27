@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -37,7 +34,6 @@ function CarouselHeader.render(p1)
 		-- upvalues: GetFontFromFontStyleModule (upval), GetTextSizeModule (upval), HeaderText (copy), GetIconSizeModule (upval), IconSizeModule (upval), RoactModule (upval), LayoutOrder (copy), InteractableModule (upval), CarouselMargin (copy), OnSeeAll (copy), GenericTextLabelModule (upval), ImageSetComponentModule (upval), IconsNavigationPushRightSmall (upval)
 		local Header1 = p2.Font.Header1
 		local TextSizeModule = GetTextSizeModule(HeaderText, Header1.RelativeSize * p2.Font.BaseSize, GetFontFromFontStyleModule(Header1), Vector2.new(10000, 10000))
-		local _UDim2 = UDim2.fromOffset(TextSizeModule.X + 4 + GetIconSizeModule(IconSizeModule.Small), TextSizeModule.Y)
 		
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
@@ -46,7 +42,7 @@ function CarouselHeader.render(p1)
 		}, {
 			CarouselHeaderButton = RoactModule.createElement(InteractableModule, {
 				Position = UDim2.fromOffset(CarouselMargin, 0),
-				Size = _UDim2,
+				Size = UDim2.fromOffset(TextSizeModule.X + 4 + GetIconSizeModule(IconSizeModule.Small), TextSizeModule.Y),
 				AutoButtonColor = false,
 				BackgroundTransparency = 1,
 				[RoactModule.Event.Activated] = OnSeeAll,

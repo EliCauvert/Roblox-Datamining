@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local FlagsModule = require(Foundation.Utility.Flags)
 local _ = require(Foundation.Components.Types)
 local DevAssertModule = require(Foundation.Utility.devAssert)
@@ -12,8 +9,8 @@ return function(List)
 		if typeof(List) == "table" then
 			local List1 = {}
 			
-			for i, Value in List do
-				if Value then
+			for i, value in List do
+				if value then
 					table.insert(List1, i)
 				end
 			end

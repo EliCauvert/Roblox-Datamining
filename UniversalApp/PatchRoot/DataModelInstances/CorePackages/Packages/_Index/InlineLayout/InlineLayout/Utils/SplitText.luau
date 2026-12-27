@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.4ms ]]
+﻿local TextSplitByModule = require(script:FindFirstAncestor("Utils").Parent.Enums.TextSplitBy)
 
-local TextSplitByModule = require(script:FindFirstAncestor("Utils").Parent.Enums.TextSplitBy)
-
-local function isWhitespace(Segment): boolean --[[ Line: 9 | Recovered 1 call inlined by the compiler ]]
-	return Segment:match("%s") ~= nil
+local function _(p1): boolean
+	return p1:match("%s") ~= nil
 end
 
-local function codepointEnd(p1, CodepointIndex: number): number --[[ Line: 14 | Recovered 1 call inlined by the compiler ]]
-	local OffsetResult = utf8.offset(p1, CodepointIndex + 1)
+local _ = function(p1, p2: number): number
+	local OffsetResult = utf8.offset(p1, p2 + 1)
 	
 	return if OffsetResult == nil then #p1 else OffsetResult - 1
 end
@@ -18,24 +15,23 @@ Module.__index = Module
 
 function Module.new(_text, p1, p2, p3)
 	-- upvalues: Module (copy)
-	local Meta = setmetatable({}, Module)
-	Meta._text = _text
-	Meta._initialGuess = Meta:_guessInitialBreak(p1, p2, p3)
-	Meta._index = Meta._initialGuess
-	Meta:setDirection(1)
+	local self = setmetatable({}, Module)
+	self._text = _text
+	self._initialGuess = self:_guessInitialBreak(p1, p2, p3)
+	self._index = self._initialGuess
+	self:setDirection(1)
 	
-	return Meta
+	return self
 end
 
-function Module:_guessInitialBreak(_, p1, Scale): number
-	return (math.max(math.floor(#self._text * Scale / p1), 1))
+function Module:_guessInitialBreak(_, p1, p2): number
+	return (math.max(math.floor(#self._text * p2 / p1), 1))
 end
 
 function Module:findPossibleBreak()
-	-- upvalues: isWhitespace (copy)
 	local Index = self._index
 	while self.direction == 1 and Index <= #self._text or self.direction == -1 and Index > 0 do
-		if isWhitespace(self._text:sub(Index, Index)) then
+		if self._text:sub(Index, Index):match("%s") ~= nil then
 			self._index = Index + self._step
 			
 			return Index - 1
@@ -59,25 +55,25 @@ Module1.__index = Module1
 
 function Module1.new(_text, p1, p2, p3)
 	-- upvalues: Module1 (copy)
-	local Meta = setmetatable({}, Module1)
-	Meta._text = _text
-	Meta._initialGuess = Meta:_guessInitialBreak(p1, p2, p3)
-	Meta._codepointIndex = Meta._initialGuess
-	Meta._step = 0
+	local self = setmetatable({}, Module1)
+	self._text = _text
+	self._initialGuess = self:_guessInitialBreak(p1, p2, p3)
+	self._codepointIndex = self._initialGuess
+	self._step = 0
 	
-	return Meta
+	return self
 end
 
-function Module1:_guessInitialBreak(Scale, p1, Scale1): number
-	return (math.max(math.floor(Scale * Scale1 / p1), 1))
+function Module1:_guessInitialBreak(p1, p2, p3): number
+	return (math.max(math.floor(p1 * p3 / p2), 1))
 end
 
 function Module1:findPossibleBreak(): number
-	-- upvalues: codepointEnd (copy)
 	self._codepointIndex += self._step
 	local Text = self._text
+	local OffsetResult = utf8.offset(Text, self._codepointIndex + 1)
 	
-	return codepointEnd(Text, self._codepointIndex)
+	return if OffsetResult == nil then #Text else OffsetResult - 1
 end
 
 function Module1:setDirection(Direction)
@@ -89,21 +85,21 @@ local function splitWith(p1, Callback, Text: string, Length, p2, p3)
 	local NewResult = p1.new(Text, Length, p2, p3)
 	local PossibleBreak = NewResult:findPossibleBreak()
 	local Segment = Text:sub(1, PossibleBreak)
-	local A: number = if p3 < Callback(Segment) then -1 else 1
+	local v1: number = if p3 < Callback(Segment) then -1 else 1
 	local PossibleBreak1: number = PossibleBreak
-	NewResult:setDirection(A)
+	NewResult:setDirection(v1)
 	local Count = 0
 	while Count < Length do
 		PossibleBreak = NewResult:findPossibleBreak()
 		Segment = Text:sub(1, PossibleBreak)
-		local B: number = if p3 < Callback(Segment) then -1 else 1
+		local v2: number = if p3 < Callback(Segment) then -1 else 1
 		
-		if A == B then
-			A = B
+		if v1 == v2 then
+			v1 = v2
 			PossibleBreak1 = PossibleBreak
 			Count += 1
 			continue
-		elseif A == 1 then
+		elseif v1 == 1 then
 			PossibleBreak = PossibleBreak1
 			Segment = Text:sub(1, PossibleBreak)
 			

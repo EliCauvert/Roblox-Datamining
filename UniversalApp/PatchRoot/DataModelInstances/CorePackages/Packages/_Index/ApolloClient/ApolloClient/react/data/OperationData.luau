@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Boolean = require(Parent1.LuauPolyfill).Boolean
 local _ = require(Parent1.GraphQL)
@@ -60,8 +57,7 @@ function Module:verifyDocumentType(p1, Type)
 	-- upvalues: ParserFunction (copy), OperationNameFunction (copy), InvariantFunction (copy)
 	local ParserResult = ParserFunction(p1)
 	local OperationNameResult = OperationNameFunction(Type)
-	local OperationNameResult1 = OperationNameFunction(ParserResult.type)
-	InvariantFunction(ParserResult.type == Type, ("Running a %s requires a graphql "):format(OperationNameResult) .. ("%s, but a %s was used instead."):format(OperationNameResult, OperationNameResult1))
+	InvariantFunction(ParserResult.type == Type, ("Running a %s requires a graphql "):format(OperationNameResult) .. ("%s, but a %s was used instead."):format(OperationNameResult, (OperationNameFunction(ParserResult.type))))
 end
 
 return { OperationData = Module }

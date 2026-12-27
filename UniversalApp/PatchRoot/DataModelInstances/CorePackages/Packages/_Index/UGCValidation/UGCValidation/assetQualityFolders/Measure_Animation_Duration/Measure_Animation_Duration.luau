@@ -1,9 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
-local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 local GetAQEmotePartDataModule = require(Parent.util.getAQEmotePartData)
 local GetEngineFeatureEngineUGCValidateEmoteAnimationExportModule = require(Parent.flags.getEngineFeatureEngineUGCValidateEmoteAnimationExport)
@@ -12,7 +8,9 @@ local GetFStringUGCValidateCurveAnimationMinLengthModule = require(Parent.flags.
 local GetFStringUGCValidationMaxAnimationLengthModule = require(Parent.flags.GetFStringUGCValidationMaxAnimationLength)
 
 return {
-	categories = { ValidationEnumsModule.UploadCategory.EMOTE_ANIMATION },
+	categories = {
+		require(Parent.validationSystem.ValidationEnums).UploadCategory.EMOTE_ANIMATION
+	},
 	fflag = function()
 		-- upvalues: GetEngineFeatureEngineUGCValidateEmoteAnimationExportModule (copy), GetFFlagUGCValidateAQEmoteDurationModule (copy)
 		return GetEngineFeatureEngineUGCValidateEmoteAnimationExportModule() and GetFFlagUGCValidateAQEmoteDurationModule()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-return function(p1, Callback)
+﻿return function(p1, Callback)
 	local v1 = nil
 	for i = #p1, 1, -1 do
 		v1 = p1[i]

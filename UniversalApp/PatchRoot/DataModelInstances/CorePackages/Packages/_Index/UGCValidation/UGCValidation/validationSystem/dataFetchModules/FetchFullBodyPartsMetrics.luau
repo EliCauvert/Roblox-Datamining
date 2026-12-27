@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local BoundsCalculatorModule = require(Parent.util.BoundsCalculator)
@@ -24,11 +21,11 @@ return {
 		end
 		local EditableMeshes = {}
 		
-		for ChildName, Value in RenderMeshesData do
+		for ChildName, value in RenderMeshesData do
 			local Child = RootInstance:FindFirstChild(ChildName, true)
 			
-			if Child and Value.editable then
-				EditableMeshes[Child] = { MeshId = { created = false, instance = Value.editable } }
+			if Child and value.editable then
+				EditableMeshes[Child] = { MeshId = { created = false, instance = value.editable } }
 			end
 		end
 		local IndividualFullBodyPartsData, _, IndividualFullBodyPartsData3 = BoundsCalculatorModule.calculateIndividualFullBodyPartsData(Parts, {

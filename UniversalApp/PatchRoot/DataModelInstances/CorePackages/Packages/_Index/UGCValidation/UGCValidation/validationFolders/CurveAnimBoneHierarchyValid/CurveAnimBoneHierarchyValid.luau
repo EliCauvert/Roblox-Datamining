@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -25,24 +22,24 @@ local function buildAcceptableForFolder(Object, p1)
 		local List = {}
 		local ChildBoneNames = CurveAnimBoneHierarchyUtilsModule.getChildBoneNames(Object.Name)
 		
-		for _, ChildBoneName in ChildBoneNames do
-			table.insert(List, { ClassName = "Folder", Name = ChildBoneName })
+		for _, childBoneName in ChildBoneNames do
+			table.insert(List, { ClassName = "Folder", Name = childBoneName })
 		end
 		local Flag = false
 		
 		if #ChildBoneNames == 1 then
-			local ChildBoneName1 = ChildBoneNames[1]
+			local ChildBoneName = ChildBoneNames[1]
 			
 			for _, Folder in Object:GetChildren() do
-				if Folder:IsA("Folder") and Folder.Name == ChildBoneName1 then
+				if Folder:IsA("Folder") and Folder.Name == ChildBoneName then
 					Flag = true
 					break
 				end
 			end
 		end
 		if not Flag then
-			for _, Value in CurveAnimationHierarchyUtilsModule.calculateAcceptableChildBodyPartFolders(p1) do
-				table.insert(List, Value)
+			for _, value in CurveAnimationHierarchyUtilsModule.calculateAcceptableChildBodyPartFolders(p1) do
+				table.insert(List, value)
 			end
 		end
 		table.insert(List, { ClassName = "Vector3Curve", Name = "Position" })
@@ -76,18 +73,18 @@ local function getFirstUnacceptableChildDetail(Object, List): string?
 		return nil
 	end
 	local Flag = nil
-	for _, Child in Object:GetChildren() do
+	for _, child in Object:GetChildren() do
 		Flag = false
 		
-		for i, Value in List do
-			if Value.ClassName == Child.ClassName and Value.Name == Child.Name then
+		for i, value in List do
+			if value.ClassName == child.ClassName and value.Name == child.Name then
 				table.remove(List, i)
 				Flag = true
 				break
 			end
 		end
 		if not Flag then
-			return `unexpected {Child.ClassName} '{Child.Name}'`
+			return `unexpected {child.ClassName} '{child.Name}'`
 		end
 	end
 	return nil
@@ -100,16 +97,14 @@ local function validateFolderStructure(Object, p2, p3)
 	if FirstUnacceptableChildDetail then
 		return `{FirstUnacceptableChildDetail} under '{p4}'`
 	end
-	local AcceptableCurveChildrenArray = CurveAnimationHierarchyUtilsModule.calculateAcceptableCurveChildrenArray()
 	local Position = Object:FindFirstChild("Position")
 	
-	if not CurveAnimationHierarchyUtilsModule.areChildrenAcceptable(Position, AcceptableCurveChildrenArray) then
+	if not CurveAnimationHierarchyUtilsModule.areChildrenAcceptable(Position, (CurveAnimationHierarchyUtilsModule.calculateAcceptableCurveChildrenArray())) then
 		return `unexpected child under '{p4}/Position'`
 	end
-	local AcceptableCurveChildrenArray1 = CurveAnimationHierarchyUtilsModule.calculateAcceptableCurveChildrenArray()
 	local Rotation = Object:FindFirstChild("Rotation")
 	
-	if not CurveAnimationHierarchyUtilsModule.areChildrenAcceptable(Rotation, AcceptableCurveChildrenArray1) then
+	if not CurveAnimationHierarchyUtilsModule.areChildrenAcceptable(Rotation, (CurveAnimationHierarchyUtilsModule.calculateAcceptableCurveChildrenArray())) then
 		return `unexpected child under '{p4}/Rotation'`
 	end
 	local FaceControlsName = Object:FindFirstChild(CurveAnimationHierarchyUtilsModule.FaceControlsName)
@@ -143,8 +138,7 @@ local function validateHierarchyTree(Folder, Name, Name1, p4)
 	end
 	for _, Folder1 in Folder:GetChildren() do
 		if Folder1:IsA("Folder") and Folder1.Name ~= CurveAnimationHierarchyUtilsModule.FaceControlsName then
-			local Name2 = if CurveAnimBoneHierarchyUtilsModule.isBoneFolderName(Folder1.Name) then Name1 else Folder1.Name
-			validateHierarchyTree(Folder1, `{Name}/{Folder1.Name}`, Name2, p4)
+			validateHierarchyTree(Folder1, `{Name}/{Folder1.Name}`, if CurveAnimBoneHierarchyUtilsModule.isBoneFolderName(Folder1.Name) then Name1 else Folder1.Name, p4)
 		end
 	end
 end
@@ -157,16 +151,16 @@ return {
 	prereqTests = PrereqTests,
 	run = function(p5, p6)
 		-- upvalues: CurveAnimationHierarchyUtilsModule (copy), validateHierarchyTree (copy)
-		for _, CurveAnimation in p6.curveAnimations do
+		for _, curveAnimation in p6.curveAnimations do
 			local BodyPartFolderRoots = {}
-			local BodyPartFolderRoot = CurveAnimationHierarchyUtilsModule.getBodyPartFolderRoot(CurveAnimation)
+			local BodyPartFolderRoot = CurveAnimationHierarchyUtilsModule.getBodyPartFolderRoot(curveAnimation)
 			
 			if BodyPartFolderRoot then
 				table.insert(BodyPartFolderRoots, BodyPartFolderRoot)
 			end
-			for _, BodyPartFolderRoot1 in BodyPartFolderRoots do
-				if CurveAnimationHierarchyUtilsModule.isBodyPartFolderNameValid(BodyPartFolderRoot1.Name) then
-					validateHierarchyTree(BodyPartFolderRoot1, BodyPartFolderRoot1.Name, BodyPartFolderRoot1.Name, p5)
+			for _, bodyPartFolderRoot in BodyPartFolderRoots do
+				if CurveAnimationHierarchyUtilsModule.isBodyPartFolderNameValid(bodyPartFolderRoot.Name) then
+					validateHierarchyTree(bodyPartFolderRoot, bodyPartFolderRoot.Name, bodyPartFolderRoot.Name, p5)
 				end
 			end
 		end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -19,7 +16,7 @@ return function(p1, p2: number)
 	
 	return RoactModule.forwardRef(function(List, p3)
 		-- upvalues: RoactModule (upval), Uiblox (upval), UseTokensFunction (upval), UseTextSizeOffsetFunction (upval), ImagesInverseModule (upval), GetBuilderIconElementModule (upval), p1 (copy), p2 (copy), ScaleSliceToResolutionModule (upval)
-		local Map = {
+		local config = {
 			[RoactModule.Ref] = p3,
 			[RoactModule.Children] = List[RoactModule.Children]
 		}
@@ -28,17 +25,17 @@ return function(p1, p2: number)
 		local Flag = false
 		local Flag1 = false
 		
-		for i, Value in pairs(List) do
-			if i ~= "Image" or typeof(Value) ~= "table" then
-				Map[i] = Value
+		for i, value in pairs(List) do
+			if i ~= "Image" or typeof(value) ~= "table" then
+				config[i] = value
 				continue
 			end
-			if Uiblox[Value.Image] then
+			if Uiblox[value.Image] then
 				Flag1 = true
-				Image = Value.Image
+				Image = value.Image
 			else
 				Flag = true
-				v1 = Value
+				v1 = value
 			end
 		end
 		local UseTokensResult = UseTokensFunction()
@@ -51,25 +48,25 @@ return function(p1, p2: number)
 				if not UseTokensResult.Stroke then
 					error(`No StyleProvider in tree for migrated icon ImageSetComponent.\n UIBlox Icon: {Image1}, BuilderIcon: {Uiblox[Image1]}`)
 				end
-				return GetBuilderIconElementModule(Map, p1, Uiblox[Image1], Image1, UseTokensResult, UseTextSizeOffsetResult, UseTokensResult.Stroke.Standard)
+				return GetBuilderIconElementModule(config, p1, Uiblox[Image1], Image1, UseTokensResult, UseTextSizeOffsetResult, UseTokensResult.Stroke.Standard)
 			end
 		end
 		if Flag then
-			for i, Value in pairs(v1) do
-				if not Map[i] then
-					Map[i] = Value
+			for i1, value1 in pairs(v1) do
+				if not config[i1] then
+					config[i1] = value1
 					continue
 				end
-				if i == "ImageRectOffset" then
-					Map[i] = Value + Map[i] * p2
-				elseif i == "ImageRectSize" then
-					Map[i] *= p2
+				if i1 == "ImageRectOffset" then
+					config[i1] = value1 + config[i1] * p2
+				elseif i1 == "ImageRectSize" then
+					config[i1] *= p2
 				end
 			end
 		end
 		if Flag then
-			Map = ScaleSliceToResolutionModule(Map, p2)
+			config = ScaleSliceToResolutionModule(config, p2)
 		end
-		return RoactModule.createElement(p1, Map)
+		return RoactModule.createElement(p1, config)
 	end)
 end

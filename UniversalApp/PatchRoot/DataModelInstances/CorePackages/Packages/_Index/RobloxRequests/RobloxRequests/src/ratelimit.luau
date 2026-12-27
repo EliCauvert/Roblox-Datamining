@@ -1,70 +1,65 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
+﻿local RatelimitModule = {}
+RatelimitModule.__index = RatelimitModule
 
-local Module = {}
-Module.__index = Module
-
-local function log(p1)
+local function _(p1)
 	return p1
 end
 
-if not Module.ratelimit then
-	Module.ratelimit = {}
+if not RatelimitModule.ratelimit then
+	RatelimitModule.ratelimit = {}
 end
-function Module.get(Id, Rate, Window_size)
-	-- upvalues: Module (copy)
-	local Meta = setmetatable({}, Module)
+function RatelimitModule.get(Id, Rate, Window_size)
+	-- upvalues: RatelimitModule (copy)
+	local self = setmetatable({}, RatelimitModule)
 	
-	if not Module.ratelimit[Id] then
-		Module.ratelimit[Id] = {}
-		Module.ratelimit[Id].windows = {}
+	if not RatelimitModule.ratelimit[Id] then
+		RatelimitModule.ratelimit[Id] = {}
+		RatelimitModule.ratelimit[Id].windows = {}
 	end
-	Module.ratelimit[Id].window_size = Window_size
-	Module.ratelimit[Id].rate = Rate
-	Meta.id = Id
-	Meta.window_size = Module.ratelimit[Id].window_size
-	Meta.rate = Module.ratelimit[Id].rate
-	local _ = Meta.id
+	RatelimitModule.ratelimit[Id].window_size = Window_size
+	RatelimitModule.ratelimit[Id].rate = Rate
+	self.id = Id
+	self.window_size = RatelimitModule.ratelimit[Id].window_size
+	self.rate = RatelimitModule.ratelimit[Id].rate
+	local _ = self.id
 	
-	return Meta
+	return self
 end
 
-function Module.window(p1): number
+function RatelimitModule.window(p1): number
 	return (math.floor(tick() / p1.window_size))
 end
 
-function Module.progress(p1)
+function RatelimitModule.progress(p1)
 	return tick() % p1.window_size / p1.window_size
 end
 
-function Module.increment(p1)
-	-- upvalues: Module (copy)
+function RatelimitModule.increment(p1)
+	-- upvalues: RatelimitModule (copy)
 	local WindowResult = p1:window()
 	
-	if not Module.ratelimit[p1.id].windows[WindowResult] then
-		Module.ratelimit[p1.id].windows[WindowResult] = 0
+	if not RatelimitModule.ratelimit[p1.id].windows[WindowResult] then
+		RatelimitModule.ratelimit[p1.id].windows[WindowResult] = 0
 	end
-	Module.ratelimit[p1.id].windows[WindowResult] += 1
+	RatelimitModule.ratelimit[p1.id].windows[WindowResult] += 1
 	
-	return Module.ratelimit[p1.id].windows[WindowResult]
+	return RatelimitModule.ratelimit[p1.id].windows[WindowResult]
 end
 
-function Module.weighted(p1, p2)
-	-- upvalues: Module (copy)
+function RatelimitModule.weighted(p1, p2)
+	-- upvalues: RatelimitModule (copy)
 	local ProgressResult: number = p1:progress()
 	local WindowResult: number = p1:window()
 	
-	return ((Module.ratelimit[p1.id].windows[WindowResult] or 0) + (p2 or 0)) * ProgressResult + (Module.ratelimit[p1.id].windows[WindowResult - 1] or 0) * (1 - ProgressResult)
+	return ((RatelimitModule.ratelimit[p1.id].windows[WindowResult] or 0) + (p2 or 0)) * ProgressResult + (RatelimitModule.ratelimit[p1.id].windows[WindowResult - 1] or 0) * (1 - ProgressResult)
 end
 
-function Module.consumption(p1)
+function RatelimitModule.consumption(p1)
 	return p1:weighted() / p1.rate
 end
 
-function Module.request(p1): boolean
-	local WeightedResult = p1:weighted(1)
-	
-	if p1.rate < WeightedResult then
+function RatelimitModule.request(p1): boolean
+	if p1.rate < p1:weighted(1) then
 		return false
 	else
 		p1:increment()
@@ -73,4 +68,4 @@ function Module.request(p1): boolean
 	end
 end
 
-return Module
+return RatelimitModule

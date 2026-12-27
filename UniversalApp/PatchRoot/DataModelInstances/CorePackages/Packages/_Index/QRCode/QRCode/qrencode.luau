@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 82.7ms ]]
-
-local Data = {
+﻿local config = {
 	[0] = {
 		0, 0, 0, 0, 0, 0, 0, 0
 	},
@@ -772,35 +769,42 @@ local Data = {
 	}
 }
 
-local function tbl_to_number(p1): number --[[ Line: 116 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): number
 	local Total = 0
-	local A = 1
+	local v1 = 1
 	
 	for i = 1, #p1 do
-		Total += p1[i] * A
-		A *= 2
+		Total += p1[i] * v1
+		v1 *= 2
 	end
 	return Total
 end
 
 local function bit_xor(p2, p3): number
-	-- upvalues: Data (copy), tbl_to_number (copy)
-	local Entry = Data[p2]
-	local Entry1 = Data[p3]
-	local T = {}
+	-- upvalues: config (copy)
+	local Entry = config[p2]
+	local Entry1 = config[p3]
+	local t = {}
 	
 	for i = 1, 8 do
 		if Entry[i] == Entry1[i] then
-			T[i] = 0
+			t[i] = 0
 		else
-			T[i] = 1
+			t[i] = 1
 		end
 	end
-	return tbl_to_number(T)
+	local Total = 0
+	local v2 = 1
+	
+	for i1 = 1, #t do
+		Total += t[i1] * v2
+		v2 *= 2
+	end
+	return Total
 end
 
 local function binary(TmpTabEntry, p4): string
-	local Map = {
+	local config = {
 		["0"] = "000",
 		["1"] = "001",
 		["2"] = "010",
@@ -812,20 +816,22 @@ local function binary(TmpTabEntry, p4): string
 	}
 	
 	return string.gsub(string.format(string.format("%%%ds", p4), (string.gsub(string.gsub(string.format("%o", TmpTabEntry), "(.)", function(Match)
-		-- upvalues: Map (copy)
-		return Map[Match]
+		-- upvalues: config (copy)
+		return config[Match]
 	end), "^0*(.*)$", "%1"))), " ", "0")
 end
 
-local function fill_matrix_position(p4, Segment, EndIndex, NewFloored) --[[ Line: 158 | Recovered 9 calls inlined by the compiler ]]
-	if Segment == "1" then
-		p4[EndIndex][NewFloored] = 2
+local _ = function(p4, p5, p6, p7)
+	if p5 == "1" then
+		p4[p6][p7] = 2
+		
+		return
 	else
-		p4[EndIndex][NewFloored] = -2
+		p4[p6][p7] = -2
 	end
 end
 
-local List = {
+local list = {
 	{ 19, 16, 13, 9 },
 	{ 34, 28, 22, 16 },
 	{ 55, 44, 34, 26 },
@@ -869,66 +875,64 @@ local List = {
 }
 
 local function get_version_eclevel(Count, p4, p5: number)
-	-- upvalues: List (copy)
-	local A = if p4 == 4 then 3 elseif p4 == 8 then 4 else p4
-	assert(A <= 4)
-	local v1 = nil
-	local List1 = { { 10, 9, 8, 8 }, { 12, 11, 16, 10 }, { 14, 13, 16, 12 } }
-	local B = 40
-	local p6 = p5 or 1
-	local C = 1
-	local D = 4
+	-- upvalues: list (copy)
+	local v3 = if p4 == 4 then 3 elseif p4 == 8 then 4 else p4
+	assert(v3 <= 4)
+	local v4 = nil
+	local list1 = { { 10, 9, 8, 8 }, { 12, 11, 16, 10 }, { 14, 13, 16, 12 } }
+	local v5 = 40
+	local P12 = p5 or 1
+	local v6 = 1
+	local v7 = 4
 	
 	if p5 and p5 >= 1 and p5 <= 4 then
-		C = p5
-		D = p5
+		v6 = p5
+		v7 = p5
 	end
-	for i = C, D do
-		for i1 = 1, #List do
-			local ItemEntryDelta = List[i1][i] * 8 - 4
+	for i = v6, v7 do
+		for i1 = 1, #list do
+			local EntryDelta = list[i1][i] * 8 - 4
 			
 			if i1 < 10 then
-				v1 = List1[1][A]
+				v4 = list1[1][v3]
 			elseif i1 < 27 then
-				v1 = List1[2][A]
+				v4 = list1[2][v3]
 			elseif i1 <= 40 then
-				v1 = List1[3][A]
+				v4 = list1[3][v3]
 			end
-			local ItemEntryDeltaDelta = ItemEntryDelta - v1
+			local EntryDeltaDelta = EntryDelta - v4
 			
-			if not (Count <= (if A == 1 then math.floor(ItemEntryDeltaDelta * 3 / 10) elseif A == 2 then math.floor(ItemEntryDeltaDelta * 2 / 11) elseif A == 3 then math.floor(ItemEntryDeltaDelta * 1 / 8) else math.floor(ItemEntryDeltaDelta * 1 / 13))) then
+			if Count > (if v3 == 1 then math.floor(EntryDeltaDelta * 3 / 10) elseif v3 == 2 then math.floor(EntryDeltaDelta * 2 / 11) elseif v3 == 3 then math.floor(EntryDeltaDelta * 1 / 8) else math.floor(EntryDeltaDelta * 1 / 13)) then
 				continue
-			elseif not (i1 <= B) then
-				break
-			end
-			B = i1
-			p6 = i
+			elseif i1 > v5 then break end
+			v5 = i1
+			P12 = i
 			break
 		end
 	end
-	return B, p6
+	return v5, P12
 end
 
-local function get_length(p7, p8: number, p9)
+local function get_length(p6, p7: number, p8)
 	-- upvalues: binary (copy)
-	local v2 = if p9 == 4 then 3 elseif p9 == 8 then 4 else p9
-	assert(v2 <= 4)
-	local List = { { 10, 9, 8, 8 }, { 12, 11, 16, 10 }, { 14, 13, 16, 12 } }
-	local v3 = nil
+	local v8 = if p8 == 4 then 3 elseif p8 == 8 then 4 else p8
+	assert(v8 <= 4)
+	local list = { { 10, 9, 8, 8 }, { 12, 11, 16, 10 }, { 14, 13, 16, 12 } }
+	local v9 = nil
 	
-	if p8 < 10 then
-		v3 = List[1][v2]
-	elseif p8 < 27 then
-		v3 = List[2][v2]
-	elseif p8 <= 40 then
-		v3 = List[3][v2]
+	if p7 < 10 then
+		v9 = list[1][v8]
+	elseif p7 < 27 then
+		v9 = list[2][v8]
+	elseif p7 <= 40 then
+		v9 = list[3][v8]
 	else
 		assert(false, "get_length, version > 40 not supported")
 	end
-	return (binary(#p7, v3))
+	return (binary(#p6, v9))
 end
 
-local List1 = {
+local list1 = {
 	-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
 	-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1,
 	-1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1,
@@ -947,9 +951,9 @@ local function encode_string_binary(Text): string
 	return table.concat(List)
 end
 
-local function encode_data(Text, p7)
-	-- upvalues: binary (copy), List1 (copy), encode_string_binary (copy)
-	if p7 == 1 then
+local _ = function(Text, p6)
+	-- upvalues: binary (copy), list1 (copy), encode_string_binary (copy)
+	if p6 == 1 then
 		local Text1 = ""
 		local Number = nil
 		string.gsub(Text, "..?.?", function(Match)
@@ -963,42 +967,50 @@ local function encode_data(Text, p7)
 			end
 			if #Match == 2 then
 				Text1 ..= binary(Number, 7)
+				
+				return
 			else
 				Text1 ..= binary(Number, 4)
 			end
 		end)
 		
 		return Text1
-	elseif p7 == 2 then
-		local Text2 = ""
-		local v2 = nil
-		local v3 = nil
-		local v4 = nil
+	elseif p6 == 2 then
+		local Text1 = ""
+		local Number = nil
+		local v8 = nil
+		local v9 = nil
 		string.gsub(Text, "..?", function(Text: string)
-			-- upvalues: v3 (ref), List1 (upval), v4 (ref), v2 (ref), Text2 (ref), binary (upval)
+			-- upvalues: v8 (ref), list1 (upval), v9 (ref), Number (ref), Text1 (ref), binary (upval)
 			if #Text == 2 then
-				v3 = List1[string.byte((string.sub(Text, 1, 1)))]
-				v4 = List1[string.byte((string.sub(Text, 2, 2)))]
-				v2 = v3 * 45 + v4
-				Text2 ..= binary(v2, 11)
+				v8 = list1[string.byte((string.sub(Text, 1, 1)))]
+				v9 = list1[string.byte((string.sub(Text, 2, 2)))]
+				Number = v8 * 45 + v9
+				Text1 ..= binary(Number, 11)
+				
+				return
 			else
-				v2 = List1[string.byte(Text)]
-				Text2 ..= binary(v2, 6)
+				Number = list1[string.byte(Text)]
+				Text1 ..= binary(Number, 6)
 			end
 		end)
 		
-		return Text2
-	elseif p7 == 4 then
-		return encode_string_binary(Text)
+		return Text1
+	elseif p6 == 4 then
+		local Text1 = Text
+		
+		return encode_string_binary(Text1)
 	else
-		assert(false, "not implemented yet")
+		local Text1 = false
+		local Number = "not implemented yet"
+		assert(Text1, Number)
 	end
 end
 
-local function add_pad_data(p7, p8, Text: string): string
-	-- upvalues: List (copy)
-	local ScaledItemEntry = List[p7][p8] * 8
-	local Smallest = math.min(4, ScaledItemEntry - #Text)
+local function add_pad_data(p6, p7, Text: string): string
+	-- upvalues: list (copy)
+	local ScaledEntry = list[p6][p7] * 8
+	local Smallest = math.min(4, ScaledEntry - #Text)
 	
 	if Smallest > 0 then
 		Text ..= string.rep("0", Smallest)
@@ -1007,17 +1019,17 @@ local function add_pad_data(p7, p8, Text: string): string
 		Text ..= string.rep("0", 8 - math.fmod(#Text, 8))
 	end
 	assert(math.fmod(#Text, 8) == 0)
-	while #Text < ScaledItemEntry do
+	while #Text < ScaledEntry do
 		Text ..= "11101100"
 		
-		if #Text < ScaledItemEntry then
+		if #Text < ScaledEntry then
 			Text ..= "00010001"
 		end
 	end
 	return Text
 end
 
-local Data1 = {
+local config1 = {
 	[0] = 1,
 	2,
 	4,
@@ -1276,7 +1288,7 @@ local Data1 = {
 	0,
 	0
 }
-local Data2 = {
+local config2 = {
 	[0] = 256,
 	0,
 	1,
@@ -1534,7 +1546,7 @@ local Data2 = {
 	88,
 	175
 }
-local Map = {
+local config3 = {
 	[7] = {
 		21, 102, 238, 149, 146, 229, 87, 0
 	},
@@ -1584,43 +1596,43 @@ local Map = {
 	}
 }
 
-local function get_generator_polynominal_adjusted(A: number, B: number)
-	-- upvalues: Map (copy)
-	local Map1 = { [0] = 0 }
+local function get_generator_polynominal_adjusted(p8: number, Count: number)
+	-- upvalues: config3 (copy)
+	local config = { [0] = 0 }
 	
-	for i = 0, B - A - 1 do
-		Map1[i] = 0
+	for i = 0, Count - p8 - 1 do
+		config[i] = 0
 	end
-	local Entry = Map[A]
+	local Entry = config3[p8]
 	
-	for i = 1, A + 1 do
-		Map1[B - A + i - 1] = Entry[i]
+	for i1 = 1, p8 + 1 do
+		config[Count - p8 + i1 - 1] = Entry[i1]
 	end
-	return Map1
+	return config
 end
 
-local function convert_to_alpha(p9)
-	-- upvalues: Data2 (copy)
-	local T = {}
+local _ = function(p9)
+	-- upvalues: config2 (copy)
+	local t = {}
 	
 	for i = 0, #p9 do
-		T[i] = Data2[p9[i]]
+		t[i] = config2[p9[i]]
 	end
-	return T
+	return t
 end
 
-local function convert_to_int(p10, _)
-	-- upvalues: Data1 (copy)
-	local T = {}
+local _ = function(p10, _)
+	-- upvalues: config1 (copy)
+	local t = {}
 	
 	for i = 0, #p10 do
-		T[i] = Data1[p10[i]]
+		t[i] = config1[p10[i]]
 	end
-	return T
+	return t
 end
 
-local function calculate_error_correction(Text: string, A: number)
-	-- upvalues: Data2 (copy), get_generator_polynominal_adjusted (copy), Data1 (copy), bit_xor (copy)
+local function calculate_error_correction(Text: string, p11: number)
+	-- upvalues: config2 (copy), get_generator_polynominal_adjusted (copy), config1 (copy), bit_xor (copy)
 	local Numbers: string? = nil
 	
 	if type(Text) == "string" then
@@ -1635,73 +1647,73 @@ local function calculate_error_correction(Text: string, A: number)
 		assert(false, "Unknown type for data: %s", (type(Text)))
 	end
 	local CountNumbers = #Numbers
-	local CountNumbersDelta = CountNumbers + A - 1
-	local T = {}
+	local CountNumbersDelta = CountNumbers + p11 - 1
+	local t = {}
 	
 	for i = 1, CountNumbers do
-		T[CountNumbersDelta - i + 1] = Numbers[i]
+		t[CountNumbersDelta - i + 1] = Numbers[i]
 	end
-	for i = 1, CountNumbersDelta - CountNumbers do
-		T[i] = 0
+	for i1 = 1, CountNumbersDelta - CountNumbers do
+		t[i1] = 0
 	end
-	T[0] = 0
-	local T1 = {}
+	t[0] = 0
+	local t1 = {}
 	
-	for i = 0, #T do
-		T1[i] = Data2[T[i]]
+	for i2 = 0, #t do
+		t1[i2] = config2[t[i2]]
 	end
-	while A <= CountNumbersDelta do
-		local Generator_polynominal_adjusted = get_generator_polynominal_adjusted(A, CountNumbersDelta)
-		local Entry = T1[CountNumbersDelta]
+	while p11 <= CountNumbersDelta do
+		local Generator_polynominal_adjusted = get_generator_polynominal_adjusted(p11, CountNumbersDelta)
+		local Entry = t1[CountNumbersDelta]
 		
-		for i = CountNumbersDelta, CountNumbersDelta - A, -1 do
+		for i3 = CountNumbersDelta, CountNumbersDelta - p11, -1 do
 			if Entry == 256 then
-				Generator_polynominal_adjusted[i] = 256
-			elseif Generator_polynominal_adjusted[i] + Entry >= 255 then
-				Generator_polynominal_adjusted[i] = math.fmod(Generator_polynominal_adjusted[i] + Entry, 255)
+				Generator_polynominal_adjusted[i3] = 256
+			elseif Generator_polynominal_adjusted[i3] + Entry >= 255 then
+				Generator_polynominal_adjusted[i3] = math.fmod(Generator_polynominal_adjusted[i3] + Entry, 255)
 			else
-				Generator_polynominal_adjusted[i] += Entry
+				Generator_polynominal_adjusted[i3] += Entry
 			end
 		end
-		for i2 = CountNumbersDelta - A - 1, 0, -1 do
-			Generator_polynominal_adjusted[i2] = 256
+		for i5 = CountNumbersDelta - p11 - 1, 0, -1 do
+			Generator_polynominal_adjusted[i5] = 256
 		end
-		local T3 = {}
+		local t2 = {}
 		
-		for i = 0, #Generator_polynominal_adjusted do
-			T3[i] = Data1[Generator_polynominal_adjusted[i]]
+		for i6 = 0, #Generator_polynominal_adjusted do
+			t2[i6] = config1[Generator_polynominal_adjusted[i6]]
 		end
-		local T4 = {}
+		local t3 = {}
 		
-		for i = 0, #T1 do
-			T4[i] = Data1[T1[i]]
+		for i7 = 0, #t1 do
+			t3[i7] = config1[t1[i7]]
 		end
-		local T5 = {}
+		local t4 = {}
 		
-		for i = CountNumbersDelta, 0, -1 do
-			T5[i] = bit_xor(T3[i], T4[i])
+		for i8 = CountNumbersDelta, 0, -1 do
+			t4[i8] = bit_xor(t2[i8], t3[i8])
 		end
-		for i = CountNumbersDelta, 0, -1 do
-			if i < A or T5[i] ~= 0 then break end
-			T5[i] = nil
+		for i9 = CountNumbersDelta, 0, -1 do
+			if i9 < p11 or t4[i9] ~= 0 then break end
+			t4[i9] = nil
 			CountNumbersDelta -= 1
 		end
-		T = T5
-		T1 = {}
+		t = t4
+		t1 = {}
 		
-		for i3 = 0, #T do
-			T1[i3] = Data2[T[i3]]
+		for i10 = 0, #t do
+			t1[i10] = config2[t[i10]]
 		end
 	end
-	local T2 = {}
+	local t5 = {}
 	
-	for i1 = #T, 0, -1 do
-		T2[#T2 + 1] = T[i1]
+	for i4 = #t, 0, -1 do
+		t5[#t5 + 1] = t[i4]
 	end
-	return T2
+	return t5
 end
 
-local List2 = {
+local list2 = {
 	{
 		{ 1, { 26, 19, 2 } },
 		{ 1, { 26, 16, 4 } },
@@ -1948,8 +1960,8 @@ local Remainder = {
 	4, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0
 }
 
-local function arrange_codewords_and_calculate_ec(p11, p12, Text: string): string
-	-- upvalues: binary (copy), List2 (copy), calculate_error_correction (copy)
+local function arrange_codewords_and_calculate_ec(p12, p13, Text: string): string
+	-- upvalues: binary (copy), list2 (copy), calculate_error_correction (copy)
 	if type(Text) == "table" then
 		local Text1 = ""
 		
@@ -1958,36 +1970,36 @@ local function arrange_codewords_and_calculate_ec(p11, p12, Text: string): strin
 		end
 		Text = Text1
 	end
-	local ItemEntry = List2[p11][p12]
+	local Entry = list2[p12][p13]
 	local Segments = {}
-	local T = {}
+	local t = {}
 	local Count = 1
 	local Total = 0
 	local Count1 = 0
 	
-	for i1 = 1, #ItemEntry / 2 do
-		for _ = 1, ItemEntry[i1 * 2 - 1] do
-			local ItemEntry1: number = ItemEntry[i1 * 2][2]
-			local ItemEntryDelta = ItemEntry[i1 * 2][1] - ItemEntry[i1 * 2][2]
-			Count1 += ItemEntryDelta * 8
-			Segments[#Segments + 1] = string.sub(Text, Total * 8 + 1, (Total + ItemEntry1) * 8)
-			tmp_tab = calculate_error_correction(Segments[#Segments], ItemEntryDelta)
+	for i1 = 1, #Entry / 2 do
+		for _ = 1, Entry[i1 * 2 - 1] do
+			local Entry1: number = Entry[i1 * 2][2]
+			local EntryDelta = Entry[i1 * 2][1] - Entry[i1 * 2][2]
+			Count1 += EntryDelta * 8
+			Segments[#Segments + 1] = string.sub(Text, Total * 8 + 1, (Total + Entry1) * 8)
+			tmp_tab = calculate_error_correction(Segments[#Segments], EntryDelta)
 			tmp_str = ""
 			
-			for i = 1, #tmp_tab do
-				tmp_str ..= binary(tmp_tab[i], 8)
+			for i2 = 1, #tmp_tab do
+				tmp_str ..= binary(tmp_tab[i2], 8)
 			end
-			T[#T + 1] = tmp_str
-			Total += ItemEntry1
+			t[#t + 1] = tmp_str
+			Total += Entry1
 			Count += 1
 		end
 	end
 	local Text2 = ""
 	local StartIndex = 1
 	repeat
-		for i = 1, #Segments do
-			if StartIndex < #Segments[i] then
-				Text2 ..= string.sub(Segments[i], StartIndex, StartIndex + 7)
+		for i3 = 1, #Segments do
+			if StartIndex < #Segments[i3] then
+				Text2 ..= string.sub(Segments[i3], StartIndex, StartIndex + 7)
 			end
 		end
 		StartIndex += 8
@@ -1995,9 +2007,9 @@ local function arrange_codewords_and_calculate_ec(p11, p12, Text: string): strin
 	local Text3 = ""
 	local StartIndex1 = 1
 	repeat
-		for i2 = 1, #T do
-			if StartIndex1 < #T[i2] then
-				Text3 ..= string.sub(T[i2], StartIndex1, StartIndex1 + 7)
+		for i4 = 1, #t do
+			if StartIndex1 < #t[i4] then
+				Text3 ..= string.sub(t[i4], StartIndex1, StartIndex1 + 7)
 			end
 		end
 		StartIndex1 += 8
@@ -2029,36 +2041,36 @@ local function add_position_detection_patterns(Entry)
 		Entry[i2][CountEntry - 6] = 2
 		Entry[i2][CountEntry] = 2
 	end
-	for i = 1, 3 do
-		for i3 = 1, 3 do
-			Entry[i3 + 2][i + 2] = 2
-			Entry[CountEntry - i3 - 1][i + 2] = 2
-			Entry[i3 + 2][CountEntry - i - 1] = 2
+	for i3 = 1, 3 do
+		for i4 = 1, 3 do
+			Entry[i4 + 2][i3 + 2] = 2
+			Entry[CountEntry - i4 - 1][i3 + 2] = 2
+			Entry[i4 + 2][CountEntry - i3 - 1] = 2
 		end
 	end
 end
 
-local function add_timing_pattern(p13)
-	local A = 7
-	local B = 9
+local function add_timing_pattern(p14)
+	local v8 = 7
+	local v9 = 9
 	
-	for i = B, #p13 - 8 do
+	for i = v9, #p14 - 8 do
 		if math.fmod(i, 2) == 1 then
-			p13[i][A] = 2
+			p14[i][v8] = 2
 		else
-			p13[i][A] = -2
+			p14[i][v8] = -2
 		end
 	end
-	for i1 = B, #p13 - 8 do
+	for i1 = v9, #p14 - 8 do
 		if math.fmod(i1, 2) == 1 then
-			p13[A][i1] = 2
+			p14[v8][i1] = 2
 		else
-			p13[A][i1] = -2
+			p14[v8][i1] = -2
 		end
 	end
 end
 
-local List3 = {
+local list3 = {
 	{},
 	{ 6, 18 },
 	{ 6, 22 },
@@ -2169,46 +2181,46 @@ local List3 = {
 	}
 }
 
-local function add_alignment_pattern(p14)
-	-- upvalues: List3 (copy)
-	local Item = List3[(#p14 - 17) / 4]
+local function add_alignment_pattern(p15)
+	-- upvalues: list3 (copy)
+	local Entry = list3[(#p15 - 17) / 4]
 	
-	for i = 1, #Item do
-		for i1 = 1, #Item do
-			if (i ~= 1 or i1 ~= 1) and (i ~= #Item or i1 ~= 1) and (i ~= 1 or i1 ~= #Item) then
-				local NewItemEntry = Item[i] + 1
-				local NewItemEntry1 = Item[i1] + 1
-				p14[NewItemEntry][NewItemEntry1] = 2
-				p14[NewItemEntry + 1][NewItemEntry1] = -2
-				p14[NewItemEntry - 1][NewItemEntry1] = -2
-				p14[NewItemEntry + 2][NewItemEntry1] = 2
-				p14[NewItemEntry - 2][NewItemEntry1] = 2
-				p14[NewItemEntry][NewItemEntry1 - 2] = 2
-				p14[NewItemEntry + 1][NewItemEntry1 - 2] = 2
-				p14[NewItemEntry - 1][NewItemEntry1 - 2] = 2
-				p14[NewItemEntry + 2][NewItemEntry1 - 2] = 2
-				p14[NewItemEntry - 2][NewItemEntry1 - 2] = 2
-				p14[NewItemEntry][NewItemEntry1 + 2] = 2
-				p14[NewItemEntry + 1][NewItemEntry1 + 2] = 2
-				p14[NewItemEntry - 1][NewItemEntry1 + 2] = 2
-				p14[NewItemEntry + 2][NewItemEntry1 + 2] = 2
-				p14[NewItemEntry - 2][NewItemEntry1 + 2] = 2
-				p14[NewItemEntry][NewItemEntry1 - 1] = -2
-				p14[NewItemEntry + 1][NewItemEntry1 - 1] = -2
-				p14[NewItemEntry - 1][NewItemEntry1 - 1] = -2
-				p14[NewItemEntry + 2][NewItemEntry1 - 1] = 2
-				p14[NewItemEntry - 2][NewItemEntry1 - 1] = 2
-				p14[NewItemEntry][NewItemEntry1 + 1] = -2
-				p14[NewItemEntry + 1][NewItemEntry1 + 1] = -2
-				p14[NewItemEntry - 1][NewItemEntry1 + 1] = -2
-				p14[NewItemEntry + 2][NewItemEntry1 + 1] = 2
-				p14[NewItemEntry - 2][NewItemEntry1 + 1] = 2
+	for i = 1, #Entry do
+		for i1 = 1, #Entry do
+			if (i ~= 1 or i1 ~= 1) and (i ~= #Entry or i1 ~= 1) and (i ~= 1 or i1 ~= #Entry) then
+				local NewEntry = Entry[i] + 1
+				local NewEntry1 = Entry[i1] + 1
+				p15[NewEntry][NewEntry1] = 2
+				p15[NewEntry + 1][NewEntry1] = -2
+				p15[NewEntry - 1][NewEntry1] = -2
+				p15[NewEntry + 2][NewEntry1] = 2
+				p15[NewEntry - 2][NewEntry1] = 2
+				p15[NewEntry][NewEntry1 - 2] = 2
+				p15[NewEntry + 1][NewEntry1 - 2] = 2
+				p15[NewEntry - 1][NewEntry1 - 2] = 2
+				p15[NewEntry + 2][NewEntry1 - 2] = 2
+				p15[NewEntry - 2][NewEntry1 - 2] = 2
+				p15[NewEntry][NewEntry1 + 2] = 2
+				p15[NewEntry + 1][NewEntry1 + 2] = 2
+				p15[NewEntry - 1][NewEntry1 + 2] = 2
+				p15[NewEntry + 2][NewEntry1 + 2] = 2
+				p15[NewEntry - 2][NewEntry1 + 2] = 2
+				p15[NewEntry][NewEntry1 - 1] = -2
+				p15[NewEntry + 1][NewEntry1 - 1] = -2
+				p15[NewEntry - 1][NewEntry1 - 1] = -2
+				p15[NewEntry + 2][NewEntry1 - 1] = 2
+				p15[NewEntry - 2][NewEntry1 - 1] = 2
+				p15[NewEntry][NewEntry1 + 1] = -2
+				p15[NewEntry + 1][NewEntry1 + 1] = -2
+				p15[NewEntry - 1][NewEntry1 + 1] = -2
+				p15[NewEntry + 2][NewEntry1 + 1] = 2
+				p15[NewEntry - 2][NewEntry1 + 1] = 2
 			end
 		end
 	end
 end
 
-local List4 = {
+local list4 = {
 	{
 		[-1] = "111111111111111",
 		[0] = "111011111000100",
@@ -2255,31 +2267,62 @@ local List4 = {
 	}
 }
 
-local function add_typeinfo_to_matrix(p15, p16, p17)
-	-- upvalues: List4 (copy), fill_matrix_position (copy)
-	local ItemEntry: string = List4[p16][p17]
+local function add_typeinfo_to_matrix(Entry, p16, p17)
+	-- upvalues: list4 (copy)
+	local Entry1: string = list4[p16][p17]
 	
 	for i = 1, 7 do
-		local NewI = #p15 - i + 1
-		fill_matrix_position(p15, string.sub(ItemEntry, i, i), 9, NewI)
+		local NewI = #Entry - i + 1
+		
+		if string.sub(Entry1, i, i) == "1" then
+			Entry[9][NewI] = 2
+		else
+			Entry[9][NewI] = -2
+		end
 	end
-	fill_matrix_position(p15, string.sub(ItemEntry, 8, 8), 9, 9)
-	fill_matrix_position(p15, string.sub(ItemEntry, 9, 9), 9, 8)
-	for i = 10, 15 do
-		local A = 16 - i
-		fill_matrix_position(p15, string.sub(ItemEntry, i, i), 9, A)
+	if string.sub(Entry1, 8, 8) == "1" then
+		Entry[9][9] = 2
+	else
+		Entry[9][9] = -2
 	end
-	for i1 = 1, 6 do
-		fill_matrix_position(p15, string.sub(ItemEntry, i1, i1), i1, 9)
+	if string.sub(Entry1, 9, 9) == "1" then
+		Entry[9][8] = 2
+	else
+		Entry[9][8] = -2
 	end
-	fill_matrix_position(p15, string.sub(ItemEntry, 7, 7), 8, 9)
-	for i = 8, 15 do
-		local NewI = #p15 - 15 + i
-		fill_matrix_position(p15, string.sub(ItemEntry, i, i), NewI, 9)
+	for i1 = 10, 15 do
+		local v10 = 16 - i1
+		
+		if string.sub(Entry1, i1, i1) == "1" then
+			Entry[9][v10] = 2
+		else
+			Entry[9][v10] = -2
+		end
+	end
+	for i2 = 1, 6 do
+		if string.sub(Entry1, i2, i2) == "1" then
+			Entry[i2][9] = 2
+		else
+			Entry[i2][9] = -2
+		end
+	end
+	if string.sub(Entry1, 7, 7) == "1" then
+		Entry[8][9] = 2
+	else
+		Entry[8][9] = -2
+	end
+	for i3 = 8, 15 do
+		local NewI = #Entry - 15 + i3
+		
+		if string.sub(Entry1, i3, i3) == "1" then
+			Entry[NewI][9] = 2
+		else
+			Entry[NewI][9] = -2
+		end
 	end
 end
 
-local List5 = {
+local list5 = {
 	"001010010011111000", "001111011010000100", "100110010101100100",
 	"110010110010010100", "011011111101110100", "010001101110001100",
 	"111000100001101100", "101100000110011100", "000101001001111100",
@@ -2295,86 +2338,96 @@ local List5 = {
 }
 
 local function add_version_information(p18, p19: number)
-	-- upvalues: List5 (copy), fill_matrix_position (copy)
+	-- upvalues: list5 (copy)
 	if p19 < 7 then return end
 	local _ = #p18
-	local Item: string = List5[p19 - 6]
-	local A = #p18 - 10
-	local B = 1
+	local Entry: string = list5[p19 - 6]
+	local v11 = #p18 - 10
+	local v12 = 1
 	
-	for i = 1, #Item do
-		local NewRemainder = A + math.fmod(i - 1, 3)
-		local NewFlooredI = B + math.floor((i - 1) / 3)
-		fill_matrix_position(p18, string.sub(Item, i, i), NewRemainder, NewFlooredI)
+	for i = 1, #Entry do
+		local NewRemainder = v11 + math.fmod(i - 1, 3)
+		local NewFloored = v12 + math.floor((i - 1) / 3)
+		
+		if string.sub(Entry, i, i) == "1" then
+			p18[NewRemainder][NewFloored] = 2
+		else
+			p18[NewRemainder][NewFloored] = -2
+		end
 	end
-	local C = 1
-	local D = #p18 - 10
+	local v13 = 1
+	local v14 = #p18 - 10
 	
-	for i1 = 1, #Item do
-		local NewFlooredI = C + math.floor((i1 - 1) / 3)
-		local NewRemainder = D + math.fmod(i1 - 1, 3)
-		fill_matrix_position(p18, string.sub(Item, i1, i1), NewFlooredI, NewRemainder)
+	for i1 = 1, #Entry do
+		local NewFloored = v13 + math.floor((i1 - 1) / 3)
+		local NewRemainder = v14 + math.fmod(i1 - 1, 3)
+		
+		if string.sub(Entry, i1, i1) == "1" then
+			p18[NewFloored][NewRemainder] = 2
+		else
+			p18[NewFloored][NewRemainder] = -2
+		end
 	end
 end
 
 local function prepare_matrix_with_mask(p20: number, p21, p22)
 	-- upvalues: add_position_detection_patterns (copy), add_timing_pattern (copy), add_version_information (copy), add_alignment_pattern (copy), add_typeinfo_to_matrix (copy)
-	local T = {}
-	local A = p20 * 4 + 17
+	local t = {}
+	local v15 = p20 * 4 + 17
 	
-	for i = 1, A do
-		T[i] = {}
+	for i = 1, v15 do
+		t[i] = {}
 		
-		for i1 = 1, A do
-			T[i][i1] = 0
+		for i1 = 1, v15 do
+			t[i][i1] = 0
 		end
 	end
-	add_position_detection_patterns(T)
-	add_timing_pattern(T)
-	add_version_information(T, p20)
-	T[9][A - 7] = 2
-	add_alignment_pattern(T)
-	add_typeinfo_to_matrix(T, p21, p22)
+	add_position_detection_patterns(t)
+	add_timing_pattern(t)
+	add_version_information(t, p20)
+	t[9][v15 - 7] = 2
+	add_alignment_pattern(t)
+	add_typeinfo_to_matrix(t, p21, p22)
 	
-	return T
+	return t
 end
 
 local function get_pixel_with_mask(p23, p24: number, p25: number, Segment): number
-	local A = p24 - 1
-	local B = p25 - 1
+	local v16 = p24 - 1
+	local v17 = p25 - 1
 	local Flag = false
 	
 	if p23 ~= -1 then
 		if p23 == 0 then
-			if math.fmod(A + B, 2) == 0 then
+			if math.fmod(v16 + v17, 2) == 0 then
 				Flag = true
 			end
 		elseif p23 == 1 then
-			if math.fmod(B, 2) == 0 then
+			if math.fmod(v17, 2) == 0 then
 				Flag = true
 			end
 		elseif p23 == 2 then
-			if math.fmod(A, 3) == 0 then
+			if math.fmod(v16, 3) == 0 then
 				Flag = true
 			end
 		elseif p23 == 3 then
-			if math.fmod(A + B, 3) == 0 then
+			if math.fmod(v16 + v17, 3) == 0 then
 				Flag = true
 			end
 		elseif p23 == 4 then
-			if math.fmod(math.floor(B / 2) + math.floor(A / 3), 2) == 0 then
+			if math.fmod(math.floor(v17 / 2) + math.floor(v16 / 3), 2) == 0 then
 				Flag = true
 			end
 		elseif p23 == 5 then
-			if math.fmod(A * B, 2) + math.fmod(A * B, 3) == 0 then
+			if math.fmod(v16 * v17, 2) + math.fmod(v16 * v17, 3) == 0 then
 				Flag = true
 			end
 		elseif p23 == 6 then
-			if math.fmod(math.fmod(A * B, 2) + math.fmod(A * B, 3), 2) == 0 then
+			if math.fmod(math.fmod(v16 * v17, 2) + math.fmod(v16 * v17, 3), 2) == 0 then
 				Flag = true
 			end
 		elseif p23 == 7 then
-			if math.fmod(math.fmod(A * B, 3) + math.fmod(A + B, 2), 2) == 0 then
+			if math.fmod(math.fmod(v16 * v17, 3) + math.fmod(v16 + v17, 2), 2) == 0 then
 				Flag = true
 			end
 		else
@@ -2385,17 +2438,17 @@ local function get_pixel_with_mask(p23, p24: number, p25: number, Segment): numb
 end
 
 local function get_next_free_positions(p23, p24: number, Count: number, p25: string, p26)
-	local T = {}
+	local t = {}
 	local Count1 = 1
-	local Str = "right"
+	local v16 = "right"
 	while Count1 <= #p26 do
-		if Str == "right" and p23[p24][Count] == 0 then
-			T[#T + 1] = { p24, Count }
-			Str = "left"
+		if v16 == "right" and p23[p24][Count] == 0 then
+			t[#t + 1] = { p24, Count }
+			v16 = "left"
 			Count1 += 1
-		elseif Str == "left" and p23[p24 - 1][Count] == 0 then
-			T[#T + 1] = { p24 - 1, Count }
-			Str = "right"
+		elseif v16 == "left" and p23[p24 - 1][Count] == 0 then
+			t[#t + 1] = { p24 - 1, Count }
+			v16 = "right"
 			Count1 += 1
 			
 			if p25 == "up" then
@@ -2403,8 +2456,8 @@ local function get_next_free_positions(p23, p24: number, Count: number, p25: str
 			else
 				Count += 1
 			end
-		elseif Str == "right" and p23[p24 - 1][Count] == 0 then
-			T[#T + 1] = { p24 - 1, Count }
+		elseif v16 == "right" and p23[p24 - 1][Count] == 0 then
+			t[#t + 1] = { p24 - 1, Count }
 			Count1 += 1
 			
 			if p25 == "up" then
@@ -2417,7 +2470,7 @@ local function get_next_free_positions(p23, p24: number, Count: number, p25: str
 		else
 			Count += 1
 		end
-		if not (Count < 1 or #p23 < Count) then continue end
+		if Count >= 1 and #p23 >= Count then continue end
 		p24 -= 2
 		
 		if p24 == 7 then
@@ -2431,137 +2484,137 @@ local function get_next_free_positions(p23, p24: number, Count: number, p25: str
 			Count = #p23
 		end
 	end
-	return T, p24, Count, p25
+	return t, p24, Count, p25
 end
 
-local function add_data_to_matrix(p27, Text, p28)
+local _ = function(p27, Text, p28)
 	-- upvalues: get_next_free_positions (copy), get_pixel_with_mask (copy)
 	size = #p27
-	local v2 = nil
-	local Count1 = nil
-	local v3 = nil
-	local v4 = nil
-	local v5 = nil
-	local v6 = nil
-	local Str = "up"
-	local Count = 0
-	v2 = size
-	Count1 = size
+	local v17 = nil
+	local Count = nil
+	local v18 = nil
+	local v19 = nil
+	local v20 = nil
+	local v21 = nil
+	local v22 = "up"
+	local v23 = 0
+	v17 = size
+	Count = size
 	string.gsub(Text, ".?.?.?.?.?.?.?.?", function(Text: string)
-		-- upvalues: Count (ref), v3 (ref), v2 (ref), Count1 (ref), Str (ref), get_next_free_positions (upval), p27 (copy), p28 (copy), v4 (ref), v5 (ref), v6 (ref), get_pixel_with_mask (upval)
-		Count += 1
-		v3, v2, Count1, Str = get_next_free_positions(p27, v2, Count1, Str, Text, p28)
+		-- upvalues: v23 (ref), v18 (ref), v17 (ref), Count (ref), v22 (ref), get_next_free_positions (upval), p27 (copy), p28 (copy), v19 (ref), v20 (ref), v21 (ref), get_pixel_with_mask (upval)
+		v23 += 1
+		v18, v17, Count, v136 = get_next_free_positions(p27, v17, Count, v22, Text, p28)
 		
 		for i = 1, #Text do
-			v4 = v3[i][1]
-			v5 = v3[i][2]
-			v6 = get_pixel_with_mask(p28, v4, v5, (string.sub(Text, i, i)))
+			v19 = v18[i][1]
+			v20 = v18[i][2]
+			v21 = get_pixel_with_mask(p28, v19, v20, (string.sub(Text, i, i)))
 			
 			if debugging then
-				p27[v4][v5] = v6 * (i + 10)
+				p27[v19][v20] = v21 * (i + 10)
 			else
-				p27[v4][v5] = v6
+				p27[v19][v20] = v21
 			end
 		end
 	end)
 end
 
 local function calculate_penalty(p29): number
-	local A = 0
-	local B = 0
-	local C = 0
-	local CountP53 = #p29
+	local v24 = 0
 	local Count = 0
+	local Count1 = 0
+	local CountP52 = #p29
+	local Count2 = 0
 	
-	for i = 1, CountP53 do
-		local Count1 = 0
-		local v7: boolean? = nil
+	for i = 1, CountP52 do
+		local Count3 = 0
+		local v25: boolean? = nil
 		
-		for i1 = 1, CountP53 do
+		for i1 = 1, CountP52 do
 			if p29[i][i1] > 0 then
-				Count += 1
-			end
-			local Enabled = p29[i][i1] < 0
-			
-			if v7 == Enabled then
-				Count1 += 1
-			else
-				if Count1 >= 5 then
-					A = A + Count1 - 2
-				end
-				Count1 = 1
-			end
-			v7 = Enabled
-		end
-		if Count1 >= 5 then
-			A = A + Count1 - 2
-		end
-	end
-	for i2 = 1, CountP53 do
-		local Count2 = 0
-		local v8: boolean? = nil
-		
-		for i = 1, CountP53 do
-			local Enabled1 = p29[i][i2] < 0
-			
-			if v8 == Enabled1 then
 				Count2 += 1
+			end
+			local v26 = p29[i][i1] < 0
+			
+			if v25 == v26 then
+				Count3 += 1
 			else
-				if Count2 >= 5 then
-					A = A + Count2 - 2
+				if Count3 >= 5 then
+					v24 = v24 + Count3 - 2
 				end
-				Count2 = 1
+				Count3 = 1
 			end
-			v8 = Enabled1
+			v25 = v26
 		end
-		if Count2 >= 5 then
-			A = A + Count2 - 2
-		end
-	end
-	for i3 = 1, CountP53 do
-		for i = 1, CountP53 do
-			if i < CountP53 - 1 and i3 < CountP53 - 1 and (p29[i3][i] < 0 and p29[i3 + 1][i] < 0 and p29[i3][i + 1] < 0 and p29[i3 + 1][i + 1] < 0 or p29[i3][i] > 0 and p29[i3 + 1][i] > 0 and p29[i3][i + 1] > 0 and p29[i3 + 1][i + 1] > 0) then
-				B += 3
-			end
-			if i + 6 < CountP53 and p29[i3][i] > 0 and p29[i3][i + 1] < 0 and p29[i3][i + 2] > 0 and p29[i3][i + 3] > 0 and p29[i3][i + 4] > 0 and p29[i3][i + 5] < 0 and p29[i3][i + 6] > 0 and (i + 10 < CountP53 and p29[i3][i + 7] < 0 and p29[i3][i + 8] < 0 and p29[i3][i + 9] < 0 and p29[i3][i + 10] < 0 or i - 4 >= 1 and p29[i3][i - 1] < 0 and p29[i3][i - 2] < 0 and p29[i3][i - 3] < 0 and p29[i3][i - 4] < 0) then
-				C += 40
-			end
-			if i3 + 6 <= CountP53 and p29[i3][i] > 0 and p29[i3 + 1][i] < 0 and p29[i3 + 2][i] > 0 and p29[i3 + 3][i] > 0 and p29[i3 + 4][i] > 0 and p29[i3 + 5][i] < 0 and p29[i3 + 6][i] > 0 and (i3 + 10 <= CountP53 and (p29[i3 + 7][i] < 0 and (p29[i3 + 8][i] < 0 and (p29[i3 + 9][i] < 0 and p29[i3 + 10][i] < 0))) or i3 - 4 >= 1 and p29[i3 - 1][i] < 0 and p29[i3 - 2][i] < 0 and p29[i3 - 3][i] < 0 and p29[i3 - 4][i] < 0) then
-				C += 40
-			end
+		if Count3 >= 5 then
+			v24 = v24 + Count3 - 2
 		end
 	end
-	return A + B + C + math.floor((math.abs(Count / (CountP53 * CountP53) * 100 - 50))) * 2
+	for i2 = 1, CountP52 do
+		local Count4 = 0
+		local v27: boolean? = nil
+		
+		for i3 = 1, CountP52 do
+			local v28 = p29[i3][i2] < 0
+			
+			if v27 == v28 then
+				Count4 += 1
+			else
+				if Count4 >= 5 then
+					v24 = v24 + Count4 - 2
+				end
+				Count4 = 1
+			end
+			v27 = v28
+		end
+		if Count4 >= 5 then
+			v24 = v24 + Count4 - 2
+		end
+	end
+	for i4 = 1, CountP52 do
+		for i5 = 1, CountP52 do
+			if i5 < CountP52 - 1 and i4 < CountP52 - 1 and (p29[i4][i5] < 0 and p29[i4 + 1][i5] < 0 and p29[i4][i5 + 1] < 0 and p29[i4 + 1][i5 + 1] < 0 or p29[i4][i5] > 0 and p29[i4 + 1][i5] > 0 and p29[i4][i5 + 1] > 0 and p29[i4 + 1][i5 + 1] > 0) then
+				Count += 3
+			end
+			if i5 + 6 < CountP52 and p29[i4][i5] > 0 and p29[i4][i5 + 1] < 0 and p29[i4][i5 + 2] > 0 and p29[i4][i5 + 3] > 0 and p29[i4][i5 + 4] > 0 and p29[i4][i5 + 5] < 0 and p29[i4][i5 + 6] > 0 and (i5 + 10 < CountP52 and p29[i4][i5 + 7] < 0 and p29[i4][i5 + 8] < 0 and p29[i4][i5 + 9] < 0 and p29[i4][i5 + 10] < 0 or i5 - 4 >= 1 and p29[i4][i5 - 1] < 0 and p29[i4][i5 - 2] < 0 and p29[i4][i5 - 3] < 0 and p29[i4][i5 - 4] < 0) then
+				Count1 += 40
+			end
+			if i4 + 6 <= CountP52 and p29[i4][i5] > 0 and p29[i4 + 1][i5] < 0 and p29[i4 + 2][i5] > 0 and p29[i4 + 3][i5] > 0 and p29[i4 + 4][i5] > 0 and p29[i4 + 5][i5] < 0 and p29[i4 + 6][i5] > 0 and (i4 + 10 <= CountP52 and (p29[i4 + 7][i5] < 0 and (p29[i4 + 8][i5] < 0 and (p29[i4 + 9][i5] < 0 and p29[i4 + 10][i5] < 0))) or i4 - 4 >= 1 and p29[i4 - 1][i5] < 0 and p29[i4 - 2][i5] < 0 and p29[i4 - 3][i5] < 0 and p29[i4 - 4][i5] < 0) then
+				Count1 += 40
+			end
+		end
+	end
+	return v24 + Count + Count1 + math.floor((math.abs(Count2 / (CountP52 * CountP52) * 100 - 50))) * 2
 end
 
-local function get_matrix_and_penalty(p30, p31, Text, p32)
+local _ = function(p30, p31, Text, p32)
 	-- upvalues: prepare_matrix_with_mask (copy), get_next_free_positions (copy), get_pixel_with_mask (copy), calculate_penalty (copy)
 	local Prepare_matrix_with_maskResult = prepare_matrix_with_mask(p30, p31, p32)
 	size = #Prepare_matrix_with_maskResult
-	local v9 = nil
-	local Count1 = nil
-	local v10 = nil
-	local v11 = nil
-	local v12 = nil
-	local v13 = nil
-	local Str = "up"
-	local Count = 0
-	v9 = size
-	Count1 = size
+	local v29 = nil
+	local Count = nil
+	local v30 = nil
+	local v31 = nil
+	local v32 = nil
+	local v33 = nil
+	local v34 = "up"
+	local v35 = 0
+	v29 = size
+	Count = size
 	string.gsub(Text, ".?.?.?.?.?.?.?.?", function(Text: string)
-		-- upvalues: Count (ref), v10 (ref), v9 (ref), Count1 (ref), Str (ref), get_next_free_positions (upval), Prepare_matrix_with_maskResult (copy), p32 (copy), v11 (ref), v12 (ref), v13 (ref), get_pixel_with_mask (upval)
-		Count += 1
-		v10, v9, Count1, Str = get_next_free_positions(Prepare_matrix_with_maskResult, v9, Count1, Str, Text, p32)
+		-- upvalues: v35 (ref), v30 (ref), v29 (ref), Count (ref), v34 (ref), get_next_free_positions (upval), Prepare_matrix_with_maskResult (copy), p32 (copy), v31 (ref), v32 (ref), v33 (ref), get_pixel_with_mask (upval)
+		v35 += 1
+		v30, v29, Count, v158 = get_next_free_positions(Prepare_matrix_with_maskResult, v29, Count, v34, Text, p32)
 		
 		for i = 1, #Text do
-			v11 = v10[i][1]
-			v12 = v10[i][2]
-			v13 = get_pixel_with_mask(p32, v11, v12, (string.sub(Text, i, i)))
+			v31 = v30[i][1]
+			v32 = v30[i][2]
+			v33 = get_pixel_with_mask(p32, v31, v32, (string.sub(Text, i, i)))
 			
 			if debugging then
-				Prepare_matrix_with_maskResult[v11][v12] = v13 * (i + 10)
+				Prepare_matrix_with_maskResult[v31][v32] = v33 * (i + 10)
 			else
-				Prepare_matrix_with_maskResult[v11][v12] = v13
+				Prepare_matrix_with_maskResult[v31][v32] = v33
 			end
 		end
 	end)
@@ -2573,31 +2626,31 @@ local function get_matrix_with_lowest_penalty(p33, p34, Text)
 	-- upvalues: prepare_matrix_with_mask (copy), get_next_free_positions (copy), get_pixel_with_mask (copy), calculate_penalty (copy)
 	local Prepare_matrix_with_maskResult = prepare_matrix_with_mask(p33, p34, 0)
 	size = #Prepare_matrix_with_maskResult
-	local v14 = nil
-	local Count1 = nil
-	local v15 = nil
-	local v16 = nil
-	local v17 = nil
-	local v18 = nil
-	local Str = "up"
-	local Count = 0
-	v14 = size
-	Count1 = size
-	local A = 0
+	local v36 = nil
+	local Count = nil
+	local v37 = nil
+	local v38 = nil
+	local v39 = nil
+	local v40 = nil
+	local v41 = "up"
+	local v42 = 0
+	v36 = size
+	Count = size
+	local v43 = 0
 	string.gsub(Text, ".?.?.?.?.?.?.?.?", function(Text: string)
-		-- upvalues: Count (ref), v15 (ref), v14 (ref), Count1 (ref), Str (ref), get_next_free_positions (upval), Prepare_matrix_with_maskResult (copy), A (copy), v16 (ref), v17 (ref), v18 (ref), get_pixel_with_mask (upval)
-		Count += 1
-		v15, v14, Count1, Str = get_next_free_positions(Prepare_matrix_with_maskResult, v14, Count1, Str, Text, A)
+		-- upvalues: v42 (ref), v37 (ref), v36 (ref), Count (ref), v41 (ref), get_next_free_positions (upval), Prepare_matrix_with_maskResult (copy), v43 (copy), v38 (ref), v39 (ref), v40 (ref), get_pixel_with_mask (upval)
+		v42 += 1
+		v37, v36, Count, v169 = get_next_free_positions(Prepare_matrix_with_maskResult, v36, Count, v41, Text, v43)
 		
 		for i = 1, #Text do
-			v16 = v15[i][1]
-			v17 = v15[i][2]
-			v18 = get_pixel_with_mask(A, v16, v17, (string.sub(Text, i, i)))
+			v38 = v37[i][1]
+			v39 = v37[i][2]
+			v40 = get_pixel_with_mask(v43, v38, v39, (string.sub(Text, i, i)))
 			
 			if debugging then
-				Prepare_matrix_with_maskResult[v16][v17] = v18 * (i + 10)
+				Prepare_matrix_with_maskResult[v38][v39] = v40 * (i + 10)
 			else
-				Prepare_matrix_with_maskResult[v16][v17] = v18
+				Prepare_matrix_with_maskResult[v38][v39] = v40
 			end
 		end
 	end)
@@ -2607,30 +2660,30 @@ local function get_matrix_with_lowest_penalty(p33, p34, Text)
 	for i = 1, 7 do
 		local Prepare_matrix_with_maskResult2 = prepare_matrix_with_mask(p33, p34, i)
 		size = #Prepare_matrix_with_maskResult2
-		local v19 = nil
-		local Count3 = nil
-		local v20 = nil
-		local v21 = nil
-		local v22 = nil
-		local v23 = nil
-		local v24 = "up"
-		local Count2 = 0
-		v19 = size
-		Count3 = size
+		local v44 = nil
+		local Count1 = nil
+		local v45 = nil
+		local v46 = nil
+		local v47 = nil
+		local v48 = nil
+		local v49 = "up"
+		local v50 = 0
+		v44 = size
+		Count1 = size
 		string.gsub(Text, ".?.?.?.?.?.?.?.?", function(Text: string)
-			-- upvalues: Count2 (ref), v20 (ref), v19 (ref), Count3 (ref), v24 (ref), get_next_free_positions (upval), Prepare_matrix_with_maskResult2 (copy), i (copy), v21 (ref), v22 (ref), v23 (ref), get_pixel_with_mask (upval)
-			Count2 += 1
-			v20, v19, Count3, v184 = get_next_free_positions(Prepare_matrix_with_maskResult2, v19, Count3, v24, Text, i)
+			-- upvalues: v50 (ref), v45 (ref), v44 (ref), Count1 (ref), v49 (ref), get_next_free_positions (upval), Prepare_matrix_with_maskResult2 (copy), i (copy), v46 (ref), v47 (ref), v48 (ref), get_pixel_with_mask (upval)
+			v50 += 1
+			v45, v44, Count1, v183 = get_next_free_positions(Prepare_matrix_with_maskResult2, v44, Count1, v49, Text, i)
 			
-			for i1 = 1, #Text do
-				v21 = v20[i1][1]
-				v22 = v20[i1][2]
-				v23 = get_pixel_with_mask(i, v21, v22, (string.sub(Text, i1, i1)))
+			for i = 1, #Text do
+				v46 = v45[i][1]
+				v47 = v45[i][2]
+				v48 = get_pixel_with_mask(i, v46, v47, (string.sub(Text, i, i)))
 				
 				if debugging then
-					Prepare_matrix_with_maskResult2[v21][v22] = v23 * (i1 + 10)
+					Prepare_matrix_with_maskResult2[v46][v47] = v48 * (i + 10)
 				else
-					Prepare_matrix_with_maskResult2[v21][v22] = v23
+					Prepare_matrix_with_maskResult2[v46][v47] = v48
 				end
 			end
 		end)
@@ -2661,6 +2714,8 @@ return {
 			end
 			if #Match == 2 then
 				Text1 ..= binary(Number, 7)
+				
+				return
 			else
 				Text1 ..= binary(Number, 4)
 			end
@@ -2669,37 +2724,37 @@ return {
 		return Text1
 	end,
 	encode_string_ascii = function(Text): string
-		-- upvalues: List1 (copy), binary (copy)
+		-- upvalues: list1 (copy), binary (copy)
 		local Text1 = ""
-		local v25 = nil
-		local v26 = nil
-		local v27 = nil
+		local v51 = nil
+		local v52 = nil
+		local v53 = nil
 		string.gsub(Text, "..?", function(Text: string)
-			-- upvalues: v26 (ref), List1 (upval), v27 (ref), v25 (ref), Text1 (ref), binary (upval)
+			-- upvalues: v52 (ref), list1 (upval), v53 (ref), v51 (ref), Text1 (ref), binary (upval)
 			if #Text == 2 then
-				v26 = List1[string.byte((string.sub(Text, 1, 1)))]
-				v27 = List1[string.byte((string.sub(Text, 2, 2)))]
-				v25 = v26 * 45 + v27
-				Text1 ..= binary(v25, 11)
+				v52 = list1[string.byte((string.sub(Text, 1, 1)))]
+				v53 = list1[string.byte((string.sub(Text, 2, 2)))]
+				v51 = v52 * 45 + v53
+				Text1 ..= binary(v51, 11)
+				
+				return
 			else
-				v25 = List1[string.byte(Text)]
-				Text1 ..= binary(v25, 6)
+				v51 = list1[string.byte(Text)]
+				Text1 ..= binary(v51, 6)
 			end
 		end)
 		
 		return Text1
 	end,
 	qrcode = function(Text: string, p35, _)
-		-- upvalues: get_version_eclevel (copy), get_length (copy), binary (copy), List1 (copy), encode_string_binary (copy), add_pad_data (copy), arrange_codewords_and_calculate_ec (copy), Remainder (copy), get_matrix_with_lowest_penalty (copy)
-		local A: number = if string.match(Text, "^[0-9]+$") then 1 elseif string.match(Text, "^[0-9A-Z $%%*./:+-]+$") then 2 else 4
-		local Version_eclevel, Version_eclevel2 = get_version_eclevel(#Text, A, p35)
-		local Length = get_length(Text, Version_eclevel, A)
-		local v25, v26 = Version_eclevel, Version_eclevel2
-		local B: number = A
-		local Text1 = binary(A, 4) .. Length
+		-- upvalues: get_version_eclevel (copy), get_length (copy), binary (copy), list1 (copy), encode_string_binary (copy), add_pad_data (copy), arrange_codewords_and_calculate_ec (copy), Remainder (copy), get_matrix_with_lowest_penalty (copy)
+		local v51: number = if string.match(Text, "^[0-9]+$") then 1 elseif string.match(Text, "^[0-9A-Z $%%*./:+-]+$") then 2 else 4
+		local Version_eclevel, Version_eclevel2 = get_version_eclevel(#Text, v51, p35)
+		local v52: number = v51
+		local Text1 = binary(v51, 4) .. get_length(Text, Version_eclevel, v51)
 		local Text3 = nil
 		
-		if B == 1 then
+		if v52 == 1 then
 			local Text2 = ""
 			local Number = nil
 			string.gsub(Text, "..?.?", function(Match)
@@ -2713,39 +2768,43 @@ return {
 				end
 				if #Match == 2 then
 					Text2 ..= binary(Number, 7)
+					
+					return
 				else
 					Text2 ..= binary(Number, 4)
 				end
 			end)
 			Text3 = Text2
-		elseif B == 2 then
+		elseif v52 == 2 then
 			local Text4 = ""
-			local v27 = nil
-			local v28 = nil
-			local v29 = nil
+			local v53 = nil
+			local v54 = nil
+			local v55 = nil
 			string.gsub(Text, "..?", function(Text: string)
-				-- upvalues: v28 (ref), List1 (upval), v29 (ref), v27 (ref), Text4 (ref), binary (upval)
+				-- upvalues: v54 (ref), list1 (upval), v55 (ref), v53 (ref), Text4 (ref), binary (upval)
 				if #Text == 2 then
-					v28 = List1[string.byte((string.sub(Text, 1, 1)))]
-					v29 = List1[string.byte((string.sub(Text, 2, 2)))]
-					v27 = v28 * 45 + v29
-					Text4 ..= binary(v27, 11)
+					v54 = list1[string.byte((string.sub(Text, 1, 1)))]
+					v55 = list1[string.byte((string.sub(Text, 2, 2)))]
+					v53 = v54 * 45 + v55
+					Text4 ..= binary(v53, 11)
+					
+					return
 				else
-					v27 = List1[string.byte(Text)]
-					Text4 ..= binary(v27, 6)
+					v53 = list1[string.byte(Text)]
+					Text4 ..= binary(v53, 6)
 				end
 			end)
 			Text3 = Text4
-		elseif B == 4 then
+		elseif v52 == 4 then
 			Text3 = encode_string_binary(Text)
 		else
 			assert(false, "not implemented yet")
 			Text3 = nil
 		end
-		local Arrange_codewords_and_calculate_ecResult = arrange_codewords_and_calculate_ec(v25, v26, (add_pad_data(v25, v26, Text1 .. Text3)))
+		local Arrange_codewords_and_calculate_ecResult = arrange_codewords_and_calculate_ec(Version_eclevel, Version_eclevel2, (add_pad_data(Version_eclevel, Version_eclevel2, Text1 .. Text3)))
 		
 		if math.fmod(#Arrange_codewords_and_calculate_ecResult, 8) == 0 then
-			return true, (get_matrix_with_lowest_penalty(v25, v26, Arrange_codewords_and_calculate_ecResult .. string.rep("0", Remainder[v25])))
+			return true, (get_matrix_with_lowest_penalty(Version_eclevel, Version_eclevel2, Arrange_codewords_and_calculate_ecResult .. string.rep("0", Remainder[Version_eclevel])))
 		else
 			return false, string.format("Arranged data %% 8 != 0: data length = %d, mod 8 = %d", #Arrange_codewords_and_calculate_ecResult, (math.fmod(#Arrange_codewords_and_calculate_ecResult, 8)))
 		end
@@ -2760,17 +2819,16 @@ return {
 	get_pixel_with_mask = get_pixel_with_mask,
 	get_version_eclevel_mode_bistringlength = function(Text: string, p35, p36)
 		-- upvalues: get_version_eclevel (copy), get_length (copy), binary (copy)
-		local A = nil
+		local v51 = nil
 		if p36 then
 			assert(false, "not implemented")
-			A = p36
+			v51 = p36
 		else
-			A = if string.match(Text, "^[0-9]+$") then 1 elseif string.match(Text, "^[0-9A-Z $%%*./:+-]+$") then 2 else 4
+			v51 = if string.match(Text, "^[0-9]+$") then 1 elseif string.match(Text, "^[0-9A-Z $%%*./:+-]+$") then 2 else 4
 		end
-		local Version_eclevel, Version_eclevel2 = get_version_eclevel(#Text, A, p35)
-		local Length = get_length(Text, Version_eclevel, A)
+		local Version_eclevel, Version_eclevel2 = get_version_eclevel(#Text, v51, p35)
 		
-		return Version_eclevel, Version_eclevel2, binary(A, 4), A, Length
+		return Version_eclevel, Version_eclevel2, binary(v51, 4), v51, (get_length(Text, Version_eclevel, v51))
 	end,
 	remainder = Remainder,
 	arrange_codewords_and_calculate_ec = arrange_codewords_and_calculate_ec,

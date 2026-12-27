@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -24,8 +21,8 @@ return {
 		-- upvalues: UGCValidateBoneTranslationMaxDistanceHundredths (copy), CurveAnimBoneHierarchyUtilsModule (copy), CurveAnimTranslationUtilsModule (copy), ErrorSourceStringsModule (copy)
 		local UGCValidateBoneTranslationMaxDistanceHundredthsRatio = UGCValidateBoneTranslationMaxDistanceHundredths / 100
 		
-		for _, CurveAnimation in p2.curveAnimations do
-			for _, Folder in CurveAnimation:GetDescendants() do
+		for _, curveAnimation in p2.curveAnimations do
+			for _, Folder in curveAnimation:GetDescendants() do
 				if Folder:IsA("Folder") and CurveAnimBoneHierarchyUtilsModule.isBoneFolderName(Folder.Name) then
 					local TranslationExceedsThresholdResult, TranslationExceedsThresholdResult2 = CurveAnimTranslationUtilsModule.translationExceedsThreshold(Folder, UGCValidateBoneTranslationMaxDistanceHundredthsRatio)
 					

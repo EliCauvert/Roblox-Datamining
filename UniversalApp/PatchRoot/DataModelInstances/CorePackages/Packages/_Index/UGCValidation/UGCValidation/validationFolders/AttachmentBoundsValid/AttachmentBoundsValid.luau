@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ConstantsModule = require(Parent.Constants)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -29,14 +26,13 @@ local function validateInMeshSpace(Name, p1, Bounds, p2, p3, HasFoundAt)
 	local Min = Bounds.min
 	local Max = Bounds.max
 	
-	for _, Value in { "X", "Y", "Z" } do
-		if PositionRatio[Value] < Min[Value] or Max[Value] < PositionRatio[Value] then
-			local ClampAttachmentToBoundsResult = MeshSpaceUtilsModule.clampAttachmentToBounds(Name, p2, Bounds, 0.001)
+	for _, value in { "X", "Y", "Z" } do
+		if PositionRatio[value] < Min[value] or Max[value] < PositionRatio[value] then
 			p3:fail(if HasFoundAt then ErrorSourceStringsModule.Keys.RigAttachmentOutOfBounds else ErrorSourceStringsModule.Keys.AccessoryAttachmentOutOfBounds, {
 				AttachmentName = Name.Name,
 				PartName = p1.Name,
 				CurrentPosition = PrettyPrintVector3Module(Name.CFrame.Position, 3),
-				ClosestValidPosition = PrettyPrintVector3Module(ClampAttachmentToBoundsResult.Position, 3),
+				ClosestValidPosition = PrettyPrintVector3Module(MeshSpaceUtilsModule.clampAttachmentToBounds(Name, p2, Bounds, 0.001).Position, 3),
 				HelpLink = GetFStringUGCValidationAttachmentErrorLinkModule()
 			})
 			break
@@ -51,11 +47,11 @@ local function checkAll(Object, Head, p4, p5)
 	if not Name then return end
 	validateInMeshSpace(Name, Object, Head.rigAttachmentToParent.bounds, p4, p5, true)
 	
-	for ChildName, OtherAttachment in pairs(Head.otherAttachments) do
+	for ChildName, otherAttachment in pairs(Head.otherAttachments) do
 		local Child = Object:FindFirstChild(ChildName, R15plusUtilsModule.checkFlagEnabledForAllowHrd())
 		
 		if Child then
-			validateInMeshSpace(Child, Object, OtherAttachment.bounds, p4, p5, string.find(ChildName, "RigAttachment$") ~= nil)
+			validateInMeshSpace(Child, Object, otherAttachment.bounds, p4, p5, string.find(ChildName, "RigAttachment$") ~= nil)
 		end
 	end
 end
@@ -76,20 +72,20 @@ return {
 		-- upvalues: ConstantsModule (copy), ValidationEnumsModule (copy), BoundsCalculatorModule (copy), ErrorSourceStringsModule (copy), checkAll (copy)
 		local RootInstance = p7.rootInstance
 		local AssetType = p7.uploadEnum.assetType
-		local AssetType1 = ConstantsModule.ASSET_TYPE_INFO[AssetType]
+		local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[AssetType]
 		
-		if not AssetType1 then return end
+		if not ASSETTYPE then return end
 		local EditableMeshes = {}
 		
 		if p7.renderMeshesData then
 			local Descendants = RootInstance:GetDescendants()
 			table.insert(Descendants, RootInstance)
 			
-			for _, Descendant in Descendants do
-				local RenderMeshes = p7.renderMeshesData[Descendant.Name]
+			for _, descendant in Descendants do
+				local RenderMeshes = p7.renderMeshesData[descendant.Name]
 				
 				if RenderMeshes and RenderMeshes.editable then
-					EditableMeshes[Descendant] = {
+					EditableMeshes[descendant] = {
 						MeshId = { created = false, instance = RenderMeshes.editable }
 					}
 				end
@@ -110,17 +106,19 @@ return {
 			local IndividualAssetParts = IndividualAssetPartsData3[RootInstance.Name]
 			
 			if IndividualAssetParts then
-				checkAll(RootInstance, AssetType1.subParts.Head, IndividualAssetParts, p6)
+				checkAll(RootInstance, ASSETTYPE.subParts.Head, IndividualAssetParts, p6)
+				
+				return
 			end
 		else
-			for ChildName, SubPart in pairs(AssetType1.subParts) do
+			for ChildName, subPart in pairs(ASSETTYPE.subParts) do
 				local Child = RootInstance:FindFirstChild(ChildName)
 				
 				if Child then
 					local IndividualAssetParts = IndividualAssetPartsData3[ChildName]
 					
 					if IndividualAssetParts then
-						checkAll(Child, SubPart, IndividualAssetParts, p6)
+						checkAll(Child, subPart, IndividualAssetParts, p6)
 					end
 				end
 			end

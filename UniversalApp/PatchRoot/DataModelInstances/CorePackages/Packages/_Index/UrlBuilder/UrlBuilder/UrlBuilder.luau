@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local CryoModule = require(Parent.Cryo)
 local StringUtilitiesModule = require(Parent.StringUtilities)
 local StringTrimFunction = StringUtilitiesModule.StringTrim
@@ -41,8 +38,8 @@ local function validateValueType(Default): boolean
 	if ValueType ~= "table" then
 		return false
 	end
-	for _, Value in ipairs(Default) do
-		local ValueType1 = type(Value)
+	for _, value in ipairs(Default) do
+		local ValueType1 = type(value)
 		
 		if ValueType1 ~= "string" and ValueType1 ~= "number" then
 			return false
@@ -51,14 +48,14 @@ local function validateValueType(Default): boolean
 	return true
 end
 
-local function assertPlaceholder(Text: string) --[[ Line: 64 | Recovered 1 call inlined by the compiler ]]
+local function _(Text: string)
 	if string.sub(Text, 1, 1) == "{" then
 		assert(string.sub(Text, -1, -1) == "}", "invalid pattern: placeholder items should end with `}`")
 	end
 end
 
 local function assertElementIsValid(p1, p2)
-	-- upvalues: validateValueType (copy), assertPlaceholder (copy)
+	-- upvalues: validateValueType (copy)
 	assert(type(p1) == "table", "invalid pattern: elements should all be tables")
 	
 	if p2 then
@@ -69,7 +66,10 @@ local function assertElementIsValid(p1, p2)
 	
 	if type(p1.value) == "string" then
 		local Value: string = p1.value
-		assertPlaceholder(Value)
+		
+		if string.sub(Value, 1, 1) == "{" then
+			assert(string.sub(Value, -1, -1) == "}", "invalid pattern: placeholder items should end with `}`")
+		end
 	end
 	if p1.optional ~= nil then
 		assert(type(p1.optional) == "boolean", "invalid pattern: element optional should be a boolean")
@@ -88,15 +88,15 @@ local function assertPatternIsValid(p1)
 	assert(#p1.base > 0, "invalid pattern: base should not be empty")
 	assert(type(p1.path) == "table", "invalid pattern: path should be a table")
 	
-	for _, Value in ipairs(p1.path) do
-		assertElementIsValid(Value, false)
+	for _, value in ipairs(p1.path) do
+		assertElementIsValid(value, false)
 	end
 	if p1.query ~= nil then
 		assert(type(p1.query) == "table", "invalid pattern: query should be a table")
 	end
 	if type(p1.query) == "table" then
-		for _, Value1 in ipairs(p1.query) do
-			assertElementIsValid(Value1, true)
+		for _, value1 in ipairs(p1.query) do
+			assertElementIsValid(value1, true)
 		end
 	end
 	if p1.hash ~= nil then
@@ -104,7 +104,7 @@ local function assertPatternIsValid(p1)
 	end
 end
 
-local function buildElementsFromString(p2, p3)
+local _ = function(p2, p3)
 	-- upvalues: splitAndTrim (copy), CryoModule (copy), StringTrimFunction (copy), StringSplitFunction (copy)
 	return (CryoModule.List.map(splitAndTrim(p2, if p3 then "&" else "/"), function(p4)
 		-- upvalues: StringTrimFunction (upval), p3 (copy), StringSplitFunction (upval)
@@ -155,8 +155,8 @@ end
 local function buildQueryStringFromTable(Query): string
 	local List = {}
 	
-	for i, Value in pairs(Query) do
-		table.insert(List, i .. "=" .. Value)
+	for i, value in pairs(Query) do
+		table.insert(List, i .. "=" .. value)
 	end
 	return table.concat(List, "&")
 end
@@ -172,42 +172,42 @@ local function simplifyPattern(p2)
 		Base = UrlBaseModule[string.upper(Base)]
 	end
 	if type(Path) == "string" then
-		local Enabled = false
+		local v1 = false
 		Path = CryoModule.List.map(splitAndTrim(Path, "/"), function(p3)
-			-- upvalues: StringTrimFunction (upval), Enabled (copy), StringSplitFunction (upval)
+			-- upvalues: StringTrimFunction (upval), v1 (copy), StringSplitFunction (upval)
 			local Text = nil
 			local Text1 = StringTrimFunction(p3)
 			local Optional: boolean? = nil
 			local Default = nil
 			local Collect: string? = nil
 			
-			if Enabled then
-				local v1 = StringSplitFunction(Text1, "=", 2)
-				Text = StringTrimFunction(v1[1])
-				Text1 = v1[2]
+			if v1 then
+				local v2 = StringSplitFunction(Text1, "=", 2)
+				Text = StringTrimFunction(v2[1])
+				Text1 = v2[2]
 				
 				if string.sub(Text, 1, 1) == "{" then
-					local v2 = StringSplitFunction(StringTrimFunction(Text, "{}"), "|", 2)[1]
+					local v3 = StringSplitFunction(StringTrimFunction(Text, "{}"), "|", 2)[1]
 					
 					if Text1 == nil then
-						Text1 = v1[1]
+						Text1 = v2[1]
 					end
-					Text = StringTrimFunction(v2)
+					Text = StringTrimFunction(v3)
 				end
 				Collect = "multi"
 			end
 			if Text1 ~= nil and string.find(Text1, "^{.*}$") then
-				local v3 = StringSplitFunction(StringTrimFunction(Text1, "{}"), "|", 2)
-				local v4 = StringTrimFunction(v3[1])
+				local v4 = StringSplitFunction(StringTrimFunction(Text1, "{}"), "|", 2)
+				local v5 = StringTrimFunction(v4[1])
 				
-				if #v3 > 1 then
+				if #v4 > 1 then
 					Optional = true
 					
-					if #v3[2] > 1 then
-						Default = v3[2]
+					if #v4[2] > 1 then
+						Default = v4[2]
 					end
 				end
-				Text1 = "{" .. v4 .. "}"
+				Text1 = "{" .. v5 .. "}"
 			end
 			return {
 				name = Text,
@@ -222,42 +222,42 @@ local function simplifyPattern(p2)
 		Query = buildQueryStringFromTable(Query)
 	end
 	if type(Query) == "string" then
-		local Enabled1 = true
+		local v2 = true
 		Query = CryoModule.List.map(splitAndTrim(Query, "&"), function(p3)
-			-- upvalues: StringTrimFunction (upval), Enabled1 (copy), StringSplitFunction (upval)
+			-- upvalues: StringTrimFunction (upval), v2 (copy), StringSplitFunction (upval)
 			local Text = nil
 			local Text1 = StringTrimFunction(p3)
 			local Optional: boolean? = nil
 			local Default = nil
 			local Collect: string? = nil
 			
-			if Enabled1 then
-				local v1 = StringSplitFunction(Text1, "=", 2)
-				Text = StringTrimFunction(v1[1])
-				Text1 = v1[2]
+			if v2 then
+				local v3 = StringSplitFunction(Text1, "=", 2)
+				Text = StringTrimFunction(v3[1])
+				Text1 = v3[2]
 				
 				if string.sub(Text, 1, 1) == "{" then
-					local v2 = StringSplitFunction(StringTrimFunction(Text, "{}"), "|", 2)[1]
+					local v4 = StringSplitFunction(StringTrimFunction(Text, "{}"), "|", 2)[1]
 					
 					if Text1 == nil then
-						Text1 = v1[1]
+						Text1 = v3[1]
 					end
-					Text = StringTrimFunction(v2)
+					Text = StringTrimFunction(v4)
 				end
 				Collect = "multi"
 			end
 			if Text1 ~= nil and string.find(Text1, "^{.*}$") then
-				local v3 = StringSplitFunction(StringTrimFunction(Text1, "{}"), "|", 2)
-				local v4 = StringTrimFunction(v3[1])
+				local v5 = StringSplitFunction(StringTrimFunction(Text1, "{}"), "|", 2)
+				local v6 = StringTrimFunction(v5[1])
 				
-				if #v3 > 1 then
+				if #v5 > 1 then
 					Optional = true
 					
-					if #v3[2] > 1 then
-						Default = v3[2]
+					if #v5[2] > 1 then
+						Default = v5[2]
 					end
 				end
-				Text1 = "{" .. v4 .. "}"
+				Text1 = "{" .. v6 .. "}"
 			end
 			return {
 				name = Text,
@@ -269,42 +269,42 @@ local function simplifyPattern(p2)
 		end)
 	end
 	if type(Hash) == "string" then
-		local Enabled2 = false
+		local v3 = false
 		Hash = CryoModule.List.map(splitAndTrim(Hash, "/"), function(p3)
-			-- upvalues: StringTrimFunction (upval), Enabled2 (copy), StringSplitFunction (upval)
+			-- upvalues: StringTrimFunction (upval), v3 (copy), StringSplitFunction (upval)
 			local Text = nil
 			local Text1 = StringTrimFunction(p3)
 			local Optional: boolean? = nil
 			local Default = nil
 			local Collect: string? = nil
 			
-			if Enabled2 then
-				local v1 = StringSplitFunction(Text1, "=", 2)
-				Text = StringTrimFunction(v1[1])
-				Text1 = v1[2]
+			if v3 then
+				local v4 = StringSplitFunction(Text1, "=", 2)
+				Text = StringTrimFunction(v4[1])
+				Text1 = v4[2]
 				
 				if string.sub(Text, 1, 1) == "{" then
-					local v2 = StringSplitFunction(StringTrimFunction(Text, "{}"), "|", 2)[1]
+					local v5 = StringSplitFunction(StringTrimFunction(Text, "{}"), "|", 2)[1]
 					
 					if Text1 == nil then
-						Text1 = v1[1]
+						Text1 = v4[1]
 					end
-					Text = StringTrimFunction(v2)
+					Text = StringTrimFunction(v5)
 				end
 				Collect = "multi"
 			end
 			if Text1 ~= nil and string.find(Text1, "^{.*}$") then
-				local v3 = StringSplitFunction(StringTrimFunction(Text1, "{}"), "|", 2)
-				local v4 = StringTrimFunction(v3[1])
+				local v6 = StringSplitFunction(StringTrimFunction(Text1, "{}"), "|", 2)
+				local v7 = StringTrimFunction(v6[1])
 				
-				if #v3 > 1 then
+				if #v6 > 1 then
 					Optional = true
 					
-					if #v3[2] > 1 then
-						Default = v3[2]
+					if #v6[2] > 1 then
+						Default = v6[2]
 					end
 				end
-				Text1 = "{" .. v4 .. "}"
+				Text1 = "{" .. v7 .. "}"
 			end
 			return {
 				name = Text,
@@ -376,7 +376,7 @@ local function resolveElementList(Hash, p2, p3)
 	end), p3)
 end
 
-local Module = {
+local UrlBuilderModule = {
 	new = function(p2)
 		-- upvalues: simplifyPattern (copy), assertPatternIsValid (copy), StringTrimFunction (copy), resolveElementList (copy)
 		local SimplifyPatternResult = simplifyPattern(p2)
@@ -416,8 +416,8 @@ local Module = {
 	end
 }
 
-function Module.fromString(p2)
-	-- upvalues: StringSplitFunction (copy), Module (copy), StringTrimFunction (copy)
+function UrlBuilderModule.fromString(p2)
+	-- upvalues: StringSplitFunction (copy), UrlBuilderModule (copy), StringTrimFunction (copy)
 	local v1 = StringSplitFunction(p2, ":", 2)
 	
 	if #v1 < 2 then
@@ -435,7 +435,7 @@ function Module.fromString(p2)
 		Text1 ..= "://" .. StringSplitResult[1]
 		Text = StringSplitResult[2] or "/"
 	end
-	return Module.new({
+	return UrlBuilderModule.new({
 		base = StringTrimFunction(Text1),
 		path = StringTrimFunction(Text),
 		query = StringTrimFunction(v5),
@@ -443,8 +443,8 @@ function Module.fromString(p2)
 	})
 end
 
-function Module.addQueryString(p2, p3)
-	-- upvalues: StringTrimFunction (copy), CryoModule (copy), Module (copy)
+function UrlBuilderModule.addQueryString(p2, p3)
+	-- upvalues: StringTrimFunction (copy), CryoModule (copy), UrlBuilderModule (copy)
 	local StringTrimResult = StringTrimFunction(p2)
 	local FoundAt: number? = string.find(StringTrimResult, "%?")
 	
@@ -453,20 +453,20 @@ function Module.addQueryString(p2, p3)
 	elseif FoundAt < #StringTrimResult then
 		StringTrimResult ..= "&"
 	end
-	return Module.fromString(StringTrimResult .. table.concat(CryoModule.List.map(CryoModule.Dictionary.keys(p3), function(Text): string
+	return UrlBuilderModule.fromString(StringTrimResult .. table.concat(CryoModule.List.map(CryoModule.Dictionary.keys(p3), function(Text): string
 		return "{" .. Text .. "}"
 	end), "&"))(p3)
 end
 
-Module.game = GameUrlPatternsModule(Module)
-Module.user = UserUrlPatternsModule(Module)
-Module.catalog = CatalogUrlPatternsModule(Module)
-Module.static = StaticUrlPatternsModule(Module)
-Module.usermoderation = UserModerationPatternsModule(Module)
-Module.accountinformation = AccountInformationPatternsModule(Module)
-Module.sharelinks = ShareLinksUrlPatternsModule(Module)
-Module.economy = EconomyUrlPatternsModule(Module)
-Module.virtualevents = VirtualEventsUrlPatternsModule(Module)
-Module.PlatformAuth = PlatformAuthPatternsModule(Module)
+UrlBuilderModule.game = GameUrlPatternsModule(UrlBuilderModule)
+UrlBuilderModule.user = UserUrlPatternsModule(UrlBuilderModule)
+UrlBuilderModule.catalog = CatalogUrlPatternsModule(UrlBuilderModule)
+UrlBuilderModule.static = StaticUrlPatternsModule(UrlBuilderModule)
+UrlBuilderModule.usermoderation = UserModerationPatternsModule(UrlBuilderModule)
+UrlBuilderModule.accountinformation = AccountInformationPatternsModule(UrlBuilderModule)
+UrlBuilderModule.sharelinks = ShareLinksUrlPatternsModule(UrlBuilderModule)
+UrlBuilderModule.economy = EconomyUrlPatternsModule(UrlBuilderModule)
+UrlBuilderModule.virtualevents = VirtualEventsUrlPatternsModule(UrlBuilderModule)
+UrlBuilderModule.PlatformAuth = PlatformAuthPatternsModule(UrlBuilderModule)
 
-return Module
+return UrlBuilderModule

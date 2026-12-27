@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Module = {}
+﻿local ErrorsModule = {}
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
@@ -9,16 +6,15 @@ local Boolean = LuauPolyfillModule.Boolean
 local Array = LuauPolyfillModule.Array
 local Error = LuauPolyfillModule.Error
 local ToJSBooleanFunction = require(script.Parent.utilities.globals.null).toJSBoolean
-local InvariantFunction: (any, any) -> () = require(Parent.jsutils.invariant).invariant
-local Dev = require(Parent.utilities).DEV
-InvariantFunction(typeof(Dev) == "boolean", (tostring(Dev)))
+local DEV = require(Parent.utilities).DEV
+require(Parent.jsutils.invariant).invariant(typeof(DEV) == "boolean", (tostring(DEV)))
 local _ = require(Parent1.GraphQL)
 local IsNonEmptyArrayFunction = require(Parent.utilities).isNonEmptyArray
 local HasOwnPropertyModule = require(Parent.luaUtils.hasOwnProperty)
-local Meta = setmetatable({}, { __index = Error })
-Meta.__index = Meta
+local self = setmetatable({}, { __index = Error })
+self.__index = self
 
-function Module.isApolloError(p1)
+function ErrorsModule.isApolloError(p1)
 	-- upvalues: HasOwnPropertyModule (copy)
 	return HasOwnPropertyModule(p1, "graphQLErrors")
 end
@@ -28,8 +24,11 @@ local function generateErrorMessage(NewResult): string
 	local Text = ""
 	
 	if IsNonEmptyArrayFunction(NewResult.graphQLErrors) and IsNonEmptyArrayFunction(NewResult.graphQLErrors) or IsNonEmptyArrayFunction(NewResult.clientErrors) then
-		for _, Value in pairs((Array.concat(Boolean.toJSBoolean(NewResult.graphQLErrors) and NewResult.graphQLErrors or {}, Boolean.toJSBoolean(NewResult.clientErrors) and NewResult.clientErrors or {}))) do
-			Text ..= ("%s\n"):format(if ToJSBooleanFunction(Value) then Value.message else "Error message not found.")
+		local ConcatFunction = Array.concat
+		local GraphQLErrors = Boolean.toJSBoolean(NewResult.graphQLErrors) and NewResult.graphQLErrors or {}
+		local ClientErrors = Boolean.toJSBoolean(NewResult.clientErrors) and NewResult.clientErrors or {}
+		for _, value in pairs((ConcatFunction(GraphQLErrors, ClientErrors))) do
+			Text ..= ("%s\n"):format(if ToJSBooleanFunction(value) then value.message else "Error message not found.")
 		end
 	end
 	if NewResult.networkError ~= nil then
@@ -39,8 +38,8 @@ local function generateErrorMessage(NewResult): string
 	return (string.gsub(Text, "\n$", ""))
 end
 
-function Meta.new(ErrorMessage)
-	-- upvalues: Error (copy), Boolean (copy), generateErrorMessage (copy), Meta (copy)
+function self.new(ErrorMessage)
+	-- upvalues: Error (copy), Boolean (copy), generateErrorMessage (copy), self (copy)
 	local GraphQLErrors = ErrorMessage.graphQLErrors
 	local ClientErrors = ErrorMessage.clientErrors
 	local NetworkError = ErrorMessage.networkError
@@ -53,9 +52,9 @@ function Meta.new(ErrorMessage)
 	NewError.message = Boolean.toJSBoolean(ErrorMessage1) and ErrorMessage1 or generateErrorMessage(NewError)
 	NewError.extraInfo = ExtraInfo
 	
-	return (setmetatable(NewError, Meta))
+	return (setmetatable(NewError, self))
 end
 
-Module.ApolloError = Meta
+ErrorsModule.ApolloError = self
 
-return Module
+return ErrorsModule

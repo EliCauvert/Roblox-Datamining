@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local ToolkitModule = require(script:FindFirstAncestor("RecycledInlineLayout").Toolkit)
+﻿local ToolkitModule = require(script:FindFirstAncestor("RecycledInlineLayout").Toolkit)
 local TextLeaf = ToolkitModule.TextLeaf
 local Text, Text2 = ToolkitModule.defineLeaf({
 	name = "Text",

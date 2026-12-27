@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local PolicyService = game:GetService("PolicyService")
+﻿local PolicyService = game:GetService("PolicyService")
 local Players = game:GetService("Players")
 local Parent = script.Parent.Parent
 local PromiseModule = require(Parent.Parent.Promise)
@@ -9,13 +6,13 @@ local LoggerModule = require(Parent.Logger)
 
 return function(p1)
 	-- upvalues: PolicyService (copy), Players (copy), PromiseModule (copy), LoggerModule (copy)
-	local p2 = p1 or {}
-	p2.PolicyService = p2.PolicyService or PolicyService
-	p2.PlayersService = p2.PlayersService or Players
-	assert(p2.PolicyService, "expected dependencies.PolicyService")
-	assert(p2.PlayersService, "expected dependencies.PlayersService")
-	local PolicyService1 = p2.PolicyService
-	local PlayersService = p2.PlayersService
+	local P0 = p1 or {}
+	P0.PolicyService = P0.PolicyService or PolicyService
+	P0.PlayersService = P0.PlayersService or Players
+	assert(P0.PolicyService, "expected dependencies.PolicyService")
+	assert(P0.PlayersService, "expected dependencies.PlayersService")
+	local PolicyService1 = P0.PolicyService
+	local PlayersService = P0.PlayersService
 	
 	return function()
 		-- upvalues: PromiseModule (upval), PlayersService (copy), PolicyService1 (copy), LoggerModule (upval)
@@ -48,6 +45,8 @@ return function(p1)
 					end
 					if Result then
 						Callback1(Result)
+						
+						return
 					else
 						Callback("GetPolicyInfoForPlayerAsync return nil value")
 					end

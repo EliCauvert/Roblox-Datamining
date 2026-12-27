@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactOtterModule = require(Parent.ReactOtter)
@@ -31,6 +28,8 @@ return function(Current)
 		if UsePreferencesModuleResult.reducedMotion then
 			UseAnimatedBindingResult2((ReactOtterModule.instant(Current)))
 			UseStateResult2(false)
+			
+			return
 		else
 			UseAnimatedBindingResult2(ReactOtterModule.ease(Current, {
 				duration = UseTokensModuleResult.Time.Time_200,

@@ -1,41 +1,38 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local RoduxCall = script:FindFirstAncestor("RoduxCall")
+﻿local RoduxCall = script:FindFirstAncestor("RoduxCall")
 local Parent = RoduxCall.Parent
 local TModule = require(Parent.t)
 local CryoModule = require(Parent.Cryo)
 local EnumsModule = require(RoduxCall.Enums)
-local Module = {}
+local SuggestedCalleeModelModule = {}
 
-function Module.new(p1)
-	-- upvalues: Module (copy)
-	assert(Module.isValid(p1))
-	Module.__index = Module
-	setmetatable(p1, Module)
+function SuggestedCalleeModelModule.new(p1)
+	-- upvalues: SuggestedCalleeModelModule (copy)
+	assert(SuggestedCalleeModelModule.isValid(p1))
+	SuggestedCalleeModelModule.__index = SuggestedCalleeModelModule
+	setmetatable(p1, SuggestedCalleeModelModule)
 	
 	return p1
 end
 
-function Module.mock(p1)
-	-- upvalues: Module (copy)
-	local p2 = p1 or {}
+function SuggestedCalleeModelModule.mock(p1)
+	-- upvalues: SuggestedCalleeModelModule (copy)
+	local P1 = p1 or {}
 	
-	return (Module.new({
+	return (SuggestedCalleeModelModule.new({
 		lastLocation = "",
-		userId = p2.userId or 12345,
-		userPresenceType = p2.userPresenceType or "Offline"
+		userId = P1.userId or 12345,
+		userPresenceType = P1.userPresenceType or "Offline"
 	}))
 end
 
-function Module.format(p1)
+function SuggestedCalleeModelModule.format(p1)
 	-- upvalues: CryoModule (copy), EnumsModule (copy)
 	return CryoModule.Dictionary.join(p1, {
 		userPresenceType = EnumsModule.PresenceType[p1.userPresenceType]
 	})
 end
 
-Module.isValid = TModule.strictInterface({
+SuggestedCalleeModelModule.isValid = TModule.strictInterface({
 	userId = TModule.number,
 	userPresenceType = function(p1): boolean
 		-- upvalues: EnumsModule (copy)
@@ -44,4 +41,4 @@ Module.isValid = TModule.strictInterface({
 	lastLocation = TModule.string
 })
 
-return Module
+return SuggestedCalleeModelModule

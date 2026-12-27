@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local function formatCharacter(Text: string): string
+﻿local function formatCharacter(Text: string): string
 	return string.format("%%%02X", Text:byte(1, 1))
 end
 

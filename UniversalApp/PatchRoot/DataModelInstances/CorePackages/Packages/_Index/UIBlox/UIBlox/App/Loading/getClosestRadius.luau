@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Radius = require(script.Parent.Parent.Parent.Parent.Foundation).Enums.Radius
+﻿local Radius = require(script.Parent.Parent.Parent.Parent.Foundation).Enums.Radius
 
 return function(p1, p2)
 	-- upvalues: Radius (copy)
@@ -11,10 +8,10 @@ return function(p1, p2)
 	if p2.Scale >= 0.5 then
 		return Radius.Circle
 	end
-	local BestKey = nil
-	local BestabsoluteOffset = math.huge
+	local v1 = nil
+	local v2 = 1e999
 	
-	for i, Value in {
+	for i, value in {
 		[Radius.None] = 0,
 		[Radius.XSmall] = 2,
 		[Radius.Small] = p1.Small,
@@ -22,12 +19,12 @@ return function(p1, p2)
 		[Radius.Large] = p1.XLarge,
 		[Radius.Circle] = p1.Circle
 	} do
-		local AbsoluteOffset = math.abs(p2.Offset - Value)
+		local Magnitude = math.abs(p2.Offset - value)
 		
-		if AbsoluteOffset < BestabsoluteOffset then
-			BestabsoluteOffset = AbsoluteOffset
-			BestKey = i
+		if Magnitude < v2 then
+			v2 = Magnitude
+			v1 = i
 		end
 	end
-	return BestKey
+	return v1
 end

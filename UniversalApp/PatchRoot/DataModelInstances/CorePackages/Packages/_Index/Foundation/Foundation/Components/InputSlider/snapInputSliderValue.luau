@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local GetStepGridPositionModule = require(script.Parent.getStepGridPosition)
+﻿local GetStepGridPositionModule = require(script.Parent.getStepGridPosition)
 
 return function(Value: number, p1, p2)
 	-- upvalues: GetStepGridPositionModule (copy)

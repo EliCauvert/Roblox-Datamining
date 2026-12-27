@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.4ms ]]
-
-_G.LUAUWEAVE_SENTRY_DEBUG_IDS = _G.LUAUWEAVE_SENTRY_DEBUG_IDS or {}
+﻿_G.LUAUWEAVE_SENTRY_DEBUG_IDS = _G.LUAUWEAVE_SENTRY_DEBUG_IDS or {}
 local DebugInfo = debug.info(1, "s")
 
 if DebugInfo and type(DebugInfo) == "string" then
@@ -81,8 +78,8 @@ function v1.a()
 		Tbl.waiters = Frozen
 		table.freeze(Tbl)
 		
-		for _, Value in Frozen1 do
-			coroutine.resume(Value)
+		for _, value in Frozen1 do
+			coroutine.resume(value)
 		end
 	end
 	
@@ -129,68 +126,68 @@ function v1.a()
 	end
 	
 	return {
-		createContainer = function(Frozen)
+		createContainer = function(p1)
 			-- upvalues: waitForSlot (copy), newSlot (copy), fillSlot (copy), C (copy)
-			local T = {}
+			local t = {}
 			
-			local function makeChunkLoadModule(p1)
-				-- upvalues: waitForSlot (upval), newSlot (upval), fillSlot (upval), C (upval), Frozen (copy)
-				local T = {}
+			local function _(p2)
+				-- upvalues: waitForSlot (upval), newSlot (upval), fillSlot (upval), C (upval), p1 (copy)
+				local t = {}
 				
-				return function(ModuleId, p2)
-					-- upvalues: T (copy), waitForSlot (upval), p1 (copy), newSlot (upval), fillSlot (upval), C (upval), Frozen (upval)
-					local v2 = T[ModuleId]
+				return function(ModuleId, p3)
+					-- upvalues: t (copy), waitForSlot (upval), p2 (copy), newSlot (upval), fillSlot (upval), C (upval), p1 (upval)
+					local v2 = t[ModuleId]
 					
 					if v2 then
-						return waitForSlot(v2, `{p1}:{ModuleId}`)
+						return waitForSlot(v2, `{p2}:{ModuleId}`)
 					end
 					local v3 = newSlot()
-					T[ModuleId] = v3
-					local v4, v5, LoadingMs = fillSlot(v3, p2)
+					t[ModuleId] = v3
+					local v4, v5, LoadingMs = fillSlot(v3, p3)
 					
 					if v4 then
-						C.moduleLoaded(Frozen.onModuleLoaded, p1, ModuleId, LoadingMs)
+						C.moduleLoaded(p1.onModuleLoaded, p2, ModuleId, LoadingMs)
 						
 						return v5
 					else
-						C.moduleError(Frozen.onModuleError, p1, ModuleId, v5, LoadingMs)
+						C.moduleError(p1.onModuleError, p2, ModuleId, v5, LoadingMs)
 						error(v5)
 					end
 				end
 			end
 			
 			local function resolveChunk(ChunkName)
-				-- upvalues: T (copy), waitForSlot (upval), newSlot (upval), fillSlot (upval), Frozen (copy), resolveChunk (copy), C (upval)
-				local Entry = T[ChunkName]
+				-- upvalues: t (copy), waitForSlot (upval), newSlot (upval), fillSlot (upval), p1 (copy), resolveChunk (copy), C (upval)
+				local Entry = t[ChunkName]
 				
 				if Entry then
 					return waitForSlot(Entry, `chunk {ChunkName}`)
 				end
 				local Slot = newSlot()
-				T[ChunkName] = Slot
+				t[ChunkName] = Slot
 				local FillSlotResult, FillSlotResult2, FillSlotResult3 = fillSlot(Slot, function()
-					-- upvalues: Frozen (upval), ChunkName (copy), resolveChunk (upval), waitForSlot (upval), newSlot (upval), fillSlot (upval), C (upval)
-					local T = {}
+					-- upvalues: p1 (upval), ChunkName (copy), resolveChunk (upval), waitForSlot (upval), newSlot (upval), fillSlot (upval), C (upval)
+					local t = {}
 					
-					return Frozen.loadChunk(ChunkName).mount(table.freeze({
+					return p1.loadChunk(ChunkName).mount(table.freeze({
 						resolveChunk = resolveChunk,
-						loadModule = function(ModuleId, p1)
-							-- upvalues: T (copy), waitForSlot (upval), ChunkName (copy), newSlot (upval), fillSlot (upval), C (upval), Frozen (upval)
-							local v2 = T[ModuleId]
+						loadModule = function(ModuleId, p2)
+							-- upvalues: t (copy), waitForSlot (upval), ChunkName (copy), newSlot (upval), fillSlot (upval), C (upval), p1 (upval)
+							local v2 = t[ModuleId]
 							
 							if v2 then
 								return waitForSlot(v2, `{ChunkName}:{ModuleId}`)
 							end
 							local v3 = newSlot()
-							T[ModuleId] = v3
-							local v4, v5, LoadingMs = fillSlot(v3, p1)
+							t[ModuleId] = v3
+							local v4, v5, LoadingMs = fillSlot(v3, p2)
 							
 							if v4 then
-								C.moduleLoaded(Frozen.onModuleLoaded, ChunkName, ModuleId, LoadingMs)
+								C.moduleLoaded(p1.onModuleLoaded, ChunkName, ModuleId, LoadingMs)
 								
 								return v5
 							else
-								C.moduleError(Frozen.onModuleError, ChunkName, ModuleId, v5, LoadingMs)
+								C.moduleError(p1.onModuleError, ChunkName, ModuleId, v5, LoadingMs)
 								error(v5)
 							end
 						end
@@ -198,25 +195,25 @@ function v1.a()
 				end)
 				
 				if FillSlotResult then
-					C.chunkMounted(Frozen.onChunkMounted, ChunkName, FillSlotResult3)
+					C.chunkMounted(p1.onChunkMounted, ChunkName, FillSlotResult3)
 					
 					return FillSlotResult2
 				else
-					C.chunkError(Frozen.onChunkError, ChunkName, FillSlotResult2, FillSlotResult3)
+					C.chunkError(p1.onChunkError, ChunkName, FillSlotResult2, FillSlotResult3)
 					error(FillSlotResult2)
 				end
 			end
 			
 			return table.freeze({
 				resolveChunk = resolveChunk,
-				preloadChunk = function(ChunkName, p1)
+				preloadChunk = function(ChunkName, p2)
 					-- upvalues: resolveChunk (copy)
 					coroutine.resume((coroutine.create(function()
-						-- upvalues: resolveChunk (upval), ChunkName (copy), p1 (copy)
+						-- upvalues: resolveChunk (upval), ChunkName (copy), p2 (copy)
 						local ResolveChunkResult = resolveChunk(ChunkName)
 						
-						if p1 then
-							ResolveChunkResult.loadModule(p1)
+						if p2 then
+							ResolveChunkResult.loadModule(p2)
 						end
 					end)))
 				end
@@ -228,7 +225,6 @@ end
 local LuaAppLoadChunksFallbackToEmbedded = game:DefineFastFlag("LuaAppLoadChunksFallbackToEmbedded", false)
 
 if game:DefineFastFlag("LuaAppLoadChunksFromManifest", false) then
-	local A = v1.load("a")
 	local InsertService = game:GetService("InsertService")
 	local TelemetryService = game:GetService("TelemetryService")
 	local Frozen = table.freeze({
@@ -257,7 +253,7 @@ if game:DefineFastFlag("LuaAppLoadChunksFromManifest", false) then
 		})
 	end
 	
-	local function getContentManifest()
+	local function _()
 		return require("@game/CorePackages/LuauForgeContentManifest")
 	end
 	
@@ -270,6 +266,8 @@ if game:DefineFastFlag("LuaAppLoadChunksFromManifest", false) then
 		
 		if Bundle == nil or not Bundle:IsA("ModuleScript") then
 			error("Chunk is not a ModuleScript named bundle")
+			
+			return
 		else
 			return require(Bundle)
 		end
@@ -280,7 +278,7 @@ if game:DefineFastFlag("LuaAppLoadChunksFromManifest", false) then
 		return unpackChunk((InsertService:LoadAssetWithBytecodeAsync(LuauForgeContentManifestModuleEntry)))
 	end
 	
-	A.createContainer(table.freeze({
+	v1.load("a").createContainer(table.freeze({
 		loadChunk = function(ChunkName)
 			-- upvalues: LuaAppLoadChunksFallbackToEmbedded (copy), resolveContentChunk (copy), onChunkError (copy), resolveEmbeddedChunk (copy)
 			print(`Loading chunk {ChunkName}`)
@@ -322,16 +320,16 @@ if game:DefineFastFlag("LuaAppLoadChunksFromManifest", false) then
 		end
 	})).resolveChunk("bundled").loadModule("LUAUWEAVE_MAIN")
 else
-	local function createModuleLoader(_)
-		local T = {}
+	local _ = function(_)
+		local t = {}
 		
 		return function(Key, Callback)
-			-- upvalues: T (copy)
-			local v2 = T[Key]
+			-- upvalues: t (copy)
+			local v2 = t[Key]
 			
 			if v2 == nil then
 				local CallbackResult = Callback()
-				T[Key] = { c = CallbackResult }
+				t[Key] = { c = CallbackResult }
 				
 				return CallbackResult
 			else
@@ -340,7 +338,7 @@ else
 		end
 	end
 	
-	local function createChunkLoader(Callback)
+	local _ = function(Callback)
 		local MountResults = {}
 		
 		local function resolveChunk(Key)
@@ -350,16 +348,16 @@ else
 			if MountResult then
 				return MountResult
 			else
-				local T = {}
+				local t = {}
 				local MountResult1 = Callback(Key).mount(table.freeze({
 					resolveChunk = resolveChunk,
 					loadModule = function(Key, Callback)
-						-- upvalues: T (copy)
-						local v2 = T[Key]
+						-- upvalues: t (copy)
+						local v2 = t[Key]
 						
 						if v2 == nil then
 							local CallbackResult = Callback()
-							T[Key] = { c = CallbackResult }
+							t[Key] = { c = CallbackResult }
 							
 							return CallbackResult
 						else
@@ -389,16 +387,16 @@ else
 		if MountResult then
 			return MountResult
 		else
-			local T = {}
+			local t = {}
 			local MountResult1 = requireChunk(Key).mount(table.freeze({
 				resolveChunk = resolveChunk,
 				loadModule = function(Key, Callback)
-					-- upvalues: T (copy)
-					local v2 = T[Key]
+					-- upvalues: t (copy)
+					local v2 = t[Key]
 					
 					if v2 == nil then
 						local CallbackResult = Callback()
-						T[Key] = { c = CallbackResult }
+						t[Key] = { c = CallbackResult }
 						
 						return CallbackResult
 					else

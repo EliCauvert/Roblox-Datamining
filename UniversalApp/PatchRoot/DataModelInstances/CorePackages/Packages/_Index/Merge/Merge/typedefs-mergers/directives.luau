@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -20,7 +17,7 @@ local function directiveAlreadyExists(FilterResult, p1)
 	end))
 end
 
-local function nameAlreadyExists(p1, p2)
+local function _(p1, p2)
 	-- upvalues: Array (copy)
 	return Array.some(p2, function(p3): boolean
 		-- upvalues: p1 (copy)
@@ -32,20 +29,20 @@ local function mergeArguments(Arguments, Arguments1)
 	-- upvalues: Array (copy), Callback (ref), Boolean (copy)
 	local ConcatResult = Array.concat({}, Arguments1)
 	
-	for _, Argument in Arguments do
+	for _, argument in Arguments do
 		local Index: number = Array.findIndex(ConcatResult, function(p1): boolean
-			-- upvalues: Argument (copy)
-			return p1.name.value == Argument.name.value
+			-- upvalues: argument (copy)
+			return p1.name.value == argument.name.value
 		end)
 		
-		if not (Index > -1) then
-			table.insert(ConcatResult, Argument)
+		if Index <= -1 then
+			table.insert(ConcatResult, argument)
 			continue
 		end
 		local ConcatResultEntry = ConcatResult[Index]
 		
 		if ConcatResultEntry.value.kind == "ListValue" then
-			ConcatResultEntry.value.values = Callback(ConcatResultEntry.value.values, Argument.value.values, function(p1, p2): boolean
+			ConcatResultEntry.value.values = Callback(ConcatResultEntry.value.values, argument.value.values, function(p1, p2): boolean
 				-- upvalues: Boolean (upval), Array (upval)
 				local Value = p1.value
 				
@@ -55,13 +52,13 @@ local function mergeArguments(Arguments, Arguments1)
 				end)
 			end)
 		else
-			ConcatResultEntry.value = Argument.value
+			ConcatResultEntry.value = argument.value
 		end
 	end
 	return ConcatResult
 end
 
-local function deduplicateDirectives(p1)
+local _ = function(p1)
 	-- upvalues: Array (copy), mergeArguments (copy), IsSome (copy)
 	return (Array.filter(Array.map(p1, function(p2, Index, p3)
 		-- upvalues: Array (upval), mergeArguments (upval)
@@ -84,9 +81,8 @@ local function validateInputs(p1, p2)
 	-- upvalues: PrintFunction (copy), Object (copy), Boolean (copy), Error1 (copy)
 	local PrintResult: string = PrintFunction(Object.assign({}, p1, { description = Object.None }))
 	local PrintResult1: string = PrintFunction(Object.assign({}, p2, { description = Object.None }))
-	local IsOnMatch = PrintResult:gsub("directive @w*d*", ""):gsub(" on .*$", "") == PrintResult1:gsub("directive @w*d*", ""):gsub(" on .*$", "")
 	
-	if not Boolean.toJSBoolean(IsOnMatch) then
+	if not Boolean.toJSBoolean(PrintResult:gsub("directive @w*d*", ""):gsub(" on .*$", "") == PrintResult1:gsub("directive @w*d*", ""):gsub(" on .*$", "")) then
 		error(Error1.new(("Unable to merge GraphQL directive \"%s\". \nExisting directive:  \n\t%s \nReceived directive: \n\t%s"):format(tostring(p1.name.value), tostring(PrintResult1), (tostring(PrintResult)))))
 	end
 end
@@ -105,9 +101,8 @@ return {
 		local T = if p1 == nil then {} else p1
 		local T1 = if p2 == nil then {} else p2
 		local ReverseDirectives = if p3 then p3.reverseDirectives else p3
-		local T2 = if Boolean.toJSBoolean(ReverseDirectives) then T else T1
-		local T3 = if Boolean.toJSBoolean(ReverseDirectives) then T1 else T
-		local FilterResult = Array.filter(Array.map(Array.concat({}, T2), function(p4, Index, p5)
+		local T2 = if Boolean.toJSBoolean(ReverseDirectives) then T1 else T
+		local FilterResult = Array.filter(Array.map(Array.concat({}, if Boolean.toJSBoolean(ReverseDirectives) then T else T1), function(p4, Index, p5)
 			-- upvalues: Array (upval), mergeArguments (upval)
 			local Index1 = Array.findIndex(p5, function(p6): boolean
 				-- upvalues: p4 (copy)
@@ -123,16 +118,16 @@ return {
 			end
 		end), IsSome)
 		
-		for _, Value in T3 do
-			if Boolean.toJSBoolean(directiveAlreadyExists(FilterResult, Value)) then
+		for _, value in T2 do
+			if Boolean.toJSBoolean(directiveAlreadyExists(FilterResult, value)) then
 				local Index = Array.findIndex(FilterResult, function(p4): boolean
-					-- upvalues: Value (copy)
-					return p4.name.value == Value.name.value
+					-- upvalues: value (copy)
+					return p4.name.value == value.name.value
 				end)
 				local FilterResultEntry = FilterResult[Index]
-				FilterResult[Index].arguments = mergeArguments(Boolean.toJSBoolean(Value.arguments) and Value.arguments or {}, Boolean.toJSBoolean(FilterResultEntry.arguments) and FilterResultEntry.arguments or {})
+				FilterResult[Index].arguments = mergeArguments(Boolean.toJSBoolean(value.arguments) and value.arguments or {}, Boolean.toJSBoolean(FilterResultEntry.arguments) and FilterResultEntry.arguments or {})
 			else
-				table.insert(FilterResult, Value)
+				table.insert(FilterResult, value)
 			end
 		end
 		return FilterResult

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -18,16 +15,16 @@ return {
 		if Boolean.toJSBoolean((if p2 == nil then {} else p2).includeInputTypes) then
 			ConcatResult = Array.concat({}, ConcatResult, { "InputObjectTypeDefinition", "InputObjectTypeExtension" })
 		end
-		for _, Value1 in Array.filter(p1.definitions, function(p3)
+		for _, value in Array.filter(p1.definitions, function(p3)
 			-- upvalues: Array (upval), ConcatResult (ref)
 			return Array.includes(ConcatResult, p3.kind)
 		end) do
-			local Value = Value1.name.value
+			local Value = value.name.value
 			
-			if Value1.fields ~= nil then
-				for _, Field in Value1.fields do
-					if Boolean.toJSBoolean(Field.directives) and #Field.directives > 0 then
-						MapResults[tostring((("%s.%s"):format(tostring(Value), (tostring(Field.name.value)))))] = Array.map(Field.directives, function(p3)
+			if value.fields ~= nil then
+				for _, field in value.fields do
+					if Boolean.toJSBoolean(field.directives) and #field.directives > 0 then
+						MapResults[tostring((("%s.%s"):format(tostring(Value), (tostring(field.name.value)))))] = Array.map(field.directives, function(p3)
 							-- upvalues: Array (upval), Boolean (upval), Object (upval), ValueFromASTUntypedFunction (upval)
 							return {
 								name = p3.name.value,

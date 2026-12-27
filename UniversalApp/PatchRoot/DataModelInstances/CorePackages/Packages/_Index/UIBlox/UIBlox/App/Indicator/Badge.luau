@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -40,16 +37,7 @@ function Badge.render(p1)
 		-- upvalues: p1 (copy), TModule (upval), BadgeStatesModule (upval), GetFontFromFontStyleModule (upval), GetTextSizeModule (upval), BadgeVariantModule (upval), RoactModule (upval), ImageSetComponentModule (upval), ImagesModule (upval), DivideTransparencyModule (upval), ComponentAssetsCircle25 (upval), ComponentAssetsCircle21 (upval), GenericTextLabelModule (upval)
 		local Theme = p2.Theme
 		local _Font = p2.Font
-		local Text = tostring(p1.props.value)
-		
-		if TModule.number(p1.props.value) and p1.props.value > 99 then
-			Text = "99+"
-		elseif TModule.string(p1.props.value) and utf8.len(utf8.nfcnormalize(p1.props.value)) > 4 then
-			Text = string.sub(p1.props.value, 1, utf8.offset(p1.props.value, 4) - 1) .. "..."
-		end
-		if p1.props.value == BadgeStatesModule.isEmpty then
-			Text = ""
-		end
+		local Text: string = if TModule.number(p1.props.value) and p1.props.value > 99 then if p1.props.value == BadgeStatesModule.isEmpty then "" else "99+" elseif TModule.string(p1.props.value) and utf8.len(utf8.nfcnormalize(p1.props.value)) > 4 then if p1.props.value == BadgeStatesModule.isEmpty then "" else string.sub(p1.props.value, 1, utf8.offset(p1.props.value, 4) - 1) .. "..." elseif p1.props.value == BadgeStatesModule.isEmpty then "" else tostring(p1.props.value)
 		local NewX = GetTextSizeModule(Text, _Font.CaptionBody.RelativeSize * p2.Font.BaseSize, GetFontFromFontStyleModule(_Font.CaptionBody), Vector2.new(10000, 10000)).X + 10 + 4
 		
 		if NewX < 24 then
@@ -62,14 +50,14 @@ function Badge.render(p1)
 			YOffset = 12
 		end
 		local Contrast = p2.Tokens.Color.System.Contrast
-		local Properties = {
+		local ColorStyle = {
 			Color = p2.Tokens.Inverse.Content.Emphasis.Color3,
 			Transparency = p2.Tokens.Inverse.Content.Emphasis.Transparency
 		}
 		
 		if p1.props.badgeVariant == BadgeVariantModule.Alert then
 			Contrast = p2.Tokens.Color.System.Alert
-			Properties = {
+			ColorStyle = {
 				Color = p2.Tokens.Color.Extended.White.White_100.Color3,
 				Transparency = p2.Tokens.Inverse.Content.Emphasis.Transparency
 			}
@@ -116,7 +104,7 @@ function Badge.render(p1)
 				TextLabel = RoactModule.createElement(GenericTextLabelModule, {
 					BackgroundTransparency = 1,
 					fontStyle = _Font.CaptionBody,
-					colorStyle = Properties,
+					colorStyle = ColorStyle,
 					Text = Text,
 					Position = UDim2.fromScale(0.5, 0.5),
 					AnchorPoint = Vector2.new(0.5, 0.5),

@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.1ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecycler").Flags).FFlagViewRecyclerReact08
 local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local DataSourceChangeTypeModule = require(ViewRecycler.Core.Enums.DataSourceChangeType)
 local ReachedThresholdModule = require(ViewRecycler.Core.ViewportBehavior.ReachedThreshold)
 local _ = require(ViewRecycler.Core.Types)
-local Methods = {
+local config = {
 	hasStructuralChange = function(p1): boolean
 		-- upvalues: DataSourceChangeTypeModule (copy)
-		for _, Change in p1.changes do
-			if Change.type ~= DataSourceChangeTypeModule.Update then
+		for _, change in p1.changes do
+			if change.type ~= DataSourceChangeTypeModule.Update then
 				return true
 			end
 		end
@@ -32,7 +29,7 @@ end elseif FFlagViewRecyclerReact08 then function(p2)
 end else nil
 
 if FFlagViewRecyclerReact084 then
-	function Methods.create(p2)
+	function config.create(p2)
 		-- upvalues: Validate (ref), ReachedThresholdModule (copy)
 		Validate(p2)
 		local v1 = p2
@@ -55,8 +52,7 @@ if FFlagViewRecyclerReact084 then
 					Flag = true
 					Flag1 = true
 				end
-				local ResolveResult = ReachedThresholdModule.resolve(v1.startReachedThreshold, p3.viewportLength, 0)
-				local IsScrollOffsetBelow = p3.scrollOffset <= ResolveResult
+				local IsScrollOffsetBelow = p3.scrollOffset <= ReachedThresholdModule.resolve(v1.startReachedThreshold, p3.viewportLength, 0)
 				local AtEnd = p3.atEnd
 				local StartReachedEnabled = IsScrollOffsetBelow and (Flag and v1.startReachedEnabled)
 				local EndReachedEnabled = AtEnd and (Flag1 and v1.endReachedEnabled)
@@ -79,7 +75,7 @@ if FFlagViewRecyclerReact084 then
 		}
 	end
 elseif FFlagViewRecyclerReact08 then
-	function Methods.create(p2)
+	function config.create(p2)
 		-- upvalues: Validate (ref), ReachedThresholdModule (copy)
 		Validate(p2)
 		local v1 = p2
@@ -102,8 +98,7 @@ elseif FFlagViewRecyclerReact08 then
 					Flag = true
 					Flag1 = true
 				end
-				local ResolveResult = ReachedThresholdModule.resolve(v1.startReachedThreshold, p3.viewportLength, 0)
-				local IsScrollOffsetBelow = p3.scrollOffset <= ResolveResult
+				local IsScrollOffsetBelow = p3.scrollOffset <= ReachedThresholdModule.resolve(v1.startReachedThreshold, p3.viewportLength, 0)
 				local AtEnd = p3.atEnd
 				local StartReachedEnabled = IsScrollOffsetBelow and (Flag and v1.startReachedEnabled)
 				local EndReachedEnabled = AtEnd and (Flag1 and v1.endReachedEnabled)
@@ -126,7 +121,7 @@ elseif FFlagViewRecyclerReact08 then
 		}
 	end
 else
-	function Methods:create()
+	function config:create()
 		local Flag = true
 		local Flag1 = true
 		
@@ -157,4 +152,4 @@ else
 		}
 	end
 end
-return Methods
+return config

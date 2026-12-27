@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local RoactModule = require(script.Parent.Parent.Roact)
+﻿local RoactModule = require(script.Parent.Parent.Roact)
 
 return function()
 	-- upvalues: RoactModule (copy)
@@ -17,8 +14,8 @@ return function()
 		__tostring = function(List): string
 			local Message = "{"
 			
-			for i, Value in pairs(List) do
-				Message = ("%s\n\t%s -> %s"):format(Message, tostring(i), (tostring(Value)))
+			for i, value in pairs(List) do
+				Message = ("%s\n\t%s -> %s"):format(Message, tostring(i), (tostring(value)))
 			end
 			return Message .. "\n}"
 		end

@@ -1,8 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
-local Language = Parent.language
+﻿local Parent = script.Parent.Parent.Parent
 local Jsutils = Parent.jsutils
 local InstanceOfModule = require(Jsutils.instanceOf)
 local KeyMapFunction = require(Jsutils.keyMap).keyMap
@@ -10,7 +6,7 @@ local InspectFunction = require(Jsutils.inspect).inspect
 local DidYouMeanFunction = require(Jsutils.didYouMean).didYouMean
 local SuggestionListFunction = require(Jsutils.suggestionList).suggestionList
 local GraphQLError = require(Parent.error.GraphQLError).GraphQLError
-local PrintFunction = require(Language.printer).print
+local PrintFunction = require(Parent.language.printer).print
 local DefinitionModule = require(Parent.type.definition)
 local IsLeafTypeFunction = DefinitionModule.isLeafType
 local IsInputObjectTypeFunction = DefinitionModule.isInputObjectType
@@ -20,7 +16,7 @@ local IsRequiredInputFieldFunction = DefinitionModule.isRequiredInputField
 local GetNullableTypeFunction = DefinitionModule.getNullableType
 local GetNamedTypeFunction = DefinitionModule.getNamedType
 local Callback = nil
-local Module = {
+local ValuesOfCorrectTypeRuleModule = {
 	ValuesOfCorrectTypeRule = function(p1)
 		-- upvalues: GetNullableTypeFunction (copy), IsListTypeFunction (copy), Callback (ref), GetNamedTypeFunction (copy), IsInputObjectTypeFunction (copy), KeyMapFunction (copy), IsRequiredInputFieldFunction (copy), InspectFunction (copy), GraphQLError (copy), SuggestionListFunction (copy), DidYouMeanFunction (copy), IsNonNullTypeFunction (copy), PrintFunction (copy)
 		return {
@@ -44,9 +40,9 @@ local Module = {
 					return p3.name.value
 				end)
 				
-				for _, Value in ipairs(NamedType:getFields():values()) do
-					if not KeyMapResult[Value.name] and IsRequiredInputFieldFunction(Value) then
-						p1:reportError(GraphQLError.new(("Field \"%s.%s\" of required type \"%s\" was not provided."):format(NamedType.name, Value.name, (InspectFunction(Value.type))), p2))
+				for _, value in ipairs(NamedType:getFields():values()) do
+					if not KeyMapResult[value.name] and IsRequiredInputFieldFunction(value) then
+						p1:reportError(GraphQLError.new(("Field \"%s.%s\" of required type \"%s\" was not provided."):format(NamedType.name, value.name, (InspectFunction(value.type))), p2))
 					end
 				end
 			end,
@@ -55,8 +51,7 @@ local Module = {
 				local NamedType = GetNamedTypeFunction(p1:getParentInputType())
 				
 				if not p1:getInputType() and IsInputObjectTypeFunction(NamedType) then
-					local SuggestionListResult = SuggestionListFunction(p3.name.value, NamedType:getFields():keys())
-					p1:reportError(GraphQLError.new(("Field \"%s\" is not defined by type \"%s\"."):format(p3.name.value, NamedType.name) .. DidYouMeanFunction(SuggestionListResult), p3))
+					p1:reportError(GraphQLError.new(("Field \"%s\" is not defined by type \"%s\"."):format(p3.name.value, NamedType.name) .. DidYouMeanFunction((SuggestionListFunction(p3.name.value, NamedType:getFields():keys()))), p3))
 				end
 			end,
 			NullValue = function(_, p3)
@@ -110,13 +105,17 @@ Callback = function(p2, p3)
 			
 			if InstanceOfModule(Err, GraphQLError) then
 				p2:reportError(Err)
+				
+				return
 			else
 				p2:reportError(GraphQLError.new(("Expected value of type \"%s\", found %s; "):format(InspectResult, PrintFunction(p3)) .. Err.message, p3, nil, nil, nil, Err))
 			end
 		end)
+		
+		return
 	else
 		p2:reportError(GraphQLError.new(("Expected value of type \"%s\", found %s."):format(InspectFunction(InputType), PrintFunction(p3)), p3))
 	end
 end
 
-return Module
+return ValuesOfCorrectTypeRuleModule

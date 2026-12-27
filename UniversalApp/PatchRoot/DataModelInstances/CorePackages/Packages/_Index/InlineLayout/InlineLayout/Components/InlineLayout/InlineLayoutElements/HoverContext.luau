@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local ReactModule = require(script:FindFirstAncestor("Components").Parent.Parent.React)
+﻿local ReactModule = require(script:FindFirstAncestor("Components").Parent.Parent.React)
 
 local function OnHover()
 	warn("Wrap the component using HoverContext with a HoverContext.Provider element")
@@ -33,8 +30,8 @@ function Provider(p1)
 			onHover = ReactModule.useCallback(function(p2, p3)
 				-- upvalues: UseRefResult (copy)
 				if not UseRefResult.current[p2] then return end
-				for _, Value in UseRefResult.current[p2] do
-					Value(p3)
+				for _, value in UseRefResult.current[p2] do
+					value(p3)
 				end
 			end, {}),
 			registerOnHoverCallback = ReactModule.useCallback(function(p4, p5)
@@ -43,6 +40,8 @@ function Provider(p1)
 				
 				if CurrentEntry then
 					table.insert(CurrentEntry, p5)
+					
+					return
 				else
 					UseRefResult.current[p4] = { p5 }
 				end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Providers.Style.Tokens)
@@ -28,23 +25,18 @@ return ReactModule.memo(function(p1)
 		-- upvalues: GetOverrideAttributesModule (upval), p1 (copy)
 		return GetOverrideAttributesModule(p1.themeName, p1.colorMode, p1.device, p1.tokenOverrides)
 	end, { p1.themeName, p1.colorMode, p1.device, p1.tokenOverrides })
-	local UseMemoResult1 = ReactModule.useMemo(function()
-		-- upvalues: UseStateResult (copy), CreateStyleSheetRulesModule (upval), UseGeneratedRulesModuleResult (copy), p1 (copy), UseRefResult (copy), UseMemoResult (copy)
-		if UseStateResult then
-			return CreateStyleSheetRulesModule(UseGeneratedRulesModuleResult, p1.tags, UseStateResult, UseRefResult.current, p1.scale, UseMemoResult)
-		else
-			return nil
-		end
-	end, {
-		UseStateResult,
-		UseGeneratedRulesModuleResult,
-		p1.tags,
-		p1.scale,
-		UseMemoResult
-	})
 	
 	return ReactModule.createElement(ReactModule.Fragment, nil, {
-		FoundationStyleSheet = ReactModule.createElement("StyleSheet", { ref = UseStateResult2 }, UseMemoResult1),
+		FoundationStyleSheet = ReactModule.createElement("StyleSheet", { ref = UseStateResult2 }, (ReactModule.useMemo(function()
+			-- upvalues: UseStateResult (copy), CreateStyleSheetRulesModule (upval), UseGeneratedRulesModuleResult (copy), p1 (copy), UseRefResult (copy), UseMemoResult (copy)
+			return if UseStateResult then CreateStyleSheetRulesModule(UseGeneratedRulesModuleResult, p1.tags, UseStateResult, UseRefResult.current, p1.scale, UseMemoResult) else nil
+		end, {
+			UseStateResult,
+			UseGeneratedRulesModuleResult,
+			p1.tags,
+			p1.scale,
+			UseMemoResult
+		}))),
 		FoundationStyleLink = ReactModule.createElement("StyleLink", { StyleSheet = UseStateResult })
 	})
 end)

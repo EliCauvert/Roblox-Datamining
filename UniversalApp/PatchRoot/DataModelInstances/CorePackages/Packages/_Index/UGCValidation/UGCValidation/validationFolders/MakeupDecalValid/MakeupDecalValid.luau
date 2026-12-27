@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.8ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local ConstantsInterfaceModule = require(Parent.ConstantsInterface)
@@ -13,13 +10,13 @@ local GetFFlagUGCValidateDecalTextureLimitsModule = require(Parent.flags.getFFla
 local GetFFlagUGCValidationAllowFullVaasModule = require(Parent.flags.getFFlagUGCValidationAllowFullVaas)
 local ValidateMakeupZoneIncludeToleranceHundredthsPercent = game:DefineFastInt("ValidateMakeupZoneIncludeToleranceHundredthsPercent", 100)
 local ValidateMakeupZoneExcludeHundredthsPercent = game:DefineFastInt("ValidateMakeupZoneExcludeHundredthsPercent", 200)
-local Set = {
+local config = {
 	Publish = true,
 	Backend = true,
 	Internal = true,
 	InExpServer = true
 }
-local Set1 = { InExpServer = true, InExpClient = true }
+local config1 = { InExpServer = true, InExpClient = true }
 
 local function validateTextureSize(p1, EditableImage, FullName, FieldName, TextureLimit, IsValidationEnvMatch)
 	-- upvalues: UGCValidationService (copy), ErrorSourceStringsModule (copy)
@@ -33,6 +30,8 @@ local function validateTextureSize(p1, EditableImage, FullName, FieldName, Textu
 			p1:forceError(string.format("Failed to load texture data for '%s'. Make sure the texture exists and try again.", FullName))
 		end
 		p1:fail(ErrorSourceStringsModule.Keys.MakeupDecal_FailedToLoadTextureData, { fullName = FullName })
+		
+		return
 	elseif TextureLimit < Result.X or TextureLimit < Result.Y then
 		p1:fail(ErrorSourceStringsModule.Keys.MakeupDecal_TextureTooBig, {
 			sizeX = tostring(Result.X),
@@ -108,14 +107,14 @@ local function validateUVZones(p7, RootInstance, p8, WrapTextureTransfer, AssetU
 	-- upvalues: validateCoverageOutsideIncludeBounds (copy), validateCoverageInsideExcludeBounds (copy)
 	local UVMaxBoundDelta = WrapTextureTransfer.UVMaxBound - WrapTextureTransfer.UVMinBound
 	
-	for _, Value in AssetUVBound do
-		local ScaledMinBound = (Value.MinBound - WrapTextureTransfer.UVMinBound) / UVMaxBoundDelta * p8.Size
-		local ScaledMaxBound = (Value.MaxBound - WrapTextureTransfer.UVMinBound) / UVMaxBoundDelta * p8.Size
+	for _, value in AssetUVBound do
+		local ScaledMinBound = (value.MinBound - WrapTextureTransfer.UVMinBound) / UVMaxBoundDelta * p8.Size
+		local ScaledMaxBound = (value.MaxBound - WrapTextureTransfer.UVMinBound) / UVMaxBoundDelta * p8.Size
 		
-		if Value.isIncludeBound then
-			validateCoverageOutsideIncludeBounds(p7, RootInstance, p8, ScaledMinBound, ScaledMaxBound, Value, AssetTypeName)
+		if value.isIncludeBound then
+			validateCoverageOutsideIncludeBounds(p7, RootInstance, p8, ScaledMinBound, ScaledMaxBound, value, AssetTypeName)
 		else
-			validateCoverageInsideExcludeBounds(p7, RootInstance, p8, ScaledMinBound, ScaledMaxBound, Value, AssetTypeName)
+			validateCoverageInsideExcludeBounds(p7, RootInstance, p8, ScaledMinBound, ScaledMaxBound, value, AssetTypeName)
 		end
 	end
 end
@@ -129,12 +128,12 @@ return {
 	},
 	expectedFailures = {},
 	run = function(p9, p10)
-		-- upvalues: GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), Set (copy), Set1 (copy), ConstantsModule (copy), CreateEditableInstancesForContextModule (copy), ErrorSourceStringsModule (copy), GetFFlagUGCValidateDecalTextureLimitsModule (copy), ConstantsInterfaceModule (copy), validateTextureSize (copy), validateUVZones (copy)
+		-- upvalues: GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), config (copy), config1 (copy), ConstantsModule (copy), CreateEditableInstancesForContextModule (copy), ErrorSourceStringsModule (copy), GetFFlagUGCValidateDecalTextureLimitsModule (copy), ConstantsInterfaceModule (copy), validateTextureSize (copy), validateUVZones (copy)
 		local RootInstance = p10.rootInstance
 		local AssetType = p10.uploadEnum.assetType
 		local ConsumerConfig = p10.consumerConfig
 		local IsVaaS = GetFFlagUGCValidationAllowFullVaasModule() and ConsumerConfig.isVaaS
-		local IsValidationEnvMatch: boolean = if IsVaaS then ConsumerConfig.validationEnv == ValidationEnumsModule.ValidationEnv.Backend else Set[ConsumerConfig.source] == true
+		local IsValidationEnvMatch: boolean = if IsVaaS then ConsumerConfig.validationEnv == ValidationEnumsModule.ValidationEnv.Backend else config[ConsumerConfig.source] == true
 		local WrapTextureTransfer = RootInstance:FindFirstChildOfClass("WrapTextureTransfer")
 		
 		if WrapTextureTransfer == nil then
@@ -142,7 +141,7 @@ return {
 		end
 		p9:setReportingInstance(RootInstance)
 		local PreloadedEditableImages = p10.consumerConfig.preloadedEditableImages
-		local IsEntry = Set1[ConsumerConfig.source] == true
+		local IsEntry = config1[ConsumerConfig.source] == true
 		local Decal = ConstantsModule.TEXTURE_CONTENT_ID_FIELDS.Decal
 		
 		if not Decal then
@@ -162,8 +161,7 @@ return {
 					if FieldName == "ColorMap" then
 						v1 = EditableImageEditableInstanceInfoInstance
 					end
-					local TextureLimit = if GetFFlagUGCValidateDecalTextureLimitsModule() and AssetType then ConstantsInterfaceModule.getTextureLimit(AssetType, RootInstance, FieldName) else ConstantsModule.MAX_TEXTURE_SIZE
-					validateTextureSize(p9, EditableImageEditableInstanceInfoInstance, RootInstance:GetFullName() .. "." .. FieldName, FieldName, TextureLimit, IsValidationEnvMatch)
+					validateTextureSize(p9, EditableImageEditableInstanceInfoInstance, RootInstance:GetFullName() .. "." .. FieldName, FieldName, if GetFFlagUGCValidateDecalTextureLimitsModule() and AssetType then ConstantsInterfaceModule.getTextureLimit(AssetType, RootInstance, FieldName) else ConstantsModule.MAX_TEXTURE_SIZE, IsValidationEnvMatch)
 				else
 					if IsValidationEnvMatch then
 						p9:forceError(string.format("Failed to load %s for Decal %s", FieldName, RootInstance.Name))

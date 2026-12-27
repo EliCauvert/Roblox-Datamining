@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.9ms ]]
-
-local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local DataPrefetchModule = require(ViewRecycler.Core.DataPrefetch)
 local _ = require(ViewRecycler.Core.Virtualizer.ItemSequence)
 local TypesModule = require(ViewRecycler.Core.Types)
 local Frozen = table.freeze({})
 local Frozen1 = table.freeze({ startItems = 0, endItems = 0 })
 
-local function sameRange(p1, p2): boolean
+local function _(p1, p2): boolean
 	return p1.firstIndex == p2.firstIndex and p1.lastIndex == p2.lastIndex
 end
 
-local function sameOptions(p1, p2): boolean
+local _ = function(p1, p2): boolean
 	return p1.startItems == p2.startItems and p1.endItems == p2.endItems
 end
 
@@ -25,15 +22,15 @@ return function(p1)
 	
 	local function createRequest(Edge, Tbl1)
 		-- upvalues: Tbl (copy), Flag (ref)
-		local Data = { range = table.freeze(Tbl1) }
-		Tbl[Edge] = Data
+		local config = { range = table.freeze(Tbl1) }
+		Tbl[Edge] = config
 		
 		return table.freeze({
 			edge = Edge,
-			range = Data.range,
+			range = config.range,
 			isCurrent = function(): boolean
-				-- upvalues: Flag (upval), Tbl (upval), Edge (copy), Data (copy)
-				return not Flag and Tbl[Edge] == Data
+				-- upvalues: Flag (upval), Tbl (upval), Edge (copy), config (copy)
+				return not Flag and Tbl[Edge] == config
 			end
 		})
 	end
@@ -45,7 +42,7 @@ return function(p1)
 		if StartItems == 0 then
 			return nil
 		else
-			local Data = if Start == DataPrefetchModule.Edge.Start then {
+			local Config = if Start == DataPrefetchModule.Edge.Start then {
 				firstIndex = math.max(1, MountedRange.firstIndex - StartItems),
 				lastIndex = MountedRange.firstIndex - 1
 			} else {
@@ -53,7 +50,7 @@ return function(p1)
 				lastIndex = math.min(ItemCount, MountedRange.lastIndex + StartItems)
 			}
 			
-			return if TypesModule.isIndexRangeEmpty(Data) then nil else Data
+			return if TypesModule.isIndexRangeEmpty(Config) then nil else Config
 		end
 	end
 	
@@ -66,21 +63,15 @@ return function(p1)
 			
 			return List
 		end
-		local Flag = false
-		
-		if Entry == nil then
-			Flag = true
-		else
-			local Range = Entry.range
-			
-			if Range.firstIndex ~= p2.firstIndex or Range.lastIndex ~= p2.lastIndex then
-				Flag = true
+		repeat
+			if Entry ~= nil then
+				local Range = Entry.range
+				
+				if Range.firstIndex == p2.firstIndex and Range.lastIndex == p2.lastIndex then break end
 			end
-		end
-		if Flag then
 			List = List or {}
 			table.insert(List, createRequest(Edge, p2))
-		end
+		until true
 		return List
 	end
 	
@@ -92,20 +83,14 @@ return function(p1)
 			local EndItems = if Options == nil then 0 else Options.endItems or 0
 			
 			if (if Options == nil then 0 else Options.startItems or 0) == 0 and EndItems == 0 then
-				local Flag1 = false
-				
-				if ItemSequence == p2.itemSequence then
-					local ResolveResult2 = ResolveResult
-					
-					if ResolveResult2.startItems ~= Frozen1.startItems or ResolveResult2.endItems ~= Frozen1.endItems then
-						Flag1 = true
+				repeat
+					if ItemSequence == p2.itemSequence then
+						local ResolveResult2 = ResolveResult
+						
+						if ResolveResult2.startItems == Frozen1.startItems and ResolveResult2.endItems == Frozen1.endItems then break end
 					end
-				else
-					Flag1 = true
-				end
-				if Flag1 then
 					table.clear(Tbl)
-				end
+				until true
 				ItemSequence = p2.itemSequence
 				ResolveResult = Frozen1
 				
@@ -121,20 +106,14 @@ return function(p1)
 					v1 = desiredRange(DataPrefetchModule.Edge.Start, ItemCount, MountedRange, ResolveResult1)
 					v2 = desiredRange(DataPrefetchModule.Edge.End, ItemCount, MountedRange, ResolveResult1)
 				end
-				local Flag2 = false
-				
-				if ItemSequence == p2.itemSequence then
-					local ResolveResult3 = ResolveResult
-					
-					if ResolveResult3.startItems ~= ResolveResult1.startItems or ResolveResult3.endItems ~= ResolveResult1.endItems then
-						Flag2 = true
+				repeat
+					if ItemSequence == p2.itemSequence then
+						local ResolveResult3 = ResolveResult
+						
+						if ResolveResult3.startItems == ResolveResult1.startItems and ResolveResult3.endItems == ResolveResult1.endItems then break end
 					end
-				else
-					Flag2 = true
-				end
-				if Flag2 then
 					table.clear(Tbl)
-				end
+				until true
 				ItemSequence = p2.itemSequence
 				ResolveResult = ResolveResult1
 				
@@ -146,6 +125,8 @@ return function(p1)
 			if not Flag then
 				Flag = true
 				table.clear(Tbl)
+				
+				return
 			end
 		end
 	}

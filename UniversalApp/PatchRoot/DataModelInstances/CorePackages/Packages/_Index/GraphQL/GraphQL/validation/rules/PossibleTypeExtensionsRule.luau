@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Jsutils = Parent.jsutils
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -24,21 +21,21 @@ local IsInputObjectTypeFunction = DefinitionModule.isInputObjectType
 local v1 = nil
 local Callback = nil
 local Callback1 = nil
-local Module = {
+local PossibleTypeExtensionsRuleModule = {
 	PossibleTypeExtensionsRule = function(p1)
 		-- upvalues: IsTypeDefinitionNodeFunction (copy), v1 (ref), Callback (ref), Callback1 (ref), GraphQLError (copy), Object (copy), Array (copy), SuggestionListFunction (copy), DidYouMeanFunction (copy)
 		local Schema = p1:getSchema()
-		local T = {}
+		local t = {}
 		
-		for _, Definition in ipairs(p1:getDocument().definitions) do
-			if IsTypeDefinitionNodeFunction(Definition) then
-				T[Definition.name.value] = Definition
+		for _, definition in ipairs(p1:getDocument().definitions) do
+			if IsTypeDefinitionNodeFunction(definition) then
+				t[definition.name.value] = definition
 			end
 		end
 		local function checkExtension(p2)
-			-- upvalues: T (copy), Schema (copy), v1 (upval), Callback (upval), Callback1 (upval), p1 (copy), GraphQLError (upval), Object (upval), Array (upval), SuggestionListFunction (upval), DidYouMeanFunction (upval)
+			-- upvalues: t (copy), Schema (copy), v1 (upval), Callback (upval), Callback1 (upval), p1 (copy), GraphQLError (upval), Object (upval), Array (upval), SuggestionListFunction (upval), DidYouMeanFunction (upval)
 			local Value = p2.name.value
-			local Entry = T[Value]
+			local Entry = t[Value]
 			local Type = if Schema then Schema:getType(Value) else nil
 			local Kind = nil
 			
@@ -48,7 +45,7 @@ local Module = {
 				Kind = Callback(Type)
 			end
 			if not Kind then
-				local KeysResult = Object.keys(T)
+				local KeysResult = Object.keys(t)
 				
 				if Schema then
 					KeysResult = Array.concat(KeysResult, Schema:getTypeMap():keys())
@@ -56,6 +53,8 @@ local Module = {
 				p1:reportError(GraphQLError.new(("Cannot extend type \"%s\" because it is not defined."):format(Value) .. DidYouMeanFunction((SuggestionListFunction(Value, KeysResult))), p2.name))
 			elseif Kind ~= p2.kind then
 				p1:reportError(GraphQLError.new(("Cannot extend non-%s type \"%s\"."):format(Callback1(p2.kind), Value), Entry and { Entry, p2 } or p2))
+				
+				return
 			end
 		end
 		
@@ -125,4 +124,4 @@ Callback1 = function(Kind1): string
 	end
 end
 
-return Module
+return PossibleTypeExtensionsRuleModule

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
@@ -11,32 +8,32 @@ local R15plusUtilsModule = require(Parent.util.R15plusUtils)
 local GetAttachmentCFrameInPartSpaceModule = require(Parent.util.getAttachmentCFrameInPartSpace)
 local GetFFlagUGCValidateHeadAboveTorsoModule = require(Parent.flags.getFFlagUGCValidateHeadAboveTorso)
 local SharedDataMember = ValidationEnumsModule.SharedDataMember
-local Module = {
+local ExtentsWithinParentModule = {
 	categories = { ValidationEnumsModule.UploadCategory.TORSO_AND_LIMBS }
 }
 
 if GetFFlagUGCValidateHeadAboveTorsoModule() then
-	table.insert(Module.categories, ValidationEnumsModule.UploadCategory.FULL_BODY)
+	table.insert(ExtentsWithinParentModule.categories, ValidationEnumsModule.UploadCategory.FULL_BODY)
 end
-Module.requiredData = {
+ExtentsWithinParentModule.requiredData = {
 	ValidationEnumsModule.SharedDataMember.rootInstance,
 	ValidationEnumsModule.SharedDataMember.uploadEnum
 }
-Module.conditionalData = { SharedDataMember.renderMeshesData }
+ExtentsWithinParentModule.conditionalData = { SharedDataMember.renderMeshesData }
 
 if GetFFlagUGCValidateHeadAboveTorsoModule() then
-	table.insert(Module.conditionalData, SharedDataMember.fullBodyPartsMetrics)
+	table.insert(ExtentsWithinParentModule.conditionalData, SharedDataMember.fullBodyPartsMetrics)
 end
-Module.expectedFailures = {}
-local Set = {
+ExtentsWithinParentModule.expectedFailures = {}
+local config = {
 	[Enum.AssetType.Torso] = true,
 	[Enum.AssetType.LeftArm] = true,
 	[Enum.AssetType.RightArm] = true,
 	[Enum.AssetType.RightLeg] = true,
 	[Enum.AssetType.LeftLeg] = true
 }
-local Flags = { UpperTorso = true }
-local Set1 = {
+local config1 = { UpperTorso = true }
+local config2 = {
 	[Enum.AssetType.LeftLeg] = true,
 	[Enum.AssetType.RightLeg] = true
 }
@@ -120,21 +117,21 @@ local function validateHeadAboveTorso(p1, p2)
 	end
 	local IsZBelow = (BoundsData.maxOverall.Z + BoundsData.minOverall.Z) / 2 < BoundsData1.minOverall.Z
 	
-	if not (BoundsData1.maxOverall.Y < (BoundsData.maxOverall.Y + BoundsData.minOverall.Y) / 2 or IsZBelow) then
+	if BoundsData1.maxOverall.Y >= (BoundsData.maxOverall.Y + BoundsData.minOverall.Y) / 2 and not IsZBelow then
 		p1:fail(ErrorSourceStringsModule.Keys.Extents_HeadBelowTorso, {}, Head)
 	end
 end
 
-function Module.run(p1, p2)
-	-- upvalues: ValidationEnumsModule (copy), GetFFlagUGCValidateHeadAboveTorsoModule (copy), validateHeadAboveTorso (copy), Set (copy), ConstantsModule (copy), BoundsCalculatorModule (copy), Flags (copy), validateBasedOnBBoxes (copy), Set1 (copy), validateBasedOnAttachmentYPos (copy)
+function ExtentsWithinParentModule.run(p1, p2)
+	-- upvalues: ValidationEnumsModule (copy), GetFFlagUGCValidateHeadAboveTorsoModule (copy), validateHeadAboveTorso (copy), config (copy), ConstantsModule (copy), BoundsCalculatorModule (copy), config1 (copy), validateBasedOnBBoxes (copy), config2 (copy), validateBasedOnAttachmentYPos (copy)
 	if p2.uploadCategory ~= ValidationEnumsModule.UploadCategory.FULL_BODY then
 		local RootInstance = p2.rootInstance
 		local AssetType = p2.uploadEnum.assetType
 		
-		if not Set[AssetType] then return end
-		local AssetType1 = ConstantsModule.ASSET_TYPE_INFO[AssetType]
+		if not config[AssetType] then return end
+		local ASSETTYPE = ConstantsModule.ASSET_TYPE_INFO[AssetType]
 		
-		if not AssetType1 then return end
+		if not ASSETTYPE then return end
 		local RenderMeshesData = p2.renderMeshesData
 		
 		if not RenderMeshesData then return end
@@ -145,32 +142,33 @@ function Module.run(p1, p2)
 			
 			return
 		end
-		for ChildName, SubPart in pairs(AssetType1.subParts) do
-			local BodypartToParentEntry = ConstantsModule.BODYPART_TO_PARENT[ChildName]
+		for ChildName, subPart in pairs(ASSETTYPE.subParts) do
+			local BODYPARTTOPARENTEntry = ConstantsModule.BODYPART_TO_PARENT[ChildName]
 			
-			if BodypartToParentEntry ~= nil then
+			if BODYPARTTOPARENTEntry ~= nil then
 				local ChildName1 = RootInstance:FindFirstChild(ChildName)
-				local BodypartToParentEntry1 = RootInstance:FindFirstChild(BodypartToParentEntry)
+				local BODYPARTTOPARENTEntry1 = RootInstance:FindFirstChild(BODYPARTTOPARENTEntry)
 				
-				if ChildName1 and BodypartToParentEntry1 then
-					local Child = BodypartToParentEntry1
+				if ChildName1 and BODYPARTTOPARENTEntry1 then
+					local Child = BODYPARTTOPARENTEntry1
 					local Child1 = ChildName1
 					
-					if Flags[ChildName] then
+					if config1[ChildName] then
 						Child = ChildName1
-						Child1 = BodypartToParentEntry1
+						Child1 = BODYPARTTOPARENTEntry1
 					end
-					local Name = SubPart.rigAttachmentToParent.name
+					local Name = subPart.rigAttachmentToParent.name
 					
-					if (not IndividualAssetPartsDataFromData3[Child.Name] or not IndividualAssetPartsDataFromData3[Child1.Name] or validateBasedOnBBoxes(Child, Child1, IndividualAssetPartsDataFromData3, Name, p1)) and Set1[AssetType] then
+					if (not IndividualAssetPartsDataFromData3[Child.Name] or not IndividualAssetPartsDataFromData3[Child1.Name] or validateBasedOnBBoxes(Child, Child1, IndividualAssetPartsDataFromData3, Name, p1)) and config2[AssetType] then
 						validateBasedOnAttachmentYPos(Child, Child1, Name, p1)
 					end
 				end
 			end
 		end
+		return
 	elseif GetFFlagUGCValidateHeadAboveTorsoModule() then
 		validateHeadAboveTorso(p1, p2)
 	end
 end
 
-return Module
+return ExtentsWithinParentModule

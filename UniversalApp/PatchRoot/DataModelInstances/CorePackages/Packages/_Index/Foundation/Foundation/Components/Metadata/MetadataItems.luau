@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Enums.MetadataSize)
 local TextModule = require(Foundation.Components.Text)
@@ -16,25 +13,25 @@ return function(p1)
 	local CountItems = #p1.items
 	local UseMemoResult = ReactModule.useMemo(function()
 		-- upvalues: p1 (copy), CountItems (copy)
-		local Map = { [p1.truncateIndex] = 0 }
+		local config = { [p1.truncateIndex] = 0 }
 		local Count = 1
 		
 		for i = 1, CountItems do
 			if i ~= p1.truncateIndex then
-				Map[i] = Count
+				config[i] = Count
 				Count += 1
 			end
 		end
-		return Map
+		return config
 	end, { CountItems, p1.truncateIndex })
 	local UseTextSizeOffsetModuleResult = UseTextSizeOffsetModule()
 	local UseTruncationFallbackModuleResult = UseTruncationFallbackModule(ReactModule.useMemo(function(): string
 		-- upvalues: p1 (copy), UseTextSizeOffsetModuleResult (copy)
 		local List = {}
 		
-		for _, Item in p1.items do
-			local Leading = Item.leading
-			table.insert(List, `{if Leading == nil then "" elseif type(Leading) == "string" then "icon" else Leading.type}:{Item.text}`)
+		for _, item in p1.items do
+			local Leading = item.leading
+			table.insert(List, `{if Leading == nil then "" elseif type(Leading) == "string" then "icon" else Leading.type}:{item.text}`)
 		end
 		return table.concat({
 			tostring(p1.truncateIndex), p1.size, tostring(p1.hasSeparator),
@@ -47,23 +44,23 @@ return function(p1)
 	}), CountItems, p1.variantProps.text.fontStyle)
 	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: CountItems (copy), UseTruncationFallbackModuleResult (copy)
-		local T = {}
+		local t = {}
 		
 		for i = 0, CountItems - 1 do
-			T[i] = function(p2)
+			t[i] = function(p2)
 				-- upvalues: UseTruncationFallbackModuleResult (upval), i (copy)
 				UseTruncationFallbackModuleResult.onSizeChanged(i, p2)
 			end
 			
 		end
-		return T
+		return t
 	end, {
 		CountItems,
 		UseTruncationFallbackModuleResult.onSizeChanged
 	})
 	local Elements = {}
 	
-	for Index, Item in p1.items do
+	for Index, item in p1.items do
 		local UseMemoResultEntry = UseMemoResult[Index]
 		local ShrinkRatio = UseTruncationFallbackModuleResult.getShrinkRatio(UseMemoResultEntry)
 		
@@ -79,8 +76,8 @@ return function(p1)
 		local HasShrinkRatio: boolean = CountItems > 1 and ShrinkRatio ~= nil
 		Elements[`Item{Index}`] = ReactModule.createElement(MetadataItemModule, {
 			index = Index,
-			text = Item.text,
-			leading = Item.leading,
+			text = item.text,
+			leading = item.leading,
 			trailing = if Index == CountItems then p1.trailing else nil,
 			variantProps = p1.variantProps,
 			isWrapped = p1.maxLines > 1,

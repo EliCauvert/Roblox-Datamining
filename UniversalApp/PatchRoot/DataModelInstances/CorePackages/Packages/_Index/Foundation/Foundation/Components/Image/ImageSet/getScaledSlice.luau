@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.Types)
-local FoundationImagesModule = require(Parent.FoundationImages)
+local FoundationImagesModule = require(Foundation.Parent.FoundationImages)
 
 return function(Center: Rect, Scale)
 	-- upvalues: FoundationImagesModule (copy)

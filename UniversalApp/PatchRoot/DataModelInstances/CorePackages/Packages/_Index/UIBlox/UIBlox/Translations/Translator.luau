@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local LocalizationService = game:GetService("LocalizationService")
+﻿local LocalizationService = game:GetService("LocalizationService")
 local GuiService = game:GetService("GuiService")
 local Parent = script.Parent
 local ConstantsModule = require(Parent.Constants)
 local GeneratedTranslationsModule = require(Parent.GeneratedTranslations)
 
-local function createUIBloxLocalizationTable(Parent) --[[ Line: 9 | Recovered 1 call inlined by the compiler ]]
+local function _(Parent)
 	-- upvalues: GuiService (copy), ConstantsModule (copy), GeneratedTranslationsModule (copy)
 	if not GuiService:FindFirstChild(ConstantsModule.LOCALIZATION_TABLE_NAME) then
 		local LocalizationTable = Instance.new("LocalizationTable")
@@ -16,15 +13,23 @@ local function createUIBloxLocalizationTable(Parent) --[[ Line: 9 | Recovered 1 
 		LocalizationTable.SourceLocaleId = "en-us"
 		LocalizationTable:SetEntries(GeneratedTranslationsModule)
 		LocalizationTable.Parent = Parent
+		
+		return
 	end
 end
 
-
-createUIBloxLocalizationTable(GuiService)
+if not GuiService:FindFirstChild(ConstantsModule.LOCALIZATION_TABLE_NAME) then
+	local LocalizationTable = Instance.new("LocalizationTable")
+	LocalizationTable.Name = ConstantsModule.LOCALIZATION_TABLE_NAME
+	LocalizationTable.Archivable = false
+	LocalizationTable.SourceLocaleId = "en-us"
+	LocalizationTable:SetEntries(GeneratedTranslationsModule)
+	LocalizationTable.Parent = GuiService
+end
 local EnUsTranslator = GuiService.UIBloxLocalization:GetTranslator("en-us")
 local Translators = {}
 
-local function getTranslatorForLocale(Key)
+local _ = function(Key)
 	-- upvalues: Translators (copy), GuiService (copy)
 	local Translator = Translators[Key]
 	
@@ -38,7 +43,7 @@ local function getTranslatorForLocale(Key)
 	end
 end
 
-local function getTranslator()
+local _ = function()
 	-- upvalues: LocalizationService (copy), Translators (copy), GuiService (copy)
 	local RobloxLocaleId = LocalizationService.RobloxLocaleId
 	local Translator = Translators[RobloxLocaleId]
@@ -60,13 +65,7 @@ local function formatByKeyWithFallback(p1, p2, Translator)
 		return Translator:FormatByKey(p1, p2)
 	end)
 	
-	if Success then
-		return Result
-	elseif Translator.LocaleId == "zh-cjv" then
-		return ""
-	else
-		return EnUsTranslator:FormatByKey(p1, p2)
-	end
+	return if Success then Result elseif Translator.LocaleId == "zh-cjv" then "" else EnUsTranslator:FormatByKey(p1, p2)
 end
 
 return {

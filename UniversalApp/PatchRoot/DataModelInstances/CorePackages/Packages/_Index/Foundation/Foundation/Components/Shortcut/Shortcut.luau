@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local TextModule = require(Foundation.Components.Text)
 local _ = require(Foundation.Components.Types)
@@ -19,7 +16,7 @@ local KeyCapModule = require(script.Parent.KeyCap)
 local SeparatorModule = require(script.Parent.Separator)
 local KeyDisplayModule = require(script.Parent.keyDisplay)
 local UseShortcutVariantsModule = require(script.Parent.useShortcutVariants)
-local Data = {
+local config = {
 	testId = "--foundation-shortcut",
 	size = InputSizeModule.XSmall,
 	placement = PlacementModule.Start,
@@ -27,8 +24,8 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseInputPlatformModule (copy), UseShortcutVariantsModule (copy), ReactModule (copy), SeparatorModule (copy), KeyDisplayModule (copy), KeyCapModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PlacementModule (copy), TextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UseInputPlatformModule (copy), UseShortcutVariantsModule (copy), ReactModule (copy), SeparatorModule (copy), KeyDisplayModule (copy), KeyCapModule (copy), ViewModule (copy), WithCommonPropsModule (copy), PlacementModule (copy), TextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseInputPlatformModuleResult = UseInputPlatformModule()
 	local UseShortcutVariantsModuleResult = UseShortcutVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant)
@@ -36,19 +33,19 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	local Count = 0
 	local Count1 = 0
 	
-	for LayoutOrder, Value in WithDefaultsModuleResult.shortcut do
-		if Value.separator ~= nil then
+	for LayoutOrder, value in WithDefaultsModuleResult.shortcut do
+		if value.separator ~= nil then
 			Count1 += 1
 			Elements[`Separator{Count1}`] = ReactModule.createElement(SeparatorModule, {
-				separator = Value.separator,
+				separator = value.separator,
 				variantProps = UseShortcutVariantsModuleResult,
 				LayoutOrder = LayoutOrder,
 				testId = `{WithDefaultsModuleResult.testId}--separator-{Count1}`
 			})
-		elseif Value.keyCode ~= nil and not KeyDisplayModule.isNonDisplayable(Value.keyCode) then
+		elseif value.keyCode ~= nil and not KeyDisplayModule.isNonDisplayable(value.keyCode) then
 			Count += 1
 			Elements[`Key{Count}`] = ReactModule.createElement(KeyCapModule, {
-				keyCode = Value.keyCode,
+				keyCode = value.keyCode,
 				platform = UseInputPlatformModuleResult,
 				variantProps = UseShortcutVariantsModuleResult,
 				LayoutOrder = LayoutOrder,

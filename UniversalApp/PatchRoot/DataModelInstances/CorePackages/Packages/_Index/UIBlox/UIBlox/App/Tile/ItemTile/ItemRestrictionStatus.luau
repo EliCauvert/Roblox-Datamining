@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local RoactModule = require(Parent2.Roact)
@@ -20,39 +17,49 @@ ItemRestrictionStatus.validateProps = TModule.strictInterface({
 	restrictionInfo = TModule.optional(TModule.table)
 })
 
-local function getAdditionalText(RestrictionTypes, RestrictionInfo): string --[[ Line: 35 | Recovered 1 call inlined by the compiler ]]
+local function _(p1, p2): string
 	-- upvalues: ItemTileEnumsModule (copy)
-	local Text: string = if RestrictionTypes[ItemTileEnumsModule.Restriction.LimitedUnique] then "#" else ""
+	local Text: string = if p1[ItemTileEnumsModule.Restriction.LimitedUnique] then "#" else ""
 	
-	if RestrictionTypes[ItemTileEnumsModule.Restriction.Collectible] then
+	if p1[ItemTileEnumsModule.Restriction.Collectible] then
 		return "#"
 	end
-	if RestrictionInfo and RestrictionInfo.limitedSerialNumber then
-		Text ..= " " .. RestrictionInfo.limitedSerialNumber
+	if p2 and p2.limitedSerialNumber then
+		Text ..= " " .. p2.limitedSerialNumber
 	end
 	return Text
 end
 
-local function getRestrictionIcon(RestrictionTypes) --[[ Line: 53 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: ItemTileEnumsModule (copy), ImagesModule (copy)
-	return if RestrictionTypes[ItemTileEnumsModule.Restriction.Collectible] then ImagesModule["icons/status/item/limited"] elseif RestrictionTypes[ItemTileEnumsModule.Restriction.Limited] or RestrictionTypes[ItemTileEnumsModule.Restriction.LimitedUnique] then ImagesModule["icons/status/item/limited"] else nil
+	return if p1[ItemTileEnumsModule.Restriction.Collectible] then ImagesModule["icons/status/item/limited"] elseif p1[ItemTileEnumsModule.Restriction.Limited] or p1[ItemTileEnumsModule.Restriction.LimitedUnique] then ImagesModule["icons/status/item/limited"] else nil
 end
 
 function ItemRestrictionStatus.render(p1)
-	-- upvalues: WithStyleModule (copy), ItemTileEnumsModule (copy), GetTextSizeModule (copy), _Vector2 (copy), ImagesModule (copy), _Vector2_1 (copy), RoactModule (copy), ImageSetComponentModule (copy), NormalizeFontFaceFunction (copy), getAdditionalText (copy), getRestrictionIcon (copy)
+	-- upvalues: WithStyleModule (copy), ItemTileEnumsModule (copy), GetTextSizeModule (copy), _Vector2 (copy), ImagesModule (copy), _Vector2_1 (copy), RoactModule (copy), ImageSetComponentModule (copy), NormalizeFontFaceFunction (copy)
 	return WithStyleModule(function(p2)
-		-- upvalues: p1 (copy), ItemTileEnumsModule (upval), GetTextSizeModule (upval), _Vector2 (upval), ImagesModule (upval), _Vector2_1 (upval), RoactModule (upval), ImageSetComponentModule (upval), NormalizeFontFaceFunction (upval), getAdditionalText (upval), getRestrictionIcon (upval)
+		-- upvalues: p1 (copy), ItemTileEnumsModule (upval), GetTextSizeModule (upval), _Vector2 (upval), ImagesModule (upval), _Vector2_1 (upval), RoactModule (upval), ImageSetComponentModule (upval), NormalizeFontFaceFunction (upval)
 		local Theme = p2.Theme
 		local _Font = p2.Font
 		local Tokens = p2.Tokens
 		local RestrictionInfo = p1.props.restrictionInfo
 		local RestrictionTypes = p1.props.restrictionTypes
-		local AdditionalText: string = getAdditionalText(RestrictionTypes, RestrictionInfo)
+		local Text: string = if RestrictionTypes[ItemTileEnumsModule.Restriction.LimitedUnique] then "#" else ""
+		local Text1 = nil
+		
+		if RestrictionTypes[ItemTileEnumsModule.Restriction.Collectible] then
+			Text1 = "#"
+		else
+			if RestrictionInfo and RestrictionInfo.limitedSerialNumber then
+				Text ..= " " .. RestrictionInfo.limitedSerialNumber
+			end
+			Text1 = Text
+		end
 		local CaptionHeaderFont = _Font.CaptionHeader.Font
 		local ScaledBaseSize = _Font.BaseSize * _Font.CaptionHeader.RelativeSize
-		local TextSizeModule = GetTextSizeModule(AdditionalText, ScaledBaseSize, CaptionHeaderFont, _Vector2)
-		local RestrictionIcon = getRestrictionIcon(RestrictionTypes)
-		local ImageRectSizeRatio = RestrictionIcon and RestrictionIcon.ImageRectSize / ImagesModule.ImagesResolutionScale or Vector2.new(0, 0)
+		local TextSizeModule = GetTextSizeModule(Text1, ScaledBaseSize, CaptionHeaderFont, _Vector2)
+		local IconsStatusItemLimited = if RestrictionTypes[ItemTileEnumsModule.Restriction.Collectible] then ImagesModule["icons/status/item/limited"] elseif RestrictionTypes[ItemTileEnumsModule.Restriction.Limited] or RestrictionTypes[ItemTileEnumsModule.Restriction.LimitedUnique] then ImagesModule["icons/status/item/limited"] else nil
+		local ImageRectSizeRatio = IconsStatusItemLimited and IconsStatusItemLimited.ImageRectSize / ImagesModule.ImagesResolutionScale or Vector2.new(0, 0)
 		
 		return RoactModule.createElement(ImageSetComponentModule.Label, {
 			BackgroundTransparency = 1,
@@ -65,10 +72,10 @@ function ItemRestrictionStatus.render(p1)
 			Position = UDim2.new(0, Tokens.Size.Size_200, 1, -Tokens.Size.Size_200),
 			Size = UDim2.new(0, ImageRectSizeRatio.X + TextSizeModule.X + _Vector2_1.X, 0, math.max(ImageRectSizeRatio.Y, TextSizeModule.Y) + _Vector2_1.Y)
 		}, {
-			Icon = RestrictionIcon and RoactModule.createElement(ImageSetComponentModule.Label, {
+			Icon = IconsStatusItemLimited and RoactModule.createElement(ImageSetComponentModule.Label, {
 				BackgroundTransparency = 1,
 				AnchorPoint = Vector2.new(0, 0.5),
-				Image = RestrictionIcon,
+				Image = IconsStatusItemLimited,
 				ImageColor3 = Theme.IconEmphasis.Color,
 				ImageTransparency = Theme.IconEmphasis.Transparency,
 				Position = UDim2.new(0, _Vector2_1.X / 2, 0.5, 0),
@@ -78,7 +85,7 @@ function ItemRestrictionStatus.render(p1)
 				BackgroundTransparency = 1,
 				FontFace = NormalizeFontFaceFunction(CaptionHeaderFont),
 				TextSize = ScaledBaseSize,
-				Text = AdditionalText,
+				Text = Text1,
 				TextColor3 = Theme.TextMuted.Color,
 				TextTransparency = Theme.TextMuted.TextTransparency,
 				TextTruncate = Enum.TextTruncate.AtEnd,

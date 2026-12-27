@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local MomentsCommonModule = require(Parent.MomentsCommon)
 local ReactModule = require(Parent.React)
@@ -34,6 +31,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			UseRefResult9.current = DragHandleModule.LeftHandle
 			UseRefResult6.current = UseAnimatedBindingResult:getValue()
 			Callback(DragHandleModule.LeftHandle)
+			
+			return
 		end
 	end, { Callback })
 	local UseCallbackResult1 = UseCallbackFunction(function()
@@ -42,6 +41,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			assert(UseRefResult6.current ~= nil, "Left handle initial position ref is nil")
 			assert(UseRefResult1.current ~= nil, "Left handle ref is nil")
 			UseAnimatedBindingResult2(ReactOtterModule.instant((math.clamp(UseRefResult6.current + UseRefResult1.current.DragUDim2.X.Scale, 0, UseAnimatedBindingResult1:getValue() - MomentsCommonModule.Constants.MinimumVideoLength / p3))))
+			
+			return
 		end
 	end, { p3 })
 	local UseCallbackResult2 = UseCallbackFunction(function()
@@ -51,6 +52,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			UseRefResult9.current = nil
 			UseRefResult6.current = nil
 			Callback2()
+			
+			return
 		end
 	end, { Callback2, Callback1, p3 })
 	local UseCallbackResult3 = UseCallbackFunction(function()
@@ -60,6 +63,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			UseRefResult9.current = DragHandleModule.RightHandle
 			UseRefResult7.current = UseAnimatedBindingResult1:getValue()
 			Callback(DragHandleModule.RightHandle)
+			
+			return
 		end
 	end, { Callback })
 	local UseCallbackResult4 = UseCallbackFunction(function()
@@ -67,6 +72,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 		if ValidateRefsModule({ UseRefResult7, UseRefResult2 }) then
 			assert(UseRefResult2.current ~= nil, "Right handle ref is nil")
 			UseAnimatedBindingResult2_1(ReactOtterModule.instant((math.clamp(UseRefResult7.current + UseRefResult2.current.DragUDim2.X.Scale, UseAnimatedBindingResult:getValue() + MomentsCommonModule.Constants.MinimumVideoLength / p3, 1))))
+			
+			return
 		end
 	end, { p3 })
 	local UseCallbackResult5 = UseCallbackFunction(function()
@@ -76,6 +83,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			UseRefResult9.current = nil
 			UseRefResult7.current = nil
 			Callback2()
+			
+			return
 		end
 	end, { Callback2, Callback1, p3 })
 	local UseCallbackResult6 = UseCallbackFunction(function()
@@ -86,6 +95,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			UseRefResult9.current = DragHandleModule.Scrubber
 			UseRefResult8.current = UseRefResult4.current.Position.X.Scale
 			Callback(DragHandleModule.Scrubber)
+			
+			return
 		end
 	end, { Callback })
 	local UseCallbackResult7 = UseCallbackFunction(function()
@@ -94,6 +105,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			assert(UseRefResult8.current ~= nil, "Scrubber initial position ref is nil")
 			assert(UseRefResult5.current ~= nil, "Scrubber ref is nil")
 			Callback3((math.clamp(UseRefResult8.current + UseRefResult5.current.DragUDim2.X.Scale, 0, 1)))
+			
+			return
 		end
 	end, { Callback3 })
 	local UseCallbackResult8 = UseCallbackFunction(function()
@@ -102,6 +115,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			UseRefResult9.current = nil
 			UseRefResult8.current = nil
 			Callback2()
+			
+			return
 		end
 	end, { Callback2 })
 	local UseCallbackResult9 = UseCallbackFunction(function()
@@ -112,6 +127,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			UseRefResult6.current = UseAnimatedBindingResult:getValue()
 			UseRefResult7.current = UseAnimatedBindingResult1:getValue()
 			Callback(DragHandleModule.Segment)
+			
+			return
 		end
 	end, { Callback })
 	local UseCallbackResult10 = UseCallbackFunction(function()
@@ -132,13 +149,15 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 		local Current: number = UseRefResult6.current
 		local Current1: number = UseRefResult7.current
 		
-		if not (Current <= 0 and Current1 >= 1) then
-			local ClampedScale = math.clamp(Scale, -Current, 1 - Current1)
-			local NewCurrent = Current + ClampedScale
-			local NewCurrent1 = Current1 + ClampedScale
+		if Current > 0 or Current1 < 1 then
+			local ClampedValue = math.clamp(Scale, -Current, 1 - Current1)
+			local NewCurrent = Current + ClampedValue
+			local NewCurrent1 = Current1 + ClampedValue
 			UseAnimatedBindingResult2(ReactOtterModule.instant(NewCurrent))
 			UseAnimatedBindingResult2_1(ReactOtterModule.instant(NewCurrent1))
 			Callback1(NewCurrent * p3, NewCurrent1 * p3)
+			
+			return
 		end
 	end, { Callback1, p3 })
 	local UseCallbackResult11 = UseCallbackFunction(function()
@@ -148,6 +167,8 @@ return function(p1, Callback2, Callback, Callback1, Callback3, p2, p3)
 			UseRefResult6.current = nil
 			UseRefResult7.current = nil
 			Callback2()
+			
+			return
 		end
 	end, { Callback2 })
 	UseEffectFunction(function()

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.Types)
 local NormalizeFontFaceModule = require(Foundation.Utility.normalizeFontFace)
 local TextService = require(Foundation.Utility.Wrappers.Services).TextService
@@ -15,7 +12,7 @@ return function(Text, p1, Size, p2)
 		GetTextBoundsParams.Text = Text
 		GetTextBoundsParams.Font = NormalizeFontFaceModuleResult
 		GetTextBoundsParams.Size = Size
-		GetTextBoundsParams.Width = p2 or math.huge
+		GetTextBoundsParams.Width = p2 or 1e999
 		local Success, Result = pcall(function()
 			-- upvalues: TextService (upval), GetTextBoundsParams (copy)
 			return TextService:GetTextBoundsAsync(GetTextBoundsParams)

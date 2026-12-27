@@ -1,14 +1,11 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.3ms ]]
-
-local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local DataSourceChangeTypeModule = require(ViewRecycler.Core.Enums.DataSourceChangeType)
 local _ = require(ViewRecycler.Core.Layout.LayoutRuntime)
 local TypesModule = require(ViewRecycler.Core.Types)
 local StaticPartsModule = require(ViewRecycler.Core.Layout.staticParts)
 
-local function validateNonNegative(p1, p2: number)
-	if p2 < 0 or p2 >= math.huge then
+local function _(p1, p2: number)
+	if p2 < 0 or p2 >= 1e999 then
 		assert(false, `Layout.masonry: {p1} must be finite and non-negative`)
 	end
 end
@@ -16,13 +13,13 @@ end
 return function(p1)
 	-- upvalues: TypesModule (copy), DataSourceChangeTypeModule (copy), StaticPartsModule (copy)
 	assert(type(p1.getItemLength) == "function", "Layout.masonry: getItemLength must be a function")
-	assert((p1.crossAxisCount ~= nil) ~= (p1.crossAxisItemLength ~= nil), "Layout.masonry: provide exactly one of crossAxisCount or crossAxisItemLength")
+	assert(p1.crossAxisCount ~= nil ~= (p1.crossAxisItemLength ~= nil), "Layout.masonry: provide exactly one of crossAxisCount or crossAxisItemLength")
 	
 	if p1.crossAxisCount ~= nil then
 		assert(p1.crossAxisCount > 0 and p1.crossAxisCount % 1 == 0, "Layout.masonry: crossAxisCount must be a positive integer")
 	end
 	if p1.crossAxisItemLength ~= nil then
-		assert(p1.crossAxisItemLength > 0 and p1.crossAxisItemLength < math.huge, "Layout.masonry: crossAxisItemLength must be finite and positive")
+		assert(p1.crossAxisItemLength > 0 and p1.crossAxisItemLength < 1e999, "Layout.masonry: crossAxisItemLength must be finite and positive")
 	end
 	local GetItemLengthFunction = p1.getItemLength
 	local Spacing = p1.spacing or 0
@@ -30,118 +27,118 @@ return function(p1)
 	local PaddingBefore = p1.paddingBefore or 0
 	local PaddingAfter = p1.paddingAfter or 0
 	
-	if Spacing < 0 or Spacing >= math.huge then
+	if Spacing < 0 or Spacing >= 1e999 then
 		assert(false, "Layout.masonry: spacing must be finite and non-negative")
 	end
-	if CrossAxisSpacing < 0 or CrossAxisSpacing >= math.huge then
+	if CrossAxisSpacing < 0 or CrossAxisSpacing >= 1e999 then
 		assert(false, "Layout.masonry: crossAxisSpacing must be finite and non-negative")
 	end
-	if PaddingBefore < 0 or PaddingBefore >= math.huge then
+	if PaddingBefore < 0 or PaddingBefore >= 1e999 then
 		assert(false, "Layout.masonry: paddingBefore must be finite and non-negative")
 	end
-	if PaddingAfter < 0 or PaddingAfter >= math.huge then
+	if PaddingAfter < 0 or PaddingAfter >= 1e999 then
 		assert(false, "Layout.masonry: paddingAfter must be finite and non-negative")
 	end
 	local CrossAxisCount = p1.crossAxisCount or 1
 	local List = {}
-	local CrossAxisInfos = {}
 	local Tbl = {}
-	local A = 0
+	local Tbl1 = {}
+	local v1 = 0
 	local Flag = true
 	
-	local function markGeometryDirty()
+	local function _()
 		-- upvalues: Flag (ref)
 		Flag = true
 	end
 	
 	local function rebuildGeometry()
-		-- upvalues: Flag (ref), CrossAxisInfos (copy), Tbl (copy), CrossAxisCount (ref), PaddingBefore (copy), List (ref), GetItemLengthFunction (copy), CrossAxisSpacing (copy), Spacing (copy), A (ref), PaddingAfter (copy)
+		-- upvalues: Flag (ref), Tbl (copy), Tbl1 (copy), CrossAxisCount (ref), PaddingBefore (copy), List (ref), GetItemLengthFunction (copy), CrossAxisSpacing (copy), Spacing (copy), v1 (ref), PaddingAfter (copy)
 		if not Flag then return end
-		table.clear(CrossAxisInfos)
 		table.clear(Tbl)
+		table.clear(Tbl1)
 		local Buffer = table.create(CrossAxisCount, PaddingBefore)
 		
 		for i = 1, CrossAxisCount do
 			Buffer[i] = PaddingBefore
-			Tbl[i] = {}
+			Tbl1[i] = {}
 		end
-		for i = 1, #List do
-			local ItemLength: number = GetItemLengthFunction(i)
+		for i1 = 1, #List do
+			local ItemLength: number = GetItemLengthFunction(i1)
 			
-			if type(ItemLength) ~= "number" or ItemLength <= 0 or ItemLength >= math.huge then
-				assert(false, `Layout.masonry: getItemLength({i}) must return a finite positive number`)
+			if type(ItemLength) ~= "number" or ItemLength <= 0 or ItemLength >= 1e999 then
+				assert(false, `Layout.masonry: getItemLength({i1}) must return a finite positive number`)
 			end
 			local CrossAxisIndex = 1
 			local BufferEntry = Buffer[1]
 			
-			for i1 = 2, CrossAxisCount do
-				local BufferEntry1 = Buffer[i1]
+			for i2 = 2, CrossAxisCount do
+				local BufferEntry1 = Buffer[i2]
 				
 				if BufferEntry1 < BufferEntry then
-					CrossAxisIndex = i1
+					CrossAxisIndex = i2
 					BufferEntry = BufferEntry1
 				end
 			end
-			CrossAxisInfos[i] = {
+			Tbl[i1] = {
 				startOffset = BufferEntry,
 				length = ItemLength,
 				crossAxisIndex = CrossAxisIndex,
 				crossAxisCount = CrossAxisCount,
 				crossAxisSpacing = CrossAxisSpacing
 			}
-			table.insert(Tbl[CrossAxisIndex], i)
+			table.insert(Tbl1[CrossAxisIndex], i1)
 			Buffer[CrossAxisIndex] = BufferEntry + ItemLength + Spacing
 		end
 		if #List == 0 then
-			A = 0
+			v1 = 0
 			Flag = false
 			
 			return
 		end
 		local Largest: number = PaddingBefore
 		
-		for i = 1, CrossAxisCount do
-			Largest = math.max(Largest, Buffer[i])
+		for i3 = 1, CrossAxisCount do
+			Largest = math.max(Largest, Buffer[i3])
 		end
-		A = Largest - Spacing + PaddingAfter
+		v1 = Largest - Spacing + PaddingAfter
 		Flag = false
 	end
 	
 	local function firstIntersectingInColumn(p2, p3, p4)
-		-- upvalues: CrossAxisInfos (copy)
+		-- upvalues: Tbl (copy)
 		if #p2 == 0 then
 			return nil, nil
 		end
-		local A = 1
+		local v2 = 1
 		local CountP4 = #p2
-		while A < CountP4 do
-			local CountPRatio = (A + CountP4) // 2
-			local CrossAxisInfo = CrossAxisInfos[p2[CountPRatio]]
+		while v2 < CountP4 do
+			local CountPRatio = (v2 + CountP4) // 2
+			local Entry = Tbl[p2[CountPRatio]]
 			
-			if p3 < CrossAxisInfo.startOffset + CrossAxisInfo.length then
+			if p3 < Entry.startOffset + Entry.length then
 				CountP4 = CountPRatio
 			else
-				A = CountPRatio + 1
+				v2 = CountPRatio + 1
 			end
 		end
-		local B: number = A
-		local CrossAxisInfo = CrossAxisInfos[p2[B]]
+		local v3: number = v2
+		local Entry = Tbl[p2[v3]]
 		
-		if CrossAxisInfo.startOffset + CrossAxisInfo.length <= p3 or p4 <= CrossAxisInfo.startOffset then
+		if Entry.startOffset + Entry.length <= p3 or p4 <= Entry.startOffset then
 			return nil, nil
 		end
-		local C: number = B
+		local v4: number = v3
 		local CountP41 = #p2
-		while C < CountP41 do
-			local CountPRatio = (C + CountP41 + 1) // 2
+		while v4 < CountP41 do
+			local CountPRatio = (v4 + CountP41 + 1) // 2
 			
-			if CrossAxisInfos[p2[CountPRatio]].startOffset < p4 then
-				C = CountPRatio
+			if Tbl[p2[CountPRatio]].startOffset < p4 then
+				v4 = CountPRatio
 			else
 				CountP41 = CountPRatio - 1
 			end
 		end
-		return p2[B], p2[C]
+		return p2[v3], p2[v4]
 	end
 	
 	return {
@@ -150,13 +147,13 @@ return function(p1)
 			return #List
 		end,
 		getContentLength = function()
-			-- upvalues: rebuildGeometry (copy), A (ref)
+			-- upvalues: rebuildGeometry (copy), v1 (ref)
 			rebuildGeometry()
 			
-			return A
+			return v1
 		end,
 		getIntersectingIndexRange = function(p5, p6)
-			-- upvalues: rebuildGeometry (copy), List (ref), TypesModule (upval), CrossAxisCount (ref), firstIntersectingInColumn (copy), Tbl (copy)
+			-- upvalues: rebuildGeometry (copy), List (ref), TypesModule (upval), CrossAxisCount (ref), firstIntersectingInColumn (copy), Tbl1 (copy)
 			rebuildGeometry()
 			
 			if #List == 0 or p6 <= p5 then
@@ -166,7 +163,7 @@ return function(p1)
 			local Largest: number? = nil
 			
 			for i = 1, CrossAxisCount do
-				local FirstIntersectingInColumnResult, FirstIntersectingInColumnResult2 = firstIntersectingInColumn(Tbl[i], p5, p6)
+				local FirstIntersectingInColumnResult, FirstIntersectingInColumnResult2 = firstIntersectingInColumn(Tbl1[i], p5, p6)
 				
 				if FirstIntersectingInColumnResult ~= nil then
 					if Smallest == nil then
@@ -188,14 +185,14 @@ return function(p1)
 			return StaticPartsModule.expandItemRange(p7, p8, p9 or p8, #List)
 		end,
 		getItemLayout = function(p7)
-			-- upvalues: rebuildGeometry (copy), CrossAxisInfos (copy)
+			-- upvalues: rebuildGeometry (copy), Tbl (copy)
 			rebuildGeometry()
-			local CrossAxisInfo = CrossAxisInfos[p7]
+			local Entry = Tbl[p7]
 			
-			if CrossAxisInfo == nil then
+			if Entry == nil then
 				assert(false, `Layout.masonry: item index {p7} is out of bounds`)
 			end
-			return CrossAxisInfo
+			return Entry
 		end,
 		updateItemMeasurement = StaticPartsModule.updateItemMeasurementNoop,
 		requiresItemMeasurement = StaticPartsModule.requiresItemMeasurementFalse,
@@ -204,12 +201,12 @@ return function(p1)
 			if p7.type == DataSourceChangeTypeModule.Reset then
 				List = table.clone(p7.keys)
 			elseif p7.type == DataSourceChangeTypeModule.Insert then
-				for i, Key in p7.keys do
-					table.insert(List, p7.index + i - 1, Key)
+				for i, key in p7.keys do
+					table.insert(List, p7.index + i - 1, key)
 				end
 			elseif p7.type == DataSourceChangeTypeModule.Remove then
-				for _, Key1 in p7.keys do
-					assert(List[p7.index] == Key1, "Layout.masonry: remove keys do not match current order")
+				for _, key1 in p7.keys do
+					assert(List[p7.index] == key1, "Layout.masonry: remove keys do not match current order")
 					table.remove(List, p7.index)
 				end
 			elseif p7.type == DataSourceChangeTypeModule.Move then

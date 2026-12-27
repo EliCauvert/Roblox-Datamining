@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 17.8ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.Parent.LuauPolyfill)
 local String1 = LuauPolyfillModule.String
@@ -9,13 +6,12 @@ local IsNaNFunction = LuauPolyfillModule.Number.isNaN
 local HttpService = game:GetService("HttpService")
 local SyntaxErrorFunction = require(Parent1.error.syntaxError).syntaxError
 local _ = require(script.Parent.source)
-local TokenKindModule = require(Parent.tokenKind)
 local Token = require(Parent.ast).Token
-local TokenKind = TokenKindModule.TokenKind
+local TokenKind = require(Parent.tokenKind).TokenKind
 local ToUnicodeStringModule = require(Parent1.luaUtils.toUnicodeString)
 local DedentBlockStringValueFunction = require(Parent.blockString).dedentBlockStringValue
-local Callback2 = nil
 local Callback1 = nil
+local Callback2 = nil
 local uniCharCode = nil
 local Callback = nil
 
@@ -29,8 +25,8 @@ uniCharCode = function(CharCodeAtResult, CharCodeAtResult1, CharCodeAtResult2, C
 	return if CallbackResult < 0 or CallbackResult1 < 0 or CallbackResult2 < 0 or CallbackResult3 < 0 then -1 else bit32.bor(bit32.lshift(CallbackResult, 12), bit32.lshift(CallbackResult1, 8), bit32.lshift(CallbackResult2, 4), CallbackResult3)
 end
 
-Callback = function(A: number): number
-	return if A >= 48 and A <= 57 then A - 48 elseif A >= 65 and A <= 70 then A - 55 elseif A >= 97 and A <= 102 then A - 87 else -1
+Callback = function(p1: number): number
+	return if p1 >= 48 and p1 <= 57 then p1 - 48 elseif p1 >= 65 and p1 <= 70 then p1 - 55 elseif p1 >= 97 and p1 <= 102 then p1 - 87 else -1
 end
 
 local function readName(Source, End: number, Line, p1, p2)
@@ -57,29 +53,29 @@ local function readName(Source, End: number, Line, p1, p2)
 		return CharCodeAtResult == 95
 	end
 	
-	local function v27(): boolean --[[ Line: 142 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(): boolean
 		-- upvalues: CharCodeAtResult (ref)
 		return CharCodeAtResult >= 48 and CharCodeAtResult <= 57
 	end
 	
-	local function v28(): boolean --[[ Line: 145 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(): boolean
 		-- upvalues: CharCodeAtResult (ref)
 		return CharCodeAtResult >= 65 and CharCodeAtResult <= 90
 	end
 	
-	local function v29(): boolean --[[ Line: 148 | Recovered 1 call inlined by the compiler ]]
+	local _ = function(): boolean
 		-- upvalues: CharCodeAtResult (ref)
 		return CharCodeAtResult >= 97 and CharCodeAtResult <= 122
 	end
 	
-	local function v30(): boolean --[[ Line: 151 | Recovered 1 call inlined by the compiler ]]
-		-- upvalues: CharCodeAtResult (ref), v27 (copy), v28 (copy), v29 (copy)
-		return CharCodeAtResult == 95 or (v27() or (v28() or v29()))
+	local _ = function(): boolean
+		-- upvalues: CharCodeAtResult (ref)
+		return CharCodeAtResult == 95 or (CharCodeAtResult >= 48 and CharCodeAtResult <= 57 or (CharCodeAtResult >= 65 and CharCodeAtResult <= 90 or CharCodeAtResult >= 97 and CharCodeAtResult <= 122))
 	end
 	while NewEnd ~= Length + 1 do
 		CharCodeAtResult = String1.charCodeAt(Body, NewEnd)
 		
-		if not (not IsNaNFunction(CharCodeAtResult) and v30()) then break end
+		if IsNaNFunction(CharCodeAtResult) or CharCodeAtResult ~= 95 and ((CharCodeAtResult < 48 or CharCodeAtResult > 57) and ((CharCodeAtResult < 65 or CharCodeAtResult > 90) and (CharCodeAtResult < 97 or CharCodeAtResult > 122))) then break end
 		NewEnd += 1
 	end
 	return Token.new(TokenKind.NAME, End, NewEnd, Line, p1, p2, String1.slice(Body, End, NewEnd))
@@ -88,100 +84,95 @@ end
 local function readComment(Source, End: number, Line, p3, p4)
 	-- upvalues: String1 (copy), IsNaNFunction (copy), Token (copy), TokenKind (copy)
 	local Body = Source.body
-	local End1: number = End
+	local Count: number = End
 	repeat
-		End1 += 1
-		local CharCodeAtResult = String1.charCodeAt(Body, End1)
-	until IsNaNFunction(CharCodeAtResult) or not (CharCodeAtResult > 31 or CharCodeAtResult == 9)
-	return Token.new(TokenKind.COMMENT, End, End1, Line, p3, p4, String1.slice(Body, End + 1, End1))
+		Count += 1
+		local CharCodeAtResult = String1.charCodeAt(Body, Count)
+	until IsNaNFunction(CharCodeAtResult) or CharCodeAtResult <= 31 and CharCodeAtResult ~= 9
+	return Token.new(TokenKind.COMMENT, End, Count, Line, p3, p4, String1.slice(Body, End + 1, Count))
 end
 
-function printCharCode(A: number)
+function printCharCode(p3: number)
 	-- upvalues: IsNaNFunction (copy), TokenKind (copy), HttpService (copy), ToUnicodeStringModule (copy)
-	if IsNaNFunction(A) then
-		return TokenKind.EOF
-	elseif A < 127 then
-		return HttpService:JSONEncode((string.char(A)))
-	else
-		return ToUnicodeStringModule(A)
-	end
+	return if IsNaNFunction(p3) then TokenKind.EOF elseif p3 < 127 then HttpService:JSONEncode((string.char(p3))) else ToUnicodeStringModule(p3)
 end
 
-function readDigits(p3, p4, CharCodeAtResult): number?
+function readDigits(p3, Count, CharCodeAtResult): number?
 	-- upvalues: String1 (copy), SyntaxErrorFunction (copy)
 	local Body = p3.body
-	local A: number = p4
+	local Count1: number = Count
 	local CharCodeAtResult1 = CharCodeAtResult
 	
-	if CharCodeAtResult1 >= 48 and CharCodeAtResult1 <= 57 then
-		repeat
-			A += 1
-			CharCodeAtResult1 = String1.charCodeAt(Body, A)
-		until not (CharCodeAtResult1 >= 48 and CharCodeAtResult1 <= 57)
-		return A
-	else
-		error(SyntaxErrorFunction(p3, A, "Invalid number, expected digit but got: " .. printCharCode(CharCodeAtResult1) .. "."))
+	if CharCodeAtResult1 < 48 or CharCodeAtResult1 > 57 then
+		error(SyntaxErrorFunction(p3, Count1, "Invalid number, expected digit but got: " .. printCharCode(CharCodeAtResult1) .. "."))
+		
+		return
 	end
+	repeat
+		Count1 += 1
+		CharCodeAtResult1 = String1.charCodeAt(Body, Count1)
+	until CharCodeAtResult1 < 48 or CharCodeAtResult1 > 57
+	return Count1
 end
 
-function unexpectedCharacterMessage(A: number): string
-	return if A < 32 and A ~= 9 and A ~= 10 and A ~= 13 then "Cannot contain the invalid character " .. printCharCode(A) .. "." elseif A == 39 then "Unexpected single quote character ('), did you mean to use a double quote (\")?" else "Cannot parse the unexpected character " .. printCharCode(A) .. "."
+function unexpectedCharacterMessage(p3: number): string
+	return if p3 < 32 and p3 ~= 9 and p3 ~= 10 and p3 ~= 13 then "Cannot contain the invalid character " .. printCharCode(p3) .. "." elseif p3 == 39 then "Unexpected single quote character ('), did you mean to use a double quote (\")?" else "Cannot parse the unexpected character " .. printCharCode(p3) .. "."
 end
 
-function isNameStart(A: number): boolean
-	return A == 95 or (A >= 65 and A <= 90 or A >= 97 and A <= 122)
+function isNameStart(p3: number): boolean
+	return p3 == 95 or (p3 >= 65 and p3 <= 90 or p3 >= 97 and p3 <= 122)
 end
 
-function readNumber(p3, p4, CharCodeAtResult, p5, p6, p7)
+function readNumber(p3, Count, CharCodeAtResult, p4, p5, p6)
 	-- upvalues: String1 (copy), SyntaxErrorFunction (copy), Token (copy), TokenKind (copy)
 	local Body = p3.body
 	local CharCodeAtResult1 = CharCodeAtResult
-	local A: number = p4
+	local Count1: number = Count
 	local Flag = false
 	
 	if CharCodeAtResult1 == 45 then
-		A += 1
-		CharCodeAtResult1 = String1.charCodeAt(Body, A)
+		Count1 += 1
+		CharCodeAtResult1 = String1.charCodeAt(Body, Count1)
 	end
-	local Digits = nil
+	local NewCount = nil
 	local CharCodeAtResult2 = nil
 	if CharCodeAtResult1 == 48 then
-		Digits = A + 1
-		CharCodeAtResult2 = String1.charCodeAt(Body, Digits)
+		NewCount = Count1 + 1
+		CharCodeAtResult2 = String1.charCodeAt(Body, NewCount)
 		
 		if CharCodeAtResult2 >= 48 and CharCodeAtResult2 <= 57 then
-			error(SyntaxErrorFunction(p3, Digits, "Invalid number, unexpected digit after 0: " .. printCharCode(CharCodeAtResult2) .. "."))
+			error(SyntaxErrorFunction(p3, NewCount, "Invalid number, unexpected digit after 0: " .. printCharCode(CharCodeAtResult2) .. "."))
 		end
 	else
-		Digits = readDigits(p3, A, CharCodeAtResult1)
-		CharCodeAtResult2 = String1.charCodeAt(Body, Digits)
+		NewCount = readDigits(p3, Count1, CharCodeAtResult1)
+		CharCodeAtResult2 = String1.charCodeAt(Body, NewCount)
 	end
 	if CharCodeAtResult2 == 46 then
 		Flag = true
-		local NewDigits = Digits + 1
-		Digits = readDigits(p3, NewDigits, (String1.charCodeAt(Body, NewDigits)))
-		CharCodeAtResult2 = String1.charCodeAt(Body, Digits)
+		local NewNewCount = NewCount + 1
+		NewCount = readDigits(p3, NewNewCount, (String1.charCodeAt(Body, NewNewCount)))
+		CharCodeAtResult2 = String1.charCodeAt(Body, NewCount)
 	end
 	if CharCodeAtResult2 == 69 or CharCodeAtResult2 == 101 then
 		Flag = true
-		local NewDigits = Digits + 1
-		local CharCodeAtResult3 = String1.charCodeAt(Body, NewDigits)
+		local NewNewCount = NewCount + 1
+		local CharCodeAtResult3 = String1.charCodeAt(Body, NewNewCount)
 		
 		if CharCodeAtResult3 == 43 or CharCodeAtResult3 == 45 then
-			NewDigits += 1
-			CharCodeAtResult3 = String1.charCodeAt(Body, NewDigits)
+			NewNewCount += 1
+			CharCodeAtResult3 = String1.charCodeAt(Body, NewNewCount)
 		end
-		Digits = readDigits(p3, NewDigits, CharCodeAtResult3)
-		CharCodeAtResult2 = String1.charCodeAt(Body, Digits)
+		NewCount = readDigits(p3, NewNewCount, CharCodeAtResult3)
+		CharCodeAtResult2 = String1.charCodeAt(Body, NewCount)
 	end
 	if CharCodeAtResult2 == 46 or isNameStart(CharCodeAtResult2) then
-		error(SyntaxErrorFunction(p3, Digits, "Invalid number, expected digit but got: " .. printCharCode(CharCodeAtResult2) .. "."))
+		error(SyntaxErrorFunction(p3, NewCount, "Invalid number, expected digit but got: " .. printCharCode(CharCodeAtResult2) .. "."))
 	end
-	return Token.new(Flag and TokenKind.FLOAT or TokenKind.INT, p4, Digits, p5, p6, p7, String1.slice(Body, p4, Digits))
+	return Token.new(Flag and TokenKind.FLOAT or TokenKind.INT, Count, NewCount, p4, p5, p6, String1.slice(Body, Count, NewCount))
 end
 
 local function readToken(p3, Token1)
-	-- upvalues: String1 (copy), Token (copy), TokenKind (copy), readComment (copy), Callback2 (ref), Callback1 (ref), readName (copy), SyntaxErrorFunction (copy)
+	-- upvalues: String1 (copy), Token (copy), TokenKind (copy), readComment (copy), Callback1 (ref), Callback2 (ref), readName (copy), SyntaxErrorFunction (copy)
 	local Source = p3.source
 	local Body = Source.body
 	local Length = utf8.len(Body)
@@ -258,11 +249,7 @@ local function readToken(p3, Token1)
 					return Token.new(TokenKind.BRACE_R, End, End + 1, Line, EndDelta, Token1)
 				end
 				if CharCodeAtResult == 34 then
-					if String1.charCodeAt(Body, End + 1) == 34 and String1.charCodeAt(Body, End + 2) == 34 then
-						return Callback2(Source, End, Line, EndDelta, Token1, p3)
-					else
-						return Callback1(Source, End, Line, EndDelta, Token1)
-					end
+					return if String1.charCodeAt(Body, End + 1) == 34 and String1.charCodeAt(Body, End + 2) == 34 then Callback1(Source, End, Line, EndDelta, Token1, p3) else Callback2(Source, End, Line, EndDelta, Token1)
 				end
 				if CharCodeAtResult == 45 or CharCodeAtResult == 48 or CharCodeAtResult == 49 or CharCodeAtResult == 50 or CharCodeAtResult == 51 or CharCodeAtResult == 52 or CharCodeAtResult == 53 or CharCodeAtResult == 54 or CharCodeAtResult == 55 or CharCodeAtResult == 56 or CharCodeAtResult == 57 then
 					return readNumber(Source, End, CharCodeAtResult, Line, EndDelta, Token1)
@@ -319,17 +306,17 @@ function Module:lookahead()
 	return Token
 end
 
-Callback2 = function(Source, End: number, Line, p4, p5, p6)
+Callback1 = function(Source, End: number, Line, p4, p5, p6)
 	-- upvalues: IsNaNFunction (copy), String1 (copy), Token (copy), TokenKind (copy), DedentBlockStringValueFunction (copy), SyntaxErrorFunction (copy)
 	local Body = Source.body
 	local NewEnd = End + 3
-	local NewEnd1: number = NewEnd
+	local Count: number = NewEnd
 	local Text = ""
 	while NewEnd <= string.len(Body) and not IsNaNFunction(String1.charCodeAt(Body, NewEnd)) do
 		local CharCodeAtResult: number = String1.charCodeAt(Body, NewEnd)
 		
 		if CharCodeAtResult == 34 and String1.charCodeAt(Body, NewEnd + 1) == 34 and String1.charCodeAt(Body, NewEnd + 2) == 34 then
-			Text ..= String1.slice(Body, NewEnd1, NewEnd)
+			Text ..= String1.slice(Body, Count, NewEnd)
 			
 			return Token.new(TokenKind.BLOCK_STRING, End, NewEnd + 3, Line, p4, p5, DedentBlockStringValueFunction(Text))
 		end
@@ -349,9 +336,9 @@ Callback2 = function(Source, End: number, Line, p4, p5, p6)
 			p6.line += 1
 			p6.lineStart = NewEnd - 1
 		elseif CharCodeAtResult == 92 and String1.charCodeAt(Body, NewEnd + 1) == 34 and String1.charCodeAt(Body, NewEnd + 2) == 34 and String1.charCodeAt(Body, NewEnd + 3) == 34 then
-			Text ..= String1.slice(Body, NewEnd1, NewEnd) .. "\"\"\""
+			Text ..= String1.slice(Body, Count, NewEnd) .. "\"\"\""
 			NewEnd += 4
-			NewEnd1 = NewEnd
+			Count = NewEnd
 		else
 			NewEnd += 1
 		end
@@ -359,20 +346,20 @@ Callback2 = function(Source, End: number, Line, p4, p5, p6)
 	error(SyntaxErrorFunction(Source, NewEnd, "Unterminated string."))
 end
 
-Callback1 = function(Source, End: number, Line, p7, p8)
+Callback2 = function(Source, End: number, Line, p7, p8)
 	-- upvalues: String1 (copy), IsNaNFunction (copy), Token (copy), TokenKind (copy), SyntaxErrorFunction (copy), uniCharCode (ref)
 	local Body = Source.body
 	local Length = utf8.len(Body)
 	assert(Length ~= nil, "invalid utf8 sequence detected")
 	local NewEnd = End + 1
-	local NewEnd1: number = NewEnd
+	local Count: number = NewEnd
 	local Text = ""
 	while NewEnd <= Length do
 		local CharCodeAtResult: number = String1.charCodeAt(Body, NewEnd)
 		
 		if IsNaNFunction(CharCodeAtResult) then break end
 		if CharCodeAtResult == 34 then
-			Text ..= String1.slice(Body, NewEnd1, NewEnd)
+			Text ..= String1.slice(Body, Count, NewEnd)
 			
 			return Token.new(TokenKind.STRING, End, NewEnd + 1, Line, p7, p8, Text)
 		end
@@ -383,7 +370,7 @@ Callback1 = function(Source, End: number, Line, p7, p8)
 		NewEnd += 1
 		
 		if CharCodeAtResult ~= 92 then continue end
-		Text ..= String1.slice(Body, NewEnd1, NewEnd - 1)
+		Text ..= String1.slice(Body, Count, NewEnd - 1)
 		local CharCodeAtResult1 = String1.charCodeAt(Body, NewEnd)
 		
 		if CharCodeAtResult1 == 34 then
@@ -414,15 +401,15 @@ Callback1 = function(Source, End: number, Line, p7, p8)
 			error(SyntaxErrorFunction(Source, NewEnd, "Invalid character escape sequence: \\" .. utf8.char(CharCodeAtResult1) .. "."))
 		end
 		NewEnd += 1
-		NewEnd1 = NewEnd
+		Count = NewEnd
 	end
 	error(SyntaxErrorFunction(Source, NewEnd, "Unterminated string."))
 end
 
 return {
 	Lexer = Module,
-	isPunctuatorTokenKind = function(Amp): boolean
+	isPunctuatorTokenKind = function(AMP): boolean
 		-- upvalues: TokenKind (copy)
-		return Amp == TokenKind.BANG or (Amp == TokenKind.DOLLAR or (Amp == TokenKind.AMP or (Amp == TokenKind.PAREN_L or (Amp == TokenKind.PAREN_R or (Amp == TokenKind.SPREAD or (Amp == TokenKind.COLON or (Amp == TokenKind.EQUALS or (Amp == TokenKind.AT or (Amp == TokenKind.BRACKET_L or (Amp == TokenKind.BRACKET_R or (Amp == TokenKind.BRACE_L or (Amp == TokenKind.PIPE or Amp == TokenKind.BRACE_R))))))))))))
+		return AMP == TokenKind.BANG or (AMP == TokenKind.DOLLAR or (AMP == TokenKind.AMP or (AMP == TokenKind.PAREN_L or (AMP == TokenKind.PAREN_R or (AMP == TokenKind.SPREAD or (AMP == TokenKind.COLON or (AMP == TokenKind.EQUALS or (AMP == TokenKind.AT or (AMP == TokenKind.BRACKET_L or (AMP == TokenKind.BRACKET_R or (AMP == TokenKind.BRACE_L or (AMP == TokenKind.PIPE or AMP == TokenKind.BRACE_R))))))))))))
 	end
 }

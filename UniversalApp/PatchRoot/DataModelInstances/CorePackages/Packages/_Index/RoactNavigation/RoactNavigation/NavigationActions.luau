@@ -1,58 +1,55 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local NavigationSymbolModule = require(script.Parent.NavigationSymbol)
-local Back = NavigationSymbolModule("BACK")
-local Init = NavigationSymbolModule("INIT")
-local Navigate = NavigationSymbolModule("NAVIGATE")
-local SetParams = NavigationSymbolModule("SET_PARAMS")
-local Module = {
-	Back = Back,
-	Init = Init,
-	Navigate = Navigate,
-	SetParams = SetParams
+﻿local NavigationSymbolModule = require(script.Parent.NavigationSymbol)
+local BACK = NavigationSymbolModule("BACK")
+local INIT = NavigationSymbolModule("INIT")
+local NAVIGATE = NavigationSymbolModule("NAVIGATE")
+local SETPARAMS = NavigationSymbolModule("SET_PARAMS")
+local NavigationActionsModule = {
+	Back = BACK,
+	Init = INIT,
+	Navigate = NAVIGATE,
+	SetParams = SETPARAMS
 }
-setmetatable(Module, {
+setmetatable(NavigationActionsModule, {
 	__index = function(_, p1)
 		error(("%q is not a valid member of NavigationActions"):format((tostring(p1))), 2)
 	end
 })
 
-function Module.back(p1)
-	-- upvalues: Back (copy)
-	local p2 = p1 or {}
+function NavigationActionsModule.back(p1)
+	-- upvalues: BACK (copy)
+	local P2 = p1 or {}
 	
-	return { type = Back, key = p2.key, immediate = p2.immediate }
+	return { type = BACK, key = P2.key, immediate = P2.immediate }
 end
 
-function Module.init(p1)
-	-- upvalues: Init (copy)
-	return { type = Init, params = (p1 or {}).params }
+function NavigationActionsModule.init(p1)
+	-- upvalues: INIT (copy)
+	return { type = INIT, params = (p1 or {}).params }
 end
 
-function Module.navigate(p1)
-	-- upvalues: Navigate (copy)
-	local p2 = p1 or {}
+function NavigationActionsModule.navigate(p1)
+	-- upvalues: NAVIGATE (copy)
+	local P4 = p1 or {}
 	
 	return {
-		type = Navigate,
-		routeName = p2.routeName,
-		params = p2.params,
-		action = p2.action,
-		key = p2.key
+		type = NAVIGATE,
+		routeName = P4.routeName,
+		params = P4.params,
+		action = P4.action,
+		key = P4.key
 	}
 end
 
-function Module.setParams(p1)
-	-- upvalues: SetParams (copy)
-	local p2 = p1 or {}
+function NavigationActionsModule.setParams(p1)
+	-- upvalues: SETPARAMS (copy)
+	local P5 = p1 or {}
 	
 	return {
 		preserveFocus = true,
-		type = SetParams,
-		key = p2.key,
-		params = p2.params
+		type = SETPARAMS,
+		key = P5.key,
+		params = P5.params
 	}
 end
 
-return Module
+return NavigationActionsModule

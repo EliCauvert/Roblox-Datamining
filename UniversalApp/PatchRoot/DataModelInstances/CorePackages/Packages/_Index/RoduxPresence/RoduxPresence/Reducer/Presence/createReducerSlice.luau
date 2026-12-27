@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local RoduxPresence = script:FindFirstAncestor("RoduxPresence")
+﻿local RoduxPresence = script:FindFirstAncestor("RoduxPresence")
 local CryoModule = require(RoduxPresence.Parent.Cryo)
 local GetDeepValueModule = require(RoduxPresence.getDeepValue)
 local ReceivedUserPresenceModule = require(RoduxPresence.Actions.ReceivedUserPresence)
@@ -24,13 +21,9 @@ return function(p1, p2, p3)
 		end
 		local List = JoinResult[Payload[p2]]
 		
-		if List and table.find(List, Text) then
-			return JoinResult
-		else
-			return CryoModule.Dictionary.join(JoinResult, {
-				[tostring(Payload[p2])] = CryoModule.List.join(List or {}, { Text })
-			})
-		end
+		return if List and table.find(List, Text) then JoinResult else CryoModule.Dictionary.join(JoinResult, {
+			[tostring(Payload[p2])] = CryoModule.List.join(List or {}, { Text })
+		})
 	end
 	
 	return function(p4, p5)
@@ -45,8 +38,8 @@ return function(p1, p2, p3)
 		end
 		local v1 = p4[p1]
 		
-		for _, UserPresence in ipairs(p5.responseBody.userPresences) do
-			v1 = handlePresenceModel(p4, UserPresence)
+		for _, userPresence in ipairs(p5.responseBody.userPresences) do
+			v1 = handlePresenceModel(p4, userPresence)
 		end
 		return v1
 	end

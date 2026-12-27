@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.9ms ]]
-
-local LuauPolyfillModule = require(script.Parent.Parent.Parent.Parent.LuauPolyfill)
+﻿local LuauPolyfillModule = require(script.Parent.Parent.Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
 local v1 = nil
@@ -49,13 +46,13 @@ local function deepDiffer(List, List1, p1, p2): boolean
 				end
 			end
 		else
-			for i in pairs(List) do
-				if deepDiffer(List[i], List1[i], v4 - 1, v3) then
+			for i1 in pairs(List) do
+				if deepDiffer(List[i1], List1[i1], v4 - 1, v3) then
 					return true
 				end
 			end
-			for i1 in pairs(List1) do
-				if List[i1] == nil and List1[i1] ~= nil then
+			for i2 in pairs(List1) do
+				if List[i2] == nil and List1[i2] ~= nil then
 					return true
 				end
 			end

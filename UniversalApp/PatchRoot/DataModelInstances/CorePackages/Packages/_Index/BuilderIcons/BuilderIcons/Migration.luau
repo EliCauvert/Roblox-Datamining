@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 8.0ms ]]
-
-return {
+﻿return {
 	uiblox = {
 		["icons/brands/amazon_simple"] = { name = "amazon", variant = "Regular" },
 		["icons/menu/clothing/arms_off"] = { name = "arm", variant = "Regular" },

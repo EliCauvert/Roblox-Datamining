@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
+﻿local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
 local Roact = DependenciesModule.Roact
 local Llama = DependenciesModule.llama
 local UIBlox = DependenciesModule.UIBlox
 local StyledTextLabel = UIBlox.App.Text.StyledTextLabel
 local Style = UIBlox.Style
 local _ = require(script.Parent.StyleTypes)
-local Data = { width = require(script.Parent.Constants).TILE_SIZE }
+local config = { width = require(script.Parent.Constants).TILE_SIZE }
 
 return function(p1)
-	-- upvalues: Llama (copy), Data (copy), Style (copy), Roact (copy), StyledTextLabel (copy)
-	local JoinResult = Llama.Dictionary.join(Data, p1)
+	-- upvalues: Llama (copy), config (copy), Style (copy), Roact (copy), StyledTextLabel (copy)
+	local JoinResult = Llama.Dictionary.join(config, p1)
 	
 	return Style.withStyle(function(p2)
 		-- upvalues: Roact (upval), StyledTextLabel (upval), JoinResult (copy)

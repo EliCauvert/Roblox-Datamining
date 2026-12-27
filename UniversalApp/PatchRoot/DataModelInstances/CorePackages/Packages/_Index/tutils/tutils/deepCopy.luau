@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local function deepCopy(Key, p1)
+﻿local function deepCopy(Key, p1)
 	-- upvalues: deepCopy (copy)
 	if type(Key) ~= "table" then
 		return Key
@@ -9,14 +6,14 @@ local function deepCopy(Key, p1)
 	if p1 and p1[Key] then
 		return p1[Key]
 	end
-	local p2 = p1 or {}
-	local Meta = setmetatable({}, (getmetatable(Key)))
-	p2[Key] = Meta
+	local P1 = p1 or {}
+	local self = setmetatable({}, (getmetatable(Key)))
+	P1[Key] = self
 	
-	for i, Value in pairs(Key) do
-		Meta[deepCopy(i, p2)] = deepCopy(Value, p2)
+	for i, value in pairs(Key) do
+		self[deepCopy(i, P1)] = deepCopy(value, P1)
 	end
-	return Meta
+	return self
 end
 
 return deepCopy

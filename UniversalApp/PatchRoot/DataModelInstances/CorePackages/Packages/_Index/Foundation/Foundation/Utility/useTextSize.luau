@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
@@ -17,11 +14,7 @@ return function(p1, p2, p3)
 	local FontSize = p2.FontSize
 	local UseAsyncResult = ReactUtilsModule.useAsync(function()
 		-- upvalues: p1 (copy), FontSize (copy), NormalizeFontFaceModuleResult (copy), GetTextBoundsAsyncModule (upval), p3 (copy)
-		if p1 == nil or FontSize == nil or typeof(NormalizeFontFaceModuleResult) ~= "Font" then
-			return nil
-		else
-			return GetTextBoundsAsyncModule(p1, NormalizeFontFaceModuleResult, FontSize, if p3 then p3.X else nil)
-		end
+		return if p1 == nil or FontSize == nil or typeof(NormalizeFontFaceModuleResult) ~= "Font" then nil else GetTextBoundsAsyncModule(p1, NormalizeFontFaceModuleResult, FontSize, if p3 then p3.X else nil)
 	end, {
 		p1,
 		p2.Font,

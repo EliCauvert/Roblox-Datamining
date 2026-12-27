@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -11,11 +8,11 @@ local CreateGridStyleRulesModule = require(script.Parent.createGridStyleRules)
 local GetGridMetricsModule = require(Foundation.Utility.getGridMetrics)
 local UseResponsiveModule = require(Foundation.Providers.Responsive.useResponsive)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
-local Config = { containerWidth = 0 }
+local config = { containerWidth = 0 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), ReactModule (copy), UseResponsiveModule (copy), UseStyleSheetFunction (copy), CreateGridStyleRulesModule (copy), DashModule (copy), GetGridMetricsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), UseResponsiveModule (copy), UseStyleSheetFunction (copy), CreateGridStyleRulesModule (copy), DashModule (copy), GetGridMetricsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseResponsiveModuleResult = UseResponsiveModule()
 	local UseStyleSheetResult = UseStyleSheetFunction()
@@ -41,7 +38,7 @@ return ReactModule.memo(function(p1)
 			for i = 0, Column do
 				local GridMetricsModule = GetGridMetricsModule(UseResponsiveModuleResult.config, Breakpoint1, Largest, (math.min(i, Column1)))
 				local _Vector2 = Vector2.new(GridMetricsModule.cellWidth, 0)
-				local _Vector2_1 = Vector2.new(GridMetricsModule.cellWidth, math.huge)
+				local _Vector2_1 = Vector2.new(GridMetricsModule.cellWidth, 1e999)
 				UseRefResult.current:SetAttribute("Col" .. i, GridMetricsModule.cellSize)
 				UseRefResult.current:SetAttribute("ColMin" .. i, _Vector2)
 				UseRefResult.current:SetAttribute("ColMax" .. i, _Vector2_1)

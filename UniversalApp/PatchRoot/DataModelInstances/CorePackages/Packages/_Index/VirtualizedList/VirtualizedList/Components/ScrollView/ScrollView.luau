@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 21.9ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -11,7 +8,7 @@ local Object = LuauPolyfillModule.Object
 local Console = LuauPolyfillModule.console
 local SetTimeoutFunction = LuauPolyfillModule.setTimeout
 local HttpService = game:GetService("HttpService")
-local Data = {
+local config = {
 	Value = {
 		new = function(...)
 			return {
@@ -24,7 +21,7 @@ local Data = {
 		return nil
 	end
 }
-local Methods = {
+local config1 = {
 	get = function(...)
 		return { height = 100 }
 	end
@@ -38,7 +35,7 @@ v1 = {
 	end
 }
 local ReactModule = require(Parent1.React)
-local Methods1 = {
+local config2 = {
 	findNodeHandle = function(...)
 		return nil
 	end
@@ -46,13 +43,13 @@ local Methods1 = {
 local ScrollViewStickyHeaderModule = require(script.Parent.ScrollViewStickyHeader)
 local StyleSheetModule = require(Parent.StyleSheet.StyleSheet)
 local ViewModule = require(script.Parent.Parent.View.View)
-local Methods2 = { measureLayout = function(...) end }
-local Methods3 = {
+local config3 = { measureLayout = function(...) end }
+local config4 = {
 	addListener = function(...)
 		return nil
 	end
 }
-local Methods4 = {
+local config5 = {
 	beginScroll = function(...)
 		warn("FrameRateLogger.beginScroll not implemented")
 	end,
@@ -60,7 +57,7 @@ local Methods4 = {
 		warn("FrameRateLogger.endScroll not implemented")
 	end
 }
-local Methods5 = {
+local config6 = {
 	blurTextInput = function(...)
 		warn("TextInputState.blurTextInput not implemented")
 	end,
@@ -76,11 +73,11 @@ local Methods5 = {
 	end
 }
 
-local function v21() --[[ Line: 138 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	warn("dismissKeyboard not implemented")
 end
 
-local function _(p1)
+local _ = function(p1)
 	return p1
 end
 
@@ -94,8 +91,8 @@ end
 local SetAndForwardRefModule = require(script.Parent.Parent.Parent.Utilities.setAndForwardRef)
 local ScrollViewContextModule = require(script.Parent.ScrollViewContext)
 local Default = ScrollViewContextModule.default
-local Horizontal = ScrollViewContextModule.HORIZONTAL
-local Vertical = ScrollViewContextModule.VERTICAL
+local HORIZONTAL = ScrollViewContextModule.HORIZONTAL
+local VERTICAL = ScrollViewContextModule.VERTICAL
 local _ = require(script.Parent.ScrollViewStickyHeader)
 local Default1 = require(script.Parent.ScrollViewCommands).default
 local ScrollContentViewNativeComponentModule = require(script.Parent.ScrollContentViewNativeComponent)
@@ -103,7 +100,7 @@ local ScrollViewNativeComponentModule = require(script.Parent.ScrollViewNativeCo
 local CreateResult = nil
 local NativeHorizontalScrollViewTuple = nil
 local NativeVerticalScrollViewTuple = nil
-local Data1 = if v1.OS == "android" then {
+local Config = if v1.OS == "android" then {
 	NativeHorizontalScrollViewTuple = { "Frame", "Frame" },
 	NativeVerticalScrollViewTuple = { ScrollViewNativeComponentModule, ViewModule }
 } else {
@@ -116,13 +113,13 @@ local Data1 = if v1.OS == "android" then {
 		ScrollContentViewNativeComponentModule
 	}
 }
-NativeHorizontalScrollViewTuple = Data1.NativeHorizontalScrollViewTuple
-NativeVerticalScrollViewTuple = Data1.NativeVerticalScrollViewTuple
+NativeHorizontalScrollViewTuple = Config.NativeHorizontalScrollViewTuple
+NativeVerticalScrollViewTuple = Config.NativeVerticalScrollViewTuple
 local ScrollView = ReactModule.Component:extend("ScrollView")
 ScrollView.Context = Default
 
 function ScrollView.init(p1, Props)
-	-- upvalues: Map (copy), ReactModule (copy), SetAndForwardRefModule (copy), Methods1 (copy), Default1 (copy), Boolean (copy), Methods2 (copy), InvariantModule (copy), v1 (ref), Array (copy), Object (copy), Console (copy), Methods (copy), SetTimeoutFunction (copy), Methods4 (copy), Methods5 (copy), Data (copy), v21 (copy)
+	-- upvalues: Map (copy), ReactModule (copy), SetAndForwardRefModule (copy), config2 (copy), Default1 (copy), Boolean (copy), config3 (copy), InvariantModule (copy), v1 (ref), Array (copy), Object (copy), Console (copy), config1 (copy), SetTimeoutFunction (copy), config5 (copy), config6 (copy), config (copy)
 	p1.props = Props
 	p1._scrollAnimatedValueAttachment = nil
 	p1._stickyHeaderRefs = Map.new()
@@ -173,13 +170,13 @@ function ScrollView.init(p1, Props)
 	end
 	
 	function p1.getScrollableNode()
-		-- upvalues: Methods1 (upval), p1 (copy)
-		return Methods1:findNodeHandle(p1._scrollViewRef)
+		-- upvalues: config2 (upval), p1 (copy)
+		return config2:findNodeHandle(p1._scrollViewRef)
 	end
 	
 	function p1.getInnerViewNode()
-		-- upvalues: Methods1 (upval), p1 (copy)
-		return Methods1:findNodeHandle(p1._innerViewRef)
+		-- upvalues: config2 (upval), p1 (copy)
+		return config2:findNodeHandle(p1._innerViewRef)
 	end
 	
 	function p1.getInnerViewRef()
@@ -205,15 +202,19 @@ function ScrollView.init(p1, Props)
 		end
 		if p1._scrollViewRef ~= nil and p1._scrollViewRef._nativeRef.current ~= nil then
 			Default1.scrollTo(p1._scrollViewRef, Boolean.toJSBoolean(X) and X or 0, Boolean.toJSBoolean(Y) and Y or 0, not not Animated)
+			
+			return
 		end
 	end
 	
 	function p1.scrollToEnd(ScrollViewRef)
 		-- upvalues: p1 (copy), Default1 (upval)
-		local Enabled = (ScrollViewRef ~= nil and ScrollViewRef.animated) ~= false
+		local v2 = (ScrollViewRef ~= nil and ScrollViewRef.animated) ~= false
 		
 		if p1._scrollViewRef ~= nil then
-			Default1.scrollToEnd(p1._scrollViewRef, Enabled)
+			Default1.scrollToEnd(p1._scrollViewRef, v2)
+			
+			return
 		end
 	end
 	
@@ -221,17 +222,21 @@ function ScrollView.init(p1, Props)
 		-- upvalues: p1 (copy), Default1 (upval)
 		if p1._scrollViewRef ~= nil then
 			Default1.flashScrollIndicators(p1._scrollViewRef)
+			
+			return
 		end
 	end
 	
 	function p1.scrollResponderScrollNativeHandleToKeyboard(p2, p3, p4)
-		-- upvalues: p1 (copy), Boolean (upval), Methods2 (upval), Methods1 (upval)
+		-- upvalues: p1 (copy), Boolean (upval), config3 (upval), config2 (upval)
 		p1._additionalScrollOffset = Boolean.toJSBoolean(p3) and p3 or 0
 		p1._preventNegativeScrollOffset = Boolean.toJSBoolean(p4)
 		
 		if p1._innerViewRef == nil then return end
 		if typeof(p2) == "number" then
-			Methods2:measureLayout(p2, Methods1:findNodeHandle(p1), p1._textInputFocusError, p1._inputMeasureAndScrollToKeyboard)
+			config3:measureLayout(p2, config2:findNodeHandle(p1), p1._textInputFocusError, p1._inputMeasureAndScrollToKeyboard)
+			
+			return
 		else
 			p2:measureLayout(p1._innerViewRef, p1._inputMeasureAndScrollToKeyboard, p1._textInputFocusError)
 		end
@@ -251,12 +256,14 @@ function ScrollView.init(p1, Props)
 		end
 		if p1._scrollViewRef ~= nil then
 			Default1.zoomToRect(p1._scrollViewRef, p2, Enabled ~= false)
+			
+			return
 		end
 	end
 	
 	function p1:_inputMeasureAndScrollToKeyboard(p2, _, p3)
-		-- upvalues: Methods (upval), p1 (copy), SetTimeoutFunction (upval)
-		local Height = Methods:get("window").height
+		-- upvalues: config1 (upval), p1 (copy), SetTimeoutFunction (upval)
+		local Height = config1:get("window").height
 		
 		local function scrollTextInputIntoVisibleRect()
 			-- upvalues: p1 (upval), Height (ref), p2 (copy), p3 (copy)
@@ -401,8 +408,8 @@ function ScrollView.init(p1, Props)
 	end
 	
 	function p1._handleMomentumScrollEnd(p2)
-		-- upvalues: Methods4 (upval), p1 (copy)
-		Methods4:endScroll()
+		-- upvalues: config5 (upval), p1 (copy)
+		config5:endScroll()
 		p1._lastMomentumScrollEndTime = os.clock() * 1000
 		
 		if p1.props.onMomentumScrollEnd then
@@ -411,11 +418,11 @@ function ScrollView.init(p1, Props)
 	end
 	
 	function p1._handleScrollBeginDrag(p2)
-		-- upvalues: Methods4 (upval), v1 (upval), p1 (copy), v21 (upval)
-		Methods4:beginScroll()
+		-- upvalues: config5 (upval), v1 (upval), p1 (copy)
+		config5:beginScroll()
 		
 		if v1.OS == "android" and p1.props.keyboardDismissMode == "on-drag" then
-			v21()
+			warn("dismissKeyboard not implemented")
 		end
 		if p1.props.onScrollBeginDrag then
 			p1.props.onScrollBeginDrag(p2)
@@ -423,9 +430,9 @@ function ScrollView.init(p1, Props)
 	end
 	
 	function p1._handleScrollEndDrag(p2, p3)
-		-- upvalues: p1 (copy), Boolean (upval), Methods4 (upval)
+		-- upvalues: p1 (copy), Boolean (upval), config5 (upval)
 		if not p1:_isAnimating() and (not Boolean.toJSBoolean(nil) or (nil).x == 0 and (nil).y == 0) then
-			Methods4:endScroll()
+			config5:endScroll()
 		end
 		if p1.props.onScrollEndDrag then
 			p1.props.onScrollEndDrag(p2, p3)
@@ -450,18 +457,19 @@ function ScrollView.init(p1, Props)
 	function p1._handleResponderReject() end
 	
 	function p1._handleResponderRelease(p2)
-		-- upvalues: p1 (copy), Console (upval), Methods5 (upval)
+		-- upvalues: p1 (copy), Console (upval), config6 (upval)
 		p1._isTouching = #p2.nativeEvent.touches ~= 0
 		
 		if p1.props.onResponderRelease then
 			p1.props.onResponderRelease(p2)
 		end
 		if typeof(p2.target) ~= "number" then
-			local CurrentlyFocusedInputResult = Methods5:currentlyFocusedInput()
+			local CurrentlyFocusedInputResult = config6:currentlyFocusedInput()
 			
 			if p1.props.keyboardShouldPersistTaps ~= true and p1.props.keyboardShouldPersistTaps ~= "always" and p1:_keyboardIsDismissible() and p2.target ~= CurrentlyFocusedInputResult and not p1._observedScrollSinceBecomingResponder and not p1._becameResponderWhileAnimating then
-				Methods5:blurTextInput(CurrentlyFocusedInputResult)
+				config6:blurTextInput(CurrentlyFocusedInputResult)
 			end
+			return
 		elseif _G.__DEV__ then
 			Console.error("Did not expect event target to be a number. Should have been a native component")
 		end
@@ -478,18 +486,18 @@ function ScrollView.init(p1, Props)
 	end
 	
 	function p1._handleStartShouldSetResponder(p2): boolean
-		-- upvalues: p1 (copy), Methods5 (upval)
+		-- upvalues: p1 (copy), config6 (upval)
 		if p1.props.disableScrollViewPanResponder == true then
 			return false
 		else
-			local CurrentlyFocusedInputResult = Methods5:currentlyFocusedInput()
+			local CurrentlyFocusedInputResult = config6:currentlyFocusedInput()
 			
 			return p1.props.keyboardShouldPersistTaps == "handled" and p1:_keyboardIsDismissible() and p2.target ~= CurrentlyFocusedInputResult or false
 		end
 	end
 	
 	function p1._handleStartShouldSetResponderCapture(p2): boolean
-		-- upvalues: p1 (copy), Boolean (upval), Console (upval), Methods5 (upval)
+		-- upvalues: p1 (copy), Boolean (upval), Console (upval), config6 (upval)
 		if p1:_isAnimating() then
 			return true
 		end
@@ -500,7 +508,7 @@ function ScrollView.init(p1, Props)
 		local Inverted: boolean = not Boolean.toJSBoolean(KeyboardShouldPersistTaps) or KeyboardShouldPersistTaps == "never"
 		
 		if typeof(p2.target) ~= "number" then
-			return Inverted and p1:_keyboardIsDismissible() and p2.target ~= nil and not Boolean.toJSBoolean(Methods5:isTextInput(p2.target)) or false
+			return Inverted and p1:_keyboardIsDismissible() and p2.target ~= nil and not Boolean.toJSBoolean(config6:isTextInput(p2.target)) or false
 		end
 		if _G.__DEV__ then
 			Console.error("Did not expect event target to be a number. Should have been a native component")
@@ -509,9 +517,9 @@ function ScrollView.init(p1, Props)
 	end
 	
 	function p1._keyboardIsDismissible(): boolean
-		-- upvalues: Methods5 (upval), p1 (copy), v1 (upval)
-		local CurrentlyFocusedInputResult = Methods5:currentlyFocusedInput()
-		local IsTextInput = CurrentlyFocusedInputResult ~= nil and Methods5:isTextInput(CurrentlyFocusedInputResult)
+		-- upvalues: config6 (upval), p1 (copy), v1 (upval)
+		local CurrentlyFocusedInputResult = config6:currentlyFocusedInput()
+		local IsTextInput = CurrentlyFocusedInputResult ~= nil and config6:isTextInput(CurrentlyFocusedInputResult)
 		local HasKeyboardWillOpenTo: boolean = p1._keyboardWillOpenTo ~= nil or v1.OS == "android"
 		
 		return IsTextInput and HasKeyboardWillOpenTo
@@ -551,21 +559,21 @@ function ScrollView.init(p1, Props)
 		end
 	end
 	
-	p1._scrollAnimatedValue = Data.Value.new(if p1.props.contentOffset and Boolean.toJSBoolean(p1.props.contentOffset.y) then p1.props.contentOffset.y else 0)
+	p1._scrollAnimatedValue = config.Value.new(if p1.props.contentOffset and Boolean.toJSBoolean(p1.props.contentOffset.y) then p1.props.contentOffset.y else 0)
 	p1._scrollAnimatedValue:setOffset(if p1.props.contentInset and Boolean.toJSBoolean(p1.props.contentInset.top) then p1.props.contentInset.top else 0)
 end
 
 function ScrollView.componentDidMount(p1)
-	-- upvalues: Console (copy), Boolean (copy), Methods3 (copy)
+	-- upvalues: Console (copy), Boolean (copy), config4 (copy)
 	if typeof(p1.props.keyboardShouldPersistTaps) == "boolean" then
 		Console.warn(("'keyboardShouldPersistTaps={%s}' is deprecated. "):format(if p1.props.keyboardShouldPersistTaps == true then "true" else "false") .. ("Use 'keyboardShouldPersistTaps=\"%s\"' instead"):format(if Boolean.toJSBoolean(p1.props.keyboardShouldPersistTaps) then "always" else "never"))
 	end
 	p1._keyboardWillOpenTo = nil
 	p1._additionalScrollOffset = 0
-	p1._subscriptionKeyboardWillShow = Methods3:addListener("keyboardWillShow", p1.scrollResponderKeyboardWillShow)
-	p1._subscriptionKeyboardWillHide = Methods3:addListener("keyboardWillHide", p1.scrollResponderKeyboardWillHide)
-	p1._subscriptionKeyboardDidShow = Methods3:addListener("keyboardDidShow", p1.scrollResponderKeyboardDidShow)
-	p1._subscriptionKeyboardDidHide = Methods3:addListener("keyboardDidHide", p1.scrollResponderKeyboardDidHide)
+	p1._subscriptionKeyboardWillShow = config4:addListener("keyboardWillShow", p1.scrollResponderKeyboardWillShow)
+	p1._subscriptionKeyboardWillHide = config4:addListener("keyboardWillHide", p1.scrollResponderKeyboardWillHide)
+	p1._subscriptionKeyboardDidShow = config4:addListener("keyboardDidShow", p1.scrollResponderKeyboardDidShow)
+	p1._subscriptionKeyboardDidHide = config4:addListener("keyboardDidHide", p1.scrollResponderKeyboardDidHide)
 	p1:_updateAnimatedNodeAttachment()
 end
 
@@ -603,18 +611,18 @@ function ScrollView._textInputFocusError()
 end
 
 function ScrollView._getKeyForIndex(p1, Array)
-	local Item = Array[p1]
+	local ArrayEntry = Array[p1]
 	
-	return if Item then Item.key else Item
+	return if ArrayEntry then ArrayEntry.key else ArrayEntry
 end
 
 function ScrollView._updateAnimatedNodeAttachment(p1)
-	-- upvalues: Data (copy)
+	-- upvalues: config (copy)
 	if p1._scrollAnimatedValueAttachment then
 		p1._scrollAnimatedValueAttachment:detach()
 	end
 	if p1.props.stickyHeaderIndices and #p1.props.stickyHeaderIndices > 0 then
-		p1._scrollAnimatedValueAttachment = Data:attachNativeEvent(p1._scrollViewRef, "onScroll", {
+		p1._scrollAnimatedValueAttachment = config:attachNativeEvent(p1._scrollViewRef, "onScroll", {
 			{
 				nativeEvent = { contentOffset = { y = p1._scrollAnimatedValue } }
 			}
@@ -626,6 +634,8 @@ function ScrollView._setStickyHeaderRef(p1, Key, p2)
 	-- upvalues: Boolean (copy)
 	if Boolean.toJSBoolean(p2) then
 		p1._stickyHeaderRefs:set(Key, p2)
+		
+		return
 	else
 		p1._stickyHeaderRefs:delete(Key)
 	end
@@ -653,7 +663,7 @@ function ScrollView._onStickyHeaderLayout(p1, p2, p3, Key)
 end
 
 function ScrollView.render(p1)
-	-- upvalues: NativeHorizontalScrollViewTuple (ref), NativeVerticalScrollViewTuple (ref), Array (copy), InvariantModule (copy), HttpService (copy), ReactModule (copy), Boolean (copy), ScrollViewStickyHeaderModule (copy), Default (copy), Horizontal (copy), Vertical (copy), Object (copy), v1 (ref), CreateResult (ref), StyleSheetModule (copy), ProcessDecelerationRateModule (copy)
+	-- upvalues: NativeHorizontalScrollViewTuple (ref), NativeVerticalScrollViewTuple (ref), Array (copy), InvariantModule (copy), HttpService (copy), ReactModule (copy), Boolean (copy), ScrollViewStickyHeaderModule (copy), Default (copy), HORIZONTAL (copy), VERTICAL (copy), Object (copy), v1 (ref), CreateResult (ref), StyleSheetModule (copy), ProcessDecelerationRateModule (copy)
 	local Unpacked, Unpacked2 = table.unpack(if p1.props.horizontal == true then NativeHorizontalScrollViewTuple else NativeVerticalScrollViewTuple, 1, 2)
 	local ContentContainerStyle = p1.props.contentContainerStyle
 	
@@ -665,7 +675,7 @@ function ScrollView.render(p1)
 		end)
 		InvariantModule(#FilterResult == 0, "ScrollView child layout (" .. HttpService:JSONEncode(FilterResult) .. ") must be applied through the contentContainerStyle prop.")
 	end
-	local Data = if p1.props.onContentSizeChange == nil then nil else { onLayout = p1._handleContentOnLayout }
+	local Config = if p1.props.onContentSizeChange == nil then nil else { onLayout = p1._handleContentOnLayout }
 	local StickyHeaderIndices = p1.props.stickyHeaderIndices
 	local Children = p1.props.children
 	
@@ -701,8 +711,15 @@ function ScrollView.render(p1)
 			end
 		end)
 	end
-	local Element = ReactModule.createElement(Default.Provider, {
-		value = if p1.props.horizontal == true then Horizontal else Vertical
+	local v2: boolean = Array.isArray(StickyHeaderIndices) and #StickyHeaderIndices > 0
+	local Element = ReactModule.createElement(Unpacked2, Object.assign({}, Config, { ref = p1._setInnerViewRef }, {
+		collapsable = false,
+		style = ContentContainerStyle,
+		Size = if p1.props.horizontal then UDim2.new(0, 0, 1, 0) else UDim2.new(1, 0, 0, 0),
+		AutomaticSize = if p1.props.horizontal then Enum.AutomaticSize.X else Enum.AutomaticSize.Y,
+		removeClippedSubviews = (v1.OS ~= "android" or not v2) and p1.props.removeClippedSubviews
+	}), (ReactModule.createElement(Default.Provider, {
+		value = if p1.props.horizontal == true then HORIZONTAL else VERTICAL
 	}, ReactModule.createElement("UIListLayout", {
 		key = "layout",
 		ref = p1._listLayoutRef,
@@ -711,15 +728,7 @@ function ScrollView.render(p1)
 		VerticalAlignment = if p1.props.horizontal then Enum.VerticalAlignment.Center elseif p1.props.layoutStyle then p1.props.layoutStyle.VerticalAlignment else Enum.VerticalAlignment.Top,
 		HorizontalAlignment = if p1.props.horizontal then if p1.props.layoutStyle then p1.props.layoutStyle.HorizontalAlignment else Enum.HorizontalAlignment.Left else Enum.HorizontalAlignment.Center,
 		SortOrder = Enum.SortOrder.LayoutOrder
-	}), Children)
-	local Enabled: boolean = Array.isArray(StickyHeaderIndices) and #StickyHeaderIndices > 0
-	local Element1 = ReactModule.createElement(Unpacked2, Object.assign({}, Data, { ref = p1._setInnerViewRef }, {
-		collapsable = false,
-		style = ContentContainerStyle,
-		Size = if p1.props.horizontal then UDim2.new(0, 0, 1, 0) else UDim2.new(1, 0, 0, 0),
-		AutomaticSize = if p1.props.horizontal then Enum.AutomaticSize.X else Enum.AutomaticSize.Y,
-		removeClippedSubviews = (v1.OS ~= "android" or not Enabled) and p1.props.removeClippedSubviews
-	}), Element)
+	}), Children)))
 	local BaseHorizontal = if p1.props.horizontal == true then CreateResult.baseHorizontal else CreateResult.baseVertical
 	local AssignResult = Object.assign(table.clone(p1.props), {
 		alwaysBounceHorizontal = if p1.props.alwaysBounceHorizontal == nil then p1.props.horizontal else p1.props.alwaysBounceHorizontal,
@@ -743,7 +752,7 @@ function ScrollView.render(p1)
 		onTouchStart = p1._handleTouchStart,
 		onTouchCancel = p1._handleTouchCancel,
 		onScroll = p1._handleScroll,
-		scrollEventThrottle = if Enabled then 1 else p1.props.scrollEventThrottle,
+		scrollEventThrottle = if v2 then 1 else p1.props.scrollEventThrottle,
 		sendMomentumEvents = if p1.props.onMomentumScrollBegin or p1.props.onMomentumScrollEnd then true else false,
 		snapToStart = p1.props.snapToStart ~= false,
 		snapToEnd = p1.props.snapToEnd ~= false,
@@ -762,22 +771,22 @@ function ScrollView.render(p1)
 	
 	if Boolean.toJSBoolean(RefreshControl) then
 		if v1.OS == "ios" or v1.OS == "roblox" then
-			return ReactModule.createElement(Unpacked, Object.assign(table.clone(AssignResult), { ref = p1._setNativeRef }), RefreshControl, Element1)
+			return ReactModule.createElement(Unpacked, Object.assign(table.clone(AssignResult), { ref = p1._setNativeRef }), RefreshControl, Element)
 		elseif v1.OS == "android" then
 			local Style1 = AssignResult.style
-			local Data1 = { outer = Style1, inner = Style1 }
+			local config = { outer = Style1, inner = Style1 }
 			
 			return ReactModule.cloneElement(RefreshControl, Object.assign({
-				style = StyleSheetModule.compose(BaseHorizontal, Data1.outer)
+				style = StyleSheetModule.compose(BaseHorizontal, config.outer)
 			}), ReactModule.createElement(Unpacked, Object.assign({}, AssignResult, {
-				style = StyleSheetModule.compose(BaseHorizontal, Data1.inner),
+				style = StyleSheetModule.compose(BaseHorizontal, config.inner),
 				ref = p1._setNativeRef
-			}), Element1))
+			}), Element))
 		end
 	end
 	AssignResult.ref = p1._setNativeRef
 	
-	return ReactModule.createElement(Unpacked, AssignResult, Element1)
+	return ReactModule.createElement(Unpacked, AssignResult, Element)
 end
 
 CreateResult = StyleSheetModule.create({

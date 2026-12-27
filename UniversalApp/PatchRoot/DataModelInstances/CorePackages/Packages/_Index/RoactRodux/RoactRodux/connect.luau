@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local RoactModule = require(script.Parent.Parent.Roact)
+﻿local RoactModule = require(script.Parent.Parent.Roact)
 local ShallowEqualModule = require(script.Parent.shallowEqual)
 local JoinModule = require(script.Parent.join)
 local StoreContextModule = require(script.Parent.StoreContext)
 
-local function formatMessage(List, p1)
+local function _(List, p1)
 	return table.concat(List, "\n"):format(unpack(p1 or {}))
 end
 
@@ -14,7 +11,7 @@ local function noop()
 	return nil
 end
 
-local function makeStateUpdater(p1)
+local _ = function(p1)
 	-- upvalues: JoinModule (copy)
 	return function(InnerProps, State, MappedStoreState)
 		-- upvalues: p1 (copy), JoinModule (upval)
@@ -96,12 +93,12 @@ return function(MapStateToProps, Callback)
 			if ValueType == "table" then
 				MappedStoreDispatch = {}
 				
-				for i, Value in pairs(Callback) do
-					assert(typeof(Value) == "function", "mapDispatchToProps must contain function values")
+				for i, value in pairs(Callback) do
+					assert(typeof(value) == "function", "mapDispatchToProps must contain function values")
 					
 					MappedStoreDispatch[i] = function(...)
-						-- upvalues: dispatch (copy), Value (copy)
-						dispatch(Value(...))
+						-- upvalues: dispatch (copy), value (copy)
+						dispatch(value(...))
 					end
 				end
 			elseif ValueType == "function" then
@@ -127,8 +124,8 @@ return function(MapStateToProps, Callback)
 				mappedStoreDispatch = MappedStoreDispatch
 			}
 			
-			for i1, Value1 in pairs((StateUpdater(p2.props.innerProps, p2.state, CallbackResult))) do
-				p2.state[i1] = Value1
+			for i1, value1 in pairs((StateUpdater(p2.props.innerProps, p2.state, CallbackResult))) do
+				p2.state[i1] = value1
 			end
 		end
 		
@@ -140,24 +137,16 @@ return function(MapStateToProps, Callback)
 					-- upvalues: Value (copy), ShallowEqualModule (upval)
 					local MapStateToPropsResult = State.mapStateToProps(Value, p5.innerProps)
 					
-					if ShallowEqualModule(MapStateToPropsResult, State.mappedStoreState) then
-						return nil
-					else
-						return State.stateUpdater(p5.innerProps, State, MapStateToPropsResult)
-					end
+					return if ShallowEqualModule(MapStateToPropsResult, State.mappedStoreState) then nil else State.stateUpdater(p5.innerProps, State, MapStateToPropsResult)
 				end)
 			end
 			
 			local State = p4.store:getState()
-			p4:setState(function(State1, p5)
+			p4:setState(function(State, p5)
 				-- upvalues: State (copy), ShallowEqualModule (upval)
-				local MapStateToPropsResult = State1.mapStateToProps(State, p5.innerProps)
+				local MapStateToPropsResult = State.mapStateToProps(State, p5.innerProps)
 				
-				if ShallowEqualModule(MapStateToPropsResult, State1.mappedStoreState) then
-					return nil
-				else
-					return State1.stateUpdater(p5.innerProps, State1, MapStateToPropsResult)
-				end
+				return if ShallowEqualModule(MapStateToPropsResult, State.mappedStoreState) then nil else State.stateUpdater(p5.innerProps, State, MapStateToPropsResult)
 			end)
 			p4.storeChangedConnection = p4.store.changed:connect(v18)
 		end

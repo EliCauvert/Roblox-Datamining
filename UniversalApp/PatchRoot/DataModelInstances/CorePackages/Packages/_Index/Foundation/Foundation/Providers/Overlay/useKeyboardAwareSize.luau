@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local WrappersModule = require(Foundation.Utility.Wrappers)
 local GuiService = WrappersModule.Services.GuiService
@@ -21,8 +18,7 @@ return function(Frame: Frame)
 				
 				return
 			end
-			local YDelta = UserInputService.OnScreenKeyboardPosition.Y - GuiService:GetGuiInset().Y
-			local _UDim2 = UDim2.new(1, 0, 1, -(Frame.AbsolutePosition.Y + Frame.AbsoluteSize.Y - YDelta))
+			local _UDim2 = UDim2.new(1, 0, 1, -(Frame.AbsolutePosition.Y + Frame.AbsoluteSize.Y - (UserInputService.OnScreenKeyboardPosition.Y - GuiService:GetGuiInset().Y)))
 			
 			if UseBindingResult:getValue() ~= _UDim2 then
 				UseBindingResult2(_UDim2)

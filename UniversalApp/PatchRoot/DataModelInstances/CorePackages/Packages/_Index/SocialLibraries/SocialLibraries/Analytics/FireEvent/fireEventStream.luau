@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Llama = require(script.Parent.Parent.Parent.dependencies).llama
+﻿local Llama = require(script.Parent.Parent.Parent.dependencies).llama
 local _ = require(script.Parent.Types)
 local ToStringAdditionalArgsModule = require(script.Parent.toStringAdditionalArgs)
 local GetEventInfoModule = require(script.Parent.getEventInfo)
@@ -13,26 +10,18 @@ local function _(p1)
 	-- upvalues: Llama (copy), IsEnumModule (copy)
 	return Llama.Dictionary.map(p1 or {}, function(p2)
 		-- upvalues: IsEnumModule (upval)
-		if IsEnumModule(p2) then
-			return p2.rawValue()
-		else
-			return p2
-		end
+		return if IsEnumModule(p2) then p2.rawValue() else p2
 	end)
 end
 
 local function v8(p1, FormatRulesForAdditionalInfo)
 	-- upvalues: Llama (copy)
-	if p1 and FormatRulesForAdditionalInfo then
-		return Llama.Dictionary.map(p1, function(p2, p3)
-			-- upvalues: FormatRulesForAdditionalInfo (copy), Llama (upval)
-			local FormatRulesForAdditional = FormatRulesForAdditionalInfo[p3]
-			
-			return if FormatRulesForAdditional then if type(FormatRulesForAdditional) == "function" then FormatRulesForAdditional(p2) else p2 else Llama.None
-		end)
-	else
-		return {}
-	end
+	return if p1 and FormatRulesForAdditionalInfo then Llama.Dictionary.map(p1, function(p2, p3)
+		-- upvalues: FormatRulesForAdditionalInfo (copy), Llama (upval)
+		local FormatRulesForAdditional = FormatRulesForAdditionalInfo[p3]
+		
+		return if FormatRulesForAdditional then if type(FormatRulesForAdditional) == "function" then FormatRulesForAdditional(p2) else p2 else Llama.None
+	end) else {}
 end
 
 local function v9(p1): string
@@ -67,11 +56,7 @@ return function(p1)
 			eventType = EventInfoModuleResult.eventType.rawValue(),
 			additionalInfo = Llama.Dictionary.join(p1.infoForAllEvents or {}, Llama.Dictionary.map(EventInfoModuleResult.additionalInfo or {}, function(p4)
 				-- upvalues: IsEnumModule (upval)
-				if IsEnumModule(p4) then
-					return p4.rawValue()
-				else
-					return p4
-				end
+				return if IsEnumModule(p4) then p4.rawValue() else p4
 			end), v8(p3, EventInfoModuleResult.formatRulesForAdditionalInfo))
 		})
 		

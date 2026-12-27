@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -29,33 +26,33 @@ local function validateCurveAnimClip(p1, p2)
 	local AsNumberResult = GetFStringUGCValidateAnimationHeightTolModule.asNumber()
 	local AsNumberResult1 = GetFStringUGCValidationMaxAnimationBoundsModule.asNumber()
 	
-	for i, AnimFrame in AnimFrames do
-		for BodyPart, Value in AnimFrame do
-			if Value.Position.Y < AsNumberResult then
-				local Data = {
+	for i, animFrame in AnimFrames do
+		for BodyPart, value in animFrame do
+			if value.Position.Y < AsNumberResult then
+				local config = {
 					time = string.format("%.2f", (math.min(AnimLength, (i - 1) * v1))),
 					bodyPart = BodyPart,
-					height = string.format("%.2f", Value.Position.Y),
+					height = string.format("%.2f", value.Position.Y),
 					minHeight = GetFStringUGCValidateAnimationHeightTolModule.asString()
 				}
 				
 				if FullName then
-					Data.animationName = FullName
+					config.animationName = FullName
 				end
-				p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_PartTooLow, Data, p2.animation)
+				p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_PartTooLow, config, p2.animation)
 				break
-			elseif AsNumberResult1 < Value.Position.Magnitude then
-				local Data = {
+			elseif AsNumberResult1 < value.Position.Magnitude then
+				local config = {
 					time = string.format("%.2f", (math.min(AnimLength, (i - 1) * v1))),
 					bodyPart = BodyPart,
-					distance = string.format("%.2f", Value.Position.Magnitude),
+					distance = string.format("%.2f", value.Position.Magnitude),
 					maxDistance = GetFStringUGCValidationMaxAnimationBoundsModule.asString()
 				}
 				
 				if FullName then
-					Data.animationName = FullName
+					config.animationName = FullName
 				end
-				p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_PartTooFar, Data, p2.animation)
+				p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_PartTooFar, config, p2.animation)
 				break
 			end
 		end
@@ -69,8 +66,8 @@ return {
 	prereqTests = PrereqTests,
 	run = function(p3, p4)
 		-- upvalues: validateCurveAnimClip (copy)
-		for _, CurveAnimComputedFrame in p4.curveAnimComputedFrames do
-			validateCurveAnimClip(p3, CurveAnimComputedFrame)
+		for _, curveAnimComputedFrame in p4.curveAnimComputedFrames do
+			validateCurveAnimClip(p3, curveAnimComputedFrame)
 		end
 	end
 }

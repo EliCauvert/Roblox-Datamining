@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
@@ -25,10 +22,10 @@ return {
 		end
 		local BoneNames = {}
 		
-		for _, Bone in Handle1.editable:GetBones() do
-			table.insert(BoneNames, Handle1.editable:GetBoneName(Bone))
+		for _, bone in Handle1.editable:GetBones() do
+			table.insert(BoneNames, Handle1.editable:GetBoneName(bone))
 		end
-		local JointNames = {
+		local List = {
 			UGCValidationService:GetSkinnedJointNamesFromEditableMesh(Handle1.editable)
 		}
 		local EditableMeshSkinningTransferJointsInfo = UGCValidationService:GetEditableMeshSkinningTransferJointsInfo(Handle1.editable)
@@ -37,17 +34,17 @@ return {
 		local IsAutoSkinMatch = WrapLayer.AutoSkin == Enum.WrapLayerAutoSkin.EnabledOverride
 		p1:setReportingInstance(Handle)
 		
-		for RequiredJointName, BoneName in BoneNames do
-			if ConstantsModule.ALLOWED_SKINNING_TRANSFER_JOINT_NAMES[BoneName] then
+		for RequiredJointName, boneName in BoneNames do
+			if ConstantsModule.ALLOWED_SKINNING_TRANSFER_JOINT_NAMES[boneName] then
 				if not IsAutoSkinMatch then
-					p1:fail(ErrorSourceStringsModule.Keys.AccessorySkinning_TransferJointWithoutAutoSkin, { jointName = BoneName })
+					p1:fail(ErrorSourceStringsModule.Keys.AccessorySkinning_TransferJointWithoutAutoSkin, { jointName = boneName })
 				end
-			elseif not ConstantsModule.R15_STANDARD_JOINT_NAMES[BoneName] then
-				p1:fail(ErrorSourceStringsModule.Keys.AccessorySkinning_ExtraJoint, { jointName = BoneName })
+			elseif not ConstantsModule.R15_STANDARD_JOINT_NAMES[boneName] then
+				p1:fail(ErrorSourceStringsModule.Keys.AccessorySkinning_ExtraJoint, { jointName = boneName })
 			end
 		end
-		for RequiredJointName, Value in EditableMeshSkinningTransferJointsInfo do
-			if not Value then
+		for RequiredJointName, value in EditableMeshSkinningTransferJointsInfo do
+			if not value then
 				p1:fail(ErrorSourceStringsModule.Keys.AccessorySkinning_WeightNotFull)
 				break
 			end
@@ -57,23 +54,23 @@ return {
 				p1:fail(ErrorSourceStringsModule.Keys.AccessorySkinning_RequiredSkinningTransfer, { assetType = p2.uploadEnum.assetType.Name })
 			end
 			for RequiredJointName, _ in ConstantsModule.ALLOWED_SKINNING_TRANSFER_JOINT_NAMES do
-				if table.find(JointNames, RequiredJointName) == nil then
+				if table.find(List, RequiredJointName) == nil then
 					p1:fail(ErrorSourceStringsModule.Keys.AccessorySkinning_MissingTransferJoint, {
 						assetType = p2.uploadEnum.assetType.Name,
 						requiredJointName = RequiredJointName
 					})
 				end
 			end
-			for _, JointName in JointNames do
+			for _, JointName in List do
 				if ConstantsModule.R15_STANDARD_JOINT_NAMES[JointName] then
-					local List = {}
+					local List1 = {}
 					
 					for i, _ in ConstantsModule.ALLOWED_SKINNING_TRANSFER_JOINT_NAMES do
-						table.insert(List, i)
+						table.insert(List1, i)
 					end
 					p1:fail(ErrorSourceStringsModule.Keys.AccessorySkinning_NotLeaderOrFollower, {
 						jointName = JointName,
-						validJointNameList = table.concat(List, ", ")
+						validJointNameList = table.concat(List1, ", ")
 					})
 				end
 			end

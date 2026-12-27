@@ -1,32 +1,29 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local InvariantModule = require(script.Parent.invariant)
+﻿local InvariantModule = require(script.Parent.invariant)
 local InvokeGuardedCallbackImplModule = require(script.Parent.invokeGuardedCallbackImpl)
 local Callback = nil
 local Flag = false
 local v1 = nil
 local Flag1 = false
 local v2 = nil
-local Methods = {
+local config = {
 	onError = function(p1)
 		-- upvalues: Flag (ref), v1 (ref)
 		Flag = true
 		v1 = p1
 	end
 }
-local Module = {
+local ReactErrorUtils = {
 	invokeGuardedCallback = function(...)
-		-- upvalues: Flag (ref), v1 (ref), InvokeGuardedCallbackImplModule (copy), Methods (copy)
+		-- upvalues: Flag (ref), v1 (ref), InvokeGuardedCallbackImplModule (copy), config (copy)
 		Flag = false
 		v1 = nil
-		InvokeGuardedCallbackImplModule(Methods, ...)
+		InvokeGuardedCallbackImplModule(config, ...)
 	end
 }
 
-function Module.invokeGuardedCallbackAndCatchFirstError(...)
-	-- upvalues: Module (copy), Flag (ref), Callback (ref), Flag1 (ref), v2 (ref)
-	Module.invokeGuardedCallback(...)
+function ReactErrorUtils.invokeGuardedCallbackAndCatchFirstError(...)
+	-- upvalues: ReactErrorUtils (copy), Flag (ref), Callback (ref), Flag1 (ref), v2 (ref)
+	ReactErrorUtils.invokeGuardedCallback(...)
 	
 	if Flag then
 		local CallbackResult = Callback()
@@ -38,7 +35,7 @@ function Module.invokeGuardedCallbackAndCatchFirstError(...)
 	end
 end
 
-function Module.rethrowCaughtError()
+function ReactErrorUtils.rethrowCaughtError()
 	-- upvalues: Flag1 (ref), v2 (ref)
 	if Flag1 then
 		local v3 = v2
@@ -48,7 +45,7 @@ function Module.rethrowCaughtError()
 	end
 end
 
-function Module.hasCaughtError()
+function ReactErrorUtils.hasCaughtError()
 	-- upvalues: Flag (ref)
 	return Flag
 end
@@ -68,6 +65,6 @@ Callback = function()
 	end
 end
 
-Module.clearCaughtError = Callback
+ReactErrorUtils.clearCaughtError = Callback
 
-return Module
+return ReactErrorUtils

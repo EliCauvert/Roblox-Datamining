@@ -1,34 +1,31 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.8ms ]]
-
-local Markdown = script:FindFirstAncestor("Markdown")
+﻿local Markdown = script:FindFirstAncestor("Markdown")
 local _ = require(Markdown.Types)
 local ConstantsModule = require(script.Parent.Parent.Constants)
-local Lists = ConstantsModule.LISTS
-local StyledText = ConstantsModule.STYLED_TEXT
-local Dividers = ConstantsModule.DIVIDERS
+local LISTS = ConstantsModule.LISTS
+local STYLEDTEXT = ConstantsModule.STYLED_TEXT
+local DIVIDERS = ConstantsModule.DIVIDERS
 local InsertFunction = table.insert
 local NodeTypeModule = require(Markdown.Enums.NodeType)
 local GetNodeTypeModule = require(script.Parent.Parent.getNodeType)
 local IsNodeBlockModule = require(script.Parent.Parent.isNodeBlock)
-local T = {}
+local t = {}
 
-function T.buildTree(p1, p2)
-	-- upvalues: NodeTypeModule (copy), GetNodeTypeModule (copy), InsertFunction (copy), StyledText (copy), T (copy), Lists (copy), IsNodeBlockModule (copy), Dividers (copy)
-	local RootInfo = {
+function t.buildTree(p1, p2)
+	-- upvalues: NodeTypeModule (copy), GetNodeTypeModule (copy), InsertFunction (copy), STYLEDTEXT (copy), t (copy), LISTS (copy), IsNodeBlockModule (copy), DIVIDERS (copy)
+	local config = {
 		name = "ROOT",
 		offset = 1,
 		children = {},
 		type = NodeTypeModule.Root
 	}
-	local List = { RootInfo }
-	local Index = 1
-	while Index <= #p1 do
-		local v1 = p1[Index]
-		local Item = List[#List]
+	local list = { config }
+	local Count = 1
+	while Count <= #p1 do
+		local v1 = p1[Count]
+		local Entry = list[#list]
 		
 		if v1.name == "CODE_BLOCK" and v1.capture then
-			InsertFunction(Item.children, {
+			InsertFunction(Entry.children, {
 				name = "CODE_BLOCK",
 				text = string.gsub(v1.capture[2], "^%s*(.-)%s*$", "%1"),
 				children = {},
@@ -37,7 +34,7 @@ function T.buildTree(p1, p2)
 				type = GetNodeTypeModule("CODE_BLOCK", p2)
 			})
 		elseif v1.name == "INLINE_CODE" and v1.capture then
-			InsertFunction(Item.children, {
+			InsertFunction(Entry.children, {
 				name = "STYLED_TEXT",
 				attributes = { style = "INLINE_CODE" },
 				children = {
@@ -52,18 +49,18 @@ function T.buildTree(p1, p2)
 				offset = v1.offset,
 				type = GetNodeTypeModule("STYLED_TEXT", p2)
 			})
-		elseif StyledText[v1.name] then
-			if not T.closeNode(List, function(RootInfo): boolean
+		elseif STYLEDTEXT[v1.name] then
+			if not t.closeNode(list, function(p3): boolean
 				-- upvalues: v1 (copy)
-				if RootInfo.name == "STYLED_TEXT" and RootInfo.attributes and RootInfo.attributes.style then
-					assert(RootInfo.attributes.style == v1.name, `Can't put {v13.name} at {v13.offset} inside {RootInfo.attributes.style} at {RootInfo.offset}`)
+				if p3.name == "STYLED_TEXT" and p3.attributes and p3.attributes.style then
+					assert(p3.attributes.style == v1.name, `Can't put {v13.name} at {v13.offset} inside {p2.attributes.style} at {p2.offset}`)
 					
 					return true
 				else
 					return false
 				end
 			end) then
-				InsertFunction(List, {
+				InsertFunction(list, {
 					name = "STYLED_TEXT",
 					attributes = { style = v1.name },
 					children = {},
@@ -71,12 +68,12 @@ function T.buildTree(p1, p2)
 					type = GetNodeTypeModule("STYLED_TEXT", p2)
 				})
 			end
-		elseif Lists[v1.name] and v1.capture then
-			T.closeNode(List, function(p3)
+		elseif LISTS[v1.name] and v1.capture then
+			t.closeNode(list, function(p3)
 				-- upvalues: IsNodeBlockModule (upval)
 				return IsNodeBlockModule(p3)
 			end)
-			InsertFunction(List, {
+			InsertFunction(list, {
 				name = "LIST_ITEM",
 				children = {},
 				attributes = { depth = #v1.capture[1], prefix = v1.capture[2] },
@@ -84,7 +81,7 @@ function T.buildTree(p1, p2)
 				type = GetNodeTypeModule("LIST_ITEM", p2)
 			})
 		elseif v1.isBlock then
-			T.closeNode(List, function(p3)
+			t.closeNode(list, function(p3)
 				-- upvalues: IsNodeBlockModule (upval)
 				return IsNodeBlockModule(p3)
 			end)
@@ -93,7 +90,7 @@ function T.buildTree(p1, p2)
 			if v1.name == "HEADING" and v1.capture then
 				Attributes.depth = #v1.capture[1]
 			end
-			InsertFunction(if Dividers[v1.name] then List[#List].children else List, {
+			InsertFunction(if DIVIDERS[v1.name] then list[#list].children else list, {
 				name = v1.name,
 				children = {},
 				attributes = Attributes,
@@ -101,7 +98,7 @@ function T.buildTree(p1, p2)
 				type = GetNodeTypeModule(v1.name, p2)
 			})
 		elseif v1.name == "ESCAPE" and v1.capture then
-			InsertFunction(Item.children, {
+			InsertFunction(Entry.children, {
 				name = "TEXT",
 				text = v1.capture[1],
 				offset = v1.offset,
@@ -109,7 +106,7 @@ function T.buildTree(p1, p2)
 				type = GetNodeTypeModule("TEXT", p2)
 			})
 		elseif v1.name == "LINK" and v1.capture then
-			InsertFunction(Item.children, {
+			InsertFunction(Entry.children, {
 				name = "LINK",
 				text = v1.capture[1],
 				url = v1.capture[2],
@@ -126,7 +123,7 @@ function T.buildTree(p1, p2)
 				type = GetNodeTypeModule("LINK", p2)
 			})
 		elseif v1.name == "IMAGE" and v1.capture then
-			InsertFunction(Item.children, {
+			InsertFunction(Entry.children, {
 				name = v1.name,
 				text = v1.capture[1],
 				url = v1.capture[2],
@@ -139,17 +136,17 @@ function T.buildTree(p1, p2)
 			local CaptureEntry3 = v1.capture[2]
 			
 			if v1.capture and CaptureEntry2 == "br" then
-				InsertFunction(Item.children, {
+				InsertFunction(Entry.children, {
 					name = "BREAK",
 					children = {},
 					offset = v1.offset,
 					type = GetNodeTypeModule("BREAK", p2)
 				})
 			else
-				InsertFunction(Item.children, {
+				InsertFunction(Entry.children, {
 					name = "TAG",
 					text = CaptureEntry2,
-					attributes = if CaptureEntry3 then T.parseXmlAttributes(CaptureEntry3) else {},
+					attributes = if CaptureEntry3 then t.parseXmlAttributes(CaptureEntry3) else {},
 					children = {},
 					offset = v1.offset,
 					type = if p2.inlineTags[CaptureEntry2] then NodeTypeModule.InlineSpan else NodeTypeModule.Block
@@ -160,17 +157,17 @@ function T.buildTree(p1, p2)
 			local CaptureEntry1 = v1.capture[2]
 			
 			if v1.capture and CaptureEntry == "br" then
-				InsertFunction(Item.children, {
+				InsertFunction(Entry.children, {
 					name = "BREAK",
 					children = {},
 					offset = v1.offset,
 					type = GetNodeTypeModule("BREAK", p2)
 				})
 			else
-				InsertFunction(List, {
+				InsertFunction(list, {
 					name = "TAG",
 					text = CaptureEntry,
-					attributes = if CaptureEntry1 then T.parseXmlAttributes(CaptureEntry1) else {},
+					attributes = if CaptureEntry1 then t.parseXmlAttributes(CaptureEntry1) else {},
 					children = {},
 					offset = v1.offset,
 					type = if p2.inlineTags[CaptureEntry] then NodeTypeModule.InlineSpan else NodeTypeModule.Block
@@ -178,10 +175,10 @@ function T.buildTree(p1, p2)
 			end
 		elseif v1.name == "CLOSE" and v1.capture then
 			local CaptureEntry = v1.capture[1]
-			assert(T.closeNode(List, function(RootInfo): boolean
+			assert(t.closeNode(list, function(p3): boolean
 				-- upvalues: CaptureEntry (copy), v1 (copy)
-				if RootInfo.name == "TAG" then
-					assert(RootInfo.text == CaptureEntry, `Found <{RootInfo.text}> at {RootInfo.offset} when trying to close </{CaptureEntry}> at {v1.offset}`)
+				if p3.name == "TAG" then
+					assert(p3.text == CaptureEntry, `Found <{p3.text}> at {p3.offset} when trying to close </{CaptureEntry}> at {v1.offset}`)
 					
 					return true
 				else
@@ -189,7 +186,7 @@ function T.buildTree(p1, p2)
 				end
 			end), `No open tag exists trying to close </{CaptureEntry}> at {v1.offset}`)
 		else
-			InsertFunction(Item.children, {
+			InsertFunction(Entry.children, {
 				name = v1.name,
 				text = v1.text,
 				children = {},
@@ -197,44 +194,44 @@ function T.buildTree(p1, p2)
 				type = GetNodeTypeModule(v1.name, p2)
 			})
 		end
-		Index += 1
+		Count += 1
 	end
-	T.closeNode(List, function(p3)
+	t.closeNode(list, function(p3)
 		-- upvalues: IsNodeBlockModule (upval)
 		return IsNodeBlockModule(p3)
 	end)
-	T.closeNode(List, function(p3): boolean
+	t.closeNode(list, function(p3): boolean
 		return p3.name == "ROOT"
 	end)
 	
-	return RootInfo
+	return config
 end
 
-function T.closeNode(List, p3)
-	-- upvalues: T (copy), InsertFunction (copy)
-	local LastNodeIndex: number = T.findLastNodeIndex(List, p3)
+function t.closeNode(List, p3)
+	-- upvalues: t (copy), InsertFunction (copy)
+	local LastNodeIndex: number = t.findLastNodeIndex(List, p3)
 	
 	if not LastNodeIndex then
 		return nil
 	end
-	local Item = List[LastNodeIndex]
+	local Entry = List[LastNodeIndex]
 	
 	for i = LastNodeIndex + 1, #List do
-		InsertFunction(Item.children, List[i])
+		InsertFunction(Entry.children, List[i])
 	end
 	for _ = LastNodeIndex + 1, #List do
 		table.remove(List)
 	end
-	local Item1 = List[LastNodeIndex - 1]
+	local Entry1 = List[LastNodeIndex - 1]
 	
-	if Item1 then
+	if Entry1 then
 		table.remove(List)
-		InsertFunction(Item1.children, Item)
+		InsertFunction(Entry1.children, Entry)
 	end
-	return Item
+	return Entry
 end
 
-function T.findLastNodeIndex(p4, Callback): number?
+function t.findLastNodeIndex(p4, Callback): number?
 	for i = #p4, 1, -1 do
 		local v2 = p4[i]
 		
@@ -245,13 +242,13 @@ function T.findLastNodeIndex(p4, Callback): number?
 	return nil
 end
 
-function T.parseXmlAttributes(CaptureEntry: string)
-	local T = {}
+function t.parseXmlAttributes(CaptureEntry: string)
+	local t = {}
 	
-	for i, Value in CaptureEntry:gmatch("%s*([A-Za-z0-9_-]+)=\"([^\"]+)\"%s*") do
-		T[i] = Value
+	for i, value in CaptureEntry:gmatch("%s*([A-Za-z0-9_-]+)=\"([^\"]+)\"%s*") do
+		t[i] = value
 	end
-	return T
+	return t
 end
 
-return T.buildTree
+return t.buildTree

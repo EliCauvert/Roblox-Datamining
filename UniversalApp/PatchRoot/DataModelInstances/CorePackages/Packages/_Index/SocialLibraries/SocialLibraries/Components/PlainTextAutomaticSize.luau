@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local SocialLibraries = script:FindFirstAncestor("SocialLibraries")
+﻿local SocialLibraries = script:FindFirstAncestor("SocialLibraries")
 local DependenciesModule = require(SocialLibraries.dependencies)
 local ChatBubbleContainerAutomaticSizeModule = require(script.Parent.ChatBubbleContainerAutomaticSize)
 local Roact = DependenciesModule.Roact
@@ -10,7 +7,7 @@ local NormalizeFontFaceFunction = DependenciesModule.Foundation.Utility.normaliz
 local UseTextBoundsModule = require(SocialLibraries.Utils.useTextBounds)
 game:DefineFastFlag("FixPlainTextAutomaticSizeClippingText", false)
 local FixPlainTextAutomaticSizeClippingTextFastFlag = game:GetFastFlag("FixPlainTextAutomaticSizeClippingText")
-local Map = {
+local Frame = {
 	text = "",
 	maxWidth = 0,
 	innerPadding = 0,
@@ -38,32 +35,32 @@ local function TextContent(p1)
 		TextTransparency = p1.textTransparency,
 		TextYAlignment = Enum.TextYAlignment.Top
 	}, {
-		SizeConstraint = Roact.createElement("UISizeConstraint", { MaxSize = Vector2.new(p1.contentMaxWidth, math.huge) })
+		SizeConstraint = Roact.createElement("UISizeConstraint", { MaxSize = Vector2.new(p1.contentMaxWidth, 1e999) })
 	})
 end
 
-return function(Frame: Frame)
-	-- upvalues: WithStyleFunction (copy), Map (copy), Roact (copy), ChatBubbleContainerAutomaticSizeModule (copy), TextContent (copy)
+return function(Frame1: Frame)
+	-- upvalues: WithStyleFunction (copy), Frame (copy), Roact (copy), ChatBubbleContainerAutomaticSizeModule (copy), TextContent (copy)
 	return WithStyleFunction(function(p1)
-		-- upvalues: Frame (copy), Map (upval), Roact (upval), ChatBubbleContainerAutomaticSizeModule (upval), TextContent (upval)
-		local InnerPadding = Frame.innerPadding or Map.innerPadding
+		-- upvalues: Frame1 (copy), Frame (upval), Roact (upval), ChatBubbleContainerAutomaticSizeModule (upval), TextContent (upval)
+		local InnerPadding = Frame1.innerPadding or Frame.innerPadding
 		local Body = p1.Font.Body
 		
 		return Roact.createElement(ChatBubbleContainerAutomaticSizeModule, {
-			isIncoming = Frame.isIncoming or Map.isIncoming,
-			hasTail = Frame.hasTail or Map.hasTail,
-			isPending = Frame.isPending or Map.isPending,
+			isIncoming = Frame1.isIncoming or Frame.isIncoming,
+			hasTail = Frame1.hasTail or Frame.hasTail,
+			isPending = Frame1.isPending or Frame.isPending,
 			padding = InnerPadding,
-			LayoutOrder = Frame.LayoutOrder or Map.LayoutOrder,
-			[Roact.Change.AbsoluteSize] = Frame[Roact.Change.AbsoluteSize] or Map[Roact.Change.AbsoluteSize]
+			LayoutOrder = Frame1.LayoutOrder or Frame.LayoutOrder,
+			[Roact.Change.AbsoluteSize] = Frame1[Roact.Change.AbsoluteSize] or Frame[Roact.Change.AbsoluteSize]
 		}, {
 			textContent = Roact.createElement(TextContent, {
-				text = Frame.text or Map.text,
-				font = Frame.font or Body.Font,
-				textSize = Frame.textSize or p1.Font.BaseSize * Body.RelativeSize,
-				contentMaxWidth = math.max(0, (Frame.maxWidth or Map.maxWidth) - InnerPadding),
+				text = Frame1.text or Frame.text,
+				font = Frame1.font or Body.Font,
+				textSize = Frame1.textSize or p1.Font.BaseSize * Body.RelativeSize,
+				contentMaxWidth = math.max(0, (Frame1.maxWidth or Frame.maxWidth) - InnerPadding),
 				textColor3 = p1.Theme.TextEmphasis.Color,
-				textTransparency = Frame.isPending and p1.Theme.TextMuted.Transparency or 0
+				textTransparency = Frame1.isPending and p1.Theme.TextMuted.Transparency or 0
 			})
 		})
 	end)

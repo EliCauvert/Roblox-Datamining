@@ -1,20 +1,19 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local CheckApplyDefaultClothingModule = require(script.Parent.checkApplyDefaultClothing)
 
-local function pumpScheduler() --[[ Line: 23 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: RunService (copy)
 	if RunService:IsRunning() then
 		task.wait()
+		
+		return
 	else
 		wait(0)
 	end
 end
 
 return function(p1, p2)
-	-- upvalues: CheckApplyDefaultClothingModule (copy), RunService (copy), pumpScheduler (copy)
+	-- upvalues: CheckApplyDefaultClothingModule (copy), RunService (copy)
 	local v1 = if p2 == nil then 8 else p2
 	local Flag = false
 	local v2 = false
@@ -26,7 +25,11 @@ return function(p1, p2)
 	end)
 	local ClockTime = os.clock()
 	while not Flag and os.clock() - ClockTime < v1 do
-		pumpScheduler()
+		if RunService:IsRunning() then
+			task.wait()
+		else
+			wait(0)
+		end
 	end
 	if not Flag then
 		warn("applyDefaultClothing: timed out")

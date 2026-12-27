@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local Frozen = table.freeze({
+﻿local Frozen = table.freeze({
 	wave = table.freeze({ r6 = 128777973, r15 = 507770239 }),
 	point = table.freeze({ r6 = 128853357, r15 = 507770453 }),
 	dance = table.freeze({ r6 = 182435998, r15 = 507771019 }),

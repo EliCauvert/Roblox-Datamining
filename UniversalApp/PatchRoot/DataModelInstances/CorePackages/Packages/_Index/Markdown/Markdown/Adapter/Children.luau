@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.0ms ]]
-
-local _ = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
+﻿local _ = require(script:FindFirstAncestor("Markdown").Parent.CommonMark)
 local _ = require(script.Parent.Registry)
 
 return {
@@ -9,7 +6,7 @@ return {
 		local List1 = {}
 		local List = nil
 		
-		local function flushRun() --[[ Line: 28 | Recovered 2 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: List (ref), List1 (copy)
 			if List ~= nil then
 				table.insert(List1, { inlines = List })
@@ -18,31 +15,37 @@ return {
 		end
 		
 		local FirstChilds = { p1:getFirstChild() }
-		local Index = 1
-		while Index > 0 do
-			local FirstChild = FirstChilds[Index]
+		local Count = 1
+		while Count > 0 do
+			local FirstChild = FirstChilds[Count]
 			
 			if FirstChild == nil then
-				FirstChilds[Index] = nil
-				Index -= 1
+				FirstChilds[Count] = nil
+				Count -= 1
 				
 				if List == nil then continue end
 				table.insert(List1, { inlines = List })
 				List = nil
 				continue
 			else
-				FirstChilds[Index] = FirstChild:getNext()
+				FirstChilds[Count] = FirstChild:getNext()
 				
 				if FirstChild.isBlock then
 					local Handler = if p3 and FirstChild.kind == "ListItem" then "handler" else (p2.block[FirstChild.kind] or p2.unknownBlock).form
 					
 					if Handler == "drop" then continue end
 					if Handler == "children" then
-						flushRun()
-						Index += 1
-						FirstChilds[Index] = FirstChild:getFirstChild()
+						if List ~= nil then
+							table.insert(List1, { inlines = List })
+							List = nil
+						end
+						Count += 1
+						FirstChilds[Count] = FirstChild:getFirstChild()
 					else
-						flushRun()
+						if List ~= nil then
+							table.insert(List1, { inlines = List })
+							List = nil
+						end
 						table.insert(List1, { block = FirstChild })
 					end
 				elseif List == nil then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local Core = Parent1.Core
 local Parent2 = Parent1.Parent
@@ -66,44 +63,40 @@ function CellTailDescription.render(p1)
 	local ShowArrow = p1.props.showArrow
 	local HasInfoIcon = p1.props.infoIcon ~= nil
 	
-	if Text or ShowArrow or HasInfoIcon then
-		return WithStyleModule(function(p2)
-			-- upvalues: p1 (copy), RoactModule (upval), ReactModule (upval), Text (copy), RenderTextOverride (copy), ShowArrow (copy), ImageSetComponentModule (upval), UIBloxConfigModule (upval), GetIconSizeModule (upval), IconSizeModule (upval), ImagesModule (upval), HasInfoIcon (copy)
-			return RoactModule.createElement("Frame", {
+	return if Text or ShowArrow or HasInfoIcon then WithStyleModule(function(p2)
+		-- upvalues: p1 (copy), RoactModule (upval), ReactModule (upval), Text (copy), RenderTextOverride (copy), ShowArrow (copy), ImageSetComponentModule (upval), UIBloxConfigModule (upval), GetIconSizeModule (upval), IconSizeModule (upval), ImagesModule (upval), HasInfoIcon (copy)
+		return RoactModule.createElement("Frame", {
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			AutomaticSize = Enum.AutomaticSize.XY,
+			[ReactModule.Tag] = if p1.props.testId then `data-testid={p1.props.testId}` else nil
+		}, {
+			ListLayout = RoactModule.createElement("UIListLayout", {
+				SortOrder = Enum.SortOrder.LayoutOrder,
+				FillDirection = Enum.FillDirection.Horizontal,
+				VerticalAlignment = Enum.VerticalAlignment.Center,
+				Padding = UDim.new(0, 8)
+			}),
+			Description = p1.getDescription(Text, p1.props.textColor or p2.Theme.TextDefault, p1.props.textFont or p2.Font.Body, 1, RenderTextOverride),
+			RightArrow = ShowArrow and RoactModule.createElement(ImageSetComponentModule.Label, {
+				LayoutOrder = 2,
 				BackgroundTransparency = 1,
+				Size = if UIBloxConfigModule.enableScalingForSomeEdpIcons then UDim2.fromOffset(GetIconSizeModule(IconSizeModule.Small, p2), GetIconSizeModule(IconSizeModule.Small, p2)) else UDim2.fromOffset(GetIconSizeModule(IconSizeModule.Small), GetIconSizeModule(IconSizeModule.Small)),
+				Image = ImagesModule["icons/navigation/pushRight_small"],
+				ImageColor3 = p2.Theme.TextEmphasis.Color,
+				ImageTransparency = p2.Theme.TextEmphasis.Transparency
+			}) or nil,
+			InfoIcon = HasInfoIcon and RoactModule.createElement(ImageSetComponentModule.Label, {
+				LayoutOrder = 2,
 				BorderSizePixel = 0,
-				AutomaticSize = Enum.AutomaticSize.XY,
-				[ReactModule.Tag] = if p1.props.testId then `data-testid={p1.props.testId}` else nil
-			}, {
-				ListLayout = RoactModule.createElement("UIListLayout", {
-					SortOrder = Enum.SortOrder.LayoutOrder,
-					FillDirection = Enum.FillDirection.Horizontal,
-					VerticalAlignment = Enum.VerticalAlignment.Center,
-					Padding = UDim.new(0, 8)
-				}),
-				Description = p1.getDescription(Text, p1.props.textColor or p2.Theme.TextDefault, p1.props.textFont or p2.Font.Body, 1, RenderTextOverride),
-				RightArrow = ShowArrow and RoactModule.createElement(ImageSetComponentModule.Label, {
-					LayoutOrder = 2,
-					BackgroundTransparency = 1,
-					Size = if UIBloxConfigModule.enableScalingForSomeEdpIcons then UDim2.fromOffset(GetIconSizeModule(IconSizeModule.Small, p2), GetIconSizeModule(IconSizeModule.Small, p2)) else UDim2.fromOffset(GetIconSizeModule(IconSizeModule.Small), GetIconSizeModule(IconSizeModule.Small)),
-					Image = ImagesModule["icons/navigation/pushRight_small"],
-					ImageColor3 = p2.Theme.TextEmphasis.Color,
-					ImageTransparency = p2.Theme.TextEmphasis.Transparency
-				}) or nil,
-				InfoIcon = HasInfoIcon and RoactModule.createElement(ImageSetComponentModule.Label, {
-					LayoutOrder = 2,
-					BorderSizePixel = 0,
-					BackgroundTransparency = 1,
-					Size = if UIBloxConfigModule.enableScalingForSomeEdpIcons then UDim2.fromOffset(GetIconSizeModule(IconSizeModule.Small, p2), GetIconSizeModule(IconSizeModule.Small, p2)) else UDim2.fromOffset(GetIconSizeModule(IconSizeModule.Small), GetIconSizeModule(IconSizeModule.Small)),
-					Image = p1.props.infoIcon,
-					ImageColor3 = p2.Theme.IconEmphasis.Color,
-					ImageTransparency = p2.Theme.IconEmphasis.Transparency
-				}) or nil
-			})
-		end)
-	else
-		return nil
-	end
+				BackgroundTransparency = 1,
+				Size = if UIBloxConfigModule.enableScalingForSomeEdpIcons then UDim2.fromOffset(GetIconSizeModule(IconSizeModule.Small, p2), GetIconSizeModule(IconSizeModule.Small, p2)) else UDim2.fromOffset(GetIconSizeModule(IconSizeModule.Small), GetIconSizeModule(IconSizeModule.Small)),
+				Image = p1.props.infoIcon,
+				ImageColor3 = p2.Theme.IconEmphasis.Color,
+				ImageTransparency = p2.Theme.IconEmphasis.Transparency
+			}) or nil
+		})
+	end) else nil
 end
 
 return CellTailDescription

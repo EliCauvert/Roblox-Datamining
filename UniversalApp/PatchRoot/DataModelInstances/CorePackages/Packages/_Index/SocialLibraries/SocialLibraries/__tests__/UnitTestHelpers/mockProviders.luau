@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local RoactRoduxModule = require(script:FindFirstAncestor("Packages").Dev.RoactRodux)
+﻿local RoactRoduxModule = require(script:FindFirstAncestor("Packages").Dev.RoactRodux)
 local DependenciesModule = require(script.Parent.Parent.Parent.dependencies)
 local Roact = DependenciesModule.Roact
 local Rodux = DependenciesModule.Rodux
@@ -13,9 +10,9 @@ end, {}, { Rodux.thunkMiddleware })
 
 return function(p1, p2)
 	-- upvalues: NewResult (copy), MockNavigationModule (copy), MockStyleModule (copy), Roact (copy), RoactRoduxModule (copy)
-	local p3 = p2 or {}
+	local P1 = p2 or {}
 	
-	return Roact.createElement(RoactRoduxModule.StoreProvider, { store = p3.store or NewResult }, {
-		children = MockStyleModule((p3.mockNavigation or MockNavigationModule)(p1))
+	return Roact.createElement(RoactRoduxModule.StoreProvider, { store = P1.store or NewResult }, {
+		children = MockStyleModule((P1.mockNavigation or MockNavigationModule)(p1))
 	})
 end

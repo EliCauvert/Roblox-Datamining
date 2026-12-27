@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
@@ -29,18 +26,18 @@ local function validateCurveAnimClip(p1, p2)
 	local v1 = 1 / GetFIntUGCValidateMaxAnimationFPSModule()
 	local FIntUGCValidationMaxAnimationRotationSpeedPerSecondModule = GetFIntUGCValidationMaxAnimationRotationSpeedPerSecondModule()
 	local FIntUGCValidationMaxAnimationRotationSpeedPerSecondModuleRatio = FIntUGCValidationMaxAnimationRotationSpeedPerSecondModule / GetFIntUGCValidateMaxAnimationFPSModule()
-	local T = {}
-	local Degrees = nil
+	local t = {}
 	
-	for i, AnimFrame in AnimFrames do
-		for BodyPart, Value in AnimFrame do
-			local Entry = T[BodyPart]
+	for i, animFrame in AnimFrames do
+		local Degrees = nil
+		for BodyPart, value in animFrame do
+			local Entry = t[BodyPart]
 			
 			if Entry then
-				Degrees = math.deg((math.abs((Value:AngleBetween(Entry)))))
+				Degrees = math.deg((math.abs((value:AngleBetween(Entry)))))
 				
 				if FIntUGCValidationMaxAnimationRotationSpeedPerSecondModuleRatio < Degrees then
-					local Data = {
+					local config = {
 						time = string.format("%.2f", (i - 1) * v1),
 						bodyPart = BodyPart,
 						speed = string.format("%.2f", Degrees * GetFIntUGCValidateMaxAnimationFPSModule()),
@@ -48,14 +45,14 @@ local function validateCurveAnimClip(p1, p2)
 					}
 					
 					if FullName then
-						Data.animationName = FullName
+						config.animationName = FullName
 					end
-					p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_RotationTooFast, Data, p2.animation)
+					p1:fail(ErrorSourceStringsModule.Keys.CurveAnim_RotationTooFast, config, p2.animation)
 					break
 				end
 			end
 		end
-		T = AnimFrame
+		t = animFrame
 	end
 end
 
@@ -66,8 +63,8 @@ return {
 	prereqTests = PrereqTests,
 	run = function(p3, p4)
 		-- upvalues: validateCurveAnimClip (copy)
-		for _, CurveAnimComputedFrame in p4.curveAnimComputedFrames do
-			validateCurveAnimClip(p3, CurveAnimComputedFrame)
+		for _, curveAnimComputedFrame in p4.curveAnimComputedFrames do
+			validateCurveAnimClip(p3, curveAnimComputedFrame)
 		end
 	end
 }

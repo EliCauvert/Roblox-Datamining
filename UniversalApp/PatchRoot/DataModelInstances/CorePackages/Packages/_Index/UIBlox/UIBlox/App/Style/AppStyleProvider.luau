@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local GetTextSizeOffsetModule = require(Parent1.Utility.getTextSizeOffset)
 local Parent2 = Parent1.Parent
@@ -24,11 +21,11 @@ local GetTokensFunction = TokensModule.getTokens
 local GetFoundationTokensFunction = TokensModule.getFoundationTokens
 local Mappers = TokensModule.Mappers
 local FoundationSurfaceTokensDifferModule = require(script.Parent.foundationSurfaceTokensDiffer)
-local Data = {
+local config = {
 	dark = FoundationModule.Enums.Theme.Dark,
 	light = FoundationModule.Enums.Theme.Light
 }
-local Data1 = {
+local config1 = {
 	themeName = ConstantsModule.DefaultThemeName,
 	fontName = ConstantsModule.DefaultFontName,
 	deviceType = ConstantsModule.DefaultDeviceType,
@@ -40,41 +37,39 @@ local function deriveStyle(DeviceType, p1, Scale, p2)
 	local HasConfig = p2.Config ~= nil
 	local Tokens = GetTokensFunction(DeviceType, p1, Scale)
 	local FoundationTokens = GetFoundationTokensFunction(DeviceType, p1)
-	local JoinResult = if HasConfig then CryoModule.Dictionary.join(FoundationTokens, p2) else FoundationTokens
-	local MapColorTokensToFoundationResult = Mappers.mapColorTokensToFoundation(Tokens, JoinResult)
 	
 	return {
-		tokens = Mappers.addFoundationFlatKeys(MapColorTokensToFoundationResult, if HasConfig then p2 else FoundationTokens),
+		tokens = Mappers.addFoundationFlatKeys(Mappers.mapColorTokensToFoundation(Tokens, if HasConfig then CryoModule.Dictionary.join(FoundationTokens, p2) else FoundationTokens), if HasConfig then p2 else FoundationTokens),
 		theme = Mappers.mapThemeToFoundation(GetThemeFromNameModule(p1), if HasConfig then p2 else FoundationTokens),
 		foundationTokens = FoundationTokens
 	}
 end
 
-local Meta = setmetatable({}, { __mode = "k" })
-local T = {}
+local self = setmetatable({}, { __mode = "k" })
+local t = {}
 
 local function getSharedDerivedStyle(DeviceType, p1, Scale, p2)
-	-- upvalues: T (copy), Meta (copy), deriveStyle (copy)
-	local T1 = if p2.Config == nil then T else p2
-	local Entry = Meta[T1]
+	-- upvalues: t (copy), self (copy), deriveStyle (copy)
+	local T = if p2.Config == nil then t else p2
+	local SelfEntry = self[T]
 	
-	if Entry == nil then
-		Entry = {}
-		Meta[T1] = Entry
+	if SelfEntry == nil then
+		SelfEntry = {}
+		self[T] = SelfEntry
 	end
 	local Text: string = `{p1}|{DeviceType}|{Scale}`
-	local Entry1 = Entry[Text]
+	local SelfEntry1 = SelfEntry[Text]
 	
-	if Entry1 == nil then
-		Entry1 = deriveStyle(DeviceType, p1, Scale, p2)
-		Entry[Text] = Entry1
+	if SelfEntry1 == nil then
+		SelfEntry1 = deriveStyle(DeviceType, p1, Scale, p2)
+		SelfEntry[Text] = SelfEntry1
 	end
-	return Entry1
+	return SelfEntry1
 end
 
 return function(p1)
-	-- upvalues: Object (copy), Data1 (copy), ReactModule (copy), UseTokensFunction (copy), UIBloxConfigModule (copy), getSharedDerivedStyle (copy), deriveStyle (copy), GetFontFromNameModule (copy), ConstantsModule (copy), GetTextSizeOffsetModule (copy), StyleContextModule (copy), FoundationSurfaceTokensDifferModule (copy), RoactModule (copy), LoggerModule (copy), FoundationProvider (copy), Data (copy)
-	local AssignResult = Object.assign({}, Data1, p1.style)
+	-- upvalues: Object (copy), config1 (copy), ReactModule (copy), UseTokensFunction (copy), UIBloxConfigModule (copy), getSharedDerivedStyle (copy), deriveStyle (copy), GetFontFromNameModule (copy), ConstantsModule (copy), GetTextSizeOffsetModule (copy), StyleContextModule (copy), FoundationSurfaceTokensDifferModule (copy), RoactModule (copy), LoggerModule (copy), FoundationProvider (copy), config (copy)
+	local AssignResult = Object.assign({}, config1, p1.style)
 	local UseStateResult, UseStateResult2 = ReactModule.useState(AssignResult.themeName)
 	local Scale = AssignResult.settings and AssignResult.settings.scale
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(0)
@@ -145,7 +140,7 @@ return function(p1)
 		end
 	end
 	return ReactModule.createElement(FoundationProvider, {
-		theme = Data[UseStateResult:lower()],
+		theme = config[UseStateResult:lower()],
 		device = AssignResult.deviceType,
 		preferences = AssignResult.settings
 	}, Element)

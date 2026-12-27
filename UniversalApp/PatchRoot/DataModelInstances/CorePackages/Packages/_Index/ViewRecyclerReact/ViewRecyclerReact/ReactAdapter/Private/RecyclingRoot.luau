@@ -1,22 +1,18 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.6ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local ViewRecyclerModule = require(ViewRecyclerReact.Parent.ViewRecycler)
 local CompositionPlacementModule = require(script.Parent.CompositionPlacement)
-local ReactModule = require(ViewRecyclerReact.Parent.React)
 local RecyclableViewModule = require(script.Parent.RecyclableView)
 local RecyclableViewHostModule = require(ViewRecyclerReact.ReactAdapter.RecyclableViewHost)
 local RecyclableViewRegistryModule = require(script.Parent.RecyclableViewRegistry)
 local SignalsExperimentalModule = require(ViewRecyclerReact.Parent.SignalsExperimental)
 local VacantHosts = if FFlagViewRecyclerReact084 then require(ViewRecyclerReact.Parent.ViewRecyclerRoblox).Internal.VacantHosts else nil
-local CreateElementFunction = ReactModule.createElement
-local T = {}
+local CreateElementFunction = require(ViewRecyclerReact.Parent.React).createElement
+local t = {}
 
 if FFlagViewRecyclerReact084 then
-	function T.new(Callback, MaxPoolSize)
+	function t.new(Callback, MaxPoolSize)
 		-- upvalues: ViewRecyclerModule (copy), VacantHosts (ref), RecyclableViewRegistryModule (copy), RecyclableViewModule (copy), CreateElementFunction (copy), RecyclableViewHostModule (copy), SignalsExperimentalModule (copy), CompositionPlacementModule (copy)
 		local Tbl = {}
 		local Count = 1
@@ -24,12 +20,12 @@ if FFlagViewRecyclerReact084 then
 		local v1 = nil
 		local MaxPoolSize1 = MaxPoolSize
 		local List = {}
-		local T = {}
-		local Methods = {
+		local t = {}
+		local config = {
 			onPoolChanged = function(p1)
 				-- upvalues: List (copy), ViewRecyclerModule (upval)
 				if #List == 0 then return end
-				local Data = {
+				local config = {
 					kind = ViewRecyclerModule.Diagnostics.EventKind.PoolChanged,
 					action = p1.action,
 					itemViewType = p1.viewType,
@@ -38,23 +34,23 @@ if FFlagViewRecyclerReact084 then
 					totalDelta = p1.totalDelta
 				}
 				
-				for _, Value in table.clone(List) do
-					Value(Data)
+				for _, value in table.clone(List) do
+					value(config)
 				end
 			end
 		}
 		local NewResult = nil
 		local NewVacantHosts = VacantHosts.new()
 		
-		local function notifyChanged()
+		local function _()
 			-- upvalues: Flag (ref), Callback (copy)
 			if not Flag then
 				Callback()
 			end
 		end
 		
-		local Methods1 = nil
-		Methods1 = {
+		local config1 = nil
+		config1 = {
 			allocateId = function(): number
 				-- upvalues: Flag (ref), Count (ref)
 				assert(not Flag, "RecyclingRoot: cannot allocate after destroy")
@@ -68,9 +64,9 @@ if FFlagViewRecyclerReact084 then
 				assert(not Flag, "RecyclingRoot: cannot add hosts after destroy")
 				local Flag1 = false
 				
-				for _, Value in List do
-					assert(Tbl[Value] == nil, "RecyclingRoot: resource host is already registered")
-					Tbl[Value] = { key = Callback1(Value), render = Callback2(Value) }
+				for _, value in List do
+					assert(Tbl[value] == nil, "RecyclingRoot: resource host is already registered")
+					Tbl[value] = { key = Callback1(value), render = Callback2(value) }
 					Flag1 = true
 				end
 				if Flag1 and not Flag then
@@ -81,9 +77,9 @@ if FFlagViewRecyclerReact084 then
 				-- upvalues: Tbl (copy), Flag (ref), Callback (copy)
 				local Flag1 = false
 				
-				for _, Value in List do
-					if Tbl[Value] ~= nil then
-						Tbl[Value] = nil
+				for _, value in List do
+					if Tbl[value] ~= nil then
+						Tbl[value] = nil
 						Flag1 = true
 					end
 				end
@@ -95,23 +91,23 @@ if FFlagViewRecyclerReact084 then
 		
 		return {
 			getScope = function()
-				-- upvalues: Flag (ref), v1 (ref), Methods (copy), RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), Methods1 (ref), NewResult (ref), CreateElementFunction (upval), RecyclableViewHostModule (upval), SignalsExperimentalModule (upval), ViewRecyclerModule (upval), MaxPoolSize1 (ref), VacantHosts (upval), NewVacantHosts (copy), CompositionPlacementModule (upval)
+				-- upvalues: Flag (ref), v1 (ref), config (copy), RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), config1 (ref), NewResult (ref), CreateElementFunction (upval), RecyclableViewHostModule (upval), SignalsExperimentalModule (upval), ViewRecyclerModule (upval), MaxPoolSize1 (ref), VacantHosts (upval), NewVacantHosts (copy), CompositionPlacementModule (upval)
 				assert(not Flag, "RecyclingRoot: cannot get a Recycling scope after destroy")
 				
 				if v1 == nil then
-					Methods.adapter = {
+					config.adapter = {
 						create = function(p2)
-							-- upvalues: RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), Methods1 (upval), NewResult (upval)
+							-- upvalues: RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), config1 (upval), NewResult (upval)
 							assert(RecyclableViewRegistryModule.isRegistered(p2), "RecyclingScope: cannot create an unregistered Recyclable view type")
 							
-							return RecyclableViewModule(Methods1.allocateId(), p2, nil, NewResult)
+							return RecyclableViewModule(config1.allocateId(), p2, nil, NewResult)
 						end,
 						destroy = function(p2)
 							p2.destroy()
 						end,
 						onCreated = function(p2)
-							-- upvalues: Methods1 (upval), CreateElementFunction (upval), RecyclableViewHostModule (upval)
-							Methods1.addHosts(p2, function(p3): string
+							-- upvalues: config1 (upval), CreateElementFunction (upval), RecyclableViewHostModule (upval)
+							config1.addHosts(p2, function(p3): string
 								return `RecyclableView{p3.id}`
 							end, function(ItemView)
 								-- upvalues: CreateElementFunction (upval), RecyclableViewHostModule (upval)
@@ -122,16 +118,16 @@ if FFlagViewRecyclerReact084 then
 							end)
 						end,
 						onEvicted = function(p2)
-							-- upvalues: Methods1 (upval)
-							Methods1.removeHosts(p2)
+							-- upvalues: config1 (upval)
+							config1.removeHosts(p2)
 						end,
 						batch = SignalsExperimentalModule.batch,
 						isDestroyed = function(p2)
 							return p2.isHostDestroyed()
 						end
 					}
-					local RecyclingScope = ViewRecyclerModule.Adapter.createRecyclingScope(Methods)
-					local Data = {
+					local RecyclingScope = ViewRecyclerModule.Adapter.createRecyclingScope(config)
+					local config2 = {
 						bind = function(Tbl)
 							-- upvalues: MaxPoolSize1 (upval), RecyclingScope (copy)
 							local Copy = table.clone(Tbl)
@@ -141,9 +137,9 @@ if FFlagViewRecyclerReact084 then
 						end,
 						dispose = RecyclingScope.dispose
 					}
-					v1 = Data
-					VacantHosts.register(Data, NewVacantHosts)
-					NewResult = CompositionPlacementModule.new(Data)
+					v1 = config2
+					VacantHosts.register(config2, NewVacantHosts)
+					NewResult = CompositionPlacementModule.new(config2)
 					
 					return v1
 				else
@@ -160,25 +156,27 @@ if FFlagViewRecyclerReact084 then
 				end
 			end,
 			observePool = function(Value)
-				-- upvalues: T (copy), List (copy)
-				local Entry = T[Value]
+				-- upvalues: t (copy), List (copy)
+				local Entry = t[Value]
 				
 				if Entry == nil then
 					table.insert(List, Value)
 				end
-				T[Value] = (Entry or 0) + 1
+				t[Value] = (Entry or 0) + 1
 				local Flag = true
 				
 				return function()
-					-- upvalues: Flag (ref), T (upval), Value (copy), List (upval)
+					-- upvalues: Flag (ref), t (upval), Value (copy), List (upval)
 					if not Flag then return end
 					Flag = false
-					local EntryDelta = T[Value] - 1
+					local EntryDelta = t[Value] - 1
 					
 					if EntryDelta > 0 then
-						T[Value] = EntryDelta
+						t[Value] = EntryDelta
+						
+						return
 					else
-						T[Value] = nil
+						t[Value] = nil
 						table.remove(List, (table.find(List, Value)))
 					end
 				end
@@ -187,8 +185,8 @@ if FFlagViewRecyclerReact084 then
 				-- upvalues: Tbl (copy)
 				local RenderResults = {}
 				
-				for _, Value in Tbl do
-					RenderResults[Value.key] = Value.render(p2)
+				for _, value in Tbl do
+					RenderResults[value.key] = value.render(p2)
 				end
 				return RenderResults
 			end,
@@ -218,7 +216,7 @@ if FFlagViewRecyclerReact084 then
 		}
 	end
 elseif FFlagViewRecyclerReact08 then
-	function T.new(Callback, MaxPoolSize)
+	function t.new(Callback, MaxPoolSize)
 		-- upvalues: ViewRecyclerModule (copy), RecyclableViewRegistryModule (copy), RecyclableViewModule (copy), CreateElementFunction (copy), RecyclableViewHostModule (copy), SignalsExperimentalModule (copy), CompositionPlacementModule (copy)
 		local Tbl = {}
 		local Count = 1
@@ -226,12 +224,12 @@ elseif FFlagViewRecyclerReact08 then
 		local v2 = nil
 		local MaxPoolSize1 = MaxPoolSize
 		local List = {}
-		local T = {}
-		local Methods = {
+		local t = {}
+		local config = {
 			onPoolChanged = function(p2)
 				-- upvalues: List (copy), ViewRecyclerModule (upval)
 				if #List == 0 then return end
-				local Data = {
+				local config = {
 					kind = ViewRecyclerModule.Diagnostics.EventKind.PoolChanged,
 					action = p2.action,
 					itemViewType = p2.viewType,
@@ -240,22 +238,22 @@ elseif FFlagViewRecyclerReact08 then
 					totalDelta = p2.totalDelta
 				}
 				
-				for _, Value in table.clone(List) do
-					Value(Data)
+				for _, value in table.clone(List) do
+					value(config)
 				end
 			end
 		}
 		local NewResult = nil
 		
-		local function notifyChanged()
+		local function _()
 			-- upvalues: Flag (ref), Callback (copy)
 			if not Flag then
 				Callback()
 			end
 		end
 		
-		local Methods1 = nil
-		Methods1 = {
+		local config1 = nil
+		config1 = {
 			allocateId = function(): number
 				-- upvalues: Flag (ref), Count (ref)
 				assert(not Flag, "RecyclingRoot: cannot allocate after destroy")
@@ -269,9 +267,9 @@ elseif FFlagViewRecyclerReact08 then
 				assert(not Flag, "RecyclingRoot: cannot add hosts after destroy")
 				local Flag1 = false
 				
-				for _, Value in List do
-					assert(Tbl[Value] == nil, "RecyclingRoot: resource host is already registered")
-					Tbl[Value] = { key = Callback1(Value), render = Callback2(Value) }
+				for _, value in List do
+					assert(Tbl[value] == nil, "RecyclingRoot: resource host is already registered")
+					Tbl[value] = { key = Callback1(value), render = Callback2(value) }
 					Flag1 = true
 				end
 				if Flag1 and not Flag then
@@ -282,9 +280,9 @@ elseif FFlagViewRecyclerReact08 then
 				-- upvalues: Tbl (copy), Flag (ref), Callback (copy)
 				local Flag1 = false
 				
-				for _, Value in List do
-					if Tbl[Value] ~= nil then
-						Tbl[Value] = nil
+				for _, value in List do
+					if Tbl[value] ~= nil then
+						Tbl[value] = nil
 						Flag1 = true
 					end
 				end
@@ -296,23 +294,23 @@ elseif FFlagViewRecyclerReact08 then
 		
 		return {
 			getScope = function()
-				-- upvalues: Flag (ref), v2 (ref), Methods (copy), RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), Methods1 (ref), NewResult (ref), CreateElementFunction (upval), RecyclableViewHostModule (upval), SignalsExperimentalModule (upval), ViewRecyclerModule (upval), MaxPoolSize1 (ref), CompositionPlacementModule (upval)
+				-- upvalues: Flag (ref), v2 (ref), config (copy), RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), config1 (ref), NewResult (ref), CreateElementFunction (upval), RecyclableViewHostModule (upval), SignalsExperimentalModule (upval), ViewRecyclerModule (upval), MaxPoolSize1 (ref), CompositionPlacementModule (upval)
 				assert(not Flag, "RecyclingRoot: cannot get a Recycling scope after destroy")
 				
 				if v2 == nil then
-					Methods.adapter = {
+					config.adapter = {
 						create = function(p3)
-							-- upvalues: RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), Methods1 (upval), NewResult (upval)
+							-- upvalues: RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), config1 (upval), NewResult (upval)
 							assert(RecyclableViewRegistryModule.isRegistered(p3), "RecyclingScope: cannot create an unregistered Recyclable view type")
 							
-							return RecyclableViewModule(Methods1.allocateId(), p3, nil, NewResult)
+							return RecyclableViewModule(config1.allocateId(), p3, nil, NewResult)
 						end,
 						destroy = function(p3)
 							p3.destroy()
 						end,
 						onCreated = function(p3)
-							-- upvalues: Methods1 (upval), CreateElementFunction (upval), RecyclableViewHostModule (upval)
-							Methods1.addHosts(p3, function(p4): string
+							-- upvalues: config1 (upval), CreateElementFunction (upval), RecyclableViewHostModule (upval)
+							config1.addHosts(p3, function(p4): string
 								return `RecyclableView{p4.id}`
 							end, function(ItemView)
 								-- upvalues: CreateElementFunction (upval), RecyclableViewHostModule (upval)
@@ -323,16 +321,16 @@ elseif FFlagViewRecyclerReact08 then
 							end)
 						end,
 						onEvicted = function(p3)
-							-- upvalues: Methods1 (upval)
-							Methods1.removeHosts(p3)
+							-- upvalues: config1 (upval)
+							config1.removeHosts(p3)
 						end,
 						batch = SignalsExperimentalModule.batch,
 						isDestroyed = function(p3)
 							return p3.isHostDestroyed()
 						end
 					}
-					local RecyclingScope = ViewRecyclerModule.Adapter.createRecyclingScope(Methods)
-					local Data = {
+					local RecyclingScope = ViewRecyclerModule.Adapter.createRecyclingScope(config)
+					local config2 = {
 						bind = function(Tbl)
 							-- upvalues: MaxPoolSize1 (upval), RecyclingScope (copy)
 							local Copy = table.clone(Tbl)
@@ -342,8 +340,8 @@ elseif FFlagViewRecyclerReact08 then
 						end,
 						dispose = RecyclingScope.dispose
 					}
-					v2 = Data
-					NewResult = CompositionPlacementModule.new(Data)
+					v2 = config2
+					NewResult = CompositionPlacementModule.new(config2)
 					
 					return v2
 				else
@@ -360,25 +358,27 @@ elseif FFlagViewRecyclerReact08 then
 				end
 			end,
 			observePool = function(Value)
-				-- upvalues: T (copy), List (copy)
-				local Entry = T[Value]
+				-- upvalues: t (copy), List (copy)
+				local Entry = t[Value]
 				
 				if Entry == nil then
 					table.insert(List, Value)
 				end
-				T[Value] = (Entry or 0) + 1
+				t[Value] = (Entry or 0) + 1
 				local Flag = true
 				
 				return function()
-					-- upvalues: Flag (ref), T (upval), Value (copy), List (upval)
+					-- upvalues: Flag (ref), t (upval), Value (copy), List (upval)
 					if not Flag then return end
 					Flag = false
-					local EntryDelta = T[Value] - 1
+					local EntryDelta = t[Value] - 1
 					
 					if EntryDelta > 0 then
-						T[Value] = EntryDelta
+						t[Value] = EntryDelta
+						
+						return
 					else
-						T[Value] = nil
+						t[Value] = nil
 						table.remove(List, (table.find(List, Value)))
 					end
 				end
@@ -387,8 +387,8 @@ elseif FFlagViewRecyclerReact08 then
 				-- upvalues: Tbl (copy)
 				local RenderResults = {}
 				
-				for _, Value in Tbl do
-					RenderResults[Value.key] = Value.render(p3)
+				for _, value in Tbl do
+					RenderResults[value.key] = value.render(p3)
 				end
 				return RenderResults
 			end,
@@ -411,22 +411,22 @@ elseif FFlagViewRecyclerReact08 then
 		}
 	end
 else
-	function T.new(Callback, _)
+	function t.new(Callback, _)
 		-- upvalues: ViewRecyclerModule (copy), RecyclableViewRegistryModule (copy), RecyclableViewModule (copy), CreateElementFunction (copy), RecyclableViewHostModule (copy), SignalsExperimentalModule (copy)
 		local Tbl = {}
 		local Count = 1
 		local Flag = false
-		local Data = nil
+		local Config = nil
 		
-		local function notifyChanged()
+		local function _()
 			-- upvalues: Flag (ref), Callback (copy)
 			if not Flag then
 				Callback()
 			end
 		end
 		
-		local Methods = nil
-		Methods = {
+		local config = nil
+		config = {
 			allocateId = function(): number
 				-- upvalues: Flag (ref), Count (ref)
 				assert(not Flag, "RecyclingRoot: cannot allocate after destroy")
@@ -440,9 +440,9 @@ else
 				assert(not Flag, "RecyclingRoot: cannot add hosts after destroy")
 				local Flag1 = false
 				
-				for _, Value in List do
-					assert(Tbl[Value] == nil, "RecyclingRoot: resource host is already registered")
-					Tbl[Value] = { key = Callback1(Value), render = Callback2(Value) }
+				for _, value in List do
+					assert(Tbl[value] == nil, "RecyclingRoot: resource host is already registered")
+					Tbl[value] = { key = Callback1(value), render = Callback2(value) }
 					Flag1 = true
 				end
 				if Flag1 and not Flag then
@@ -453,9 +453,9 @@ else
 				-- upvalues: Tbl (copy), Flag (ref), Callback (copy)
 				local Flag1 = false
 				
-				for _, Value in List do
-					if Tbl[Value] ~= nil then
-						Tbl[Value] = nil
+				for _, value in List do
+					if Tbl[value] ~= nil then
+						Tbl[value] = nil
 						Flag1 = true
 					end
 				end
@@ -467,10 +467,10 @@ else
 		
 		return {
 			getScope = function(p3)
-				-- upvalues: Flag (ref), Data (ref), ViewRecyclerModule (upval), RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), Methods (ref), CreateElementFunction (upval), RecyclableViewHostModule (upval), SignalsExperimentalModule (upval)
+				-- upvalues: Flag (ref), Config (ref), ViewRecyclerModule (upval), RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), config (ref), CreateElementFunction (upval), RecyclableViewHostModule (upval), SignalsExperimentalModule (upval)
 				assert(not Flag, "RecyclingRoot: cannot get a Recycling scope after destroy")
 				
-				if Data == nil then
+				if Config == nil then
 					local MaxPoolSize = p3.maxPoolSize
 					local RecyclingScope = ViewRecyclerModule.Adapter.createRecyclingScope({
 						onPoolChanged = if p3.diagnostics == nil then nil else function(p4)
@@ -486,18 +486,18 @@ else
 						end,
 						adapter = {
 							create = function(p4)
-								-- upvalues: RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), Methods (upval)
+								-- upvalues: RecyclableViewRegistryModule (upval), RecyclableViewModule (upval), config (upval)
 								local Metadata = RecyclableViewRegistryModule.getMetadata(p4)
 								assert(Metadata ~= nil, "RecyclingScope: cannot create an unregistered Recyclable view type")
 								
-								return RecyclableViewModule(Methods.allocateId(), p4, nil, Metadata.readiness, Metadata.hideWhilePending)
+								return RecyclableViewModule(config.allocateId(), p4, nil, Metadata.readiness, Metadata.hideWhilePending)
 							end,
 							destroy = function(p4)
 								p4.destroy()
 							end,
 							onCreated = function(p4)
-								-- upvalues: Methods (upval), CreateElementFunction (upval), RecyclableViewHostModule (upval)
-								Methods.addHosts(p4, function(p5): string
+								-- upvalues: config (upval), CreateElementFunction (upval), RecyclableViewHostModule (upval)
+								config.addHosts(p4, function(p5): string
 									return `RecyclableView{p5.id}`
 								end, function(ItemView)
 									-- upvalues: CreateElementFunction (upval), RecyclableViewHostModule (upval)
@@ -508,13 +508,13 @@ else
 								end)
 							end,
 							onEvicted = function(p4)
-								-- upvalues: Methods (upval)
-								Methods.removeHosts(p4)
+								-- upvalues: config (upval)
+								config.removeHosts(p4)
 							end,
 							batch = SignalsExperimentalModule.batch
 						}
 					})
-					Data = {
+					Config = {
 						bind = function(Tbl)
 							-- upvalues: MaxPoolSize (ref), RecyclingScope (copy)
 							local Copy = table.clone(Tbl)
@@ -532,32 +532,32 @@ else
 						dispose = RecyclingScope.dispose
 					}
 					
-					return Data
+					return Config
 				else
-					return Data
+					return Config
 				end
 			end,
 			getPortalChildren = function(p3)
 				-- upvalues: Tbl (copy)
 				local RenderResults = {}
 				
-				for _, Value in Tbl do
-					RenderResults[Value.key] = Value.render(p3)
+				for _, value in Tbl do
+					RenderResults[value.key] = value.render(p3)
 				end
 				return RenderResults
 			end,
 			destroy = function()
-				-- upvalues: Flag (ref), Data (ref), Tbl (copy)
+				-- upvalues: Flag (ref), Config (ref), Tbl (copy)
 				if Flag then return end
 				Flag = true
 				
-				if Data ~= nil then
-					Data.dispose()
+				if Config ~= nil then
+					Config.dispose()
 				end
-				Data = nil
+				Config = nil
 				table.clear(Tbl)
 			end
 		}
 	end
 end
-return T
+return t

@@ -1,69 +1,66 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Object = require(Parent.Parent.LuauPolyfill).Object
 local NavigationSymbolModule = require(Parent.NavigationSymbol)
-local Pop = NavigationSymbolModule("POP")
-local PopToTop = NavigationSymbolModule("POP_TO_TOP")
-local Push = NavigationSymbolModule("PUSH")
-local Reset = NavigationSymbolModule("RESET")
-local Replace = NavigationSymbolModule("REPLACE")
-local CompleteTransition = NavigationSymbolModule("COMPLETE_TRANSITION")
-local Module = {
-	Pop = Pop,
-	PopToTop = PopToTop,
-	Push = Push,
-	Reset = Reset,
-	Replace = Replace,
-	CompleteTransition = CompleteTransition
+local POP = NavigationSymbolModule("POP")
+local POPTOTOP = NavigationSymbolModule("POP_TO_TOP")
+local PUSH = NavigationSymbolModule("PUSH")
+local RESET = NavigationSymbolModule("RESET")
+local REPLACE = NavigationSymbolModule("REPLACE")
+local COMPLETETRANSITION = NavigationSymbolModule("COMPLETE_TRANSITION")
+local StackActionsModule = {
+	Pop = POP,
+	PopToTop = POPTOTOP,
+	Push = PUSH,
+	Reset = RESET,
+	Replace = REPLACE,
+	CompleteTransition = COMPLETETRANSITION
 }
-setmetatable(Module, {
+setmetatable(StackActionsModule, {
 	__index = function(_, p1)
 		error(("%q is not a valid member of StackActions"):format((tostring(p1))), 2)
 	end
 })
 
-function Module.pop(p1)
-	-- upvalues: Pop (copy), Object (copy)
-	local Data = { type = Pop }
+function StackActionsModule.pop(p1)
+	-- upvalues: POP (copy), Object (copy)
+	local config = { type = POP }
 	
-	return if p1 then Object.assign(Data, p1) else Data
+	return if p1 then Object.assign(config, p1) else config
 end
 
-function Module.popToTop(p1)
-	-- upvalues: PopToTop (copy), Object (copy)
-	local Data = { type = PopToTop }
+function StackActionsModule.popToTop(p1)
+	-- upvalues: POPTOTOP (copy), Object (copy)
+	local config = { type = POPTOTOP }
 	
-	return if p1 then Object.assign(Data, p1) else Data
+	return if p1 then Object.assign(config, p1) else config
 end
 
-function Module.push(p1)
-	-- upvalues: Push (copy), Object (copy)
-	local Data = { type = Push }
+function StackActionsModule.push(p1)
+	-- upvalues: PUSH (copy), Object (copy)
+	local config = { type = PUSH }
 	
-	return if p1 then Object.assign(Data, p1) else Data
+	return if p1 then Object.assign(config, p1) else config
 end
 
-function Module.reset(p1)
-	-- upvalues: Reset (copy), Object (copy)
-	local Data = { type = Reset }
+function StackActionsModule.reset(p1)
+	-- upvalues: RESET (copy), Object (copy)
+	local config = { type = RESET }
 	
-	return if p1 then Object.assign(Data, p1) else Data
+	return if p1 then Object.assign(config, p1) else config
 end
 
-function Module.replace(p1)
-	-- upvalues: Replace (copy), Object (copy)
-	local Data = { preserveFocus = true, type = Replace }
+function StackActionsModule.replace(p1)
+	-- upvalues: REPLACE (copy), Object (copy)
+	local config = { preserveFocus = true, type = REPLACE }
 	
-	return if p1 then Object.assign(Data, p1) else Data
+	return if p1 then Object.assign(config, p1) else config
 end
 
-function Module.completeTransition(p1)
-	-- upvalues: CompleteTransition (copy), Object (copy)
-	local Data = { preserveFocus = true, type = CompleteTransition }
+function StackActionsModule.completeTransition(p1)
+	-- upvalues: COMPLETETRANSITION (copy), Object (copy)
+	local config = { preserveFocus = true, type = COMPLETETRANSITION }
 	
-	return if p1 then Object.assign(Data, p1) else Data
+	return if p1 then Object.assign(config, p1) else config
 end
 
-return Module
+return StackActionsModule

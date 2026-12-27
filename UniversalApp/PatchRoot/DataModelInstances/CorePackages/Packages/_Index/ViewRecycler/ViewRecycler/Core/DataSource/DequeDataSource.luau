@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.5ms ]]
-
-local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
+﻿local ViewRecycler = script:FindFirstAncestor("ViewRecycler")
 local DataSourceChangeTypeModule = require(ViewRecycler.Core.Enums.DataSourceChangeType)
 local _ = require(ViewRecycler.Core.Types)
 local ItemKeyRegistryModule = require(script.Parent.ItemKeyRegistry)
@@ -10,63 +7,63 @@ local ReadDenseRangeModule = require(script.Parent.readDenseRange)
 
 return function(p1, p2)
 	-- upvalues: ItemKeyRegistryModule (copy), MutationControllerModule (copy), ReadDenseRangeModule (copy), DataSourceChangeTypeModule (copy)
-	local p3 = p1 or {}
+	local P0 = p1 or {}
 	local Values = {}
 	local Keys = {}
 	local DataSourceDeque = ItemKeyRegistryModule.create(p2, "DataSource.deque")
-	local RebuildResult = DataSourceDeque.rebuild(p3)
-	local Largest = math.max(8, #p3)
+	local RebuildResult = DataSourceDeque.rebuild(P0)
+	local Largest = math.max(8, #P0)
 	local Head = 1
-	local CountP0_1 = #p3
+	local CountP0 = #P0
 	
-	for i, Value in p3 do
-		Values[i] = Value
+	for i, value in P0 do
+		Values[i] = value
 		Keys[i] = RebuildResult[i]
 	end
 	local MutationControllerModuleResult = MutationControllerModule(function()
-		-- upvalues: CountP0_1 (ref)
-		return CountP0_1
+		-- upvalues: CountP0 (ref)
+		return CountP0
 	end, function()
-		-- upvalues: Values (ref), Keys (ref), Largest (ref), Head (ref), CountP0_1 (ref), DataSourceDeque (copy)
+		-- upvalues: Values (ref), Keys (ref), Largest (ref), Head (ref), CountP0 (ref), DataSourceDeque (copy)
 		return {
 			values = table.clone(Values),
 			keys = table.clone(Keys),
 			capacity = Largest,
 			head = Head,
-			count = CountP0_1,
+			count = CountP0,
 			keyRegistry = DataSourceDeque.snapshot()
 		}
-	end, function(p4)
-		-- upvalues: Values (ref), Keys (ref), Largest (ref), Head (ref), CountP0_1 (ref), DataSourceDeque (copy)
-		Values = p4.values
-		Keys = p4.keys
-		Largest = p4.capacity
-		Head = p4.head
-		CountP0_1 = p4.count
-		DataSourceDeque.restore(p4.keyRegistry)
+	end, function(p3)
+		-- upvalues: Values (ref), Keys (ref), Largest (ref), Head (ref), CountP0 (ref), DataSourceDeque (copy)
+		Values = p3.values
+		Keys = p3.keys
+		Largest = p3.capacity
+		Head = p3.head
+		CountP0 = p3.count
+		DataSourceDeque.restore(p3.keyRegistry)
 	end)
 	
-	local function physical(Count): number --[[ Line: 66 | Recovered 7 calls inlined by the compiler ]]
+	local function _(p3): number
 		-- upvalues: Head (ref), Largest (ref)
-		return (Head + Count - 2) % Largest + 1
+		return (Head + p3 - 2) % Largest + 1
 	end
 	
-	local function ensureCapacity(A)
-		-- upvalues: Largest (ref), CountP0_1 (ref), Values (ref), Head (ref), Keys (ref), physical (copy)
-		if A <= Largest then return end
+	local function ensureCapacity(p3)
+		-- upvalues: Largest (ref), CountP0 (ref), Values (ref), Head (ref), Keys (ref)
+		if p3 <= Largest then return end
 		local ScaledLargest = Largest * 2
-		while ScaledLargest < A do
+		while ScaledLargest < p3 do
 			ScaledLargest *= 2
 		end
-		local T = {}
-		local T1 = {}
+		local t = {}
+		local t1 = {}
 		
-		for i = 1, CountP0_1 do
-			T[i] = Values[physical(i)]
-			T1[i] = Keys[physical(i)]
+		for i = 1, CountP0 do
+			t[i] = Values[(Head + i - 2) % Largest + 1]
+			t1[i] = Keys[(Head + i - 2) % Largest + 1]
 		end
-		Values = T
-		Keys = T1
+		Values = t
+		Keys = t1
 		Largest = ScaledLargest
 		Head = 1
 	end
@@ -76,14 +73,14 @@ return function(p1, p2)
 		local Buffer = table.create(#p4)
 		local Packed = table.pack(pcall(function()
 			-- upvalues: p4 (copy), Buffer (copy), DataSourceDeque (upval), p5 (copy)
-			for i, Value in p4 do
-				Buffer[i] = DataSourceDeque.claim(Value, p5 + i - 1)
+			for i, value in p4 do
+				Buffer[i] = DataSourceDeque.claim(value, p5 + i - 1)
 			end
 		end))
 		
 		if not Packed[1] then
-			for _, Value in Buffer do
-				DataSourceDeque.release(Value)
+			for _, value in Buffer do
+				DataSourceDeque.release(value)
 			end
 			error(Packed[2], 0)
 		end
@@ -93,20 +90,20 @@ return function(p1, p2)
 	local v1 = nil
 	v1 = {
 		getItemCount = function()
-			-- upvalues: CountP0_1 (ref)
-			return CountP0_1
+			-- upvalues: CountP0 (ref)
+			return CountP0
 		end,
 		getItem = function(p6)
-			-- upvalues: Values (ref), Head (ref), Largest (ref), physical (copy)
-			return Values[physical(p6)]
+			-- upvalues: Values (ref), Head (ref), Largest (ref)
+			return Values[(Head + p6 - 2) % Largest + 1]
 		end,
 		getItemKey = function(p6)
-			-- upvalues: Keys (ref), Head (ref), Largest (ref), physical (copy)
-			return Keys[physical(p6)]
+			-- upvalues: Keys (ref), Head (ref), Largest (ref)
+			return Keys[(Head + p6 - 2) % Largest + 1]
 		end,
 		getItems = function(p6, p7)
-			-- upvalues: ReadDenseRangeModule (upval), CountP0_1 (ref), v1 (ref)
-			return ReadDenseRangeModule(CountP0_1, v1.getItem, p6, p7)
+			-- upvalues: ReadDenseRangeModule (upval), CountP0 (ref), v1 (ref)
+			return ReadDenseRangeModule(CountP0, v1.getItem, p6, p7)
 		end,
 		subscribe = MutationControllerModuleResult.subscribe,
 		transaction = MutationControllerModuleResult.transaction
@@ -123,21 +120,21 @@ return function(p1, p2)
 	end
 	
 	function v1.pushFrontMany(List)
-		-- upvalues: CountP0_1 (ref), claimMany (copy), ensureCapacity (copy), Head (ref), Largest (ref), Values (ref), Keys (ref), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
+		-- upvalues: CountP0 (ref), claimMany (copy), ensureCapacity (copy), Head (ref), Largest (ref), Values (ref), Keys (ref), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
 		local CountList = #List
 		
 		if CountList == 0 then return end
-		local Count: number = CountP0_1
+		local Count: number = CountP0
 		local ClaimManyResult = claimMany(List, 1)
-		ensureCapacity(CountP0_1 + CountList)
+		ensureCapacity(CountP0 + CountList)
 		Head = (Head - CountList - 1) % Largest + 1
 		
-		for i, Value in List do
+		for i, value in List do
 			local NewHead = (Head + i - 2) % Largest + 1
-			Values[NewHead] = Value
+			Values[NewHead] = value
 			Keys[NewHead] = ClaimManyResult[i]
 		end
-		CountP0_1 += CountList
+		CountP0 += CountList
 		MutationControllerModuleResult.emit({
 			index = 1,
 			type = DataSourceChangeTypeModule.Insert,
@@ -146,20 +143,20 @@ return function(p1, p2)
 	end
 	
 	function v1.pushBackMany(List)
-		-- upvalues: CountP0_1 (ref), claimMany (copy), ensureCapacity (copy), Head (ref), Largest (ref), Values (ref), Keys (ref), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval), physical (copy)
+		-- upvalues: CountP0 (ref), claimMany (copy), ensureCapacity (copy), Head (ref), Largest (ref), Values (ref), Keys (ref), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
 		local CountList = #List
 		
 		if CountList == 0 then return end
-		local Count: number = CountP0_1
-		local ClaimManyResult = claimMany(List, CountP0_1 + 1)
-		ensureCapacity(CountP0_1 + CountList)
+		local Count: number = CountP0
+		local ClaimManyResult = claimMany(List, CountP0 + 1)
+		ensureCapacity(CountP0 + CountList)
 		
-		for i, Value in List do
-			local PhysicalResult: number = physical(CountP0_1 + i)
-			Values[PhysicalResult] = Value
-			Keys[PhysicalResult] = ClaimManyResult[i]
+		for i, value in List do
+			local NewHead = (Head + (CountP0 + i) - 2) % Largest + 1
+			Values[NewHead] = value
+			Keys[NewHead] = ClaimManyResult[i]
 		end
-		CountP0_1 += CountList
+		CountP0 += CountList
 		MutationControllerModuleResult.emit({
 			type = DataSourceChangeTypeModule.Insert,
 			index = Count + 1,
@@ -168,18 +165,18 @@ return function(p1, p2)
 	end
 	
 	function v1.popFront()
-		-- upvalues: CountP0_1 (ref), Values (ref), Head (ref), Keys (ref), DataSourceDeque (copy), Largest (ref), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
-		if CountP0_1 == 0 then
+		-- upvalues: CountP0 (ref), Values (ref), Head (ref), Keys (ref), DataSourceDeque (copy), Largest (ref), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
+		if CountP0 == 0 then
 			return nil
 		else
-			local Count: number = CountP0_1
+			local Count: number = CountP0
 			local Value = Values[Head]
 			Values[Head] = nil
 			local Key = Keys[Head]
 			Keys[Head] = nil
 			DataSourceDeque.release(Key)
 			Head = Head % Largest + 1
-			CountP0_1 -= 1
+			CountP0 -= 1
 			MutationControllerModuleResult.emit({
 				index = 1,
 				type = DataSourceChangeTypeModule.Remove,
@@ -191,18 +188,18 @@ return function(p1, p2)
 	end
 	
 	function v1.popBack()
-		-- upvalues: CountP0_1 (ref), Head (ref), Largest (ref), Values (ref), Keys (ref), DataSourceDeque (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval), physical (copy)
-		if CountP0_1 == 0 then
+		-- upvalues: CountP0 (ref), Head (ref), Largest (ref), Values (ref), Keys (ref), DataSourceDeque (copy), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
+		if CountP0 == 0 then
 			return nil
 		else
-			local Index: number = CountP0_1
-			local PhysicalResult: number = physical(CountP0_1)
-			local Value = Values[PhysicalResult]
-			Values[PhysicalResult] = nil
-			local Key = Keys[PhysicalResult]
-			Keys[PhysicalResult] = nil
+			local Index: number = CountP0
+			local NewHead = (Head + CountP0 - 2) % Largest + 1
+			local Value = Values[NewHead]
+			Values[NewHead] = nil
+			local Key = Keys[NewHead]
+			Keys[NewHead] = nil
 			DataSourceDeque.release(Key)
-			CountP0_1 -= 1
+			CountP0 -= 1
 			MutationControllerModuleResult.emit({
 				type = DataSourceChangeTypeModule.Remove,
 				index = Index,
@@ -214,13 +211,13 @@ return function(p1, p2)
 	end
 	
 	function v1.setItem(p6: number, p7)
-		-- upvalues: CountP0_1 (ref), Head (ref), Largest (ref), Keys (ref), DataSourceDeque (copy), Values (ref), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval), physical (copy)
-		local Count = CountP0_1
+		-- upvalues: CountP0 (ref), Head (ref), Largest (ref), Keys (ref), DataSourceDeque (copy), Values (ref), MutationControllerModuleResult (copy), DataSourceChangeTypeModule (upval)
+		local Count = CountP0
 		assert(p6 >= 1 and p6 <= Count, "DataSource.deque: setItem index out of range")
-		local PhysicalResult: number = physical(p6)
-		local Key = Keys[PhysicalResult]
+		local NewHead = (Head + p6 - 2) % Largest + 1
+		local Key = Keys[NewHead]
 		DataSourceDeque.assertPreserved(Key, p7, p6)
-		Values[PhysicalResult] = p7
+		Values[NewHead] = p7
 		MutationControllerModuleResult.emit({ type = DataSourceChangeTypeModule.Update, keys = { Key } }, Count)
 	end
 	

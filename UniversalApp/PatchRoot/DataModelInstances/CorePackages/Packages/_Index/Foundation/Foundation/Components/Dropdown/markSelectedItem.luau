@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Components.BaseMenu)
 local _ = require(Foundation.Components.Types)
 
@@ -13,23 +10,24 @@ local function markSelectedItem(Items, Id)
 	local List = {}
 	local v1 = nil
 	
-	for _, Item in Items do
-		if not Item.id then
-			if Item.items then
-				local MarkSelectedItemResult, MarkSelectedItemResult2 = markSelectedItem(Item.items, Id)
-				table.insert(List, { title = Item.title, items = MarkSelectedItemResult })
+	for _, item in Items do
+		if not item.id then
+			if item.items then
+				local MarkSelectedItemResult, MarkSelectedItemResult2 = markSelectedItem(item.items, Id)
+				table.insert(List, { title = item.title, items = MarkSelectedItemResult })
 				v1 = v1 or MarkSelectedItemResult2
+				continue
 			end
 			continue
 		end
-		local Item1 = Item
+		local item1 = item
 		
-		if Item.id == Id then
-			Item1 = table.clone(Item)
-			Item1.isChecked = true
-			v1 = Item1
+		if item.id == Id then
+			item1 = table.clone(item)
+			item1.isChecked = true
+			v1 = item1
 		end
-		table.insert(List, Item1)
+		table.insert(List, item1)
 	end
 	return List, v1
 end

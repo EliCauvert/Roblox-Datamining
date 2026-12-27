@@ -1,36 +1,33 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.5ms ]]
-
-local ReactGlobalsModule = require(script.Parent.Parent.ReactGlobals)
+﻿local ReactGlobalsModule = require(script.Parent.Parent.ReactGlobals)
 local ConsoleModule = require(script.Parent.console)
 local ReactSymbolsModule = require(script.Parent.ReactSymbols)
-local ReactContextType = ReactSymbolsModule.REACT_CONTEXT_TYPE
-local ReactForwardRefType = ReactSymbolsModule.REACT_FORWARD_REF_TYPE
-local ReactFragmentType = ReactSymbolsModule.REACT_FRAGMENT_TYPE
-local ReactPortalType = ReactSymbolsModule.REACT_PORTAL_TYPE
-local ReactMemoType = ReactSymbolsModule.REACT_MEMO_TYPE
-local ReactProfilerType = ReactSymbolsModule.REACT_PROFILER_TYPE
-local ReactProviderType = ReactSymbolsModule.REACT_PROVIDER_TYPE
-local ReactStrictModeType = ReactSymbolsModule.REACT_STRICT_MODE_TYPE
-local ReactSuspenseType = ReactSymbolsModule.REACT_SUSPENSE_TYPE
-local ReactSuspenseListType = ReactSymbolsModule.REACT_SUSPENSE_LIST_TYPE
-local ReactLazyType = ReactSymbolsModule.REACT_LAZY_TYPE
-local ReactBlockType = ReactSymbolsModule.REACT_BLOCK_TYPE
+local REACTCONTEXTTYPE = ReactSymbolsModule.REACT_CONTEXT_TYPE
+local REACTFORWARDREFTYPE = ReactSymbolsModule.REACT_FORWARD_REF_TYPE
+local REACTFRAGMENTTYPE = ReactSymbolsModule.REACT_FRAGMENT_TYPE
+local REACTPORTALTYPE = ReactSymbolsModule.REACT_PORTAL_TYPE
+local REACTMEMOTYPE = ReactSymbolsModule.REACT_MEMO_TYPE
+local REACTPROFILERTYPE = ReactSymbolsModule.REACT_PROFILER_TYPE
+local REACTPROVIDERTYPE = ReactSymbolsModule.REACT_PROVIDER_TYPE
+local REACTSTRICTMODETYPE = ReactSymbolsModule.REACT_STRICT_MODE_TYPE
+local REACTSUSPENSETYPE = ReactSymbolsModule.REACT_SUSPENSE_TYPE
+local REACTSUSPENSELISTTYPE = ReactSymbolsModule.REACT_SUSPENSE_LIST_TYPE
+local REACTLAZYTYPE = ReactSymbolsModule.REACT_LAZY_TYPE
+local REACTBLOCKTYPE = ReactSymbolsModule.REACT_BLOCK_TYPE
 local _ = require(script.Parent.ReactTypes)
 local DescribeError = require(script.Parent["ErrorHandling.roblox"]).describeError
 
-local function getWrappedName(ReactFragmentType, Render, Str) --[[ Line: 44 | Recovered 1 call inlined by the compiler ]]
-	local DisplayName = if typeof(Render) == "table" then Render.displayName or (Render.name or "") else "<function>"
+local function _(p1, p2, p3)
+	local DisplayName = if typeof(p2) == "table" then p2.displayName or (p2.name or "") else "<function>"
 	
-	return ReactFragmentType.displayName or (if DisplayName == "" then Str else string.format("%s(%s)", Str, DisplayName) or Str)
+	return p1.displayName or (if DisplayName == "" then p3 else string.format("%s(%s)", p3, DisplayName) or p3)
 end
 
-local function getContextName(Context) --[[ Line: 57 | Recovered 2 calls inlined by the compiler ]]
-	return Context.displayName or "Context"
+local _ = function(p1)
+	return p1.displayName or "Context"
 end
 
 local function getComponentName(Render)
-	-- upvalues: ReactGlobalsModule (copy), ConsoleModule (copy), ReactFragmentType (copy), ReactPortalType (copy), ReactProfilerType (copy), ReactStrictModeType (copy), ReactSuspenseType (copy), ReactSuspenseListType (copy), ReactContextType (copy), ReactProviderType (copy), ReactForwardRefType (copy), ReactMemoType (copy), getComponentName (copy), ReactBlockType (copy), ReactLazyType (copy), DescribeError (copy), getWrappedName (copy), getContextName (copy)
+	-- upvalues: ReactGlobalsModule (copy), ConsoleModule (copy), REACTFRAGMENTTYPE (copy), REACTPORTALTYPE (copy), REACTPROFILERTYPE (copy), REACTSTRICTMODETYPE (copy), REACTSUSPENSETYPE (copy), REACTSUSPENSELISTTYPE (copy), REACTCONTEXTTYPE (copy), REACTPROVIDERTYPE (copy), REACTFORWARDREFTYPE (copy), REACTMEMOTYPE (copy), getComponentName (copy), REACTBLOCKTYPE (copy), REACTLAZYTYPE (copy), DescribeError (copy)
 	if Render == nil then
 		return nil
 	end
@@ -53,64 +50,60 @@ local function getComponentName(Render)
 		if ValueType == "string" then
 			return Render
 		end
-		if Render == ReactFragmentType then
+		if Render == REACTFRAGMENTTYPE then
 			return "Fragment"
 		end
-		if Render == ReactPortalType then
+		if Render == REACTPORTALTYPE then
 			return "Portal"
 		end
-		if Render == ReactProfilerType then
+		if Render == REACTPROFILERTYPE then
 			return "Profiler"
 		end
-		if Render == ReactStrictModeType then
+		if Render == REACTSTRICTMODETYPE then
 			return "StrictMode"
 		end
-		if Render == ReactSuspenseType then
+		if Render == REACTSUSPENSETYPE then
 			return "Suspense"
 		end
-		if Render == ReactSuspenseListType then
+		if Render == REACTSUSPENSELISTTYPE then
 			return "SuspenseList"
 		end
 		if ValueType == "table" then
 			local Typeof1 = Render["$$typeof"]
 			
-			if Typeof1 == ReactContextType then
-				return getContextName(Render) .. ".Consumer"
+			if Typeof1 == REACTCONTEXTTYPE then
+				return (Render.displayName or "Context") .. ".Consumer"
 			end
-			if Typeof1 == ReactProviderType then
-				return getContextName(Render._context) .. ".Provider"
+			if Typeof1 == REACTPROVIDERTYPE then
+				return (Render._context.displayName or "Context") .. ".Provider"
 			end
-			if Typeof1 == ReactForwardRefType then
+			if Typeof1 == REACTFORWARDREFTYPE then
 				local Render1 = Render.render
+				local DisplayName = if typeof(Render1) == "table" then Render1.displayName or (Render1.name or "") else "<function>"
 				
-				return getWrappedName(Render, Render1, "ForwardRef")
+				return Render.displayName or (if DisplayName == "" then "ForwardRef" else string.format("%s(%s)", "ForwardRef", DisplayName) or "ForwardRef")
 			end
-			if Typeof1 == ReactMemoType then
+			if Typeof1 == REACTMEMOTYPE then
 				return getComponentName(Render.type)
 			end
-			if Typeof1 == ReactBlockType then
+			if Typeof1 == REACTBLOCKTYPE then
 				return getComponentName(Render._render)
 			end
-			if Typeof1 == ReactLazyType then
+			if Typeof1 == REACTLAZYTYPE then
 				local Success, Result = xpcall(Render._init, DescribeError, Render._payload)
 				
-				if Success then
-					return getComponentName(Result)
-				else
-					return nil
-				end
-			else
-				if Render.displayName then
-					return Render.displayName
-				end
-				if Render.name then
-					return Render.name
-				end
-				local Meta = getmetatable(Render)
-				
-				if Meta and rawget(Meta, "__tostring") then
-					return (tostring(Render))
-				end
+				return if Success then getComponentName(Result) else nil
+			end
+			if Render.displayName then
+				return Render.displayName
+			end
+			if Render.name then
+				return Render.name
+			end
+			local Meta = getmetatable(Render)
+			
+			if Meta and rawget(Meta, "__tostring") then
+				return (tostring(Render))
 			end
 		end
 		return nil

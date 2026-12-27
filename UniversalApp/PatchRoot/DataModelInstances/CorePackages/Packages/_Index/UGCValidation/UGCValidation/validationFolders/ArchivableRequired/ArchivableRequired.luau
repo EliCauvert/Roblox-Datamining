@@ -1,28 +1,24 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
-local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ErrorSourceStringsModule = require(Parent.validationSystem.ErrorSourceStrings)
 
 local function collectAllInstances(EntrypointInput)
 	local List = {}
 	
-	for _, Value in EntrypointInput do
+	for _, value in EntrypointInput do
 		local AllSelectedInstances = {}
 		
-		if typeof(Value) == "Instance" then
-			table.insert(AllSelectedInstances, Value)
-		elseif typeof(Value) == "table" and Value.allSelectedInstances ~= nil then
-			AllSelectedInstances = Value.allSelectedInstances
+		if typeof(value) == "Instance" then
+			table.insert(AllSelectedInstances, value)
+		elseif typeof(value) == "table" and value.allSelectedInstances ~= nil then
+			AllSelectedInstances = value.allSelectedInstances
 		end
-		for _, AllSelectedInstance in AllSelectedInstances do
-			table.insert(List, AllSelectedInstance)
+		for _, allSelectedInstance in AllSelectedInstances do
+			table.insert(List, allSelectedInstance)
 			
-			for _, Descendant in AllSelectedInstance:GetDescendants() do
-				table.insert(List, Descendant)
+			for _, descendant in allSelectedInstance:GetDescendants() do
+				table.insert(List, descendant)
 			end
 		end
 	end
@@ -31,16 +27,18 @@ end
 
 return {
 	categories = ConstantsModule.AllUploadCategories,
-	requiredData = { ValidationEnumsModule.SharedDataMember.entrypointInput },
+	requiredData = {
+		require(Parent.validationSystem.ValidationEnums).SharedDataMember.entrypointInput
+	},
 	fflag = require(Parent.flags.getEngineFeatureEngineUGCValidateInstanceTreesEquivalent),
 	run = function(p1, p2)
 		-- upvalues: collectAllInstances (copy), ErrorSourceStringsModule (copy), ConstantsModule (copy)
-		for _, Value in collectAllInstances(p2.entrypointInput) do
-			if Value.Archivable == false then
+		for _, value in collectAllInstances(p2.entrypointInput) do
+			if value.Archivable == false then
 				p1:fail(ErrorSourceStringsModule.Keys.PropertyValueInvalid, {
 					PropertyName = "Archivable",
 					ExpectedValue = "true",
-					InstancePath = Value:GetFullName(),
+					InstancePath = value:GetFullName(),
 					ComparisonMethod = ConstantsModule.COMPARISON_METHODS.EXACT_EQ
 				})
 			end

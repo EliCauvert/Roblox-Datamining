@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.5ms ]]
-
-local ReactGlobalsModule = require(script.Parent.Parent.ReactGlobals)
+﻿local ReactGlobalsModule = require(script.Parent.Parent.ReactGlobals)
 local _ = require(script.Parent.ReactElementType)
 local _ = require(script.Parent["flowtypes.roblox"])
 local ReactSymbolsModule = require(script.Parent.ReactSymbols)
-local ReactSuspenseType = ReactSymbolsModule.REACT_SUSPENSE_TYPE
-local ReactSuspenseListType = ReactSymbolsModule.REACT_SUSPENSE_LIST_TYPE
-local ReactForwardRefType = ReactSymbolsModule.REACT_FORWARD_REF_TYPE
-local ReactMemoType = ReactSymbolsModule.REACT_MEMO_TYPE
-local ReactBlockType = ReactSymbolsModule.REACT_BLOCK_TYPE
-local ReactLazyType = ReactSymbolsModule.REACT_LAZY_TYPE
+local REACTSUSPENSETYPE = ReactSymbolsModule.REACT_SUSPENSE_TYPE
+local REACTSUSPENSELISTTYPE = ReactSymbolsModule.REACT_SUSPENSE_LIST_TYPE
+local REACTFORWARDREFTYPE = ReactSymbolsModule.REACT_FORWARD_REF_TYPE
+local REACTMEMOTYPE = ReactSymbolsModule.REACT_MEMO_TYPE
+local REACTBLOCKTYPE = ReactSymbolsModule.REACT_BLOCK_TYPE
+local REACTLAZYTYPE = ReactSymbolsModule.REACT_LAZY_TYPE
 local ConsolePatchingDevRobloxModule = require(script.Parent["ConsolePatchingDev.roblox"])
 local DisableLogsFunction = ConsolePatchingDevRobloxModule.disableLogs
 local ReenableLogsFunction = ConsolePatchingDevRobloxModule.reenableLogs
@@ -18,32 +15,28 @@ local ReactCurrentDispatcher = require(script.Parent.ReactSharedInternals).React
 local Callback = nil
 local describeFunctionComponentFrame = nil
 
-local function describeOwner(Callback)
-	if type(Callback) == "function" then
-		return debug.info(Callback, "n")
-	else
-		return if type(Callback) == "table" then tostring(Callback) else nil
-	end
+local function _(Callback)
+	return if type(Callback) == "function" then debug.info(Callback, "n") elseif type(Callback) == "table" then tostring(Callback) else nil
 end
 
-local function describeBuiltInComponentFrame(ReactSuspenseListType, p1, Callback1)
+local function describeBuiltInComponentFrame(REACTSUSPENSELISTTYPE, p1, Callback1)
 	-- upvalues: ReactGlobalsModule (copy), Callback (ref)
-	return Callback(ReactSuspenseListType, p1, if ReactGlobalsModule.__DEV__ and Callback1 then if type(Callback1) == "function" then debug.info(Callback1, "n") elseif type(Callback1) == "table" then tostring(Callback1) else nil else nil)
+	return Callback(REACTSUSPENSELISTTYPE, p1, if ReactGlobalsModule.__DEV__ and Callback1 then if type(Callback1) == "function" then debug.info(Callback1, "n") elseif type(Callback1) == "table" then tostring(Callback1) else nil else nil)
 end
 
 local Flag = false
-local Meta = if ReactGlobalsModule.__DEV__ then setmetatable({}, { __mode = "k" }) else nil
+local self = if ReactGlobalsModule.__DEV__ then setmetatable({}, { __mode = "k" }) else nil
 
 local function describeNativeComponentFrame(Callback1, p1)
-	-- upvalues: Flag (ref), ReactGlobalsModule (copy), Meta (ref), ReactCurrentDispatcher (copy), DisableLogsFunction (copy), ReenableLogsFunction (copy), Callback (ref)
+	-- upvalues: Flag (ref), ReactGlobalsModule (copy), self (ref), ReactCurrentDispatcher (copy), DisableLogsFunction (copy), ReenableLogsFunction (copy), Callback (ref)
 	if not Callback1 or Flag then
 		return ""
 	end
 	if ReactGlobalsModule.__DEV__ then
-		local Entry = Meta[Callback1]
+		local SelfEntry = self[Callback1]
 		
-		if Entry ~= nil then
-			return Entry
+		if SelfEntry ~= nil then
+			return SelfEntry
 		end
 	end
 	local v1 = nil
@@ -66,6 +59,8 @@ local function describeNativeComponentFrame(Callback1, p1)
 			end)
 			v1 = Result
 			Callback1()
+			
+			return
 		end
 	end, function(Err)
 		-- upvalues: Stack (ref)
@@ -76,29 +71,29 @@ local function describeNativeComponentFrame(Callback1, p1)
 	if Result and v1 and type(Result.stack) == "string" then
 		local Parts = string.split(Result.stack, "\n")
 		local Parts1 = string.split(v1.stack, "\n")
-		local A = #Parts - 1
-		local B = #Parts1 - 1
-		while A >= 2 and (B >= 0 and Parts[A] ~= Parts1[B]) do
-			B -= 1
+		local Count = #Parts - 1
+		local Count1 = #Parts1 - 1
+		while Count >= 2 and (Count1 >= 0 and Parts[Count] ~= Parts1[Count1]) do
+			Count1 -= 1
 		end
-		while A >= 3 and B >= 1 do
-			A -= 1
-			B -= 1
+		while Count >= 3 and Count1 >= 1 do
+			Count -= 1
+			Count1 -= 1
 			
-			if Parts[A] == Parts1[B] then continue end
-			if A == 1 and B == 1 then break end
+			if Parts[Count] == Parts1[Count1] then continue end
+			if Count == 1 and Count1 == 1 then break end
 			repeat
-				A -= 1
-				B -= 1
-				if B < 0 or Parts[A] ~= Parts1[B] then
-					local Text = "\n" .. "    in " .. Parts[A]
+				Count -= 1
+				Count1 -= 1
+				if Count1 < 0 or Parts[Count] ~= Parts1[Count1] then
+					local Text = "\n" .. "    in " .. Parts[Count]
 					
 					if ReactGlobalsModule.__DEV__ then
-						Meta[Callback1] = Text
+						self[Callback1] = Text
 					end
 					v2 = Text
 				end
-			until not (A >= 3 and B >= 1)
+			until Count < 3 or Count1 < 1
 			break
 		end
 	end
@@ -119,7 +114,7 @@ local function describeNativeComponentFrame(Callback1, p1)
 		v3 = Callback(DebugInfo, nil, nil)
 	end
 	if ReactGlobalsModule.__DEV__ then
-		Meta[Callback1] = v3
+		self[Callback1] = v3
 	end
 	return v3
 end
@@ -146,22 +141,18 @@ Callback = function(DebugInfo, p2, DebugInfo1): string
 	return "\n    in " .. (DebugInfo or "Unknown") .. Text
 end
 
-local function describeClassComponentFrame(ReactSuspenseListType, p2, Callback1)
+local function describeClassComponentFrame(REACTSUSPENSELISTTYPE, p2, Callback1)
 	-- upvalues: ReactGlobalsModule (copy), Callback (ref)
-	return Callback(tostring(ReactSuspenseListType), p2, if ReactGlobalsModule.__DEV__ and Callback1 then if type(Callback1) == "function" then debug.info(Callback1, "n") elseif type(Callback1) == "table" then tostring(Callback1) else nil else nil)
+	return Callback(tostring(REACTSUSPENSELISTTYPE), p2, if ReactGlobalsModule.__DEV__ and Callback1 then if type(Callback1) == "function" then debug.info(Callback1, "n") elseif type(Callback1) == "table" then tostring(Callback1) else nil else nil)
 end
 
 describeFunctionComponentFrame = function(Callback1, p2, Callback2)
 	-- upvalues: ReactGlobalsModule (copy), Callback (ref)
-	if Callback1 then
-		return Callback(if type(Callback1) == "function" then debug.info(Callback1, "n") else tostring(Callback1), p2, if ReactGlobalsModule.__DEV__ and Callback2 then if type(Callback2) == "function" then debug.info(Callback2, "n") elseif type(Callback2) == "table" then tostring(Callback2) else nil else nil)
-	else
-		return ""
-	end
+	return if Callback1 then Callback(if type(Callback1) == "function" then debug.info(Callback1, "n") else tostring(Callback1), p2, if ReactGlobalsModule.__DEV__ and Callback2 then if type(Callback2) == "function" then debug.info(Callback2, "n") elseif type(Callback2) == "table" then tostring(Callback2) else nil else nil) else ""
 end
 
 local function describeUnknownElementTypeFrameInDEV(Callback, p2, p3)
-	-- upvalues: ReactGlobalsModule (copy), describeClassComponentFrame (copy), describeFunctionComponentFrame (ref), describeBuiltInComponentFrame (copy), ReactSuspenseType (copy), ReactSuspenseListType (copy), ReactForwardRefType (copy), ReactMemoType (copy), describeUnknownElementTypeFrameInDEV (copy), ReactBlockType (copy), ReactLazyType (copy)
+	-- upvalues: ReactGlobalsModule (copy), describeClassComponentFrame (copy), describeFunctionComponentFrame (ref), describeBuiltInComponentFrame (copy), REACTSUSPENSETYPE (copy), REACTSUSPENSELISTTYPE (copy), REACTFORWARDREFTYPE (copy), REACTMEMOTYPE (copy), describeUnknownElementTypeFrameInDEV (copy), REACTBLOCKTYPE (copy), REACTLAZYTYPE (copy)
 	if not ReactGlobalsModule.__DEV__ then
 		return ""
 	end
@@ -177,25 +168,25 @@ local function describeUnknownElementTypeFrameInDEV(Callback, p2, p3)
 	if type(Callback) == "string" then
 		return describeBuiltInComponentFrame(Callback, p2, p3)
 	end
-	if Callback == ReactSuspenseType then
+	if Callback == REACTSUSPENSETYPE then
 		return describeBuiltInComponentFrame("Suspense", p2, p3)
 	end
-	if Callback == ReactSuspenseListType then
+	if Callback == REACTSUSPENSELISTTYPE then
 		return describeBuiltInComponentFrame("SuspenseList", p2, p3)
 	end
 	if type(Callback) == "table" then
 		local Typeof = Callback["$$typeof"]
 		
-		if Typeof == ReactForwardRefType then
+		if Typeof == REACTFORWARDREFTYPE then
 			return describeFunctionComponentFrame(Callback.render, p2, p3)
 		end
-		if Typeof == ReactMemoType then
+		if Typeof == REACTMEMOTYPE then
 			return describeUnknownElementTypeFrameInDEV(Callback.type, p2, p3)
 		end
-		if Typeof == ReactBlockType then
+		if Typeof == REACTBLOCKTYPE then
 			return describeFunctionComponentFrame(Callback._render, p2, p3)
 		end
-		if Typeof == ReactLazyType then
+		if Typeof == REACTLAZYTYPE then
 			local Payload = Callback._payload
 			local InitFunction = Callback._init
 			local Success, Result = pcall(function()

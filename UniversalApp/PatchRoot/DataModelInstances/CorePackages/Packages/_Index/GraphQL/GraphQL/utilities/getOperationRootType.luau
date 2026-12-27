@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local GraphQLError = require(script.Parent.Parent.error.GraphQLError).GraphQLError
+﻿local GraphQLError = require(script.Parent.Parent.error.GraphQLError).GraphQLError
 local _ = require(script.Parent.Parent.language.ast)
 local _ = require(script.Parent.Parent.type.definition)
 local _ = require(script.Parent.Parent.type.schema)

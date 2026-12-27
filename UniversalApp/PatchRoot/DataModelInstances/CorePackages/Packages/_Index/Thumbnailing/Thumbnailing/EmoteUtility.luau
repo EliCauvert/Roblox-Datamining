@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 33.8ms ]]
-
-local AnimationClipProvider = game:GetService("AnimationClipProvider")
+﻿local AnimationClipProvider = game:GetService("AnimationClipProvider")
 local InsertService = game:GetService("InsertService")
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
 local EmoteUtilityFallbackKeyframeSequenceAssetId = game:DefineFastString("EmoteUtilityFallbackKeyframeSequenceAssetId", "10921261056")
@@ -12,7 +9,7 @@ local EmoteUtilityRetargetPoses = game:DefineFastFlag("EmoteUtilityRetargetPoses
 local EmoteUtilityCanonicalR15RigUri = game:DefineFastString("EmoteUtilityCanonicalR15RigUri", "rbxasset://avatar/characterR15.rbxm")
 local EmoteUtilityCurveRotationOnlyJoints = game:DefineFastFlag("EmoteUtilityCurveRotationOnlyJoints", false)
 local EmoteUtilityMoodOverride = game:DefineFastFlag("EmoteUtilityMoodOverride", false)
-local Module = {
+local EmoteUtilityModule = {
 	FallbackKeyframeSequenceAssetId = EmoteUtilityFallbackKeyframeSequenceAssetId,
 	debugLoadAssetsFromFiles = false,
 	mapAssetIdToFileName = nil,
@@ -21,26 +18,26 @@ local Module = {
 }
 local T = {}
 
-local function clearJointBlacklist()
+local function _()
 	-- upvalues: T (ref)
 	T = {}
 end
 
-local function blacklistJoint(Key)
+local _ = function(Key)
 	-- upvalues: T (ref)
 	T[Key] = true
 end
 
-local function jointIsBlacklisted(JointBetween): boolean --[[ Line: 102 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1): boolean
 	-- upvalues: T (ref)
-	return if T[JointBetween] then true else false
+	return if T[p1] then true else false
 end
 
-local function getCameraOffset(Degrees: number, ExtentsSize): number --[[ Line: 109 | Recovered 1 call inlined by the compiler ]]
-	return math.sqrt(ExtentsSize.X ^ 2 + ExtentsSize.Y ^ 2 + ExtentsSize.Z ^ 2) / 2 * (1 / math.tan(math.rad(Degrees) / 2))
+local _ = function(Degrees: number, Vector): number
+	return math.sqrt(Vector.X ^ 2 + Vector.Y ^ 2 + Vector.Z ^ 2) / 2 * (1 / math.tan(math.rad(Degrees) / 2))
 end
 
-local function isOnRCC()
+local _ = function()
 	local Success, Result = pcall(function(): boolean
 		return game.GetService(game, "ThumbnailGenerator") ~= nil
 	end)
@@ -48,7 +45,7 @@ local function isOnRCC()
 	return Success and Result
 end
 
-local function getAnalyticsTarget(): string
+local _ = function(): string
 	local Success, Result = pcall(function(): boolean
 		return game.GetService(game, "ThumbnailGenerator") ~= nil
 	end)
@@ -56,7 +53,7 @@ local function getAnalyticsTarget(): string
 	return if Success and Result then "RCC" else "Client"
 end
 
-local function reportCounter(Text, p1)
+local _ = function(Text, p1)
 	-- upvalues: RbxAnalyticsService (copy)
 	local Success, Result = pcall(function(): boolean
 		return game.GetService(game, "ThumbnailGenerator") ~= nil
@@ -65,20 +62,20 @@ local function reportCounter(Text, p1)
 end
 
 local function getAnimationAndIsIdle(AnimationAssetIdOrUrl)
-	-- upvalues: Module (copy), RbxAnalyticsService (copy)
+	-- upvalues: EmoteUtilityModule (copy), RbxAnalyticsService (copy)
 	assert(typeof(AnimationAssetIdOrUrl) == "number" or typeof(AnimationAssetIdOrUrl) == "string", "getAnimationAndIsIdle expects animationAssetIdOrUrl to be a number or string")
 	local Animation = nil
 	local Asset = nil
-	local Str = nil
+	local v1 = nil
 	
 	if typeof(AnimationAssetIdOrUrl) == "number" then
 		local Asset2
-		Asset, Asset2 = Module.LoadAsset(AnimationAssetIdOrUrl)
+		Asset, Asset2 = EmoteUtilityModule.LoadAsset(AnimationAssetIdOrUrl)
 		
 		if Asset and Asset2 then
 			Animation = Asset2:GetChildren()[1]
 		end
-		Str = "EmoteUtility_LoadAsset"
+		v1 = "EmoteUtility_LoadAsset"
 	else
 		local Result
 		Asset, Result = pcall(function()
@@ -89,15 +86,15 @@ local function getAnimationAndIsIdle(AnimationAssetIdOrUrl)
 		if Asset and Result then
 			Animation = Result
 		end
-		Str = "EmoteUtility_GetObjects"
+		v1 = "EmoteUtility_GetObjects"
 	end
 	local Success, Result1 = pcall(function(): boolean
 		return game.GetService(game, "ThumbnailGenerator") ~= nil
 	end)
-	RbxAnalyticsService:ReportCounter((if Success and Result1 then "RCC" else "Client") .. "_" .. Str .. "_" .. (if Asset then "Success" else "Failure"))
+	RbxAnalyticsService:ReportCounter((if Success and Result1 then "RCC" else "Client") .. "_" .. v1 .. "_" .. (if Asset then "Success" else "Failure"))
 	
 	if not Asset or not Animation then
-		local Text = Str .. "_Failed"
+		local Text = v1 .. "_Failed"
 		local Success1, Result2 = pcall(function(): boolean
 			return game.GetService(game, "ThumbnailGenerator") ~= nil
 		end)
@@ -125,11 +122,11 @@ local function getAnimationAndIsIdle(AnimationAssetIdOrUrl)
 end
 
 local function getAnimationClipByAssetId(Text: string)
-	-- upvalues: Module (copy), AnimationClipProvider (copy), RbxAnalyticsService (copy)
+	-- upvalues: EmoteUtilityModule (copy), AnimationClipProvider (copy), RbxAnalyticsService (copy)
 	local v1 = nil
 	local Success = nil
 	
-	if Module.debugLoadAssetsFromFiles then
+	if EmoteUtilityModule.debugLoadAssetsFromFiles then
 		local v2 = nil
 		
 		for i in string.gmatch(Text, ".*id=([0-9]+)") do
@@ -139,7 +136,7 @@ local function getAnimationClipByAssetId(Text: string)
 		local Number: number? = tonumber(v2)
 		assert(Number, "assetIdAsNumber should be non-nil")
 		local Asset2
-		Success, Asset2 = Module.LoadAsset(Number)
+		Success, Asset2 = EmoteUtilityModule.LoadAsset(Number)
 		
 		if Success and Asset2 then
 			v1 = Asset2
@@ -168,28 +165,28 @@ local function getAnimationClipByAssetId(Text: string)
 end
 
 local function getControlNames(PoseKeyframe)
-	local T = {}
+	local t = {}
 	
 	for _, NumberPose in PoseKeyframe:GetDescendants() do
 		if NumberPose:IsA("NumberPose") and NumberPose.Parent and NumberPose.Parent:IsA("Folder") then
-			T[NumberPose.Name] = true
+			t[NumberPose.Name] = true
 		end
 	end
-	return T
+	return t
 end
 
-local function getThumbnailKeyframeFromAnimationOrUrl(FallbackKeyframeSequenceAssetUrl, ThumbnailCharacterRotationNumberValueWithDefault, ThumbnailKeyframeNumberValueWithDefault)
-	-- upvalues: getAnimationClipByAssetId (copy), Module (copy)
+local function getThumbnailKeyframeFromAnimationOrUrl(FALLBACKKEYFRAMESEQUENCEASSETURL, ThumbnailCharacterRotationNumberValueWithDefault, ThumbnailKeyframeNumberValueWithDefault)
+	-- upvalues: getAnimationClipByAssetId (copy), EmoteUtilityModule (copy)
 	local ThumbnailKeyframeNumberValueWithDefault1 = ThumbnailKeyframeNumberValueWithDefault
 	local ThumbnailTimeNumberValueWithDefault = nil
 	local AnimationClipByAssetId = nil
 	
-	if typeof(FallbackKeyframeSequenceAssetUrl) == "string" then
-		AnimationClipByAssetId = getAnimationClipByAssetId(FallbackKeyframeSequenceAssetUrl)
+	if typeof(FALLBACKKEYFRAMESEQUENCEASSETURL) == "string" then
+		AnimationClipByAssetId = getAnimationClipByAssetId(FALLBACKKEYFRAMESEQUENCEASSETURL)
 	else
-		ThumbnailKeyframeNumberValueWithDefault1 = Module.GetNumberValueWithDefault(FallbackKeyframeSequenceAssetUrl, "ThumbnailKeyframe", ThumbnailKeyframeNumberValueWithDefault)
-		ThumbnailTimeNumberValueWithDefault = Module.GetNumberValueWithDefault(FallbackKeyframeSequenceAssetUrl, "ThumbnailTime", nil)
-		AnimationClipByAssetId = Module.GetAnimationClip(FallbackKeyframeSequenceAssetUrl)
+		ThumbnailKeyframeNumberValueWithDefault1 = EmoteUtilityModule.GetNumberValueWithDefault(FALLBACKKEYFRAMESEQUENCEASSETURL, "ThumbnailKeyframe", ThumbnailKeyframeNumberValueWithDefault)
+		ThumbnailTimeNumberValueWithDefault = EmoteUtilityModule.GetNumberValueWithDefault(FALLBACKKEYFRAMESEQUENCEASSETURL, "ThumbnailTime", nil)
+		AnimationClipByAssetId = EmoteUtilityModule.GetAnimationClip(FALLBACKKEYFRAMESEQUENCEASSETURL)
 	end
 	if not AnimationClipByAssetId then
 		return nil
@@ -197,9 +194,9 @@ local function getThumbnailKeyframeFromAnimationOrUrl(FallbackKeyframeSequenceAs
 	local AnimationRigData = AnimationClipByAssetId:FindFirstChildOfClass("AnimationRigData")
 	
 	if AnimationClipByAssetId:IsA("KeyframeSequence") then
-		return Module.GetThumbnailKeyframe(ThumbnailKeyframeNumberValueWithDefault1, AnimationClipByAssetId, ThumbnailCharacterRotationNumberValueWithDefault), AnimationRigData
+		return EmoteUtilityModule.GetThumbnailKeyframe(ThumbnailKeyframeNumberValueWithDefault1, AnimationClipByAssetId, ThumbnailCharacterRotationNumberValueWithDefault), AnimationRigData
 	elseif AnimationClipByAssetId:IsA("CurveAnimation") then
-		return Module.GetThumbnailKeyframeFromCurve(ThumbnailTimeNumberValueWithDefault, AnimationClipByAssetId, ThumbnailCharacterRotationNumberValueWithDefault), AnimationRigData
+		return EmoteUtilityModule.GetThumbnailKeyframeFromCurve(ThumbnailTimeNumberValueWithDefault, AnimationClipByAssetId, ThumbnailCharacterRotationNumberValueWithDefault), AnimationRigData
 	else
 		error("Unsupported Animation type:" .. AnimationClipByAssetId.ClassName)
 		
@@ -207,7 +204,7 @@ local function getThumbnailKeyframeFromAnimationOrUrl(FallbackKeyframeSequenceAs
 	end
 end
 
-local function trySetProperty(p1, p2, p3)
+local _ = function(p1, p2, p3)
 	pcall(function()
 		-- upvalues: p1 (copy), p2 (copy), p3 (copy)
 		p1[p2] = p3
@@ -245,27 +242,26 @@ local function applyKeyframeControls(p3, MoodKeyframe, MoodSkippedControls)
 			
 			return
 		end
-		for _, Child in Folder1:GetChildren() do
-			recurApplyControls(Folder1, Child)
+		for _, child in Folder1:GetChildren() do
+			recurApplyControls(Folder1, child)
 		end
 	end
 	
 	if MoodKeyframe then
-		for _, Pos in MoodKeyframe:GetPoses() do
-			recurApplyControls(nil, Pos)
+		for _, pos in MoodKeyframe:GetPoses() do
+			recurApplyControls(nil, pos)
 		end
 	end
 end
 
 local function applyKeyframeInner(Object, Keyframe, MoodSkippedControls)
-	-- upvalues: Module (copy), T (ref), applyControlsFolder (copy), EmoteUtilityMoodOverride (copy), jointIsBlacklisted (copy)
+	-- upvalues: EmoteUtilityModule (copy), T (ref), applyControlsFolder (copy), EmoteUtilityMoodOverride (copy)
 	local function recurApplyPoses(Folder, Object1)
-		-- upvalues: Object (copy), Module (upval), T (upval), applyControlsFolder (upval), EmoteUtilityMoodOverride (upval), MoodSkippedControls (copy), recurApplyPoses (copy), jointIsBlacklisted (upval)
+		-- upvalues: Object (copy), EmoteUtilityModule (upval), T (upval), applyControlsFolder (upval), EmoteUtilityMoodOverride (upval), MoodSkippedControls (copy), recurApplyPoses (copy)
 		if Folder and Object1:IsA("Pose") then
-			local Name = Object:FindFirstChild(Folder.Name)
-			local JointBetween = Module.GetJointBetween(Name, (Object:FindFirstChild(Object1.Name)))
+			local JointBetween = EmoteUtilityModule.GetJointBetween(Object:FindFirstChild(Folder.Name), (Object:FindFirstChild(Object1.Name)))
 			
-			if JointBetween and not jointIsBlacklisted(JointBetween) then
+			if JointBetween and not (if T[JointBetween] then true else false) then
 				assert(JointBetween, "joint is non-nil. Silence type checker.")
 				JointBetween.Transform = Object1.CFrame
 				T[JointBetween] = true
@@ -276,16 +272,16 @@ local function applyKeyframeInner(Object, Keyframe, MoodSkippedControls)
 			
 			return
 		end
-		for _, Child in Object1:GetChildren() do
-			recurApplyPoses(Object1, Child)
+		for _, child in Object1:GetChildren() do
+			recurApplyPoses(Object1, child)
 		end
 	end
 	
 	if Keyframe then
-		for _, Pos in pairs(Keyframe:GetPoses()) do
-			if not Pos:IsA("Folder") then
-				for _, Child in Pos:GetChildren() do
-					recurApplyPoses(Pos, Child)
+		for _, pos in pairs(Keyframe:GetPoses()) do
+			if not pos:IsA("Folder") or not EmoteUtilityMoodOverride and false then
+				for _, child in pos:GetChildren() do
+					recurApplyPoses(pos, child)
 				end
 			end
 		end
@@ -322,34 +318,34 @@ local function getRotationCFrame(Object, Time)
 	end
 end
 
-local function findAttachmentsRecur(Object, p4)
+local function findAttachmentsRecur(Parent, p4)
 	-- upvalues: findAttachmentsRecur (copy)
-	for _, Child in pairs(Object:GetChildren()) do
-		if Child:IsA("Attachment") then
-			p4[Child.Name] = Child
-		elseif not Child:IsA("Tool") and not Child:IsA("Accoutrement") then
-			findAttachmentsRecur(Child, p4)
+	for _, child in pairs(Parent:GetChildren()) do
+		if child:IsA("Attachment") then
+			p4[child.Name] = child
+		elseif not child:IsA("Tool") and not child:IsA("Accoutrement") then
+			findAttachmentsRecur(child, p4)
 		end
 	end
 end
 
-local function findAttachmentsInTool(Parent) --[[ Line: 465 | Recovered 2 calls inlined by the compiler ]]
+local _ = function(p5)
 	-- upvalues: findAttachmentsRecur (copy)
-	local T = {}
-	findAttachmentsRecur(Parent, T)
+	local t = {}
+	findAttachmentsRecur(p5, t)
 	
-	return T
+	return t
 end
 
-local function findAttachmentsInCharacter(p5)
+local _ = function(p5)
 	-- upvalues: findAttachmentsRecur (copy)
-	local T = {}
-	findAttachmentsRecur(p5, T)
+	local t = {}
+	findAttachmentsRecur(p5, t)
 	
-	return T
+	return t
 end
 
-local function weldAttachments(p5, p6) --[[ Line: 477 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p5, p6)
 	local Weld = Instance.new("Weld")
 	Weld.Part0 = p5.Parent
 	Weld.Part1 = p6.Parent
@@ -361,17 +357,24 @@ local function weldAttachments(p5, p6) --[[ Line: 477 | Recovered 1 call inlined
 end
 
 local function attachToolToCharacter(Parent, Humanoid: Humanoid, Tool: Tool)
-	-- upvalues: findAttachmentsRecur (copy), findAttachmentsInTool (copy), weldAttachments (copy)
-	local AttachmentsInTool = findAttachmentsInTool(Parent)
-	local AttachmentsInTool1 = findAttachmentsInTool(Tool)
+	-- upvalues: findAttachmentsRecur (copy)
+	local t = {}
+	findAttachmentsRecur(Parent, t)
+	local t1 = {}
+	findAttachmentsRecur(Tool, t1)
 	local Flag = false
 	
-	for _, Value in pairs(AttachmentsInTool1) do
-		local AttachmentsInToolEntry = AttachmentsInTool[Value.Name]
+	for _, value in pairs(t1) do
+		local Entry = t[value.Name]
 		
-		if AttachmentsInToolEntry then
+		if Entry then
 			Flag = true
-			local _ = weldAttachments(AttachmentsInToolEntry, Value)
+			local Weld = Instance.new("Weld")
+			Weld.Part0 = Entry.Parent
+			Weld.Part1 = value.Parent
+			Weld.C0 = Entry.CFrame
+			Weld.C1 = value.CFrame
+			Weld.Parent = Entry.Parent
 		end
 	end
 	if Flag then
@@ -384,7 +387,7 @@ local function attachToolToCharacter(Parent, Humanoid: Humanoid, Tool: Tool)
 	local Grip = Tool.Grip
 	
 	if Handle and Grip then
-		local RightGripAttachment = AttachmentsInTool.RightGripAttachment
+		local RightGripAttachment = t.RightGripAttachment
 		
 		if RightGripAttachment then
 			Handle.CFrame = RightGripAttachment.Parent.CFrame * RightGripAttachment.CFrame * Grip:Inverse()
@@ -396,7 +399,7 @@ end
 local function getToolBodyLayersInPriorityOrder(p5)
 	local List = {}
 	
-	local function addLayer(Keyframe, SourceRig) --[[ Line: 521 | Recovered 3 calls inlined by the compiler ]]
+	local function _(Keyframe, SourceRig)
 		-- upvalues: List (copy)
 		if Keyframe then
 			table.insert(List, { keyframe = Keyframe, sourceRig = SourceRig })
@@ -406,7 +409,13 @@ local function getToolBodyLayersInPriorityOrder(p5)
 	if p5.suggestedKeyframeFromTool then
 		local SuggestedKeyframeFromTool = p5.suggestedKeyframeFromTool
 		local SuggestedToolSourceRig = p5.suggestedToolSourceRig
-		addLayer(SuggestedKeyframeFromTool, SuggestedToolSourceRig)
+		
+		if SuggestedKeyframeFromTool then
+			table.insert(List, {
+				keyframe = SuggestedKeyframeFromTool,
+				sourceRig = SuggestedToolSourceRig
+			})
+		end
 		local PoseKeyframe = p5.poseKeyframe
 		local PoseSourceRig = p5.poseSourceRig
 		
@@ -418,11 +427,20 @@ local function getToolBodyLayersInPriorityOrder(p5)
 	else
 		local DefaultToolKeyframe = p5.defaultToolKeyframe
 		local DefaultToolSourceRig = p5.defaultToolSourceRig
-		addLayer(DefaultToolKeyframe, DefaultToolSourceRig)
+		
+		if DefaultToolKeyframe then
+			table.insert(List, {
+				keyframe = DefaultToolKeyframe,
+				sourceRig = DefaultToolSourceRig
+			})
+		end
 		if p5.originalAnimationAssetId ~= nil then
 			local PoseKeyframe = p5.poseKeyframe
 			local PoseSourceRig = p5.poseSourceRig
-			addLayer(PoseKeyframe, PoseSourceRig)
+			
+			if PoseKeyframe then
+				table.insert(List, { keyframe = PoseKeyframe, sourceRig = PoseSourceRig })
+			end
 		end
 	end
 	return List
@@ -430,8 +448,8 @@ end
 
 local function applyR15KeyframeWithTool(Parent, Humanoid, Tool, p5)
 	-- upvalues: getToolBodyLayersInPriorityOrder (copy), applyKeyframeInner (copy), attachToolToCharacter (copy)
-	for _, Value in getToolBodyLayersInPriorityOrder(p5) do
-		applyKeyframeInner(Parent, Value.keyframe)
+	for _, value in getToolBodyLayersInPriorityOrder(p5) do
+		applyKeyframeInner(Parent, value.keyframe)
 	end
 	attachToolToCharacter(Parent, Humanoid, Tool)
 end
@@ -439,33 +457,27 @@ end
 local function rotationBetween(Vector, p6): CFrame
 	local CrossProduct = Vector:Cross(p6)
 	
-	if CrossProduct.Magnitude < 0.000001 then
-		return CFrame.new()
-	else
-		return CFrame.fromAxisAngle(CrossProduct.Unit, (math.atan2(CrossProduct.Magnitude, (Vector:Dot(p6)))))
-	end
+	return if CrossProduct.Magnitude < 0.000001 then CFrame.new() else CFrame.fromAxisAngle(CrossProduct.Unit, (math.atan2(CrossProduct.Magnitude, (Vector:Dot(p6)))))
 end
 
-local function asAnimatableJoint(Child) --[[ Line: 591 | Recovered 5 calls inlined by the compiler ]]
-	return if Child and Child:IsA("Motor6D") then Child elseif Child and Child:IsA("AnimationConstraint") and Child.Attachment0 and Child.Attachment1 then Child else nil
+local _ = function(Object)
+	return if Object and Object:IsA("Motor6D") then Object elseif Object and Object:IsA("AnimationConstraint") and Object.Attachment0 and Object.Attachment1 then Object else nil
 end
 
-local function findJointInPart(Object, ChildName, ChildName1)
-	-- upvalues: asAnimatableJoint (copy)
+local _ = function(Object, ChildName, ChildName1)
 	local ChildName2 = Object:FindFirstChild(ChildName)
 	local ChildName3 = ChildName2 and ChildName2:FindFirstChild(ChildName1)
 	
-	return asAnimatableJoint(ChildName3)
+	return if ChildName3 and ChildName3:IsA("Motor6D") then ChildName3 elseif ChildName3 and ChildName3:IsA("AnimationConstraint") and ChildName3.Attachment0 and ChildName3.Attachment1 then ChildName3 else nil
 end
 
 local function findBodyJoint(Parent, ChildName)
-	-- upvalues: asAnimatableJoint (copy)
 	local ChildName1 = nil
 	for _, Part in Parent:GetChildren() do
 		if Part:IsA("BasePart") then
 			ChildName1 = Part:FindFirstChild(ChildName, true)
 			
-			if ChildName1 and (ChildName1:IsA("Bone") or asAnimatableJoint(ChildName1)) then
+			if ChildName1 and (ChildName1:IsA("Bone") or (if ChildName1 and ChildName1:IsA("Motor6D") then ChildName1 elseif ChildName1 and ChildName1:IsA("AnimationConstraint") and ChildName1.Attachment0 and ChildName1.Attachment1 then ChildName1 else nil)) then
 				return ChildName1
 			end
 		end
@@ -473,7 +485,7 @@ local function findBodyJoint(Parent, ChildName)
 	return nil
 end
 
-local function getJointLocalFrames(Weld)
+local _ = function(Weld)
 	if Weld:IsA("Motor6D") then
 		return Weld.C0, Weld.C1
 	else
@@ -492,28 +504,27 @@ local function getJointLocalFrames(Weld)
 end
 
 local function getArmRestGeometry(Object, Text)
-	-- upvalues: asAnimatableJoint (copy)
 	local Text1 = Text .. "Shoulder"
 	local Child = Object:FindFirstChild(Text .. "UpperArm")
 	local Text2 = Child and Child:FindFirstChild(Text1)
-	local AsAnimatableJointResult = asAnimatableJoint(Text2)
-	local Text3 = Text .. "Elbow"
+	local Text3 = if Text2 and Text2:IsA("Motor6D") then Text2 elseif Text2 and Text2:IsA("AnimationConstraint") and Text2.Attachment0 and Text2.Attachment1 then Text2 else nil
+	local Text4 = Text .. "Elbow"
 	local Child1 = Object:FindFirstChild(Text .. "LowerArm")
-	local Text4 = Child1 and Child1:FindFirstChild(Text3)
-	local AsAnimatableJointResult1 = asAnimatableJoint(Text4)
-	local Text5 = Text .. "Wrist"
+	local Text5 = Child1 and Child1:FindFirstChild(Text4)
+	local Text6 = if Text5 and Text5:IsA("Motor6D") then Text5 elseif Text5 and Text5:IsA("AnimationConstraint") and Text5.Attachment0 and Text5.Attachment1 then Text5 else nil
+	local Text7 = Text .. "Wrist"
 	local Child2 = Object:FindFirstChild(Text .. "Hand")
-	local Text6 = Child2 and Child2:FindFirstChild(Text5)
-	local AsAnimatableJointResult2 = asAnimatableJoint(Text6)
+	local Text8 = Child2 and Child2:FindFirstChild(Text7)
+	local Text9 = if Text8 and Text8:IsA("Motor6D") then Text8 elseif Text8 and Text8:IsA("AnimationConstraint") and Text8.Attachment0 and Text8.Attachment1 then Text8 else nil
 	
-	if not AsAnimatableJointResult or not AsAnimatableJointResult1 or not AsAnimatableJointResult2 then
+	if not Text3 or not Text6 or not Text9 then
 		return nil
 	end
 	local C0 = nil
 	local C1 = nil
-	if AsAnimatableJointResult:IsA("Motor6D") then
-		C0 = AsAnimatableJointResult.C0
-		C1 = AsAnimatableJointResult.C1
+	if Text3:IsA("Motor6D") then
+		C0 = Text3.C0
+		C1 = Text3.C1
 	else
 		local function inPart(Attachment)
 			local AttachmentCFrame = Attachment.CFrame
@@ -525,14 +536,14 @@ local function getArmRestGeometry(Object, Text)
 			return AttachmentCFrame
 		end
 		
-		C0 = inPart(AsAnimatableJointResult.Attachment0)
-		C1 = inPart(AsAnimatableJointResult.Attachment1)
+		C0 = inPart(Text3.Attachment0)
+		C1 = inPart(Text3.Attachment1)
 	end
 	local C1_1 = nil
 	local C0_1 = nil
-	if AsAnimatableJointResult1:IsA("Motor6D") then
-		C0_1 = AsAnimatableJointResult1.C0
-		C1_1 = AsAnimatableJointResult1.C1
+	if Text6:IsA("Motor6D") then
+		C0_1 = Text6.C0
+		C1_1 = Text6.C1
 	else
 		local function inPart(Attachment)
 			local AttachmentCFrame = Attachment.CFrame
@@ -544,13 +555,13 @@ local function getArmRestGeometry(Object, Text)
 			return AttachmentCFrame
 		end
 		
-		C0_1 = inPart(AsAnimatableJointResult1.Attachment0)
-		C1_1 = inPart(AsAnimatableJointResult1.Attachment1)
+		C0_1 = inPart(Text6.Attachment0)
+		C1_1 = inPart(Text6.Attachment1)
 	end
 	local C0_2 = nil
-	if AsAnimatableJointResult2:IsA("Motor6D") then
-		C0_2 = AsAnimatableJointResult2.C0
-		local _ = AsAnimatableJointResult2.C1
+	if Text9:IsA("Motor6D") then
+		C0_2 = Text9.C0
+		local _ = Text9.C1
 	else
 		local function inPart(Attachment)
 			local AttachmentCFrame = Attachment.CFrame
@@ -562,8 +573,8 @@ local function getArmRestGeometry(Object, Text)
 			return AttachmentCFrame
 		end
 		
-		C0_2 = inPart(AsAnimatableJointResult2.Attachment0)
-		local _ = inPart(AsAnimatableJointResult2.Attachment1)
+		C0_2 = inPart(Text9.Attachment0)
+		local _ = inPart(Text9.Attachment1)
 	end
 	local ScaledC = C0 * C1:Inverse()
 	local ScaledScaledC = ScaledC * C0_1
@@ -585,34 +596,34 @@ local function ensureRigDescription(Parent): boolean
 	local HumanoidRigDescription = Instance.new("HumanoidRigDescription")
 	local JointNames = HumanoidRigDescription:GetJointNames()
 	
-	for _, EnumItem in Enum.RigLabel:GetEnumItems() do
-		if table.find(JointNames, EnumItem.Name) then
-			local BodyJoint = findBodyJoint(Parent, EnumItem.Name)
+	for _, enumItem in Enum.RigLabel:GetEnumItems() do
+		if table.find(JointNames, enumItem.Name) then
+			local BodyJoint = findBodyJoint(Parent, enumItem.Name)
 			
 			if BodyJoint then
-				HumanoidRigDescription:SetJoint(EnumItem, BodyJoint)
+				HumanoidRigDescription:SetJoint(enumItem, BodyJoint)
 			end
 		end
 	end
-	for _, Value in {
+	for _, value in {
 		{
 			name = "Right",
-			outward = Vector3.new(1, 0, 0),
+			outward = vector.create(1, 0, 0),
 			shoulder = Enum.RigLabel.RightShoulder,
 			elbow = Enum.RigLabel.RightElbow
 		},
 		{
 			name = "Left",
-			outward = Vector3.new(-1, -0, -0),
+			outward = vector.create(-1, -0, -0),
 			shoulder = Enum.RigLabel.LeftShoulder,
 			elbow = Enum.RigLabel.LeftElbow
 		}
 	} do
-		local ArmRestGeometry = getArmRestGeometry(Parent, Value.name)
+		local ArmRestGeometry = getArmRestGeometry(Parent, value.name)
 		
 		if ArmRestGeometry then
-			HumanoidRigDescription:SetTposeAdjustment(Value.shoulder, rotationBetween(ArmRestGeometry.shoulderFrame:VectorToObjectSpace(ArmRestGeometry.upperDirection), ArmRestGeometry.shoulderFrame:VectorToObjectSpace(Value.outward)))
-			HumanoidRigDescription:SetTposeAdjustment(Value.elbow, rotationBetween(ArmRestGeometry.elbowFrame:VectorToObjectSpace(ArmRestGeometry.lowerDirection), ArmRestGeometry.elbowFrame:VectorToObjectSpace(ArmRestGeometry.upperDirection)))
+			HumanoidRigDescription:SetTposeAdjustment(value.shoulder, rotationBetween(ArmRestGeometry.shoulderFrame:VectorToObjectSpace(ArmRestGeometry.upperDirection), ArmRestGeometry.shoulderFrame:VectorToObjectSpace(value.outward)))
+			HumanoidRigDescription:SetTposeAdjustment(value.elbow, rotationBetween(ArmRestGeometry.elbowFrame:VectorToObjectSpace(ArmRestGeometry.lowerDirection), ArmRestGeometry.elbowFrame:VectorToObjectSpace(ArmRestGeometry.upperDirection)))
 		end
 	end
 	HumanoidRigDescription.Parent = Parent
@@ -622,18 +633,18 @@ end
 
 local function restsArmsDown(p6): boolean
 	-- upvalues: getArmRestGeometry (copy)
-	for _, Value in { "Right", "Left" } do
-		local ArmRestGeometry = getArmRestGeometry(p6, Value)
+	for _, value in { "Right", "Left" } do
+		local ArmRestGeometry = getArmRestGeometry(p6, value)
 		
-		if ArmRestGeometry and math.deg((math.acos((math.clamp(ArmRestGeometry.upperDirection:Dot(Vector3.new(-0, -1, -0)), -1, 1))))) > 30 then
+		if ArmRestGeometry and math.deg((math.acos((math.clamp(ArmRestGeometry.upperDirection:Dot(vector.create(-0, -1, -0)), -1, 1))))) > 30 then
 			return false
 		end
 	end
 	return true
 end
 
-Module.RestsArmsDown = restsArmsDown
-Module.EnsureRigDescription = ensureRigDescription
+EmoteUtilityModule.RestsArmsDown = restsArmsDown
+EmoteUtilityModule.EnsureRigDescription = ensureRigDescription
 local v3 = nil
 
 local function loadCanonicalR15Rig()
@@ -661,31 +672,31 @@ local function loadCanonicalR15Rig()
 	v3 = AnimationRigData
 end
 
-local List = {
+local list = {
 	Enum.AnimationPriority.Action4, Enum.AnimationPriority.Action3,
 	Enum.AnimationPriority.Action2, Enum.AnimationPriority.Action,
 	Enum.AnimationPriority.Movement, Enum.AnimationPriority.Idle
 }
-local Meta = setmetatable({}, { __mode = "k" })
+local self = setmetatable({}, { __mode = "k" })
 
 local function stopRetargetedTracks(Parent)
-	-- upvalues: Meta (copy)
-	local Entry = Meta[Parent]
+	-- upvalues: self (copy)
+	local SelfEntry = self[Parent]
 	
-	if not Entry then return end
-	for _, Value in Entry do
-		Value:Stop(0)
-		Value:Destroy()
+	if not SelfEntry then return end
+	for _, value in SelfEntry do
+		value:Stop(0)
+		value:Destroy()
 	end
-	Meta[Parent] = nil
+	self[Parent] = nil
 end
 
-local function applyKeyframesRetargeted(Parent, Parent1, List1): boolean
-	-- upvalues: v3 (ref), ensureRigDescription (copy), stopRetargetedTracks (copy), Meta (copy), AnimationClipProvider (copy), List (copy)
+local function applyKeyframesRetargeted(Parent, Parent1, List): boolean
+	-- upvalues: v3 (ref), ensureRigDescription (copy), stopRetargetedTracks (copy), self (copy), AnimationClipProvider (copy), list (copy)
 	local SourceRigs = {}
 	
-	for i, Value in List1 do
-		local SourceRig = Value.sourceRig or v3
+	for i, value in List do
+		local SourceRig = value.sourceRig or v3
 		
 		if not SourceRig then
 			return false
@@ -710,34 +721,34 @@ local function applyKeyframesRetargeted(Parent, Parent1, List1): boolean
 	end
 	assert(Animator, "animator is non-nil. Silence type checker.")
 	stopRetargetedTracks(Parent)
-	local AnimationTracks = {}
-	Meta[Parent] = AnimationTracks
+	local List1 = {}
+	self[Parent] = List1
 	local Count = 1
 	
-	for i, Value1 in List1 do
+	for i1, value1 in List do
 		local KeyframeSeq = Instance.new("KeyframeSequence")
 		
 		for _, Time in { 0, 1 } do
-			local Keyframe = Value1.keyframe:Clone()
+			local Keyframe = value1.keyframe:Clone()
 			Keyframe.Time = Time
 			Keyframe.Parent = KeyframeSeq
 		end
-		SourceRigs[i]:Clone().Parent = KeyframeSeq
+		SourceRigs[i1]:Clone().Parent = KeyframeSeq
 		local Animation = Instance.new("Animation")
 		Animation.AnimationId = AnimationClipProvider:RegisterActiveAnimationClip(KeyframeSeq)
 		local AnimationTrack = Animator:LoadAnimation(Animation)
-		AnimationTrack.Priority = List[math.min(Count, #List)]
+		AnimationTrack.Priority = list[math.min(Count, #list)]
 		AnimationTrack:Play(0)
-		table.insert(AnimationTracks, AnimationTrack)
+		table.insert(List1, AnimationTrack)
 		Count += 1
 	end
-	Animator:StepAnimations(1 / 30)
+	Animator:StepAnimations(0.03333333333333333)
 	
 	return true
 end
 
-local function getMainThumbnailKeyframe(Object, AnimationAssetIdOrUrl, Enabled, Enabled1)
-	-- upvalues: getAnimationAndIsIdle (copy), Module (copy), getThumbnailKeyframeFromAnimationOrUrl (copy), EmoteUtilityUseIdleAnimationFallback (copy)
+local function getMainThumbnailKeyframe(Object, AnimationAssetIdOrUrl, p7, p8)
+	-- upvalues: getAnimationAndIsIdle (copy), EmoteUtilityModule (copy), getThumbnailKeyframeFromAnimationOrUrl (copy), EmoteUtilityUseIdleAnimationFallback (copy)
 	local v4 = nil
 	local v5 = nil
 	local Flag = false
@@ -755,9 +766,9 @@ local function getMainThumbnailKeyframe(Object, AnimationAssetIdOrUrl, Enabled, 
 		if not AnimationAndIsIdle2 then
 			Flag = true
 		end
-		v4, v178 = getThumbnailKeyframeFromAnimationOrUrl(AnimationAndIsIdle, if Enabled then Module.GetNumberValueWithDefault(AnimationAndIsIdle, "ThumbnailCharacterRotation", 0) else 0)
-	elseif Enabled1 then
-		local FallbackKeyframeSequenceAssetUrl = Module.FALLBACK_KEYFRAME_SEQUENCE_ASSET_URL
+		v4, v177 = getThumbnailKeyframeFromAnimationOrUrl(AnimationAndIsIdle, if p7 then EmoteUtilityModule.GetNumberValueWithDefault(AnimationAndIsIdle, "ThumbnailCharacterRotation", 0) else 0)
+	elseif p8 then
+		local FALLBACKKEYFRAMESEQUENCEASSETURL = EmoteUtilityModule.FALLBACK_KEYFRAME_SEQUENCE_ASSET_URL
 		local Animate = Object:FindFirstChild("Animate")
 		
 		if Animate then
@@ -769,16 +780,16 @@ local function getMainThumbnailKeyframe(Object, AnimationAssetIdOrUrl, Enabled, 
 			local Animation = if Pose then Pose:FindFirstChildOfClass("Animation") else nil
 			
 			if Animation then
-				FallbackKeyframeSequenceAssetUrl = Animation
+				FALLBACKKEYFRAMESEQUENCEASSETURL = Animation
 			end
 		end
-		v4, v178 = getThumbnailKeyframeFromAnimationOrUrl(FallbackKeyframeSequenceAssetUrl, 0, 1)
-		AnimationId = if typeof(FallbackKeyframeSequenceAssetUrl) == "string" then FallbackKeyframeSequenceAssetUrl else FallbackKeyframeSequenceAssetUrl.AnimationId
+		v4, v177 = getThumbnailKeyframeFromAnimationOrUrl(FALLBACKKEYFRAMESEQUENCEASSETURL, 0, 1)
+		AnimationId = if typeof(FALLBACKKEYFRAMESEQUENCEASSETURL) == "string" then FALLBACKKEYFRAMESEQUENCEASSETURL else FALLBACKKEYFRAMESEQUENCEASSETURL.AnimationId
 	end
 	return v4, Flag, AnimationId, v5
 end
 
-local function getMoodThumbnailKeyframe(AnimationAssetIdOrUrl)
+local _ = function(AnimationAssetIdOrUrl)
 	-- upvalues: getAnimationAndIsIdle (copy), getThumbnailKeyframeFromAnimationOrUrl (copy)
 	if not AnimationAssetIdOrUrl then
 		return nil
@@ -796,7 +807,7 @@ local function getMoodThumbnailKeyframe(AnimationAssetIdOrUrl)
 end
 
 local function getToolKeyframes(Object, p7)
-	-- upvalues: Module (copy)
+	-- upvalues: EmoteUtilityModule (copy)
 	local Keyframe = nil
 	local ThumbnailKeyframe = nil
 	local AnimationRigData = nil
@@ -834,14 +845,14 @@ local function getToolKeyframes(Object, p7)
 		local ToolNoneAnim = Toolnone:FindFirstChild("ToolNoneAnim")
 		
 		if ToolNoneAnim then
-			local AnimationClip = Module.GetAnimationClip(ToolNoneAnim)
+			local AnimationClip = EmoteUtilityModule.GetAnimationClip(ToolNoneAnim)
 			
 			if not AnimationClip then
 				return nil, nil
 			end
 			assert(AnimationClip, "toolAnimationClip is non-nil. Silence type checker.")
 			assert(AnimationClip:IsA("KeyframeSequence"), "ToolNoneAnim must be a KeyframeSequence")
-			ThumbnailKeyframe = Module.GetThumbnailKeyframe(nil, AnimationClip, 0)
+			ThumbnailKeyframe = EmoteUtilityModule.GetThumbnailKeyframe(nil, AnimationClip, 0)
 			AnimationRigData1 = AnimationClip:FindFirstChildOfClass("AnimationRigData")
 			
 			if not Tool:IsDescendantOf(Object) then
@@ -880,18 +891,16 @@ local function getJointParts(Weld)
 	end
 end
 
-local function applyCFrame(Part, Part1, Weld, Scale)
+local function applyCFrame(Part, Part1, Weld, p7)
 	-- upvalues: getAttachmentCFrame (copy)
 	if Weld:IsA("AnimationConstraint") then
-		Part1.CFrame = Part.CFrame * getAttachmentCFrame(Weld.Attachment0) * Scale * getAttachmentCFrame(Weld.Attachment1):Inverse()
+		Part1.CFrame = Part.CFrame * getAttachmentCFrame(Weld.Attachment0) * p7 * getAttachmentCFrame(Weld.Attachment1):Inverse()
 		
 		return
 	end
 	if Weld:IsA("Motor6D") then
-		local C0 = Weld.C0
-		local C1 = Weld.C1
 		Part1.Anchored = true
-		Part1.CFrame = Part.CFrame * C0 * Scale * C1:Inverse()
+		Part1.CFrame = Part.CFrame * Weld.C0 * p7 * Weld.C1:Inverse()
 	end
 end
 
@@ -912,23 +921,23 @@ local function getJointPose(Motor)
 	return Transform
 end
 
-function Module.ForceAnimationToStep(Object)
+function EmoteUtilityModule.ForceAnimationToStep(Object)
 	-- upvalues: getJointParts (copy), getJointPose (copy), applyCFrame (copy)
 	local List = { (Object:FindFirstChild("HumanoidRootPart")) }
-	local T = {}
+	local t = {}
 	local List1 = {}
 	while #List > 0 do
 		local Removed = table.remove(List, 1)
 		
-		if T[Removed] then continue end
-		T[Removed] = true
+		if t[Removed] then continue end
+		t[Removed] = true
 		
-		for _, Joint in Removed:GetJoints() do
-			if Joint:IsA("Motor6D") or Joint:IsA("AnimationConstraint") then
-				local JointParts, JointParts2 = getJointParts(Joint)
+		for _, joint in Removed:GetJoints() do
+			if joint:IsA("Motor6D") or joint:IsA("AnimationConstraint") then
+				local JointParts, JointParts2 = getJointParts(joint)
 				
-				if JointParts == Removed and JointParts2 and not T[JointParts2] then
-					table.insert(List1, { part0 = Removed, part1 = JointParts2, joint = Joint })
+				if JointParts == Removed and JointParts2 and not t[JointParts2] then
+					table.insert(List1, { part0 = Removed, part1 = JointParts2, joint = joint })
 					table.insert(List, JointParts2)
 				end
 			end
@@ -939,55 +948,51 @@ function Module.ForceAnimationToStep(Object)
 			AnimationConstraint.Enabled = false
 		end
 	end
-	for _, Value in List1 do
-		local Joint = Value.joint
+	for _, value in List1 do
+		local Joint = value.joint
 		
 		if Joint:IsA("Motor6D") or Joint:IsA("AnimationConstraint") then
-			applyCFrame(Value.part0, Value.part1, Joint, (getJointPose(Joint)))
+			applyCFrame(value.part0, value.part1, Joint, (getJointPose(Joint)))
 		end
 	end
 end
 
-function Module.LoadAsset(AnimationAssetIdOrUrl)
-	-- upvalues: Module (copy), InsertService (copy)
+function EmoteUtilityModule.LoadAsset(AnimationAssetIdOrUrl)
+	-- upvalues: EmoteUtilityModule (copy), InsertService (copy)
 	local Success, Result = pcall(function()
-		-- upvalues: Module (upval), AnimationAssetIdOrUrl (copy), InsertService (upval)
-		if Module.debugLoadAssetsFromFiles and Module.mapAssetIdToFileName then
-			return InsertService:LoadLocalAsset("rbxasset://" .. Module.mapAssetIdToFileName(AnimationAssetIdOrUrl))
-		else
-			return InsertService:LoadAsset(AnimationAssetIdOrUrl)
-		end
+		-- upvalues: EmoteUtilityModule (upval), AnimationAssetIdOrUrl (copy), InsertService (upval)
+		return if EmoteUtilityModule.debugLoadAssetsFromFiles and EmoteUtilityModule.mapAssetIdToFileName then InsertService:LoadLocalAsset("rbxasset://" .. EmoteUtilityModule.mapAssetIdToFileName(AnimationAssetIdOrUrl)) else InsertService:LoadAsset(AnimationAssetIdOrUrl)
 	end)
 	
 	return Success, Result
 end
 
-function Module.SetDebugLoadAssetsFromFiles(DebugLoadAssetsFromFiles, MapAssetIdToFileName)
-	-- upvalues: Module (copy)
-	Module.debugLoadAssetsFromFiles = DebugLoadAssetsFromFiles
-	Module.mapAssetIdToFileName = MapAssetIdToFileName
+function EmoteUtilityModule.SetDebugLoadAssetsFromFiles(DebugLoadAssetsFromFiles, MapAssetIdToFileName)
+	-- upvalues: EmoteUtilityModule (copy)
+	EmoteUtilityModule.debugLoadAssetsFromFiles = DebugLoadAssetsFromFiles
+	EmoteUtilityModule.mapAssetIdToFileName = MapAssetIdToFileName
 end
 
-function Module.GetJointBetween(Part, Name)
+function EmoteUtilityModule.GetJointBetween(Part, Name)
 	if not Part or not Name then
 		return nil
 	end
 	assert(Part, "part0 is non-nil. Silence type checker.")
 	assert(Name, "part1 is non-nil. Silence type checker.")
 	
-	for _, Child in Name:GetChildren() do
-		if Child:IsA("Motor6D") and Child.Part0 == Part then
-			return Child
-		elseif Child:IsA("AnimationConstraint") and Child.Part0 == Part then
-			return Child
+	for _, child in Name:GetChildren() do
+		if child:IsA("Motor6D") and child.Part0 == Part then
+			return child
+		elseif child:IsA("AnimationConstraint") and child.Part0 == Part then
+			return child
 		end
 	end
 	return nil
 end
 
-Module.GetMotor6DBetween = Module.GetJointBetween
+EmoteUtilityModule.GetMotor6DBetween = EmoteUtilityModule.GetJointBetween
 
-function Module.PoseKeyframeHasFaceAnimation(PoseKeyframe): boolean
+function EmoteUtilityModule.PoseKeyframeHasFaceAnimation(PoseKeyframe): boolean
 	if not PoseKeyframe then
 		return false
 	end
@@ -998,24 +1003,24 @@ function Module.PoseKeyframeHasFaceAnimation(PoseKeyframe): boolean
 		if Folder:IsA("Folder") then
 			return true
 		end
-		for _, Child in Folder:GetChildren() do
-			if recurHasFaceAnimation(Child) then
+		for _, child in Folder:GetChildren() do
+			if recurHasFaceAnimation(child) then
 				return true
 			end
 		end
 		return false
 	end
 	
-	for _, Pos in pairs(PoseKeyframe:GetPoses()) do
-		if recurHasFaceAnimation(Pos) then
+	for _, pos in pairs(PoseKeyframe:GetPoses()) do
+		if recurHasFaceAnimation(pos) then
 			return true
 		end
 	end
 	return false
 end
 
-function Module.ApplyKeyframe(p7, p8)
-	-- upvalues: T (ref), applyKeyframeInner (copy), Module (copy)
+function EmoteUtilityModule.ApplyKeyframe(p7, p8)
+	-- upvalues: T (ref), applyKeyframeInner (copy), EmoteUtilityModule (copy)
 	T = {}
 	applyKeyframeInner(p7, p8)
 	T = {}
@@ -1024,11 +1029,11 @@ function Module.ApplyKeyframe(p7, p8)
 	end)
 	
 	if Success and Result then
-		Module.ForceAnimationToStep(p7)
+		EmoteUtilityModule.ForceAnimationToStep(p7)
 	end
 end
 
-function Module.GetNumberValueWithDefault(KeyframeSequenceId, ChildName, ThumbnailKeyframeNumberValueWithDefault)
+function EmoteUtilityModule.GetNumberValueWithDefault(KeyframeSequenceId, ChildName, ThumbnailKeyframeNumberValueWithDefault)
 	local ThumbnailKeyframeNumberValueWithDefault1 = ThumbnailKeyframeNumberValueWithDefault
 	local ChildName1 = KeyframeSequenceId:FindFirstChild(ChildName)
 	
@@ -1038,7 +1043,7 @@ function Module.GetNumberValueWithDefault(KeyframeSequenceId, ChildName, Thumbna
 	return ThumbnailKeyframeNumberValueWithDefault1
 end
 
-function Module.GetAnimationClip(Object)
+function EmoteUtilityModule.GetAnimationClip(Object)
 	-- upvalues: getAnimationClipByAssetId (copy)
 	if Object:IsA("KeyframeSequence") then
 		return Object
@@ -1053,14 +1058,14 @@ function Module.GetAnimationClip(Object)
 	end
 end
 
-function Module.GetThumbnailKeyframe(ThumbnailKeyframeNumberValueWithDefault: number, AnimationClip, p7)
+function EmoteUtilityModule.GetThumbnailKeyframe(ThumbnailKeyframeNumberValueWithDefault: number, AnimationClip, p7)
 	-- upvalues: getRotatedKeyframe (copy)
 	local Keyframes = AnimationClip:GetKeyframes()
 	
 	return (getRotatedKeyframe(if ThumbnailKeyframeNumberValueWithDefault and ThumbnailKeyframeNumberValueWithDefault > 0 and ThumbnailKeyframeNumberValueWithDefault <= #Keyframes then Keyframes[ThumbnailKeyframeNumberValueWithDefault] else Keyframes[math.ceil(#Keyframes / 2)], p7))
 end
 
-function Module.GetCurveAnimationTimeLength(Object): number
+function EmoteUtilityModule.GetCurveAnimationTimeLength(Object): number
 	local Largest = 0
 	
 	for _, FloatCurve in Object:GetDescendants() do
@@ -1071,17 +1076,17 @@ function Module.GetCurveAnimationTimeLength(Object): number
 	return Largest
 end
 
-function Module.GetThumbnailKeyframeFromCurve(Time: number, Object, p7)
-	-- upvalues: Module (copy), EmoteUtilityCurveRotationOnlyJoints (copy), getRotationCFrame (copy), getRotatedKeyframe (copy)
-	local CurveAnimationTimeLength: number = Module.GetCurveAnimationTimeLength(Object)
+function EmoteUtilityModule.GetThumbnailKeyframeFromCurve(Time: number, Object, p7)
+	-- upvalues: EmoteUtilityModule (copy), EmoteUtilityCurveRotationOnlyJoints (copy), getRotationCFrame (copy), getRotatedKeyframe (copy)
+	local CurveAnimationTimeLength: number = EmoteUtilityModule.GetCurveAnimationTimeLength(Object)
 	
 	if not Time or Time < 0 or CurveAnimationTimeLength < Time then
 		Time = CurveAnimationTimeLength / 2
 	end
 	assert(Time, "thumbnailTime should be non-nil. Silence type checker")
-	local Set = { Position = true, Rotation = true }
+	local config = { Position = true, Rotation = true }
 	
-	local function hasSubFolders(Object): boolean
+	local function _(Object): boolean
 		for _, Folder in Object:GetChildren() do
 			if Folder:IsA("Folder") then
 				return true
@@ -1091,7 +1096,7 @@ function Module.GetThumbnailKeyframeFromCurve(Time: number, Object, p7)
 	end
 	
 	local function recurGenerateKeyframe(Parent, Object)
-		-- upvalues: EmoteUtilityCurveRotationOnlyJoints (upval), getRotationCFrame (upval), Time (ref), Set (copy), recurGenerateKeyframe (copy)
+		-- upvalues: EmoteUtilityCurveRotationOnlyJoints (upval), getRotationCFrame (upval), Time (ref), config (copy), recurGenerateKeyframe (copy)
 		local Pose = nil
 		local Position = Object:FindFirstChild("Position")
 		local Rotation = Object:FindFirstChild("Rotation")
@@ -1134,16 +1139,16 @@ function Module.GetThumbnailKeyframeFromCurve(Time: number, Object, p7)
 				Pose = Folder1
 			end
 		end
-		for _, Child in Object:GetChildren() do
-			if Child:IsA("FloatCurve") and not Set[Child] then
+		for _, child in Object:GetChildren() do
+			if child:IsA("FloatCurve") and not config[child] then
 				local NumberPose = Instance.new("NumberPose")
-				NumberPose.Name = Child.Name
-				local ValueAtTime = Child:GetValueAtTime(Time) or 0
+				NumberPose.Name = child.Name
+				local ValueAtTime = child:GetValueAtTime(Time) or 0
 				assert(ValueAtTime, "valueAtTime should be non-nil. Silence type checker.")
 				NumberPose.Value = ValueAtTime
 				NumberPose.Parent = Pose
-			elseif Child:IsA("Folder") then
-				recurGenerateKeyframe(Pose, Child)
+			elseif child:IsA("Folder") then
+				recurGenerateKeyframe(Pose, child)
 			end
 		end
 	end
@@ -1160,22 +1165,21 @@ function Module.GetThumbnailKeyframeFromCurve(Time: number, Object, p7)
 	return (getRotatedKeyframe(Keyframe, p7))
 end
 
-function Module.ClearPlayerCharacterFace(Object)
+function EmoteUtilityModule.ClearPlayerCharacterFace(Object)
 	local FaceControls = Object:FindFirstChildWhichIsA("FaceControls", true)
 	
 	if FaceControls then
-		local Parent = FaceControls.Parent
 		local FaceControls1 = Instance.new("FaceControls")
-		FaceControls1.Parent = Parent
+		FaceControls1.Parent = FaceControls.Parent
 		
-		for _, Child in FaceControls:GetChildren() do
-			Child.Parent = FaceControls1
+		for _, child in FaceControls:GetChildren() do
+			child.Parent = FaceControls1
 		end
 		FaceControls:Destroy()
 	end
 end
 
-function Module.AdjustArmOnR6ForTool(Object)
+function EmoteUtilityModule.AdjustArmOnR6ForTool(Object)
 	local Tool = Object:FindFirstChildOfClass("Tool")
 	local Torso = Object:FindFirstChild("Torso")
 	
@@ -1184,8 +1188,8 @@ function Module.AdjustArmOnR6ForTool(Object)
 		
 		if RightShoulder then
 			if Tool then
-				RightShoulder.CurrentAngle = math.pi / 2
-				RightShoulder.DesiredAngle = math.pi / 2
+				RightShoulder.CurrentAngle = 1.5707963267948966
+				RightShoulder.DesiredAngle = 1.5707963267948966
 				
 				return
 			end
@@ -1195,8 +1199,8 @@ function Module.AdjustArmOnR6ForTool(Object)
 	end
 end
 
-function Module.SetPlayerCharacterFace(Object, AnimationAssetIdOrUrl)
-	-- upvalues: getAnimationAndIsIdle (copy), getThumbnailKeyframeFromAnimationOrUrl (copy), Module (copy)
+function EmoteUtilityModule.SetPlayerCharacterFace(Object, AnimationAssetIdOrUrl)
+	-- upvalues: getAnimationAndIsIdle (copy), getThumbnailKeyframeFromAnimationOrUrl (copy), EmoteUtilityModule (copy)
 	if not AnimationAssetIdOrUrl then return end
 	if AnimationAssetIdOrUrl == "" then return end
 	if AnimationAssetIdOrUrl == 0 then return end
@@ -1218,13 +1222,15 @@ function Module.SetPlayerCharacterFace(Object, AnimationAssetIdOrUrl)
 		v4 = nil
 	end
 	if v4 then
-		Module.ClearPlayerCharacterFace(Object)
-		Module.ApplyKeyframe(Object, v4)
+		EmoteUtilityModule.ClearPlayerCharacterFace(Object)
+		EmoteUtilityModule.ApplyKeyframe(Object, v4)
+		
+		return
 	end
 end
 
-function Module.SetPlayerCharacterNeutralPose(Object)
-	-- upvalues: Module (copy), EmoteUtilityRetargetPoses (copy)
+function EmoteUtilityModule.SetPlayerCharacterNeutralPose(Object)
+	-- upvalues: EmoteUtilityModule (copy), EmoteUtilityRetargetPoses (copy)
 	local Humanoid = Object:FindFirstChildOfClass("Humanoid")
 	
 	if not Humanoid then return end
@@ -1232,7 +1238,7 @@ function Module.SetPlayerCharacterNeutralPose(Object)
 	Humanoid:BuildRigFromAttachments()
 	
 	if Humanoid.RigType == Enum.HumanoidRigType.R15 then
-		Module.ClearPlayerCharacterFace(Object)
+		EmoteUtilityModule.ClearPlayerCharacterFace(Object)
 		
 		local function recurResetJoint(Object)
 			-- upvalues: EmoteUtilityRetargetPoses (upval), recurResetJoint (copy)
@@ -1243,16 +1249,18 @@ function Module.SetPlayerCharacterNeutralPose(Object)
 			elseif EmoteUtilityRetargetPoses and Object:IsA("Bone") then
 				Object.Transform = CFrame.new()
 			end
-			for _, Child in Object:GetChildren() do
-				recurResetJoint(Child)
+			for _, child in Object:GetChildren() do
+				recurResetJoint(child)
 			end
 		end
 		
 		recurResetJoint(Object)
+		
+		return
 	end
 end
 
-function Module.FindDefaultMoodAnimationId(Object)
+function EmoteUtilityModule.FindDefaultMoodAnimationId(Object)
 	local Animate = Object:FindFirstChild("Animate")
 	
 	if not Animate then
@@ -1270,8 +1278,8 @@ function Module.FindDefaultMoodAnimationId(Object)
 end
 
 local function loadKeyframesForPoseR15(p8, OriginalAnimationAssetId, AnimationAssetIdOrUrl, p9, p10)
-	-- upvalues: EmoteUtilityRetargetPoses (copy), loadCanonicalR15Rig (copy), getMainThumbnailKeyframe (copy), getToolKeyframes (copy), EmoteUtilityDefaultMoodFromCharacter (copy), EmoteUtilityMoodOverride (copy), getControlNames (copy), Module (copy), getAnimationAndIsIdle (copy), getThumbnailKeyframeFromAnimationOrUrl (copy), getAnimationClipByAssetId (copy)
-	local Data = { originalAnimationAssetId = OriginalAnimationAssetId }
+	-- upvalues: EmoteUtilityRetargetPoses (copy), loadCanonicalR15Rig (copy), getMainThumbnailKeyframe (copy), getToolKeyframes (copy), EmoteUtilityDefaultMoodFromCharacter (copy), EmoteUtilityMoodOverride (copy), getControlNames (copy), EmoteUtilityModule (copy), getAnimationAndIsIdle (copy), getThumbnailKeyframeFromAnimationOrUrl (copy), getAnimationClipByAssetId (copy)
+	local config = { originalAnimationAssetId = OriginalAnimationAssetId }
 	local NoP113 = not p10
 	
 	if EmoteUtilityRetargetPoses then
@@ -1299,10 +1307,10 @@ local function loadKeyframesForPoseR15(p8, OriginalAnimationAssetId, AnimationAs
 	if EmoteUtilityDefaultMoodFromCharacter or AnimationAssetIdOrUrl and AnimationAssetIdOrUrl ~= 0 then
 		if EmoteUtilityMoodOverride then
 			Flag = true
-			Data.moodSkippedControls = if MainThumbnailKeyframe2 and MainThumbnailKeyframe then getControlNames(MainThumbnailKeyframe) else nil
+			config.moodSkippedControls = if MainThumbnailKeyframe2 and MainThumbnailKeyframe then getControlNames(MainThumbnailKeyframe) else nil
 		elseif OriginalAnimationAssetId == nil then
 			Flag = true
-		elseif not Module.PoseKeyframeHasFaceAnimation(MainThumbnailKeyframe) then
+		elseif not EmoteUtilityModule.PoseKeyframeHasFaceAnimation(MainThumbnailKeyframe) then
 			Flag = true
 		end
 	end
@@ -1320,7 +1328,7 @@ local function loadKeyframesForPoseR15(p8, OriginalAnimationAssetId, AnimationAs
 						v5 = nil
 					else
 						assert(AnimationAndIsIdle, "animation is non-nil. Silence type checker.")
-						v4, v267 = getThumbnailKeyframeFromAnimationOrUrl(AnimationAndIsIdle, 0)
+						v4, v263 = getThumbnailKeyframeFromAnimationOrUrl(AnimationAndIsIdle, 0)
 					end
 				else
 					v4 = nil
@@ -1330,13 +1338,13 @@ local function loadKeyframesForPoseR15(p8, OriginalAnimationAssetId, AnimationAs
 				AnimationRigData = v5
 			end
 			if not ThumbnailKeyframe then
-				local DefaultMoodAnimationId = Module.FindDefaultMoodAnimationId(p8)
+				local DefaultMoodAnimationId = EmoteUtilityModule.FindDefaultMoodAnimationId(p8)
 				
 				if DefaultMoodAnimationId then
 					local AnimationClipByAssetId = getAnimationClipByAssetId(DefaultMoodAnimationId)
 					
 					if AnimationClipByAssetId and AnimationClipByAssetId:IsA("KeyframeSequence") then
-						ThumbnailKeyframe = Module.GetThumbnailKeyframe(nil, AnimationClipByAssetId, 0)
+						ThumbnailKeyframe = EmoteUtilityModule.GetThumbnailKeyframe(nil, AnimationClipByAssetId, 0)
 						AnimationRigData = AnimationClipByAssetId:FindFirstChildOfClass("AnimationRigData")
 					end
 				end
@@ -1353,7 +1361,7 @@ local function loadKeyframesForPoseR15(p8, OriginalAnimationAssetId, AnimationAs
 					v6 = nil
 				else
 					assert(AnimationAndIsIdle1, "animation is non-nil. Silence type checker.")
-					v7, v273 = getThumbnailKeyframeFromAnimationOrUrl(AnimationAndIsIdle1, 0)
+					v7, v269 = getThumbnailKeyframeFromAnimationOrUrl(AnimationAndIsIdle1, 0)
 				end
 			else
 				v7 = nil
@@ -1363,20 +1371,20 @@ local function loadKeyframesForPoseR15(p8, OriginalAnimationAssetId, AnimationAs
 			AnimationRigData = v6
 		end
 	end
-	Data.poseKeyframe = MainThumbnailKeyframe
-	Data.moodKeyframe = ThumbnailKeyframe
-	Data.defaultToolKeyframe = DefaultToolKeyframe
-	Data.suggestedKeyframeFromTool = SuggestedKeyframeFromTool
-	Data.finalAnimationAssetIdOrUrl = MainThumbnailKeyframe3
-	Data.poseSourceRig = MainThumbnailKeyframe4
-	Data.moodSourceRig = AnimationRigData
-	Data.defaultToolSourceRig = DefaultToolSourceRig
-	Data.suggestedToolSourceRig = SuggestedToolSourceRig
+	config.poseKeyframe = MainThumbnailKeyframe
+	config.moodKeyframe = ThumbnailKeyframe
+	config.defaultToolKeyframe = DefaultToolKeyframe
+	config.suggestedKeyframeFromTool = SuggestedKeyframeFromTool
+	config.finalAnimationAssetIdOrUrl = MainThumbnailKeyframe3
+	config.poseSourceRig = MainThumbnailKeyframe4
+	config.moodSourceRig = AnimationRigData
+	config.defaultToolSourceRig = DefaultToolSourceRig
+	config.suggestedToolSourceRig = SuggestedToolSourceRig
 	
-	return Data
+	return config
 end
 
-function Module.LoadKeyframesForPose(Object, OriginalAnimationAssetId: number, AnimationAssetIdOrUrl, p8, p9)
+function EmoteUtilityModule.LoadKeyframesForPose(Object, OriginalAnimationAssetId: number, AnimationAssetIdOrUrl, p8, p9)
 	-- upvalues: loadKeyframesForPoseR15 (copy)
 	assert(Object, "character should be non-nil")
 	
@@ -1398,8 +1406,8 @@ function Module.LoadKeyframesForPose(Object, OriginalAnimationAssetId: number, A
 	end
 end
 
-function Module.ApplyKeyframesForPose(Object, KeyframesForPose)
-	-- upvalues: Module (copy), T (ref), EmoteUtilityRetargetPoses (copy), restsArmsDown (copy), getToolBodyLayersInPriorityOrder (copy), applyKeyframesRetargeted (copy), attachToolToCharacter (copy), applyR15KeyframeWithTool (copy), applyKeyframeInner (copy), applyKeyframeControls (copy)
+function EmoteUtilityModule.ApplyKeyframesForPose(Object, KeyframesForPose)
+	-- upvalues: EmoteUtilityModule (copy), T (ref), EmoteUtilityRetargetPoses (copy), restsArmsDown (copy), getToolBodyLayersInPriorityOrder (copy), applyKeyframesRetargeted (copy), attachToolToCharacter (copy), applyR15KeyframeWithTool (copy), applyKeyframeInner (copy), applyKeyframeControls (copy)
 	assert(Object, "character should be non-nil")
 	
 	if not KeyframesForPose then return end
@@ -1408,7 +1416,7 @@ function Module.ApplyKeyframesForPose(Object, KeyframesForPose)
 	
 	if not Humanoid then return end
 	assert(Humanoid, "humanoid should be non-nil. Silence type checker.")
-	Module.SetPlayerCharacterNeutralPose(Object)
+	EmoteUtilityModule.SetPlayerCharacterNeutralPose(Object)
 	T = {}
 	local Tool = Object:FindFirstChildOfClass("Tool")
 	local v4 = false
@@ -1452,7 +1460,7 @@ function Module.ApplyKeyframesForPose(Object, KeyframesForPose)
 			applyKeyframeInner(Object, KeyframesForPose.poseKeyframe)
 		end
 	elseif Humanoid.RigType ~= Enum.HumanoidRigType.R15 then
-		Module.AdjustArmOnR6ForTool(Object)
+		EmoteUtilityModule.AdjustArmOnR6ForTool(Object)
 	end
 	if Humanoid.RigType == Enum.HumanoidRigType.R15 then
 		if v4 then
@@ -1467,24 +1475,23 @@ function Module.ApplyKeyframesForPose(Object, KeyframesForPose)
 	end)
 	
 	if Success1 and Result1 then
-		Module.ForceAnimationToStep(Object)
+		EmoteUtilityModule.ForceAnimationToStep(Object)
 	end
 end
 
-function Module.SetPlayerCharacterPoseWithMoodFallback(Object, OriginalAnimationAssetId, p8, p9, p10)
-	-- upvalues: Module (copy), EmoteUtilityReportPoseAnimationDownloadFailure (copy)
+function EmoteUtilityModule.SetPlayerCharacterPoseWithMoodFallback(Object, OriginalAnimationAssetId, p8, p9, p10)
+	-- upvalues: EmoteUtilityModule (copy), EmoteUtilityReportPoseAnimationDownloadFailure (copy)
 	local Humanoid = Object:FindFirstChildOfClass("Humanoid")
 	
 	if not Humanoid then return end
 	assert(Humanoid, "humanoid should be non-nil.  Silence type checker.")
-	local KeyframesForPose = Module.LoadKeyframesForPose(Object, OriginalAnimationAssetId, p8, p9, p10)
-	Module.ApplyKeyframesForPose(Object, KeyframesForPose)
+	local KeyframesForPose = EmoteUtilityModule.LoadKeyframesForPose(Object, OriginalAnimationAssetId, p8, p9, p10)
+	EmoteUtilityModule.ApplyKeyframesForPose(Object, KeyframesForPose)
 	
 	return if EmoteUtilityReportPoseAnimationDownloadFailure and KeyframesForPose and (Humanoid.RigType == Enum.HumanoidRigType.R15 and OriginalAnimationAssetId ~= nil and KeyframesForPose.poseKeyframe == nil) then "Failed to download requested pose animation" else nil
 end
 
-function Module.ThumbnailZoomExtents(Model: Model, p8: number, X, p9, p10: number): CFrame
-	-- upvalues: getCameraOffset (copy)
+function EmoteUtilityModule.ThumbnailZoomExtents(Model: Model, Degrees: number, X, p8, p9: number): CFrame
 	local ModelCFrame = Model:GetModelCFrame()
 	local LookVector = ModelCFrame.LookVector
 	local HumanoidRootPart = Model:FindFirstChild("HumanoidRootPart")
@@ -1493,10 +1500,10 @@ function Module.ThumbnailZoomExtents(Model: Model, p8: number, X, p9, p10: numbe
 		LookVector = HumanoidRootPart.CFrame.LookVector
 	end
 	local _CFrame = CFrame.new(ModelCFrame.Position + LookVector * 5, ModelCFrame.Position)
-	local NewPosition = ModelCFrame.Position + Vector3.new(X, -p9, 0)
+	local NewPosition = ModelCFrame.Position + Vector3.new(X, -p8, 0)
 	local ExtentsSize = Model:GetExtentsSize()
 	
-	return _CFrame - _CFrame.Position + NewPosition + LookVector * (getCameraOffset(p8, ExtentsSize) * (1 / p10))
+	return _CFrame - _CFrame.Position + NewPosition + LookVector * (math.sqrt(ExtentsSize.X ^ 2 + ExtentsSize.Y ^ 2 + ExtentsSize.Z ^ 2) / 2 * (1 / math.tan(math.rad(Degrees) / 2)) * (1 / p9))
 end
 
-return Module
+return EmoteUtilityModule

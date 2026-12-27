@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -82,34 +79,34 @@ function AccordionView.getLayoutInfo(p1)
 	local PlaceholderBaseTransparency: number = p1.props.placeholderBaseTransparency
 	local MaxItemsInCompactView: number = p1.props.maxItemsInCompactView
 	local Expanded = p1.state.expanded
-	local T = {}
+	local t = {}
 	local CountItems = #p1.props.items
 	local Smallest = math.min(MaxItemsInCompactView, CountItems)
 	local PlaceholderBaseTransparencyRatio: number = if Smallest > 1 then (1 - PlaceholderBaseTransparency) / (Smallest - 1) else 0
 	for i = 1, CountItems do
 		if Expanded then
-			T[i] = {
+			t[i] = {
 				placeholderTransparency = 1,
 				itemTransparency = 0,
 				width = ItemWidth,
 				height = ItemHeight
 			}
 		elseif i == 1 then
-			T[i] = {
+			t[i] = {
 				placeholderTransparency = 1,
 				itemTransparency = 0,
 				width = ItemWidth,
 				height = ItemHeight
 			}
 		elseif i <= MaxItemsInCompactView then
-			T[i] = {
+			t[i] = {
 				height = 10,
 				itemTransparency = 1,
 				width = ItemWidth - (i - 1) * 20,
 				placeholderTransparency = PlaceholderBaseTransparency + PlaceholderBaseTransparencyRatio * (i - 2)
 			}
 		else
-			T[i] = {
+			t[i] = {
 				height = 0,
 				placeholderTransparency = 1,
 				itemTransparency = 1,
@@ -117,7 +114,7 @@ function AccordionView.getLayoutInfo(p1)
 			}
 		end
 	end
-	return T
+	return t
 end
 
 function AccordionView.render(p2)
@@ -133,11 +130,10 @@ function AccordionView.render(p2)
 	local RenderItemFunction = p2.props.renderItem
 	local PlaceholderColor = p2.props.placeholderColor
 	local CollapseButtonSize: number = p2.props.collapseButtonSize
-	local RenderCollapseButtonFunction = p2.props.renderCollapseButton
 	local Expanded = p2.state.expanded
 	local IsExpandButtonPressed = p2.state.isExpandButtonPressed
 	local LayoutInfo = p2:getLayoutInfo()
-	local Data = {
+	local config = {
 		Layout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
 			HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -177,7 +173,7 @@ function AccordionView.render(p2)
 							Size = UDim2.new(0, CollapseButtonSize, 0, CollapseButtonSize),
 							BackgroundTransparency = 1,
 							[RoactModule.Children] = {
-								Button = RenderCollapseButtonFunction(p2.onCollapseButtonActivated)
+								Button = p2.props.renderCollapseButton(p2.onCollapseButtonActivated)
 							}
 						}
 					})
@@ -188,7 +184,7 @@ function AccordionView.render(p2)
 	
 	for i, _ in ipairs(Items) do
 		local Layout = LayoutInfo[i]
-		Data["Item" .. tostring(i)] = RoactModule.createElement(SpringAnimatedItemModule.AnimatedFrame, {
+		config["Item" .. tostring(i)] = RoactModule.createElement(SpringAnimatedItemModule.AnimatedFrame, {
 			springOptions = SpringOptions,
 			animatedValues = { width = Layout.width, height = Layout.height },
 			mapValuesToProps = function(p3)
@@ -232,7 +228,7 @@ function AccordionView.render(p2)
 			Size = UDim2.new(1, 0, 1, 0),
 			Position = UDim2.new(0.5, 0, 0.5, 0),
 			AnchorPoint = Vector2.new(0.5, 0.5)
-		}, Data),
+		}, config),
 		ClickToExpandButton = CountItems > 1 and not Expanded and RoactModule.createElement("TextButton", {
 			Size = UDim2.new(1, 0, 1, 0),
 			BackgroundTransparency = 1,

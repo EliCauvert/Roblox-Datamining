@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local ShallowEqualModule = require(script.Parent.Parent.shallowEqual)
+﻿local ShallowEqualModule = require(script.Parent.Parent.shallowEqual)
 local ToStringModule = require(script.Parent.Parent.toString)
 
 return function(p1)

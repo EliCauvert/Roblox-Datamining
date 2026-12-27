@@ -1,18 +1,15 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-return function(List, p1): string
+﻿return function(List, p1): string
 	local List1 = {}
 	
-	for _, Value in List do
-		local v1 = if p1 then p1[Value] else nil
+	for _, value in List do
+		local v1 = if p1 then p1[value] else nil
 		
 		if v1 == 0 then
-			table.insert(List1, `{Value} (must be empty)`)
+			table.insert(List1, `{value} (must be empty)`)
 		elseif v1 == nil then
-			table.insert(List1, Value)
+			table.insert(List1, value)
 		else
-			table.insert(List1, `{Value} (limit {v1} bytes)`)
+			table.insert(List1, `{value} (limit {v1} bytes)`)
 		end
 	end
 	return table.concat(List1, ", ")

@@ -1,18 +1,12 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local function v0(_) end
-
-if _G.__DEV__ then
-	v0 = function(p1)
-		if p1 == nil then
-			error("invariant requires an error message argument")
-		end
+﻿local Callback = if _G.__DEV__ then function(p1)
+	if p1 == nil then
+		error("invariant requires an error message argument")
 	end
-end
+end else function(_) end
+
 return function(p1, Template: string, ...)
-	-- upvalues: v0 (ref)
-	v0(Template)
+	-- upvalues: Callback (ref)
+	Callback(Template)
 	
 	if not p1 then
 		if Template == nil then

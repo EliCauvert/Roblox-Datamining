@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local FoundationModule = require(Parent.Foundation)
@@ -41,45 +38,41 @@ return function(p1)
 		end
 	end, { p1.togglePreviewMusic, p1.musicAssetId })
 	
-	if UseMusicInfoModuleResult then
-		return ReactModule.createElement(View, {
-			tag = "align-x-left align-y-center auto-y row gap-medium padding-x-xsmall padding-y-small radius-medium",
-			LayoutOrder = p1.layoutOrder,
-			onActivated = if p1.onMusicSelected then UseResult else nil,
-			Size = UDim2.fromScale(1, 0)
+	return if UseMusicInfoModuleResult then ReactModule.createElement(View, {
+		tag = "align-x-left align-y-center auto-y row gap-medium padding-x-xsmall padding-y-small radius-medium",
+		LayoutOrder = p1.layoutOrder,
+		onActivated = if p1.onMusicSelected then UseResult else nil,
+		Size = UDim2.fromScale(1, 0)
+	}, {
+		MusicThumbnail = ReactModule.createElement(MusicThumbnailIcon, {
+			assetId = UseMusicInfoModuleResult.AssetId,
+			size = MusicThumbnailIconSize.Large
+		}),
+		MusicInfo = ReactModule.createElement(View, {
+			LayoutOrder = 2,
+			tag = "auto-y col gap-xsmall size-full-0 shrink"
 		}, {
-			MusicThumbnail = ReactModule.createElement(MusicThumbnailIcon, {
-				assetId = UseMusicInfoModuleResult.AssetId,
-				size = MusicThumbnailIconSize.Large
+			Title = ReactModule.createElement(Text, {
+				tag = "auto-xy text-body-medium content-emphasis text-truncate-end text-align-x-left text-align-y-top",
+				Text = UseMusicInfoModuleResult.Title
 			}),
-			MusicInfo = ReactModule.createElement(View, {
-				LayoutOrder = 2,
-				tag = "auto-y col gap-xsmall size-full-0 shrink"
-			}, {
-				Title = ReactModule.createElement(Text, {
-					tag = "auto-xy text-body-medium content-emphasis text-truncate-end text-align-x-left text-align-y-top",
-					Text = UseMusicInfoModuleResult.Title
-				}),
-				Artist = ReactModule.createElement(Text, {
-					tag = "auto-xy text-body-small content-neutral text-truncate-end text-align-x-left text-align-y-top",
-					Text = UseMusicInfoModuleResult.Artist
-				})
+			Artist = ReactModule.createElement(Text, {
+				tag = "auto-xy text-body-small content-neutral text-truncate-end text-align-x-left text-align-y-top",
+				Text = UseMusicInfoModuleResult.Artist
+			})
+		}),
+		PlaybackButton = if p1.togglePreviewMusic then ReactModule.createElement(View, {
+			LayoutOrder = 3,
+			tag = "anchor-center-center clip position-center-center radius-circle size-900-900 padding-xxsmall"
+		}, {
+			PlaybackIndicator = ReactModule.createElement(IconButton, {
+				isCircular = true,
+				icon = if p1.isPreviewing then PauseLarge else PlayLarge,
+				onActivated = UseResult1,
+				size = FoundationModule.Enums.IconSize.Small,
+				variant = FoundationModule.Enums.ButtonVariant.Standard
 			}),
-			PlaybackButton = if p1.togglePreviewMusic then ReactModule.createElement(View, {
-				LayoutOrder = 3,
-				tag = "anchor-center-center clip position-center-center radius-circle size-900-900 padding-xxsmall"
-			}, {
-				PlaybackIndicator = ReactModule.createElement(IconButton, {
-					isCircular = true,
-					icon = if p1.isPreviewing then PauseLarge else PlayLarge,
-					onActivated = UseResult1,
-					size = FoundationModule.Enums.IconSize.Small,
-					variant = FoundationModule.Enums.ButtonVariant.Standard
-				}),
-				ProgressBar = if p1.progress then ReactModule.createElement(RadialProgressBarModule, { progress = UseBindingResult }) else nil
-			}) else nil
-		})
-	else
-		return ReactModule.createElement(Skeleton, { Size = UDim2.new(1, 0, 0, 64) })
-	end
+			ProgressBar = if p1.progress then ReactModule.createElement(RadialProgressBarModule, { progress = UseBindingResult }) else nil
+		}) else nil
+	}) else ReactModule.createElement(Skeleton, { Size = UDim2.new(1, 0, 0, 64) })
 end

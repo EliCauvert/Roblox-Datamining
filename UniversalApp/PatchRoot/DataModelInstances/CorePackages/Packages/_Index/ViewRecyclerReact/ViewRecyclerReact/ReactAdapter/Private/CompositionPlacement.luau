@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 19.6ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local ViewRecyclerModule = require(ViewRecyclerReact.Parent.ViewRecycler)
@@ -14,13 +11,13 @@ local _ = require(script.Parent.RecyclableViewRegistry)
 local SignalsModule = require(ViewRecyclerReact.Parent.Signals)
 local VacantHosts = if FFlagViewRecyclerReact084 then require(ViewRecyclerReact.Parent.ViewRecyclerRoblox).Internal.VacantHosts else nil
 
-local function compositeKey(Key, PlacementId): string --[[ Line: 116 | Recovered 3 calls inlined by the compiler ]]
-	return `{#Key}:{Key}:{PlacementId}`
+local function _(p1, p2): string
+	return `{#p1}:{p1}:{p2}`
 end
 
 return {
 	new = function(RecyclingScope)
-		-- upvalues: FFlagViewRecyclerReact084 (copy), PlacementModule (copy), VacantHosts (ref), FFlagViewRecyclerReact08 (copy), ViewRecyclerModule (copy), DestinationModule (copy), PlacementKindModule (copy), SignalsModule (copy), compositeKey (copy)
+		-- upvalues: FFlagViewRecyclerReact084 (copy), PlacementModule (copy), VacantHosts (ref), FFlagViewRecyclerReact08 (copy), ViewRecyclerModule (copy), DestinationModule (copy), PlacementKindModule (copy), SignalsModule (copy)
 		local NewPlacement = nil
 		local ForScopeResult = nil
 		local SlotBinder = nil
@@ -38,12 +35,11 @@ return {
 				SlotBinder = ViewRecyclerModule.Adapter.createSlotBinder({
 					recyclingScope = RecyclingScope,
 					prepareDesiredAssignment = function(p1)
-						-- upvalues: compositeKey (upval)
 						local Value = p1.value
 						local Key = Value.parentAssignment.key
 						
 						return {
-							key = compositeKey(Key, tonumber(p1.key)),
+							key = `{#Key}:{Key}:{tonumber(p1.key)}`,
 							value = Value.itemSignal
 						}
 					end
@@ -70,7 +66,7 @@ return {
 				v1 = {}
 			end
 		end
-		local Meta = setmetatable({}, { __mode = "k" })
+		local self = setmetatable({}, { __mode = "k" })
 		local Count = 1
 		local Tbl2 = {}
 		local Flag = false
@@ -87,7 +83,7 @@ return {
 		
 		if FFlagViewRecyclerReact084 then
 			slotFor = function(PlacementId)
-				-- upvalues: Tbl (copy), Frozens (ref), DestinationModule (upval), ForScopeResult (ref), Tbl1 (ref), compositeKey (upval)
+				-- upvalues: Tbl (copy), Frozens (ref), DestinationModule (upval), ForScopeResult (ref), Tbl1 (ref)
 				local Entry = Tbl[PlacementId]
 				
 				if Entry == nil then
@@ -119,7 +115,7 @@ return {
 					key = tostring(PlacementId),
 					viewType = ViewTypeResult,
 					value = Entry.itemSignal,
-					assignmentKey = compositeKey(Key, PlacementId),
+					assignmentKey = `{#Key}:{Key}:{PlacementId}`,
 					changed = Entry1 ~= nil and Entry1 ~= ParentSignalResult,
 					destination = Frozen
 				}, ParentSignalResult
@@ -131,7 +127,7 @@ return {
 			
 			if FFlagViewRecyclerReact08 then
 				slotFor = function(PlacementId)
-					-- upvalues: Tbl (copy), Frozens (ref), DestinationModule (upval), Tbl1 (ref), compositeKey (upval)
+					-- upvalues: Tbl (copy), Frozens (ref), DestinationModule (upval), Tbl1 (ref)
 					local Entry = Tbl[PlacementId]
 					
 					if Entry == nil then
@@ -162,7 +158,7 @@ return {
 						key = tostring(PlacementId),
 						viewType = ViewTypeResult,
 						value = Entry.itemSignal,
-						assignmentKey = compositeKey(Key, PlacementId),
+						assignmentKey = `{#Key}:{Key}:{PlacementId}`,
 						changed = Entry1 ~= nil and Entry1 ~= ParentSignalResult,
 						destination = Frozen
 					}, ParentSignalResult
@@ -216,7 +212,6 @@ return {
 			local List1 = {}
 			local List2 = {}
 			local T1 = if FFlagViewRecyclerReact084 then {} elseif FFlagViewRecyclerReact08 then {} else nil
-			
 			for _, PlacementId in List do
 				local SlotForResult2 = nil
 				local SlotForResult = nil
@@ -285,44 +280,44 @@ return {
 				end
 			end
 			if not (if FFlagViewRecyclerReact084 then Success elseif FFlagViewRecyclerReact08 then Success else v6) then
-				for _, Value1 in List do
-					Tbl2[Value1] = true
+				for _, value1 in List do
+					Tbl2[value1] = true
 				end
 				error(if FFlagViewRecyclerReact084 then Result elseif FFlagViewRecyclerReact08 then Result else v7, 0)
 			end
-			for _, Value3 in List do
+			for _, value3 in List do
 				if FFlagViewRecyclerReact084 then
-					Tbl1[Value3] = T1[Value3]
+					Tbl1[value3] = T1[value3]
 				elseif FFlagViewRecyclerReact08 then
-					Tbl1[Value3] = T1[Value3]
-				elseif T[Value3] == nil then
-					v1[Value3] = nil
+					Tbl1[value3] = T1[value3]
+				elseif T[value3] == nil then
+					v1[value3] = nil
 				end
 			end
 			if not FFlagViewRecyclerReact084 and not FFlagViewRecyclerReact08 then
-				local T2 = {}
+				local t = {}
 				
-				for _, Value in v7.entered do
-					v1[Value.placementId] = { state = nil, view = Value.view, source = Value.value }
-					T2[Value.view] = true
+				for _, value in v7.entered do
+					v1[value.placementId] = { state = nil, view = value.view, source = value.value }
+					t[value.view] = true
 				end
-				for _, Value2 in v7.updated do
-					v1[Value2.placementId].source = Value2.value
+				for _, value2 in v7.updated do
+					v1[value2.placementId].source = value2.value
 				end
 				Flag1 = true
 				
-				for _, Value4 in v7.departed do
-					Value4.transition(nil)
+				for _, value4 in v7.departed do
+					value4.transition(nil)
 				end
-				for _, Value5 in List do
-					local Entry = T[Value5]
-					local v8 = v1[Value5]
+				for _, value5 in List do
+					local Entry = T[value5]
+					local v8 = v1[value5]
 					
 					if Entry ~= nil and v8 ~= nil then
-						local Assignment = SlotBinder.get((tostring(Value5))).assignment
+						local Assignment = SlotBinder.get((tostring(value5))).assignment
 						local State = v8.state
 						
-						if T2[v8.view] or State == nil or State.assignment ~= Assignment or State.destination.placeholder ~= Entry.placeholder then
+						if t[v8.view] or State == nil or State.assignment ~= Assignment or State.destination.placeholder ~= Entry.placeholder then
 							local CallbackResult = Callback(Entry, Assignment)
 							v8.state = CallbackResult
 							v8.view.transition(CallbackResult)
@@ -360,7 +355,7 @@ return {
 			end
 		end
 		
-		local function markDirty(Key) --[[ Line: 481 | Recovered 17 calls inlined by the compiler ]]
+		local function _(Key)
 			-- upvalues: Flag2 (ref), Tbl2 (copy), v3 (ref)
 			if not Flag2 then
 				Tbl2[Key] = true
@@ -370,33 +365,41 @@ return {
 		
 		local MarkDirtyOnChange = nil
 		MarkDirtyOnChange = if FFlagViewRecyclerReact084 then function(p1, Callback)
-			-- upvalues: SignalsModule (upval), Flag2 (ref), Tbl2 (copy), v3 (ref), markDirty (copy)
+			-- upvalues: SignalsModule (upval), Flag2 (ref), Tbl2 (copy), v3 (ref)
 			local v9 = nil
 			local Flag = false
 			
 			return SignalsModule.createEffect(function(p2)
-				-- upvalues: Callback (copy), Flag (ref), v9 (ref), p1 (copy), Flag2 (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
+				-- upvalues: Callback (copy), Flag (ref), v9 (ref), p1 (copy), Flag2 (upval), Tbl2 (upval), v3 (upval)
 				local CallbackResult = Callback(p2)
 				
 				if not Flag or v9 ~= CallbackResult then
 					Flag = true
 					v9 = CallbackResult
-					markDirty(p1)
+					
+					if not Flag2 then
+						Tbl2[p1] = true
+						v3()
+					end
 				end
 			end)
 		end elseif FFlagViewRecyclerReact08 then function(p1, Callback)
-			-- upvalues: SignalsModule (upval), Flag2 (ref), Tbl2 (copy), v3 (ref), markDirty (copy)
+			-- upvalues: SignalsModule (upval), Flag2 (ref), Tbl2 (copy), v3 (ref)
 			local v9 = nil
 			local Flag = false
 			
 			return SignalsModule.createEffect(function(p2)
-				-- upvalues: Callback (copy), Flag (ref), v9 (ref), p1 (copy), Flag2 (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
+				-- upvalues: Callback (copy), Flag (ref), v9 (ref), p1 (copy), Flag2 (upval), Tbl2 (upval), v3 (upval)
 				local CallbackResult = Callback(p2)
 				
 				if not Flag or v9 ~= CallbackResult then
 					Flag = true
 					v9 = CallbackResult
-					markDirty(p1)
+					
+					if not Flag2 then
+						Tbl2[p1] = true
+						v3()
+					end
 				end
 			end)
 		end else nil
@@ -417,19 +420,19 @@ return {
 		
 		CompositionPlacement = {
 			register = if FFlagViewRecyclerReact084 then function(ViewType, p1, ParentSignal, ItemSignal, Placeholder)
-				-- upvalues: v4 (ref), Flag2 (ref), Meta (copy), Count (ref), Tbl (copy), MarkDirtyOnChange (ref), Tbl2 (copy), v3 (ref), markDirty (copy)
+				-- upvalues: v4 (ref), Flag2 (ref), self (copy), Count (ref), Tbl (copy), MarkDirtyOnChange (ref), Tbl2 (copy), v3 (ref)
 				return v4(function()
-					-- upvalues: Flag2 (upval), Meta (upval), p1 (copy), Count (upval), Tbl (upval), ViewType (copy), ParentSignal (copy), ItemSignal (copy), Placeholder (copy), MarkDirtyOnChange (upval), Tbl2 (upval), v3 (upval), v4 (upval), markDirty (upval)
+					-- upvalues: Flag2 (upval), self (upval), p1 (copy), Count (upval), Tbl (upval), ViewType (copy), ParentSignal (copy), ItemSignal (copy), Placeholder (copy), MarkDirtyOnChange (upval), Tbl2 (upval), v3 (upval), v4 (upval)
 					assert(not Flag2, "CompositionPlacement: cannot register after destroy")
-					local Entry = Meta[p1]
+					local SelfEntry = self[p1]
 					
-					if Entry == nil then
-						Entry = Count
+					if SelfEntry == nil then
+						SelfEntry = Count
 						Count += 1
-						Meta[p1] = Entry
+						self[p1] = SelfEntry
 					end
-					assert(Tbl[Entry] == nil, "CompositionPlacement: placement is already registered")
-					local Data = {
+					assert(Tbl[SelfEntry] == nil, "CompositionPlacement: placement is already registered")
+					local config = {
 						disposeViewTypeEffect = nil,
 						disposeParentAssignmentEffect = nil,
 						viewType = ViewType,
@@ -437,83 +440,99 @@ return {
 						itemSignal = ItemSignal,
 						placeholder = Placeholder
 					}
-					Tbl[Entry] = Data
-					Data.disposeViewTypeEffect = MarkDirtyOnChange(Entry, ViewType)
-					Data.disposeParentAssignmentEffect = MarkDirtyOnChange(Entry, ParentSignal)
-					local Entry1: number = Entry
-					markDirty(Entry1)
+					Tbl[SelfEntry] = config
+					config.disposeViewTypeEffect = MarkDirtyOnChange(SelfEntry, ViewType)
+					config.disposeParentAssignmentEffect = MarkDirtyOnChange(SelfEntry, ParentSignal)
+					local SelfEntry1: number = SelfEntry
+					
+					if not Flag2 then
+						Tbl2[SelfEntry1] = true
+						v3()
+					end
 					local Flag = true
 					
 					return {
 						setViewType = function(ViewType)
-							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), Data (copy), MarkDirtyOnChange (upval), Entry (ref)
+							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), config (copy), MarkDirtyOnChange (upval), SelfEntry (ref)
 							v4(function()
-								-- upvalues: Flag (upval), Flag2 (upval), Data (upval), ViewType (copy), MarkDirtyOnChange (upval), Entry (upval)
-								if not Flag or Flag2 or Data.viewType == ViewType then return end
-								if Data.disposeViewTypeEffect ~= nil then
-									Data.disposeViewTypeEffect()
+								-- upvalues: Flag (upval), Flag2 (upval), config (upval), ViewType (copy), MarkDirtyOnChange (upval), SelfEntry (upval)
+								if not Flag or Flag2 or config.viewType == ViewType then return end
+								if config.disposeViewTypeEffect ~= nil then
+									config.disposeViewTypeEffect()
 								end
-								Data.viewType = ViewType
-								Data.disposeViewTypeEffect = MarkDirtyOnChange(Entry, ViewType)
+								config.viewType = ViewType
+								config.disposeViewTypeEffect = MarkDirtyOnChange(SelfEntry, ViewType)
 							end)
 						end,
 						setPlaceholder = function(Placeholder)
-							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), Data (copy), Entry (ref), Tbl2 (upval), v3 (upval), markDirty (upval)
+							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), config (copy), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag (upval), Flag2 (upval), Data (upval), Placeholder (copy), Entry (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
-								if Flag and not Flag2 and Data.placeholder ~= Placeholder then
-									Data.placeholder = Placeholder
-									local Entry1 = Entry
-									markDirty(Entry1)
+								-- upvalues: Flag (upval), Flag2 (upval), config (upval), Placeholder (copy), SelfEntry (upval), Tbl2 (upval), v3 (upval)
+								if Flag and not Flag2 and config.placeholder ~= Placeholder then
+									config.placeholder = Placeholder
+									local SelfEntry1 = SelfEntry
+									
+									if not Flag2 then
+										Tbl2[SelfEntry1] = true
+										v3()
+									end
 								end
 							end)
 						end,
 						setItemSignal = function(ItemSignal)
-							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), Data (copy), Entry (ref), Tbl2 (upval), v3 (upval), markDirty (upval)
+							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), config (copy), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag (upval), Flag2 (upval), Data (upval), ItemSignal (copy), Entry (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
-								if Flag and not Flag2 and Data.itemSignal ~= ItemSignal then
-									Data.itemSignal = ItemSignal
-									local Entry1 = Entry
-									markDirty(Entry1)
+								-- upvalues: Flag (upval), Flag2 (upval), config (upval), ItemSignal (copy), SelfEntry (upval), Tbl2 (upval), v3 (upval)
+								if Flag and not Flag2 and config.itemSignal ~= ItemSignal then
+									config.itemSignal = ItemSignal
+									local SelfEntry1 = SelfEntry
+									
+									if not Flag2 then
+										Tbl2[SelfEntry1] = true
+										v3()
+									end
 								end
 							end)
 						end,
 						unregister = function()
-							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), Data (copy), Tbl (upval), Entry (ref), Tbl2 (upval), v3 (upval), markDirty (upval)
+							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), config (copy), Tbl (upval), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag (upval), Flag2 (upval), Data (upval), Tbl (upval), Entry (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
+								-- upvalues: Flag (upval), Flag2 (upval), config (upval), Tbl (upval), SelfEntry (upval), Tbl2 (upval), v3 (upval)
 								if not Flag then return end
 								Flag = false
 								
 								if Flag2 then return end
-								if Data.disposeViewTypeEffect ~= nil then
-									Data.disposeViewTypeEffect()
+								if config.disposeViewTypeEffect ~= nil then
+									config.disposeViewTypeEffect()
 								end
-								if Data.disposeParentAssignmentEffect ~= nil then
-									Data.disposeParentAssignmentEffect()
+								if config.disposeParentAssignmentEffect ~= nil then
+									config.disposeParentAssignmentEffect()
 								end
-								Tbl[Entry] = nil
-								local Entry1 = Entry
-								markDirty(Entry1)
+								Tbl[SelfEntry] = nil
+								local SelfEntry1 = SelfEntry
+								
+								if not Flag2 then
+									Tbl2[SelfEntry1] = true
+									v3()
+								end
 							end)
 						end
 					}
 				end)
 			end elseif FFlagViewRecyclerReact08 then function(ViewType, p1, ParentSignal, ItemSignal, Placeholder)
-				-- upvalues: v4 (ref), Flag2 (ref), Meta (copy), Count (ref), Tbl (copy), MarkDirtyOnChange (ref), Tbl2 (copy), v3 (ref), markDirty (copy)
+				-- upvalues: v4 (ref), Flag2 (ref), self (copy), Count (ref), Tbl (copy), MarkDirtyOnChange (ref), Tbl2 (copy), v3 (ref)
 				return v4(function()
-					-- upvalues: Flag2 (upval), Meta (upval), p1 (copy), Count (upval), Tbl (upval), ViewType (copy), ParentSignal (copy), ItemSignal (copy), Placeholder (copy), MarkDirtyOnChange (upval), Tbl2 (upval), v3 (upval), v4 (upval), markDirty (upval)
+					-- upvalues: Flag2 (upval), self (upval), p1 (copy), Count (upval), Tbl (upval), ViewType (copy), ParentSignal (copy), ItemSignal (copy), Placeholder (copy), MarkDirtyOnChange (upval), Tbl2 (upval), v3 (upval), v4 (upval)
 					assert(not Flag2, "CompositionPlacement: cannot register after destroy")
-					local Entry = Meta[p1]
+					local SelfEntry = self[p1]
 					
-					if Entry == nil then
-						Entry = Count
+					if SelfEntry == nil then
+						SelfEntry = Count
 						Count += 1
-						Meta[p1] = Entry
+						self[p1] = SelfEntry
 					end
-					assert(Tbl[Entry] == nil, "CompositionPlacement: placement is already registered")
-					local Data = {
+					assert(Tbl[SelfEntry] == nil, "CompositionPlacement: placement is already registered")
+					local config = {
 						disposeViewTypeEffect = nil,
 						disposeParentAssignmentEffect = nil,
 						viewType = ViewType,
@@ -521,83 +540,99 @@ return {
 						itemSignal = ItemSignal,
 						placeholder = Placeholder
 					}
-					Tbl[Entry] = Data
-					Data.disposeViewTypeEffect = MarkDirtyOnChange(Entry, ViewType)
-					Data.disposeParentAssignmentEffect = MarkDirtyOnChange(Entry, ParentSignal)
-					local Entry1: number = Entry
-					markDirty(Entry1)
+					Tbl[SelfEntry] = config
+					config.disposeViewTypeEffect = MarkDirtyOnChange(SelfEntry, ViewType)
+					config.disposeParentAssignmentEffect = MarkDirtyOnChange(SelfEntry, ParentSignal)
+					local SelfEntry1: number = SelfEntry
+					
+					if not Flag2 then
+						Tbl2[SelfEntry1] = true
+						v3()
+					end
 					local Flag = true
 					
 					return {
 						setViewType = function(ViewType)
-							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), Data (copy), MarkDirtyOnChange (upval), Entry (ref)
+							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), config (copy), MarkDirtyOnChange (upval), SelfEntry (ref)
 							v4(function()
-								-- upvalues: Flag (upval), Flag2 (upval), Data (upval), ViewType (copy), MarkDirtyOnChange (upval), Entry (upval)
-								if not Flag or Flag2 or Data.viewType == ViewType then return end
-								if Data.disposeViewTypeEffect ~= nil then
-									Data.disposeViewTypeEffect()
+								-- upvalues: Flag (upval), Flag2 (upval), config (upval), ViewType (copy), MarkDirtyOnChange (upval), SelfEntry (upval)
+								if not Flag or Flag2 or config.viewType == ViewType then return end
+								if config.disposeViewTypeEffect ~= nil then
+									config.disposeViewTypeEffect()
 								end
-								Data.viewType = ViewType
-								Data.disposeViewTypeEffect = MarkDirtyOnChange(Entry, ViewType)
+								config.viewType = ViewType
+								config.disposeViewTypeEffect = MarkDirtyOnChange(SelfEntry, ViewType)
 							end)
 						end,
 						setPlaceholder = function(Placeholder)
-							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), Data (copy), Entry (ref), Tbl2 (upval), v3 (upval), markDirty (upval)
+							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), config (copy), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag (upval), Flag2 (upval), Data (upval), Placeholder (copy), Entry (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
-								if Flag and not Flag2 and Data.placeholder ~= Placeholder then
-									Data.placeholder = Placeholder
-									local Entry1 = Entry
-									markDirty(Entry1)
+								-- upvalues: Flag (upval), Flag2 (upval), config (upval), Placeholder (copy), SelfEntry (upval), Tbl2 (upval), v3 (upval)
+								if Flag and not Flag2 and config.placeholder ~= Placeholder then
+									config.placeholder = Placeholder
+									local SelfEntry1 = SelfEntry
+									
+									if not Flag2 then
+										Tbl2[SelfEntry1] = true
+										v3()
+									end
 								end
 							end)
 						end,
 						setItemSignal = function(ItemSignal)
-							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), Data (copy), Entry (ref), Tbl2 (upval), v3 (upval), markDirty (upval)
+							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), config (copy), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag (upval), Flag2 (upval), Data (upval), ItemSignal (copy), Entry (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
-								if Flag and not Flag2 and Data.itemSignal ~= ItemSignal then
-									Data.itemSignal = ItemSignal
-									local Entry1 = Entry
-									markDirty(Entry1)
+								-- upvalues: Flag (upval), Flag2 (upval), config (upval), ItemSignal (copy), SelfEntry (upval), Tbl2 (upval), v3 (upval)
+								if Flag and not Flag2 and config.itemSignal ~= ItemSignal then
+									config.itemSignal = ItemSignal
+									local SelfEntry1 = SelfEntry
+									
+									if not Flag2 then
+										Tbl2[SelfEntry1] = true
+										v3()
+									end
 								end
 							end)
 						end,
 						unregister = function()
-							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), Data (copy), Tbl (upval), Entry (ref), Tbl2 (upval), v3 (upval), markDirty (upval)
+							-- upvalues: v4 (upval), Flag (ref), Flag2 (upval), config (copy), Tbl (upval), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag (upval), Flag2 (upval), Data (upval), Tbl (upval), Entry (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
+								-- upvalues: Flag (upval), Flag2 (upval), config (upval), Tbl (upval), SelfEntry (upval), Tbl2 (upval), v3 (upval)
 								if not Flag then return end
 								Flag = false
 								
 								if Flag2 then return end
-								if Data.disposeViewTypeEffect ~= nil then
-									Data.disposeViewTypeEffect()
+								if config.disposeViewTypeEffect ~= nil then
+									config.disposeViewTypeEffect()
 								end
-								if Data.disposeParentAssignmentEffect ~= nil then
-									Data.disposeParentAssignmentEffect()
+								if config.disposeParentAssignmentEffect ~= nil then
+									config.disposeParentAssignmentEffect()
 								end
-								Tbl[Entry] = nil
-								local Entry1 = Entry
-								markDirty(Entry1)
+								Tbl[SelfEntry] = nil
+								local SelfEntry1 = SelfEntry
+								
+								if not Flag2 then
+									Tbl2[SelfEntry1] = true
+									v3()
+								end
 							end)
 						end
 					}
 				end)
 			end else function(ViewType, p1, Callback, ItemSignal, Placeholder, Active)
-				-- upvalues: v4 (ref), Flag2 (ref), Meta (copy), Count (ref), Tbl (copy), SignalsModule (upval), Tbl2 (copy), v3 (ref), markDirty (copy)
+				-- upvalues: v4 (ref), Flag2 (ref), self (copy), Count (ref), Tbl (copy), SignalsModule (upval), Tbl2 (copy), v3 (ref)
 				return v4(function()
-					-- upvalues: Flag2 (upval), Meta (upval), p1 (copy), Count (upval), Tbl (upval), ViewType (copy), Callback (copy), ItemSignal (copy), Placeholder (copy), Active (copy), SignalsModule (upval), Tbl2 (upval), v3 (upval), v4 (upval), markDirty (upval)
+					-- upvalues: Flag2 (upval), self (upval), p1 (copy), Count (upval), Tbl (upval), ViewType (copy), Callback (copy), ItemSignal (copy), Placeholder (copy), Active (copy), SignalsModule (upval), Tbl2 (upval), v3 (upval), v4 (upval)
 					assert(not Flag2, "CompositionPlacement: cannot register after destroy")
-					local Entry = Meta[p1]
+					local SelfEntry = self[p1]
 					
-					if Entry == nil then
-						Entry = Count
+					if SelfEntry == nil then
+						SelfEntry = Count
 						Count += 1
-						Meta[p1] = Entry
+						self[p1] = SelfEntry
 					end
-					assert(Tbl[Entry] == nil, "CompositionPlacement: placement is already registered")
-					local Data = {
+					assert(Tbl[SelfEntry] == nil, "CompositionPlacement: placement is already registered")
+					local config = {
 						disposeActiveEffect = nil,
 						disposeParentAssignmentEffect = nil,
 						viewType = ViewType,
@@ -606,94 +641,144 @@ return {
 						placeholder = Placeholder,
 						active = Active
 					}
-					Tbl[Entry] = Data
+					Tbl[SelfEntry] = config
 					
-					local function subscribeActive() --[[ Line: 720 | Recovered 2 calls inlined by the compiler ]]
-						-- upvalues: Data (copy), SignalsModule (upval), Entry (ref), Flag2 (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
-						if type(Data.active) == "function" then
-							Data.disposeActiveEffect = SignalsModule.createEffect(function(p2)
-								-- upvalues: Data (upval), Entry (upval), Flag2 (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
-								Data.active(p2)
-								local Entry1 = Entry
-								markDirty(Entry1)
+					local function _()
+						-- upvalues: config (copy), SignalsModule (upval), SelfEntry (ref), Flag2 (upval), Tbl2 (upval), v3 (upval)
+						if type(config.active) == "function" then
+							config.disposeActiveEffect = SignalsModule.createEffect(function(p2)
+								-- upvalues: config (upval), SelfEntry (upval), Flag2 (upval), Tbl2 (upval), v3 (upval)
+								config.active(p2)
+								local v9 = SelfEntry
+								
+								if not Flag2 then
+									Tbl2[v9] = true
+									v3()
+								end
 							end)
 						end
 					end
 					
-					
-					subscribeActive()
+					if type(config.active) == "function" then
+						config.disposeActiveEffect = SignalsModule.createEffect(function(p2)
+							-- upvalues: config (copy), SelfEntry (ref), Flag2 (upval), Tbl2 (upval), v3 (upval)
+							config.active(p2)
+							local v9 = SelfEntry
+							
+							if not Flag2 then
+								Tbl2[v9] = true
+								v3()
+							end
+						end)
+					end
 					local v9 = nil
 					local Flag = false
-					Data.disposeParentAssignmentEffect = SignalsModule.createEffect(function(p2)
-						-- upvalues: Callback (upval), Flag (ref), v9 (ref), Entry (ref), Flag2 (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
+					config.disposeParentAssignmentEffect = SignalsModule.createEffect(function(p2)
+						-- upvalues: Callback (upval), Flag (ref), v9 (ref), SelfEntry (ref), Flag2 (upval), Tbl2 (upval), v3 (upval)
 						local CallbackResult = Callback(p2)
 						
 						if not Flag or v9 ~= CallbackResult then
 							Flag = true
 							v9 = CallbackResult
-							local Entry1 = Entry
-							markDirty(Entry1)
+							local SelfEntry1 = SelfEntry
+							
+							if not Flag2 then
+								Tbl2[SelfEntry1] = true
+								v3()
+							end
 						end
 					end)
-					local Entry1: number = Entry
-					markDirty(Entry1)
+					local SelfEntry1: number = SelfEntry
+					
+					if not Flag2 then
+						Tbl2[SelfEntry1] = true
+						v3()
+					end
 					local Flag1 = true
 					
 					return {
 						setActive = function(Active)
-							-- upvalues: v4 (upval), Flag1 (ref), Flag2 (upval), Data (copy), SignalsModule (upval), Entry (ref), Tbl2 (upval), v3 (upval), subscribeActive (copy), markDirty (upval)
+							-- upvalues: v4 (upval), Flag1 (ref), Flag2 (upval), config (copy), SignalsModule (upval), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag1 (upval), Flag2 (upval), Data (upval), Active (copy), SignalsModule (upval), Entry (upval), Tbl2 (upval), v3 (upval), subscribeActive (upval), markDirty (upval)
-								if not Flag1 or Flag2 or Data.active == Active then return end
-								if Data.disposeActiveEffect ~= nil then
-									Data.disposeActiveEffect()
-									Data.disposeActiveEffect = nil
+								-- upvalues: Flag1 (upval), Flag2 (upval), config (upval), Active (copy), SignalsModule (upval), SelfEntry (upval), Tbl2 (upval), v3 (upval)
+								if not Flag1 or Flag2 or config.active == Active then return end
+								if config.disposeActiveEffect ~= nil then
+									config.disposeActiveEffect()
+									config.disposeActiveEffect = nil
 								end
-								Data.active = Active
-								subscribeActive()
-								local Entry1 = Entry
-								markDirty(Entry1)
+								config.active = Active
+								
+								if type(config.active) == "function" then
+									config.disposeActiveEffect = SignalsModule.createEffect(function(p2)
+										-- upvalues: config (upval), SelfEntry (upval), Flag2 (upval), Tbl2 (upval), v3 (upval)
+										config.active(p2)
+										local v10 = SelfEntry
+										
+										if not Flag2 then
+											Tbl2[v10] = true
+											v3()
+										end
+									end)
+								end
+								local SelfEntry1 = SelfEntry
+								
+								if not Flag2 then
+									Tbl2[SelfEntry1] = true
+									v3()
+								end
 							end)
 						end,
 						setPlaceholder = function(Placeholder)
-							-- upvalues: v4 (upval), Flag1 (ref), Flag2 (upval), Data (copy), Entry (ref), Tbl2 (upval), v3 (upval), markDirty (upval)
+							-- upvalues: v4 (upval), Flag1 (ref), Flag2 (upval), config (copy), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag1 (upval), Flag2 (upval), Data (upval), Placeholder (copy), Entry (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
-								if Flag1 and not Flag2 and Data.placeholder ~= Placeholder then
-									Data.placeholder = Placeholder
-									local Entry1 = Entry
-									markDirty(Entry1)
+								-- upvalues: Flag1 (upval), Flag2 (upval), config (upval), Placeholder (copy), SelfEntry (upval), Tbl2 (upval), v3 (upval)
+								if Flag1 and not Flag2 and config.placeholder ~= Placeholder then
+									config.placeholder = Placeholder
+									local SelfEntry1 = SelfEntry
+									
+									if not Flag2 then
+										Tbl2[SelfEntry1] = true
+										v3()
+									end
 								end
 							end)
 						end,
 						setItemSignal = function(ItemSignal)
-							-- upvalues: v4 (upval), Flag1 (ref), Flag2 (upval), Data (copy), Entry (ref), Tbl2 (upval), v3 (upval), markDirty (upval)
+							-- upvalues: v4 (upval), Flag1 (ref), Flag2 (upval), config (copy), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag1 (upval), Flag2 (upval), Data (upval), ItemSignal (copy), Entry (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
-								if Flag1 and not Flag2 and Data.itemSignal ~= ItemSignal then
-									Data.itemSignal = ItemSignal
-									local Entry1 = Entry
-									markDirty(Entry1)
+								-- upvalues: Flag1 (upval), Flag2 (upval), config (upval), ItemSignal (copy), SelfEntry (upval), Tbl2 (upval), v3 (upval)
+								if Flag1 and not Flag2 and config.itemSignal ~= ItemSignal then
+									config.itemSignal = ItemSignal
+									local SelfEntry1 = SelfEntry
+									
+									if not Flag2 then
+										Tbl2[SelfEntry1] = true
+										v3()
+									end
 								end
 							end)
 						end,
 						unregister = function()
-							-- upvalues: v4 (upval), Flag1 (ref), Flag2 (upval), Data (copy), Tbl (upval), Entry (ref), Tbl2 (upval), v3 (upval), markDirty (upval)
+							-- upvalues: v4 (upval), Flag1 (ref), Flag2 (upval), config (copy), Tbl (upval), SelfEntry (ref), Tbl2 (upval), v3 (upval)
 							v4(function()
-								-- upvalues: Flag1 (upval), Flag2 (upval), Data (upval), Tbl (upval), Entry (upval), Tbl2 (upval), v3 (upval), markDirty (upval)
+								-- upvalues: Flag1 (upval), Flag2 (upval), config (upval), Tbl (upval), SelfEntry (upval), Tbl2 (upval), v3 (upval)
 								if not Flag1 then return end
 								Flag1 = false
 								
 								if Flag2 then return end
-								if Data.disposeActiveEffect ~= nil then
-									Data.disposeActiveEffect()
+								if config.disposeActiveEffect ~= nil then
+									config.disposeActiveEffect()
 								end
-								if Data.disposeParentAssignmentEffect ~= nil then
-									Data.disposeParentAssignmentEffect()
+								if config.disposeParentAssignmentEffect ~= nil then
+									config.disposeParentAssignmentEffect()
 								end
-								Tbl[Entry] = nil
-								local Entry1 = Entry
-								markDirty(Entry1)
+								Tbl[SelfEntry] = nil
+								local SelfEntry1 = SelfEntry
+								
+								if not Flag2 then
+									Tbl2[SelfEntry1] = true
+									v3()
+								end
 							end)
 						end
 					}
@@ -706,36 +791,36 @@ return {
 				table.clear(Tbl2)
 				
 				if FFlagViewRecyclerReact084 then
-					for _, Value in Tbl do
-						if Value.disposeViewTypeEffect ~= nil then
-							Value.disposeViewTypeEffect()
+					for _, value in Tbl do
+						if value.disposeViewTypeEffect ~= nil then
+							value.disposeViewTypeEffect()
 						end
-						if Value.disposeParentAssignmentEffect ~= nil then
-							Value.disposeParentAssignmentEffect()
+						if value.disposeParentAssignmentEffect ~= nil then
+							value.disposeParentAssignmentEffect()
 						end
 					end
 					NewPlacement.destroy()
 				elseif FFlagViewRecyclerReact08 then
-					for _, Value in Tbl do
-						if Value.disposeViewTypeEffect ~= nil then
-							Value.disposeViewTypeEffect()
+					for _, value1 in Tbl do
+						if value1.disposeViewTypeEffect ~= nil then
+							value1.disposeViewTypeEffect()
 						end
-						if Value.disposeParentAssignmentEffect ~= nil then
-							Value.disposeParentAssignmentEffect()
+						if value1.disposeParentAssignmentEffect ~= nil then
+							value1.disposeParentAssignmentEffect()
 						end
 					end
 					NewPlacement.destroy()
 				else
-					for _, Value in Tbl do
-						if Value.disposeActiveEffect ~= nil then
-							Value.disposeActiveEffect()
+					for _, value2 in Tbl do
+						if value2.disposeActiveEffect ~= nil then
+							value2.disposeActiveEffect()
 						end
-						if Value.disposeParentAssignmentEffect ~= nil then
-							Value.disposeParentAssignmentEffect()
+						if value2.disposeParentAssignmentEffect ~= nil then
+							value2.disposeParentAssignmentEffect()
 						end
 					end
-					for _, Value in v1 do
-						Value.view.transition(nil)
+					for _, value3 in v1 do
+						value3.view.transition(nil)
 					end
 					SlotBinder.destroy()
 				end

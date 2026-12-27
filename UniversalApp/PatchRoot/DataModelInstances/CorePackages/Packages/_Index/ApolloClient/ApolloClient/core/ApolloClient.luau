@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
@@ -40,10 +37,10 @@ Module.__index = Module
 
 function Module.new(p1)
 	-- upvalues: Module (copy), Boolean (copy), HttpLink (copy), ApolloLink (copy), InvariantError (copy), SetTimeoutFunction (copy), Version (copy), LocalState (copy), QueryManager (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.defaultOptions = {}
-	Meta.resetStoreCallbacks = {}
-	Meta.clearStoreCallbacks = {}
+	local self = setmetatable({}, Module)
+	self.defaultOptions = {}
+	self.resetStoreCallbacks = {}
+	self.clearStoreCallbacks = {}
 	local Uri = p1.uri
 	local Credentials = p1.credentials
 	local Headers = p1.headers
@@ -56,7 +53,7 @@ function Module.new(p1)
 	local Version1 = p1.version
 	local SsrMode = p1.ssrMode ~= nil and p1.ssrMode
 	local SsrForceFetchDelay = if p1.ssrForceFetchDelay == nil then 0 else p1.ssrForceFetchDelay
-	local Dev = if p1.connectToDevTools == nil then typeof(_G) == "table" and (not Boolean.toJSBoolean(_G.__APOLLO_CLIENT__) and _G.__DEV__) else p1.connectToDevTools
+	local DEV = if p1.connectToDevTools == nil then typeof(_G) == "table" and (not Boolean.toJSBoolean(_G.__APOLLO_CLIENT__) and _G.__DEV__) else p1.connectToDevTools
 	local NoQueryDeduplication = p1.queryDeduplication == nil or p1.queryDeduplication
 	local AssumeImmutableResults = p1.assumeImmutableResults ~= nil and p1.assumeImmutableResults
 	local Link = p1.link
@@ -67,40 +64,40 @@ function Module.new(p1)
 	if not Boolean.toJSBoolean(Cache) then
 		error(InvariantError.new("To initialize Apollo Client, you must specify a 'cache' property in the options object. \nFor more information, please visit: https://go.apollo.dev/c/docs"))
 	end
-	Meta.link = Link
-	Meta.cache = Cache
-	Meta.disableNetworkFetches = Boolean.toJSBoolean(SsrMode) and SsrMode or SsrForceFetchDelay > 0
-	Meta.queryDeduplication = NoQueryDeduplication
-	Meta.defaultOptions = Boolean.toJSBoolean(DefaultOptions) and DefaultOptions or {}
-	Meta.typeDefs = TypeDefs
+	self.link = Link
+	self.cache = Cache
+	self.disableNetworkFetches = Boolean.toJSBoolean(SsrMode) and SsrMode or SsrForceFetchDelay > 0
+	self.queryDeduplication = NoQueryDeduplication
+	self.defaultOptions = Boolean.toJSBoolean(DefaultOptions) and DefaultOptions or {}
+	self.typeDefs = TypeDefs
 	
 	if Boolean.toJSBoolean(SsrForceFetchDelay) then
 		SetTimeoutFunction(function()
-			-- upvalues: Meta (copy)
-			Meta.disableNetworkFetches = false
+			-- upvalues: self (copy)
+			self.disableNetworkFetches = false
 			
-			return Meta.disableNetworkFetches
+			return self.disableNetworkFetches
 		end, SsrForceFetchDelay)
 	end
-	Meta.version = Version
-	Meta.localState = LocalState.new({
+	self.version = Version
+	self.localState = LocalState.new({
 		cache = Cache,
-		client = Meta,
+		client = self,
 		resolvers = Resolvers,
 		fragmentMatcher = FragmentMatcher
 	})
-	Meta.queryManager = QueryManager.new({
-		cache = Meta.cache,
-		link = Meta.link,
+	self.queryManager = QueryManager.new({
+		cache = self.cache,
+		link = self.link,
 		queryDeduplication = NoQueryDeduplication,
 		ssrMode = SsrMode,
 		clientAwareness = { name = Name, version = Version1 },
-		localState = Meta.localState,
+		localState = self.localState,
 		assumeImmutableResults = AssumeImmutableResults,
-		onBroadcast = if Dev then function() end else nil
+		onBroadcast = if DEV then function() end else nil
 	})
 	
-	return Meta
+	return self
 end
 
 function Module:stop()

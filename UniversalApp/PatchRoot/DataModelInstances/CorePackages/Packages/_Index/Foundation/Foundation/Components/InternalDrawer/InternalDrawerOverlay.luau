@@ -1,13 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
-local ReactOtterModule = require(Parent.ReactOtter)
 local ReactRobloxModule = require(Parent.ReactRoblox)
-local UseAnimatedBindingFunction = ReactOtterModule.useAnimatedBinding
+local UseAnimatedBindingFunction = require(Parent.ReactOtter).useAnimatedBinding
 local BackdropModule = require(Foundation.Components.Backdrop)
 local ConstantsModule = require(Foundation.Constants)
 local OnCloseCallbackReasonModule = require(Foundation.Enums.OnCloseCallbackReason)
@@ -28,7 +24,7 @@ local InternalDrawerShadowModule = require(Foundation.Enums.InternalDrawerShadow
 local InternalDrawerSideModule = require(Foundation.Enums.InternalDrawerSide)
 local _ = require(script.Parent.Types)
 
-local function assignForwardedRef(Callback: (any) -> (), Current)
+local function _(Callback: (any) -> (), Current)
 	if typeof(Callback) == "function" then
 		Callback(Current)
 		
@@ -50,7 +46,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 	local Surface = UseInternalDrawerVariantsModuleResult.surface
 	local OuterBleed = p1.outerBleed or 0
 	local UseSurfaceWidthModuleResult, UseSurfaceWidthModuleResult2 = UseSurfaceWidthModule(p1.width, Surface.margin, OuterBleed)
-	local Data = if OuterBleed > 0 then if p1.side == InternalDrawerSideModule.End then { right = UDim.new(0, OuterBleed) } else { left = UDim.new(0, OuterBleed) } else nil
+	local Config = if OuterBleed > 0 then if p1.side == InternalDrawerSideModule.End then { right = UDim.new(0, OuterBleed) } else { left = UDim.new(0, OuterBleed) } else nil
 	local UseRefResult = ReactModule.useRef(p1.isOpen)
 	UseRefResult.current = p1.isOpen
 	local UseRefResult1 = ReactModule.useRef(nil)
@@ -152,6 +148,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 			UseRefResult5.current = false
 			UseRefResult8.current = p1.isOpen and UseRefResult10.current ~= nil
 			DrawerMotionModule.animate(UseMemoResult, p1.isOpen, UseTokensModuleResult, ReducedMotion)
+			
+			return
 		end
 	end, { p1.isOpen, NoIsOpen1, NoIsOpen, ReducedMotion })
 	local UseResult1 = ReactModule.useCallback(function()
@@ -164,11 +162,11 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 	local Side = p1.side
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: UseMemoResult1 (copy), OuterBleed (copy), Side (copy), InternalDrawerSideModule (upval), UseSurfaceWidthModuleResult (copy), Surface (copy)
-		return UseMemoResult1:map(function(A: number): UDim2
+		return UseMemoResult1:map(function(p2: number): UDim2
 			-- upvalues: OuterBleed (upval), Side (upval), InternalDrawerSideModule (upval), UseSurfaceWidthModuleResult (upval), Surface (upval)
-			local ScaledOuterBleed = (1 - A) * OuterBleed
+			local ScaledOuterBleed = (1 - p2) * OuterBleed
 			
-			return UDim2.new(Surface.anchorScaleX, if Side == InternalDrawerSideModule.End then -A * (UseSurfaceWidthModuleResult + Surface.margin) + ScaledOuterBleed else Surface.openOffsetSign * Surface.margin * A + Surface.hiddenOffsetSign * ((1 - A) * UseSurfaceWidthModuleResult + OuterBleed + ScaledOuterBleed), 0, Surface.margin)
+			return UDim2.new(Surface.anchorScaleX, if Side == InternalDrawerSideModule.End then -p2 * (UseSurfaceWidthModuleResult + Surface.margin) + ScaledOuterBleed else Surface.openOffsetSign * Surface.margin * p2 + Surface.hiddenOffsetSign * ((1 - p2) * UseSurfaceWidthModuleResult + OuterBleed + ScaledOuterBleed), 0, Surface.margin)
 		end)
 	end, {
 		UseMemoResult1,
@@ -199,7 +197,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Callback)
 		}, {
 			Content = ReactModule.createElement(ViewModule, {
 				tag = "col size-full",
-				padding = Data,
+				padding = Config,
 				testId = `{p1.testId}--column`
 			}, ReactModule.createElement(ElevationOwnerScope, { owner = Elevation }, {
 				Header = if p1.header == nil then nil else ReactModule.createElement(ViewModule, {

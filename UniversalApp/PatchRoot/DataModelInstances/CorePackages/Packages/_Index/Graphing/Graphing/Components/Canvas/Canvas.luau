@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local Graphing = script:FindFirstAncestor("Graphing")
+﻿local Graphing = script:FindFirstAncestor("Graphing")
 local Parent = Graphing.Parent
 local DashModule = require(Parent.Dash)
 local ReactModule = require(Parent.React)
@@ -16,12 +13,8 @@ function Canvas(Frame, p1)
 	local UseRefResult = ReactModule.useRef(nil)
 	local Position = if Frame.Position then Frame.Position else UDim2.fromOffset(0, 0)
 	local Size = if Frame.Size then Frame.Size else UDim2.fromScale(1, 1)
-	local ViewportPaddingLeft = if Frame.ViewportPaddingLeft then Frame.ViewportPaddingLeft else UDim.new(0, 25)
-	local ViewportPaddingRight = if Frame.ViewportPaddingRight then Frame.ViewportPaddingRight else UDim.new(0, 25)
-	local ViewportPaddingTop = if Frame.ViewportPaddingTop then Frame.ViewportPaddingTop else UDim.new(0, 25)
-	local ViewportPaddingBottom = if Frame.ViewportPaddingBottom then Frame.ViewportPaddingBottom else UDim.new(0, 25)
-	local _UDim2 = UDim2.new(ViewportPaddingLeft, ViewportPaddingTop)
-	local _UDim2_1 = UDim2.new(ViewportPaddingRight, ViewportPaddingBottom)
+	local _UDim2 = UDim2.new(if Frame.ViewportPaddingLeft then Frame.ViewportPaddingLeft else UDim.new(0, 25), if Frame.ViewportPaddingTop then Frame.ViewportPaddingTop else UDim.new(0, 25))
+	local _UDim2_1 = UDim2.new(if Frame.ViewportPaddingRight then Frame.ViewportPaddingRight else UDim.new(0, 25), if Frame.ViewportPaddingBottom then Frame.ViewportPaddingBottom else UDim.new(0, 25))
 	local UseRefResult1 = ReactModule.useRef(nil)
 	
 	if UseRefResult1.current == nil then

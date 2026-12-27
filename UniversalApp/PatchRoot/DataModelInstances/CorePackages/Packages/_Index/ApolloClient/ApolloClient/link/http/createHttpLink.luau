@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -46,7 +43,7 @@ return {
 		if not Boolean.toJSBoolean(FetchFunction) then
 			FetchFunction = _G.fetch
 		end
-		local Data = {
+		local config = {
 			http = { includeExtensions = IncludeExtensions },
 			options = AssignResult.fetchOptions,
 			credentials = AssignResult.credentials,
@@ -54,27 +51,27 @@ return {
 		}
 		
 		return ApolloLink.new(function(_, p2)
-			-- upvalues: SelectURIFunction (upval), Graphql (copy), Boolean (upval), Object (upval), SelectHttpOptionsAndBodyFunction (upval), FallbackHttpConfig (upval), Data (copy), IncludeUnusedVariables (copy), Set (upval), VisitFunction (upval), CreateSignalIfSupportedFunction (upval), UseGETForQueries (copy), Array (upval), RewriteURIForGETFunction (upval), FromErrorFunction (upval), SerializeFetchParameterFunction (upval), Observable (upval), FetchFunction (ref), ParseAndCheckHttpResponseFunction (upval)
+			-- upvalues: SelectURIFunction (upval), Graphql (copy), Boolean (upval), Object (upval), SelectHttpOptionsAndBodyFunction (upval), FallbackHttpConfig (upval), config (copy), IncludeUnusedVariables (copy), Set (upval), VisitFunction (upval), CreateSignalIfSupportedFunction (upval), UseGETForQueries (copy), Array (upval), RewriteURIForGETFunction (upval), FromErrorFunction (upval), SerializeFetchParameterFunction (upval), Observable (upval), FetchFunction (ref), ParseAndCheckHttpResponseFunction (upval)
 			local SelectURIResult = SelectURIFunction(p2, Graphql)
 			local Context = p2:getContext()
-			local T = {}
+			local t = {}
 			
 			if Boolean.toJSBoolean(Context.clientAwareness) then
 				local Name = Context.clientAwareness.name
 				local Version = Context.clientAwareness.version
 				
 				if Boolean.toJSBoolean(Name) then
-					T["apollographql-client-name"] = Name
+					t["apollographql-client-name"] = Name
 				end
 				if Boolean.toJSBoolean(Version) then
-					T["apollographql-client-version"] = Version
+					t["apollographql-client-version"] = Version
 				end
 			end
-			local SelectHttpOptionsAndBodyResult = SelectHttpOptionsAndBodyFunction(p2, FallbackHttpConfig, Data, {
+			local SelectHttpOptionsAndBodyResult = SelectHttpOptionsAndBodyFunction(p2, FallbackHttpConfig, config, {
 				http = Context.http,
 				options = Context.fetchOptions,
 				credentials = Context.credentials,
-				headers = Object.assign({}, T, Context.headers)
+				headers = Object.assign({}, t, Context.headers)
 			})
 			local Options = SelectHttpOptionsAndBodyResult.options
 			local Body = SelectHttpOptionsAndBodyResult.body

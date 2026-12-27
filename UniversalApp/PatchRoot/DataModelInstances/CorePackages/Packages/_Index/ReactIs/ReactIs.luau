@@ -1,28 +1,25 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 local ReactSymbols = require(Parent.Shared).ReactSymbols
-local ReactContextType = ReactSymbols.REACT_CONTEXT_TYPE
-local ReactElementType = ReactSymbols.REACT_ELEMENT_TYPE
-local ReactForwardRefType = ReactSymbols.REACT_FORWARD_REF_TYPE
-local ReactFragmentType = ReactSymbols.REACT_FRAGMENT_TYPE
-local ReactLazyType = ReactSymbols.REACT_LAZY_TYPE
-local ReactMemoType = ReactSymbols.REACT_MEMO_TYPE
-local ReactPortalType = ReactSymbols.REACT_PORTAL_TYPE
-local ReactProfilerType = ReactSymbols.REACT_PROFILER_TYPE
-local ReactProviderType = ReactSymbols.REACT_PROVIDER_TYPE
-local ReactStrictModeType = ReactSymbols.REACT_STRICT_MODE_TYPE
-local ReactSuspenseType = ReactSymbols.REACT_SUSPENSE_TYPE
-local ReactSuspenseListType = ReactSymbols.REACT_SUSPENSE_LIST_TYPE
+local REACTCONTEXTTYPE = ReactSymbols.REACT_CONTEXT_TYPE
+local REACTELEMENTTYPE = ReactSymbols.REACT_ELEMENT_TYPE
+local REACTFORWARDREFTYPE = ReactSymbols.REACT_FORWARD_REF_TYPE
+local REACTFRAGMENTTYPE = ReactSymbols.REACT_FRAGMENT_TYPE
+local REACTLAZYTYPE = ReactSymbols.REACT_LAZY_TYPE
+local REACTMEMOTYPE = ReactSymbols.REACT_MEMO_TYPE
+local REACTPORTALTYPE = ReactSymbols.REACT_PORTAL_TYPE
+local REACTPROFILERTYPE = ReactSymbols.REACT_PROFILER_TYPE
+local REACTPROVIDERTYPE = ReactSymbols.REACT_PROVIDER_TYPE
+local REACTSTRICTMODETYPE = ReactSymbols.REACT_STRICT_MODE_TYPE
+local REACTSUSPENSETYPE = ReactSymbols.REACT_SUSPENSE_TYPE
+local REACTSUSPENSELISTTYPE = ReactSymbols.REACT_SUSPENSE_LIST_TYPE
 local IsValidElementType = require(Parent.Shared).isValidElementType
-local ReactBindingType = ReactSymbols.REACT_BINDING_TYPE
+local REACTBINDINGTYPE = ReactSymbols.REACT_BINDING_TYPE
 local v1 = require(Parent.SafeFlags).createGetFFlag("ReactIsProtectedTypeOf", false)()
 
 local function typeOf(p1)
-	-- upvalues: v1 (copy), ReactElementType (copy), ReactFragmentType (copy), ReactProfilerType (copy), ReactStrictModeType (copy), ReactSuspenseType (copy), ReactSuspenseListType (copy), ReactContextType (copy), ReactForwardRefType (copy), ReactLazyType (copy), ReactMemoType (copy), ReactProviderType (copy), ReactPortalType (copy), ReactBindingType (copy)
+	-- upvalues: v1 (copy), REACTELEMENTTYPE (copy), REACTFRAGMENTTYPE (copy), REACTPROFILERTYPE (copy), REACTSTRICTMODETYPE (copy), REACTSUSPENSETYPE (copy), REACTSUSPENSELISTTYPE (copy), REACTCONTEXTTYPE (copy), REACTFORWARDREFTYPE (copy), REACTLAZYTYPE (copy), REACTMEMOTYPE (copy), REACTPROVIDERTYPE (copy), REACTPORTALTYPE (copy), REACTBINDINGTYPE (copy)
 	if typeof(p1) == "table" and p1 ~= nil then
 		local Result = nil
 		if v1 then
@@ -38,17 +35,17 @@ local function typeOf(p1)
 		else
 			Result = p1["$$typeof"]
 		end
-		if Result == ReactElementType then
+		if Result == REACTELEMENTTYPE then
 			local Type = p1.type
 			
-			if Type == ReactFragmentType or Type == ReactProfilerType or Type == ReactStrictModeType or Type == ReactSuspenseType or Type == ReactSuspenseListType then
+			if Type == REACTFRAGMENTTYPE or Type == REACTPROFILERTYPE or Type == REACTSTRICTMODETYPE or Type == REACTSUSPENSETYPE or Type == REACTSUSPENSELISTTYPE then
 				return Type
 			else
 				local Typeof1 = Type and (typeof(Type) == "table" and Type["$$typeof"])
 				
-				return if Typeof1 == ReactContextType or Typeof1 == ReactForwardRefType or Typeof1 == ReactLazyType or Typeof1 == ReactMemoType or Typeof1 == ReactProviderType then Typeof1 else Result
+				return if Typeof1 == REACTCONTEXTTYPE or Typeof1 == REACTFORWARDREFTYPE or Typeof1 == REACTLAZYTYPE or Typeof1 == REACTMEMOTYPE or Typeof1 == REACTPROVIDERTYPE then Typeof1 else Result
 			end
-		elseif Result == ReactPortalType or Result == ReactBindingType then
+		elseif Result == REACTPORTALTYPE or Result == REACTBINDINGTYPE then
 			return Result
 		end
 	end
@@ -60,17 +57,17 @@ local Flag1 = false
 
 return {
 	typeOf = typeOf,
-	ContextConsumer = ReactContextType,
-	ContextProvider = ReactProviderType,
-	Element = ReactElementType,
-	ForwardRef = ReactForwardRefType,
-	Fragment = ReactFragmentType,
-	Lazy = ReactLazyType,
-	Memo = ReactMemoType,
-	Portal = ReactPortalType,
-	Profiler = ReactProfilerType,
-	StrictMode = ReactStrictModeType,
-	Suspense = ReactSuspenseType,
+	ContextConsumer = REACTCONTEXTTYPE,
+	ContextProvider = REACTPROVIDERTYPE,
+	Element = REACTELEMENTTYPE,
+	ForwardRef = REACTFORWARDREFTYPE,
+	Fragment = REACTFRAGMENTTYPE,
+	Lazy = REACTLAZYTYPE,
+	Memo = REACTMEMOTYPE,
+	Portal = REACTPORTALTYPE,
+	Profiler = REACTPROFILERTYPE,
+	StrictMode = REACTSTRICTMODETYPE,
+	Suspense = REACTSUSPENSETYPE,
 	Binding = ReactSymbols.REACT_BINDING_TYPE,
 	isValidElementType = IsValidElementType,
 	isAsyncMode = function(_): boolean
@@ -90,51 +87,51 @@ return {
 		return false
 	end,
 	isContextConsumer = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactContextType (copy)
-		return typeOf(p1) == ReactContextType
+		-- upvalues: typeOf (copy), REACTCONTEXTTYPE (copy)
+		return typeOf(p1) == REACTCONTEXTTYPE
 	end,
 	isContextProvider = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactProviderType (copy)
-		return typeOf(p1) == ReactProviderType
+		-- upvalues: typeOf (copy), REACTPROVIDERTYPE (copy)
+		return typeOf(p1) == REACTPROVIDERTYPE
 	end,
 	isElement = function(p1): boolean
-		-- upvalues: ReactElementType (copy)
-		return typeof(p1) == "table" and (p1 ~= nil and p1["$$typeof"] == ReactElementType)
+		-- upvalues: REACTELEMENTTYPE (copy)
+		return typeof(p1) == "table" and (p1 ~= nil and p1["$$typeof"] == REACTELEMENTTYPE)
 	end,
 	isForwardRef = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactForwardRefType (copy)
-		return typeOf(p1) == ReactForwardRefType
+		-- upvalues: typeOf (copy), REACTFORWARDREFTYPE (copy)
+		return typeOf(p1) == REACTFORWARDREFTYPE
 	end,
 	isFragment = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactFragmentType (copy)
-		return typeOf(p1) == ReactFragmentType
+		-- upvalues: typeOf (copy), REACTFRAGMENTTYPE (copy)
+		return typeOf(p1) == REACTFRAGMENTTYPE
 	end,
 	isLazy = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactLazyType (copy)
-		return typeOf(p1) == ReactLazyType
+		-- upvalues: typeOf (copy), REACTLAZYTYPE (copy)
+		return typeOf(p1) == REACTLAZYTYPE
 	end,
 	isMemo = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactMemoType (copy)
-		return typeOf(p1) == ReactMemoType
+		-- upvalues: typeOf (copy), REACTMEMOTYPE (copy)
+		return typeOf(p1) == REACTMEMOTYPE
 	end,
 	isPortal = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactPortalType (copy)
-		return typeOf(p1) == ReactPortalType
+		-- upvalues: typeOf (copy), REACTPORTALTYPE (copy)
+		return typeOf(p1) == REACTPORTALTYPE
 	end,
 	isProfiler = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactProfilerType (copy)
-		return typeOf(p1) == ReactProfilerType
+		-- upvalues: typeOf (copy), REACTPROFILERTYPE (copy)
+		return typeOf(p1) == REACTPROFILERTYPE
 	end,
 	isStrictMode = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactStrictModeType (copy)
-		return typeOf(p1) == ReactStrictModeType
+		-- upvalues: typeOf (copy), REACTSTRICTMODETYPE (copy)
+		return typeOf(p1) == REACTSTRICTMODETYPE
 	end,
 	isSuspense = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactSuspenseType (copy)
-		return typeOf(p1) == ReactSuspenseType
+		-- upvalues: typeOf (copy), REACTSUSPENSETYPE (copy)
+		return typeOf(p1) == REACTSUSPENSETYPE
 	end,
 	isBinding = function(p1): boolean
-		-- upvalues: typeOf (copy), ReactBindingType (copy)
-		return typeOf(p1) == ReactBindingType
+		-- upvalues: typeOf (copy), REACTBINDINGTYPE (copy)
+		return typeOf(p1) == REACTBINDINGTYPE
 	end
 }

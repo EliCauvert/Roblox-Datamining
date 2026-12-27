@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
+﻿local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local Axis = require(ViewRecyclerReact.Parent.ViewRecycler).Axis
 local ItemHooksModule = require(ViewRecyclerReact.ReactAdapter.ItemHooks)
 local ReactModule = require(ViewRecyclerReact.Parent.React)
@@ -31,15 +28,11 @@ local function createItemViewType(p1)
 		local Current = UseRefResult.current
 		local Current1 = UseRefResult1.current
 		
-		if Current == nil or Current1 == nil then
-			return nil
-		else
-			return CreateElementFunction(Component, {
-				item = Current.value,
-				index = Current1,
-				pending = p2.pending
-			})
-		end
+		return if Current == nil or Current1 == nil then nil else CreateElementFunction(Component, {
+			item = Current.value,
+			index = Current1,
+			pending = p2.pending
+		})
 	end, {
 		readiness = p1.readiness or RecyclableViewReadinessModule.ReadyOnCommit,
 		hideWhilePending = p1.hideWhilePending
@@ -59,17 +52,17 @@ return {
 				local GetItemComponentFunction = p2.getItemComponent
 				assert(type(ItemComponents) == "table" and #ItemComponents > 0, "createVirtualList: itemComponents must be a non-empty array")
 				assert(type(GetItemComponentFunction) == "function", "createVirtualList: getItemComponent must be a function")
-				local T = {}
+				local t = {}
 				
-				for _, ItemComponent in ItemComponents do
-					local ComponentFunction = ItemComponent.component
+				for _, itemComponent in ItemComponents do
+					local ComponentFunction = itemComponent.component
 					assert(type(ComponentFunction) == "function", "createVirtualList: component must be a React component")
-					assert(T[ComponentFunction] == nil, "createVirtualList: each component may be declared only once")
-					T[ComponentFunction] = createItemViewType(ItemComponent)
+					assert(t[ComponentFunction] == nil, "createVirtualList: each component may be declared only once")
+					t[ComponentFunction] = createItemViewType(itemComponent)
 				end
 				ItemViewType = function(p3, p4)
-					-- upvalues: GetItemComponentFunction (copy), T (copy)
-					local Entry = T[GetItemComponentFunction(p3, p4)]
+					-- upvalues: GetItemComponentFunction (copy), t (copy)
+					local Entry = t[GetItemComponentFunction(p3, p4)]
 					assert(Entry ~= nil, "createVirtualList: getItemComponent returned an undeclared component")
 					
 					return Entry

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local JestGlobalsModule = require(script:FindFirstAncestor("MarkdownCore").Parent.Dev.JestGlobals)
+﻿local JestGlobalsModule = require(script:FindFirstAncestor("MarkdownCore").Parent.Dev.JestGlobals)
 local BeforeAllFunction: (any) -> () = JestGlobalsModule.beforeAll
 local ExpectFunction = JestGlobalsModule.expect
 local Jest = JestGlobalsModule.jest

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Enums.InputSize)
 local _ = require(Foundation.Components.Types)
@@ -9,15 +6,15 @@ local ViewModule = require(Foundation.Components.View)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local ListContextModule = require(script.Parent.ListContext)
-local Config = {
+local config = {
 	testId = "--foundation-list",
 	hasDivider = { hasDivider = true, isInset = true },
 	isContained = { isContained = false, hasMargin = true }
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Config (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ListContextModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Config)
+	-- upvalues: WithDefaultsModule (copy), config (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), ListContextModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local HasDivider = if type(WithDefaultsModuleResult.hasDivider) == "boolean" then WithDefaultsModuleResult.hasDivider else WithDefaultsModuleResult.hasDivider.hasDivider
 	local Largest = 0
 	

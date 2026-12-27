@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoduxModule = require(Parent1.Rodux)
 local LlamaModule = require(Parent1.llama)
@@ -9,13 +6,13 @@ local Actions = Parent.Actions
 local RecommendationCreatedModule = require(Actions.RecommendationCreated)
 local FriendRequestDeclinedModule = require(Actions.FriendRequestDeclined)
 local _ = require(Parent.roduxFriendsTypes)
-local T = {}
+local t = {}
 
 return function(p1)
-	-- upvalues: RoduxModule (copy), T (copy), RecommendationCreatedModule (copy), LlamaModule (copy), FriendRequestDeclinedModule (copy)
+	-- upvalues: RoduxModule (copy), t (copy), RecommendationCreatedModule (copy), LlamaModule (copy), FriendRequestDeclinedModule (copy)
 	local FriendsNetworking = p1.friendsNetworking
 	
-	return RoduxModule.createReducer(T, {
+	return RoduxModule.createReducer(t, {
 		[RecommendationCreatedModule.name] = function(p2, p3)
 			-- upvalues: LlamaModule (upval)
 			local RecommendedUser = p3.payload.recommendedUser
@@ -51,8 +48,8 @@ return function(p1)
 			end, {})))
 		end,
 		[FriendsNetworking.DeclineAllFriendRequests.Succeeded.name] = function(_)
-			-- upvalues: T (upval)
-			return T
+			-- upvalues: t (upval)
+			return t
 		end
 	})
 end

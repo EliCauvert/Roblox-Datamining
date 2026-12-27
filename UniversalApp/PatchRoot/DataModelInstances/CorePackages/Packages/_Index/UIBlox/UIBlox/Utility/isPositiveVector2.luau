@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local TModule = require(script.Parent.Parent.Parent.t)
+﻿local TModule = require(script.Parent.Parent.Parent.t)
 
 return (TModule.intersection(TModule.Vector2, function(Vector)
 	if Vector.X < 0 or Vector.Y < 0 then

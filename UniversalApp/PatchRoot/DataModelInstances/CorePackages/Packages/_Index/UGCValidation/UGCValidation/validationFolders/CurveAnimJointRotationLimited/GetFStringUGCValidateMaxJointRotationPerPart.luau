@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local GetFStringUGCValidateMaxJointRotationModule = require(script.Parent.GetFStringUGCValidateMaxJointRotation)
+﻿local GetFStringUGCValidateMaxJointRotationModule = require(script.Parent.GetFStringUGCValidateMaxJointRotation)
 
 local function getFallbackValue()
 	-- upvalues: GetFStringUGCValidateMaxJointRotationModule (copy)
@@ -22,7 +19,7 @@ game:DefineFastString("UGCValidateMaxJointRotationLeftFoot", "")
 game:DefineFastString("UGCValidateMaxJointRotationRightUpperLeg", "")
 game:DefineFastString("UGCValidateMaxJointRotationRightLowerLeg", "")
 game:DefineFastString("UGCValidateMaxJointRotationRightFoot", "")
-local Methods = {
+local config = {
 	Head = function()
 		return game:GetFastString("UGCValidateMaxJointRotationHead")
 	end,
@@ -66,27 +63,24 @@ local Methods = {
 		return game:GetFastString("UGCValidateMaxJointRotationRightFoot")
 	end
 }
-local Module = {
+local GetFStringUGCValidateMaxJointRotationPerPartModule = {
 	asString = function(p1)
-		-- upvalues: Methods (copy), getFallbackValue (copy)
-		local Method = Methods[p1]
+		-- upvalues: config (copy), getFallbackValue (copy)
+		local Entry = config[p1]
 		
-		if not Method then
-			return getFallbackValue()
-		end
-		local MethodResult = Method()
-		
-		if #MethodResult == 0 then
-			return getFallbackValue()
+		if Entry then
+			local EntryResult = Entry()
+			
+			return if #EntryResult == 0 then getFallbackValue() else EntryResult
 		else
-			return MethodResult
+			return getFallbackValue()
 		end
 	end
 }
 
-function Module.asNumber(p1): number
-	-- upvalues: Module (copy)
-	return (tonumber(Module.asString(p1)))
+function GetFStringUGCValidateMaxJointRotationPerPartModule.asNumber(p1): number
+	-- upvalues: GetFStringUGCValidateMaxJointRotationPerPartModule (copy)
+	return (tonumber(GetFStringUGCValidateMaxJointRotationPerPartModule.asString(p1)))
 end
 
-return Module
+return GetFStringUGCValidateMaxJointRotationPerPartModule

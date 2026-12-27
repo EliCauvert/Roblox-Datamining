@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 16.7ms ]]
-
-local MessageBusService = game:GetService("MessageBusService")
+﻿local MessageBusService = game:GetService("MessageBusService")
 local Parent = script:FindFirstAncestor("Components").Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
@@ -44,26 +41,20 @@ local function v34(p1)
 	print(`[Default link callback]: URL [{p1}] is clicked`)
 end
 
-local Module = { renderers = {} }
+local MarkdownRendererModule = { renderers = {} }
 
-local function getFontFace(p1, p2)
+local function _(p1, p2)
 	local FontFace = p1.fontFace or p1.font
 	
-	if typeof(FontFace) == "Font" then
-		return FontFace
-	elseif FontFace then
-		return Font.fromEnum(FontFace)
-	else
-		return Font.fromEnum(p2)
-	end
+	return if typeof(FontFace) == "Font" then FontFace elseif FontFace then Font.fromEnum(FontFace) else Font.fromEnum(p2)
 end
 
 local function render(JoinResult, JoinDeepResult)
-	-- upvalues: FFlagMarkdownTables (copy), Module (copy), GetNodeTypeConfigModule (copy), IsInlineElementFunction (copy)
+	-- upvalues: FFlagMarkdownTables (copy), MarkdownRendererModule (copy), GetNodeTypeConfigModule (copy), IsInlineElementFunction (copy)
 	if not JoinResult then
 		return nil
 	end
-	local Renderer = (if FFlagMarkdownTables and JoinDeepResult.renderers then JoinDeepResult.renderers else Module.renderers)[JoinResult.name]
+	local Renderer = (if FFlagMarkdownTables and JoinDeepResult.renderers then JoinDeepResult.renderers else MarkdownRendererModule.renderers)[JoinResult.name]
 	
 	if not Renderer then
 		warn(`No renderer found for node: {JoinResult.name}`)
@@ -91,18 +82,18 @@ local function processChildren(p1, p2)
 	local Children1 = NodeTypeConfigModule and NodeTypeConfigModule.children or {}
 	local List = {}
 	
-	for _, Child in Children do
-		local Type = Child.type
+	for _, child in Children do
+		local Type = child.type
 		
 		if not Children1[Type] then
-			warn(`Invalid child node type. Parent node: {p1.name} {p1.text} of type: {p1.type} has invalid child node: {Child.name} {Child.text} of type: {Type}`)
+			warn(`Invalid child node type. Parent node: {p1.name} {p1.text} of type: {p1.type} has invalid child node: {child.name} {child.text} of type: {Type}`)
 		end
-		local RenderResult = render(Child, p2)
+		local RenderResult = render(child, p2)
 		
 		if RenderResult then
 			if #RenderResult > 0 then
-				for _, Value in RenderResult do
-					table.insert(List, Value)
+				for _, value in RenderResult do
+					table.insert(List, value)
 				end
 			else
 				table.insert(List, RenderResult)
@@ -115,22 +106,22 @@ end
 local function computeLineNumbers(Text: string): string
 	local CountText = #Text
 	local List = {}
-	local Index = 1
+	local Count = 1
 	local Init = 0
 	while Init <= CountText do
 		local FoundAt: number? = string.find(Text, "\n", Init, true)
 		
 		if not FoundAt then break end
-		List[Index] = tostring(Index)
-		Index += 1
+		List[Count] = tostring(Count)
+		Count += 1
 		Init = FoundAt + 1
 	end
-	List[Index] = tostring(Index)
+	List[Count] = tostring(Count)
 	
 	return table.concat(List, "\n")
 end
 
-local function copyToClipboard(p3)
+local _ = function(p3)
 	-- upvalues: MessageBusService (copy)
 	pcall(function()
 		-- upvalues: MessageBusService (upval), p3 (copy)
@@ -163,24 +154,21 @@ local function renderText(p3, p4)
 	
 	if p4.recycledInlineLayout then
 		return RecycledElementsModule.text(p4.recycledInlineLayout, p3, p4.textStyles, FontFace, _Color3)
-	end
-	local Data = {
-		LayoutOrder = p3.index,
-		Text = ProcessSoftBreaksModule(p3.text),
-		EngineTags = GetBaseTextElementEngineTagsFunction(p4.textStyles),
-		fontStyle = { Font = FontFace, FontSize = p4.textStyles.textSize },
-		textStyle = {
-			Color3 = _Color3,
-			Transparency = p4.textStyles.transparency
-		},
-		viewTags = p4.textStyles.viewTags,
-		tag = if Flags.FFlagMarkdownTables then p4.textStyles.textTags else nil
-	}
-	
-	if p4.textStyles.selectable then
-		return SelectableTextElement.new(Data)
 	else
-		return TextElement.new(Data)
+		local config = {
+			LayoutOrder = p3.index,
+			Text = ProcessSoftBreaksModule(p3.text),
+			EngineTags = GetBaseTextElementEngineTagsFunction(p4.textStyles),
+			fontStyle = { Font = FontFace, FontSize = p4.textStyles.textSize },
+			textStyle = {
+				Color3 = _Color3,
+				Transparency = p4.textStyles.transparency
+			},
+			viewTags = p4.textStyles.viewTags,
+			tag = if Flags.FFlagMarkdownTables then p4.textStyles.textTags else nil
+		}
+		
+		return if p4.textStyles.selectable then SelectableTextElement.new(config) else TextElement.new(config)
 	end
 end
 
@@ -189,7 +177,7 @@ local function renderHardBreak(_, p3)
 	return if p3.recycledInlineLayout then p3.recycledInlineLayout.HardBreak else HardBreakElement
 end
 
-Module.defaultRenderers = {
+MarkdownRendererModule.defaultRenderers = {
 	ROOT = function(p3, p4)
 		-- upvalues: ReactModule (copy), View (copy)
 		return ReactModule.createElement(View, {
@@ -227,7 +215,7 @@ Module.defaultRenderers = {
 		local Text1 = p3.text
 		local HighlightResult = if (if p3.attributes then p3.attributes.language else nil) == "lua" then Highlighter.highlight(Text1, p4.colorScheme) else Text1
 		local CodeTextStyles = GetCodeTextStylesFunction(p4)
-		local Config = {
+		local config = {
 			TextWrapped = false,
 			tag = "auto-xy padding-small align-y-top"
 		}
@@ -242,15 +230,15 @@ Module.defaultRenderers = {
 		end
 		FontStyle.Font = FontFace
 		FontStyle.LineHeight = CodeTextStyles.lineHeight
-		Config.fontStyle = FontStyle
-		Config.TextXAlignment = Enum.TextXAlignment.Left
-		local Data = {
+		config.fontStyle = FontStyle
+		config.TextXAlignment = Enum.TextXAlignment.Left
+		local config1 = {
 			RichText = true,
 			ZIndex = 1,
 			Text = HighlightResult,
 			textStyle = { Color3 = Highlighter.getTokenColor("iden") }
 		}
-		local Data1 = {
+		local config2 = {
 			ZIndex = 0,
 			TextSelectable = true,
 			Text = Text1,
@@ -302,7 +290,7 @@ Module.defaultRenderers = {
 					LayoutOrder = 1,
 					tag = "size-0-0 auto-xy text-align-x-right text-align-y-center padding-small bg-shift-100 content-emphasis",
 					Text = Text2,
-					fontStyle = Config.fontStyle
+					fontStyle = config.fontStyle
 				}) else nil,
 				ScrollFrameWrapper = ReactModule.createElement(FoundationModule.View, {
 					tag = "size-full-0 auto-y fill",
@@ -318,21 +306,21 @@ Module.defaultRenderers = {
 						AutomaticSize = Enum.AutomaticSize.Y,
 						AutomaticCanvasSize = Enum.AutomaticSize.X
 					}, {
-						HighlightedCode = ReactModule.createElement(Text, DashModule.join(Config, Data)),
-						SelectableCodeWrapper = ReactModule.createElement(FoundationModule.View, { tag = Config.tag }, {
+						HighlightedCode = ReactModule.createElement(Text, DashModule.join(config, config1)),
+						SelectableCodeWrapper = ReactModule.createElement(FoundationModule.View, { tag = config.tag }, {
 							SelectableCode = ReactModule.createElement("TextBox", {
 								BackgroundTransparency = 1,
 								TextEditable = false,
 								TextWrapped = false,
 								ClearTextOnFocus = false,
-								Text = Data1.Text,
-								FontFace = Config.fontStyle.Font,
-								TextSize = Config.fontStyle.FontSize,
-								TextColor3 = Data1.textStyle.Color3,
-								TextTransparency = Data1.textStyle.Transparency,
+								Text = config2.Text,
+								FontFace = config.fontStyle.Font,
+								TextSize = config.fontStyle.FontSize,
+								TextColor3 = config2.textStyle.Color3,
+								TextTransparency = config2.textStyle.Transparency,
 								TextXAlignment = Enum.TextXAlignment.Left,
 								TextYAlignment = Enum.TextYAlignment.Center,
-								ZIndex = Data1.ZIndex,
+								ZIndex = config2.ZIndex,
 								Size = UDim2.fromScale(0, 0),
 								AutomaticSize = Enum.AutomaticSize.XY,
 								LineHeight = p4.codeStyles.lineHeight
@@ -372,18 +360,14 @@ Module.defaultRenderers = {
 			p4.linkCallback(Url)
 		end
 		
-		if p4.recycledInlineLayout then
-			return RecycledElementsModule.link(p4.recycledInlineLayout, ProcessChildrenResult, onActivated)
-		else
-			return LinkElement.new(DashModule.filter(ProcessChildrenResult, function(HardBreakElement1): boolean
-				-- upvalues: IsInlineElementFunction (upval), HardBreakElement (upval)
-				return IsInlineElementFunction(HardBreakElement1) and HardBreakElement1 ~= HardBreakElement
-			end), { onActivated = onActivated })
-		end
+		return if p4.recycledInlineLayout then RecycledElementsModule.link(p4.recycledInlineLayout, ProcessChildrenResult, onActivated) else LinkElement.new(DashModule.filter(ProcessChildrenResult, function(HardBreakElement1): boolean
+			-- upvalues: IsInlineElementFunction (upval), HardBreakElement (upval)
+			return IsInlineElementFunction(HardBreakElement1) and HardBreakElement1 ~= HardBreakElement
+		end), { onActivated = onActivated })
 	end,
 	LIST = function(p3, p4)
 		-- upvalues: ReactModule (copy), View (copy), render (copy), DashModule (copy), BulletList (copy), Flags (copy), BuilderSans (copy), ShouldUseTopPaddingModule (copy)
-		local Items = {}
+		local List = {}
 		local v1 = nil
 		
 		for i = #p3.children, 1, -1 do
@@ -392,11 +376,11 @@ Module.defaultRenderers = {
 			if Child.name == "LIST" then
 				v1 = Child
 			elseif v1 then
-				local A = 1
-				local Data1 = {
+				local v2 = 1
+				local config1 = {
 					Prefix = if Child.attributes then Child.attributes.prefix else nil
 				}
-				Data1.Item = ReactModule.createElement(View, {
+				config1.Item = ReactModule.createElement(View, {
 					tag = "size-full-0 auto-y col",
 					BorderSizePixel = 0,
 					backgroundStyle = { Transparency = 1 }
@@ -404,22 +388,22 @@ Module.defaultRenderers = {
 					Item = render(DashModule.join(Child, { index = 1 }), p4),
 					List = render(DashModule.join(v1, { index = 2 }), p4)
 				})
-				table.insert(Items, A, Data1)
+				table.insert(List, v2, config1)
 				v1 = nil
 			else
-				table.insert(Items, 1, {
+				table.insert(List, 1, {
 					Prefix = if Child.attributes then Child.attributes.prefix else nil,
 					Item = render(Child, p4)
 				})
 			end
 		end
 		local CreateElementFunction = ReactModule.createElement
-		local Data = {
+		local config = {
 			TextWrapped = true,
 			tag = "size-full-0 auto-y",
 			key = tostring(p3.index),
 			LayoutOrder = p3.index,
-			Items = Items
+			Items = List
 		}
 		local Label = {}
 		local FontFace = nil
@@ -435,9 +419,9 @@ Module.defaultRenderers = {
 		Label.TextColor = if typeof(p4.textStyles.color) == "string" then Color3.fromHex(p4.textStyles.color) else p4.textStyles.color
 		Label.TextSize = p4.textStyles.textSize
 		Label.LineHeight = p4.textStyles.textSize
-		Data.ListStyle = Label
+		config.ListStyle = Label
 		
-		return CreateElementFunction(BulletList, Data, {
+		return CreateElementFunction(BulletList, config, {
 			UIPadding = ShouldUseTopPaddingModule(p3) and ReactModule.createElement("UIPadding", { PaddingTop = UDim.new(0, 10) })
 		})
 	end,
@@ -509,19 +493,19 @@ Module.defaultRenderers = {
 }
 
 if Flags.FFlagMarkdownTables then
-	Module.defaultRenderers.TABLE = MarkdownTableModule.renderTable
-	Module.defaultRenderers.TABLE_ROW = MarkdownTableModule.renderTableRow
-	Module.defaultRenderers.TABLE_HEADER = MarkdownTableModule.renderTableRow
-	Module.defaultRenderers.TABLE_CELL = MarkdownTableModule.renderTableCell
+	MarkdownRendererModule.defaultRenderers.TABLE = MarkdownTableModule.renderTable
+	MarkdownRendererModule.defaultRenderers.TABLE_ROW = MarkdownTableModule.renderTableRow
+	MarkdownRendererModule.defaultRenderers.TABLE_HEADER = MarkdownTableModule.renderTableRow
+	MarkdownRendererModule.defaultRenderers.TABLE_CELL = MarkdownTableModule.renderTableCell
 end
 if Flags.FFlagMarkdownTagFallbacks then
-	Module.defaultRenderers.ACTION = renderText
+	MarkdownRendererModule.defaultRenderers.ACTION = renderText
 end
-function Module.render(p5, p6)
-	-- upvalues: Module (copy), Flags (copy), NormalizeStyleFontFunction (copy), DashModule (copy), _Font (copy), BuilderSans (copy), Code (copy), _UDim2 (copy), v34 (copy), processChildren (copy), FFlagMarkdownTables (copy), render (copy)
-	Module.renderers = p6.userRenderers
+function MarkdownRendererModule.render(p5, p6)
+	-- upvalues: MarkdownRendererModule (copy), Flags (copy), NormalizeStyleFontFunction (copy), DashModule (copy), _Font (copy), BuilderSans (copy), Code (copy), _UDim2 (copy), v34 (copy), processChildren (copy), FFlagMarkdownTables (copy), render (copy)
+	MarkdownRendererModule.renderers = p6.userRenderers
 	local Copy = table.clone(p6.markdownRendererProps or {})
-	local Data = nil
+	local config = nil
 	
 	if Flags.FFlagMarkdownAssistantParity then
 		Copy.textStyles = NormalizeStyleFontFunction(Copy.textStyles)
@@ -533,7 +517,7 @@ function Module.render(p5, p6)
 		local BodyMedium = p6.tokens.Typography.BodyMedium
 		local FontFace = NormalizeStyleFontFunction({ font = BodyMedium.Font }).fontFace
 		local FontSize: number = BodyMedium.FontSize
-		Data = {
+		config = {
 			textStyles = { textSize = FontSize, fontFace = FontFace },
 			codeStyles = {
 				lineHeight = 1.111,
@@ -550,7 +534,7 @@ function Module.render(p5, p6)
 			}
 		}
 	else
-		Data = {
+		config = {
 			textStyles = { textSize = 18, font = BuilderSans },
 			codeStyles = { textSize = 18, lineHeight = 1.111, font = Code },
 			headerStyles = {
@@ -563,9 +547,9 @@ function Module.render(p5, p6)
 	end
 	local JoinDeepResult = DashModule.joinDeep({
 		isInline = false,
-		textStyles = Data.textStyles,
-		codeStyles = Data.codeStyles,
-		headerStyles = Data.headerStyles,
+		textStyles = config.textStyles,
+		codeStyles = config.codeStyles,
+		headerStyles = config.headerStyles,
 		imageStyles = { size = _UDim2 },
 		linkStyles = {
 			linkColor = `#{p6.tokens.Color.Content.Link.Color3:ToHex()}`
@@ -584,4 +568,4 @@ function Module.render(p5, p6)
 	return (render(p5, JoinDeepResult))
 end
 
-return Module
+return MarkdownRendererModule

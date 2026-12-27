@@ -1,23 +1,20 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
+﻿local Text = "([" .. ("$%^()-[].?"):gsub("(.)", "%%%1") .. "])"
 
-local Text = "([" .. ("$%^()-[].?"):gsub("(.)", "%%%1") .. "])"
-
-return function(Text1: string, Text2: string, A: number)
+return function(Text1: string, Text2: string, p1: number)
 	-- upvalues: Text (copy)
 	local CountText1 = #Text1
-	local B = if A == nil then 1 elseif A < 1 then 1 else A
+	local v1 = if p1 == nil then 1 elseif p1 < 1 then 1 else p1
 	
 	if #Text2 == 0 then
-		return if CountText1 < B then CountText1 else B
+		return if CountText1 < v1 then CountText1 else v1
 	end
-	if CountText1 < B then
+	if CountText1 < v1 then
 		return -1
 	end
 	local _1 = Text2:gsub(Text, "%%%1")
 	local Count_1 = #_1
 	
-	for i = B, CountText1 do
+	for i = v1, CountText1 do
 		if string.sub(Text1, i, i + Count_1 - 1) == _1 then
 			return i
 		end

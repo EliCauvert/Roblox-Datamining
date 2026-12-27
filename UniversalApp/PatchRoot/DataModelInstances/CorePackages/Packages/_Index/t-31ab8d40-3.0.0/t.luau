@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 11.4ms ]]
-
-local Module = {
+﻿local TModule = {
 	type = function(ValueType)
 		return function(p1)
 			-- upvalues: ValueType (copy)
@@ -34,17 +31,17 @@ local Module = {
 		end
 	end
 }
-Module.boolean = Module.typeof("boolean")
-Module.thread = Module.typeof("thread")
-Module.callback = Module.typeof("function")
-Module["function"] = Module.callback
-Module.none = Module.typeof("nil")
-Module["nil"] = Module.none
-Module.string = Module.typeof("string")
-Module.table = Module.typeof("table")
-Module.userdata = Module.type("userdata")
+TModule.boolean = TModule.typeof("boolean")
+TModule.thread = TModule.typeof("thread")
+TModule.callback = TModule.typeof("function")
+TModule["function"] = TModule.callback
+TModule.none = TModule.typeof("nil")
+TModule["nil"] = TModule.none
+TModule.string = TModule.typeof("string")
+TModule.table = TModule.typeof("table")
+TModule.userdata = TModule.type("userdata")
 
-function Module.number(p1)
+function TModule.number(p1)
 	local ValueType = typeof(p1)
 	
 	if ValueType ~= "number" then
@@ -56,7 +53,7 @@ function Module.number(p1)
 	end
 end
 
-function Module.nan(p1)
+function TModule.nan(p1)
 	local ValueType = typeof(p1)
 	
 	if ValueType ~= "number" then
@@ -68,44 +65,44 @@ function Module.nan(p1)
 	end
 end
 
-Module.Axes = Module.typeof("Axes")
-Module.BrickColor = Module.typeof("BrickColor")
-Module.CatalogSearchParams = Module.typeof("CatalogSearchParams")
-Module.CFrame = Module.typeof("CFrame")
-Module.Color3 = Module.typeof("Color3")
-Module.ColorSequence = Module.typeof("ColorSequence")
-Module.ColorSequenceKeypoint = Module.typeof("ColorSequenceKeypoint")
-Module.DateTime = Module.typeof("DateTime")
-Module.DockWidgetPluginGuiInfo = Module.typeof("DockWidgetPluginGuiInfo")
-Module.Enum = Module.typeof("Enum")
-Module.EnumItem = Module.typeof("EnumItem")
-Module.Enums = Module.typeof("Enums")
-Module.Faces = Module.typeof("Faces")
-Module.Instance = Module.typeof("Instance")
-Module.NumberRange = Module.typeof("NumberRange")
-Module.NumberSequence = Module.typeof("NumberSequence")
-Module.NumberSequenceKeypoint = Module.typeof("NumberSequenceKeypoint")
-Module.PathWaypoint = Module.typeof("PathWaypoint")
-Module.PhysicalProperties = Module.typeof("PhysicalProperties")
-Module.Random = Module.typeof("Random")
-Module.Ray = Module.typeof("Ray")
-Module.RaycastParams = Module.typeof("RaycastParams")
-Module.RaycastResult = Module.typeof("RaycastResult")
-Module.RBXScriptConnection = Module.typeof("RBXScriptConnection")
-Module.RBXScriptSignal = Module.typeof("RBXScriptSignal")
-Module.Rect = Module.typeof("Rect")
-Module.Region3 = Module.typeof("Region3")
-Module.Region3int16 = Module.typeof("Region3int16")
-Module.TweenInfo = Module.typeof("TweenInfo")
-Module.UDim = Module.typeof("UDim")
-Module.UDim2 = Module.typeof("UDim2")
-Module.Vector2 = Module.typeof("Vector2")
-Module.Vector2int16 = Module.typeof("Vector2int16")
-Module.Vector3 = Module.typeof("Vector3")
-Module.Vector3int16 = Module.typeof("Vector3int16")
+TModule.Axes = TModule.typeof("Axes")
+TModule.BrickColor = TModule.typeof("BrickColor")
+TModule.CatalogSearchParams = TModule.typeof("CatalogSearchParams")
+TModule.CFrame = TModule.typeof("CFrame")
+TModule.Color3 = TModule.typeof("Color3")
+TModule.ColorSequence = TModule.typeof("ColorSequence")
+TModule.ColorSequenceKeypoint = TModule.typeof("ColorSequenceKeypoint")
+TModule.DateTime = TModule.typeof("DateTime")
+TModule.DockWidgetPluginGuiInfo = TModule.typeof("DockWidgetPluginGuiInfo")
+TModule.Enum = TModule.typeof("Enum")
+TModule.EnumItem = TModule.typeof("EnumItem")
+TModule.Enums = TModule.typeof("Enums")
+TModule.Faces = TModule.typeof("Faces")
+TModule.Instance = TModule.typeof("Instance")
+TModule.NumberRange = TModule.typeof("NumberRange")
+TModule.NumberSequence = TModule.typeof("NumberSequence")
+TModule.NumberSequenceKeypoint = TModule.typeof("NumberSequenceKeypoint")
+TModule.PathWaypoint = TModule.typeof("PathWaypoint")
+TModule.PhysicalProperties = TModule.typeof("PhysicalProperties")
+TModule.Random = TModule.typeof("Random")
+TModule.Ray = TModule.typeof("Ray")
+TModule.RaycastParams = TModule.typeof("RaycastParams")
+TModule.RaycastResult = TModule.typeof("RaycastResult")
+TModule.RBXScriptConnection = TModule.typeof("RBXScriptConnection")
+TModule.RBXScriptSignal = TModule.typeof("RBXScriptSignal")
+TModule.Rect = TModule.typeof("Rect")
+TModule.Region3 = TModule.typeof("Region3")
+TModule.Region3int16 = TModule.typeof("Region3int16")
+TModule.TweenInfo = TModule.typeof("TweenInfo")
+TModule.UDim = TModule.typeof("UDim")
+TModule.UDim2 = TModule.typeof("UDim2")
+TModule.Vector2 = TModule.typeof("Vector2")
+TModule.Vector2int16 = TModule.typeof("Vector2int16")
+TModule.Vector3 = TModule.typeof("Vector3")
+TModule.Vector3int16 = TModule.typeof("Vector3int16")
 
-function Module.literal(...)
-	-- upvalues: Module (copy)
+function TModule.literal(...)
+	-- upvalues: TModule (copy)
 	local Selected = select("#", ...)
 	
 	if Selected == 1 then
@@ -123,55 +120,55 @@ function Module.literal(...)
 	local LiteralResults = {}
 	
 	for i = 1, Selected do
-		LiteralResults[i] = Module.literal((select(i, ...)))
+		LiteralResults[i] = TModule.literal((select(i, ...)))
 	end
-	return Module.union(table.unpack(LiteralResults, 1, Selected))
+	return TModule.union(table.unpack(LiteralResults, 1, Selected))
 end
 
-Module.exactly = Module.literal
+TModule.exactly = TModule.literal
 
-function Module.keyOf(List)
-	-- upvalues: Module (copy)
-	local T = {}
-	local Index = 0
+function TModule.keyOf(List)
+	-- upvalues: TModule (copy)
+	local t = {}
+	local Count = 0
 	
 	for i in pairs(List) do
-		Index += 1
-		T[Index] = i
+		Count += 1
+		t[Count] = i
 	end
-	return Module.literal(table.unpack(T, 1, Index))
+	return TModule.literal(table.unpack(t, 1, Count))
 end
 
-function Module.valueOf(List)
-	-- upvalues: Module (copy)
-	local T = {}
-	local Index = 0
+function TModule.valueOf(List)
+	-- upvalues: TModule (copy)
+	local t = {}
+	local Count = 0
 	
-	for _, Value in pairs(List) do
-		Index += 1
-		T[Index] = Value
+	for _, value in pairs(List) do
+		Count += 1
+		t[Count] = value
 	end
-	return Module.literal(table.unpack(T, 1, Index))
+	return TModule.literal(table.unpack(t, 1, Count))
 end
 
-function Module.integer(A: number)
-	-- upvalues: Module (copy)
-	local NumberResult, NumberResult2 = Module.number(A)
+function TModule.integer(p1: number)
+	-- upvalues: TModule (copy)
+	local NumberResult, NumberResult2 = TModule.number(p1)
 	
 	if not NumberResult then
 		return false, NumberResult2 or ""
-	elseif A % 1 == 0 then
+	elseif p1 % 1 == 0 then
 		return true
 	else
-		return false, string.format("integer expected, got %s", A)
+		return false, string.format("integer expected, got %s", p1)
 	end
 end
 
-function Module.numberMin(p1)
-	-- upvalues: Module (copy)
+function TModule.numberMin(p1)
+	-- upvalues: TModule (copy)
 	return function(p2)
-		-- upvalues: Module (upval), p1 (copy)
-		local NumberResult, NumberResult2 = Module.number(p2)
+		-- upvalues: TModule (upval), p1 (copy)
+		local NumberResult, NumberResult2 = TModule.number(p2)
 		
 		if not NumberResult then
 			return false, NumberResult2 or ""
@@ -183,11 +180,11 @@ function Module.numberMin(p1)
 	end
 end
 
-function Module.numberMax(p1)
-	-- upvalues: Module (copy)
+function TModule.numberMax(p1)
+	-- upvalues: TModule (copy)
 	return function(p2)
-		-- upvalues: Module (upval), p1 (copy)
-		local NumberResult, NumberResult2 = Module.number(p2)
+		-- upvalues: TModule (upval), p1 (copy)
+		local NumberResult, NumberResult2 = TModule.number(p2)
 		
 		if not NumberResult then
 			return false, NumberResult2
@@ -199,11 +196,11 @@ function Module.numberMax(p1)
 	end
 end
 
-function Module.numberMinExclusive(p1)
-	-- upvalues: Module (copy)
+function TModule.numberMinExclusive(p1)
+	-- upvalues: TModule (copy)
 	return function(p2)
-		-- upvalues: Module (upval), p1 (copy)
-		local NumberResult, NumberResult2 = Module.number(p2)
+		-- upvalues: TModule (upval), p1 (copy)
+		local NumberResult, NumberResult2 = TModule.number(p2)
 		
 		if not NumberResult then
 			return false, NumberResult2 or ""
@@ -215,11 +212,11 @@ function Module.numberMinExclusive(p1)
 	end
 end
 
-function Module.numberMaxExclusive(p1)
-	-- upvalues: Module (copy)
+function TModule.numberMaxExclusive(p1)
+	-- upvalues: TModule (copy)
 	return function(p2)
-		-- upvalues: Module (upval), p1 (copy)
-		local NumberResult, NumberResult2 = Module.number(p2)
+		-- upvalues: TModule (upval), p1 (copy)
+		local NumberResult, NumberResult2 = TModule.number(p2)
 		
 		if not NumberResult then
 			return false, NumberResult2 or ""
@@ -231,15 +228,15 @@ function Module.numberMaxExclusive(p1)
 	end
 end
 
-Module.numberPositive = Module.numberMinExclusive(0)
-Module.numberNegative = Module.numberMaxExclusive(0)
+TModule.numberPositive = TModule.numberMinExclusive(0)
+TModule.numberNegative = TModule.numberMaxExclusive(0)
 
-function Module.numberConstrained(p1, p2)
-	-- upvalues: Module (copy)
-	assert(Module.number(p1))
-	assert(Module.number(p2))
-	local NumberMinResult = Module.numberMin(p1)
-	local NumberMaxResult = Module.numberMax(p2)
+function TModule.numberConstrained(p1, p2)
+	-- upvalues: TModule (copy)
+	assert(TModule.number(p1))
+	assert(TModule.number(p2))
+	local NumberMinResult = TModule.numberMin(p1)
+	local NumberMaxResult = TModule.numberMax(p2)
 	
 	return function(p3)
 		-- upvalues: NumberMinResult (copy), NumberMaxResult (copy)
@@ -258,12 +255,12 @@ function Module.numberConstrained(p1, p2)
 	end
 end
 
-function Module.numberConstrainedExclusive(p1, p2)
-	-- upvalues: Module (copy)
-	assert(Module.number(p1))
-	assert(Module.number(p2))
-	local NumberMinExclusiveResult = Module.numberMinExclusive(p1)
-	local NumberMaxExclusiveResult = Module.numberMaxExclusive(p2)
+function TModule.numberConstrainedExclusive(p1, p2)
+	-- upvalues: TModule (copy)
+	assert(TModule.number(p1))
+	assert(TModule.number(p2))
+	local NumberMinExclusiveResult = TModule.numberMinExclusive(p1)
+	local NumberMaxExclusiveResult = TModule.numberMaxExclusive(p2)
 	
 	return function(p3)
 		-- upvalues: NumberMinExclusiveResult (copy), NumberMaxExclusiveResult (copy)
@@ -282,13 +279,13 @@ function Module.numberConstrainedExclusive(p1, p2)
 	end
 end
 
-function Module.match(Pattern)
-	-- upvalues: Module (copy)
-	assert(Module.string(Pattern))
+function TModule.match(Pattern)
+	-- upvalues: TModule (copy)
+	assert(TModule.string(Pattern))
 	
 	return function(Text: string)
-		-- upvalues: Module (upval), Pattern (copy)
-		local v2, v3 = Module.string(Text)
+		-- upvalues: TModule (upval), Pattern (copy)
+		local v2, v3 = TModule.string(Text)
 		
 		if not v2 then
 			return false, v3
@@ -300,9 +297,9 @@ function Module.match(Pattern)
 	end
 end
 
-function Module.optional(Callback)
-	-- upvalues: Module (copy)
-	assert(Module.callback(Callback))
+function TModule.optional(Callback)
+	-- upvalues: TModule (copy)
+	assert(TModule.callback(Callback))
 	
 	return function(p1)
 		-- upvalues: Callback (copy)
@@ -319,17 +316,17 @@ function Module.optional(Callback)
 	end
 end
 
-function Module.tuple(...)
-	local List = { ... }
+function TModule.tuple(...)
+	local list = { ... }
 	
 	return function(...)
-		-- upvalues: List (copy)
-		local List1 = { ... }
+		-- upvalues: list (copy)
+		local list1 = { ... }
 		local v2 = nil
 		
-		for i, Value in ipairs(List) do
+		for i, value in ipairs(list) do
 			local v3
-			v3, v45 = Value(List1[i])
+			v3, v45 = value(list1[i])
 			
 			if v3 == false then
 				return false, string.format("Bad tuple index #%s:\n\t%s", i, v2 or "")
@@ -339,13 +336,13 @@ function Module.tuple(...)
 	end
 end
 
-function Module.keys(Callback)
-	-- upvalues: Module (copy)
-	assert(Module.callback(Callback))
+function TModule.keys(Callback)
+	-- upvalues: TModule (copy)
+	assert(TModule.callback(Callback))
 	
 	return function(List)
-		-- upvalues: Module (upval), Callback (copy)
-		local v2, v3 = Module.table(List)
+		-- upvalues: TModule (upval), Callback (copy)
+		local v2, v3 = TModule.table(List)
 		
 		if v2 == false then
 			return false, v3 or ""
@@ -363,21 +360,21 @@ function Module.keys(Callback)
 	end
 end
 
-function Module.values(Callback)
-	-- upvalues: Module (copy)
-	assert(Module.callback(Callback))
+function TModule.values(Callback)
+	-- upvalues: TModule (copy)
+	assert(TModule.callback(Callback))
 	
 	return function(List)
-		-- upvalues: Module (upval), Callback (copy)
-		local v2, v3 = Module.table(List)
+		-- upvalues: TModule (upval), Callback (copy)
+		local v2, v3 = TModule.table(List)
 		
 		if v2 == false then
 			return false, v3 or ""
 		end
 		local CallbackResult2 = nil
-		for i, Value in pairs(List) do
+		for i, value in pairs(List) do
 			local CallbackResult
-			CallbackResult, CallbackResult2 = Callback(Value)
+			CallbackResult, CallbackResult2 = Callback(value)
 			
 			if CallbackResult == false then
 				return false, string.format("bad value for key %s:\n\t%s", tostring(i), CallbackResult2 or "")
@@ -387,12 +384,12 @@ function Module.values(Callback)
 	end
 end
 
-function Module.map(Any, Callback)
-	-- upvalues: Module (copy)
-	assert(Module.callback(Any))
-	assert(Module.callback(Callback))
-	local KeysResult = Module.keys(Any)
-	local ValuesResult = Module.values(Callback)
+function TModule.map(Any, Callback)
+	-- upvalues: TModule (copy)
+	assert(TModule.callback(Any))
+	assert(TModule.callback(Callback))
+	local KeysResult = TModule.keys(Any)
+	local ValuesResult = TModule.values(Callback)
 	
 	return function(p1)
 		-- upvalues: KeysResult (copy), ValuesResult (copy)
@@ -411,17 +408,17 @@ function Module.map(Any, Callback)
 	end
 end
 
-function Module.set(p1)
-	-- upvalues: Module (copy)
-	return Module.map(p1, Module.literal(true))
+function TModule.set(p1)
+	-- upvalues: TModule (copy)
+	return TModule.map(p1, TModule.literal(true))
 end
 
-local KeysResult = Module.keys(Module.integer)
+local KeysResult = TModule.keys(TModule.integer)
 
-function Module.array(Callback)
-	-- upvalues: Module (copy), KeysResult (copy)
-	assert(Module.callback(Callback))
-	local ValuesResult = Module.values(Callback)
+function TModule.array(Callback)
+	-- upvalues: TModule (copy), KeysResult (copy)
+	assert(TModule.callback(Callback))
+	local ValuesResult = TModule.values(Callback)
 	
 	return function(List)
 		-- upvalues: KeysResult (upval), ValuesResult (copy)
@@ -450,25 +447,25 @@ function Module.array(Callback)
 	end
 end
 
-function Module.strictArray(...)
-	-- upvalues: Module (copy), KeysResult (copy)
-	local List = { ... }
-	assert(Module.array(Module.callback)(List))
+function TModule.strictArray(...)
+	-- upvalues: TModule (copy), KeysResult (copy)
+	local list = { ... }
+	assert(TModule.array(TModule.callback)(list))
 	
 	return function(p1)
-		-- upvalues: KeysResult (upval), List (copy)
+		-- upvalues: KeysResult (upval), list (copy)
 		local KeysResultResult, KeysResultResult2 = KeysResult(p1)
 		
 		if KeysResultResult == false then
 			return false, string.format("[strictArray] %s", KeysResultResult2 or "")
 		end
-		if #List < #p1 then
-			return false, string.format("[strictArray] Array size exceeds limit of %d", #List)
+		if #list < #p1 then
+			return false, string.format("[strictArray] Array size exceeds limit of %d", #list)
 		end
 		local v2 = nil
-		for i, Value in pairs(List) do
+		for i, value in pairs(list) do
 			local v3
-			v3, v70 = Value(p1[i])
+			v3, v70 = value(p1[i])
 			
 			if not v3 then
 				return false, string.format("[strictArray] Array index #%d - %s", i, v2)
@@ -478,17 +475,17 @@ function Module.strictArray(...)
 	end
 end
 
-local ArrayResult = Module.array(Module.callback)
+local ArrayResult = TModule.array(TModule.callback)
 
-function Module.union(...)
+function TModule.union(...)
 	-- upvalues: ArrayResult (copy)
-	local List = { ... }
-	assert(ArrayResult(List))
+	local list = { ... }
+	assert(ArrayResult(list))
 	
 	return function(p1)
-		-- upvalues: List (copy)
-		for _, Value in ipairs(List) do
-			if Value(p1) then
+		-- upvalues: list (copy)
+		for _, value in ipairs(list) do
+			if value(p1) then
 				return true
 			end
 		end
@@ -496,19 +493,19 @@ function Module.union(...)
 	end
 end
 
-Module.some = Module.union
+TModule.some = TModule.union
 
-function Module.intersection(...)
+function TModule.intersection(...)
 	-- upvalues: ArrayResult (copy)
-	local List = { ... }
-	assert(ArrayResult(List))
+	local list = { ... }
+	assert(ArrayResult(list))
 	
 	return function(p1)
-		-- upvalues: List (copy)
+		-- upvalues: list (copy)
 		local v2 = nil
-		for _, Value in ipairs(List) do
+		for _, value in ipairs(list) do
 			local v3
-			v3, v74 = Value(p1)
+			v3, v74 = value(p1)
 			
 			if not v3 then
 				return false, v2 or ""
@@ -518,24 +515,24 @@ function Module.intersection(...)
 	end
 end
 
-Module.every = Module.intersection
-local MapResult = Module.map(Module.any, Module.callback)
+TModule.every = TModule.intersection
+local MapResult = TModule.map(TModule.any, TModule.callback)
 
-function Module.interface(p1)
-	-- upvalues: MapResult (copy), Module (copy)
+function TModule.interface(p1)
+	-- upvalues: MapResult (copy), TModule (copy)
 	assert(MapResult(p1))
 	
 	return function(p2)
-		-- upvalues: Module (upval), p1 (copy)
-		local v2, v3 = Module.table(p2)
+		-- upvalues: TModule (upval), p1 (copy)
+		local v2, v3 = TModule.table(p2)
 		
 		if v2 == false then
 			return false, v3 or ""
 		end
 		local v4 = nil
-		for i, Value in pairs(p1) do
+		for i, value in pairs(p1) do
 			local v5
-			v5, v78 = Value(p2[i])
+			v5, v78 = value(p2[i])
 			
 			if v5 == false then
 				return false, string.format("[interface] bad value for %s:\n\t%s", tostring(i), v4 or "")
@@ -545,43 +542,43 @@ function Module.interface(p1)
 	end
 end
 
-function Module.strictInterface(p2)
-	-- upvalues: MapResult (copy), Module (copy)
+function TModule.strictInterface(p2)
+	-- upvalues: MapResult (copy), TModule (copy)
 	assert(MapResult(p2))
 	
 	return function(List)
-		-- upvalues: Module (upval), p2 (copy)
-		local v2, v3 = Module.table(List)
+		-- upvalues: TModule (upval), p2 (copy)
+		local v2, v3 = TModule.table(List)
 		
 		if v2 == false then
 			return false, v3 or ""
 		end
 		local v4 = nil
-		for i, Value in pairs(p2) do
+		for i, value in pairs(p2) do
 			local v5
-			v5, v82 = Value(List[i])
+			v5, v82 = value(List[i])
 			
 			if v5 == false then
 				return false, string.format("[interface] bad value for %s:\n\t%s", tostring(i), v4 or "")
 			end
 		end
-		for i in pairs(List) do
-			if not p2[i] then
-				return false, string.format("[interface] unexpected field %q", (tostring(i)))
+		for i1 in pairs(List) do
+			if not p2[i1] then
+				return false, string.format("[interface] unexpected field %q", (tostring(i1)))
 			end
 		end
 		return true
 	end
 end
 
-function Module.instanceOf(ClassName, p3)
-	-- upvalues: Module (copy)
-	assert(Module.string(ClassName))
-	local ChildrenResult = if p3 == nil then nil else Module.children(p3)
+function TModule.instanceOf(ClassName, p3)
+	-- upvalues: TModule (copy)
+	assert(TModule.string(ClassName))
+	local ChildrenResult = if p3 == nil then nil else TModule.children(p3)
 	
 	return function(p4)
-		-- upvalues: Module (upval), ClassName (copy), ChildrenResult (ref)
-		local v6, v7 = Module.Instance(p4)
+		-- upvalues: TModule (upval), ClassName (copy), ChildrenResult (ref)
+		local v6, v7 = TModule.Instance(p4)
 		
 		if not v6 then
 			return false, v7 or ""
@@ -600,16 +597,16 @@ function Module.instanceOf(ClassName, p3)
 	end
 end
 
-Module.instance = Module.instanceOf
+TModule.instance = TModule.instanceOf
 
-function Module.instanceIsA(ClassName, p3)
-	-- upvalues: Module (copy)
-	assert(Module.string(ClassName))
-	local ChildrenResult = if p3 == nil then nil else Module.children(p3)
+function TModule.instanceIsA(ClassName, p3)
+	-- upvalues: TModule (copy)
+	assert(TModule.string(ClassName))
+	local ChildrenResult = if p3 == nil then nil else TModule.children(p3)
 	
 	return function(Object)
-		-- upvalues: Module (upval), ClassName (copy), ChildrenResult (ref)
-		local v6, v7 = Module.Instance(Object)
+		-- upvalues: TModule (upval), ClassName (copy), ChildrenResult (ref)
+		local v6, v7 = TModule.Instance(Object)
 		
 		if not v6 then
 			return false, v7 or ""
@@ -628,13 +625,13 @@ function Module.instanceIsA(ClassName, p3)
 	end
 end
 
-function Module.enum(EnumType)
-	-- upvalues: Module (copy)
-	assert(Module.Enum(EnumType))
+function TModule.enum(EnumType)
+	-- upvalues: TModule (copy)
+	assert(TModule.Enum(EnumType))
 	
 	return function(p3)
-		-- upvalues: Module (upval), EnumType (copy)
-		local EnumItemResult, EnumItemResult2 = Module.EnumItem(p3)
+		-- upvalues: TModule (upval), EnumType (copy)
+		local EnumItemResult, EnumItemResult2 = TModule.EnumItem(p3)
 		
 		if not EnumItemResult then
 			return false, EnumItemResult2
@@ -646,9 +643,9 @@ function Module.enum(EnumType)
 	end
 end
 
-local TupleResult = Module.tuple(Module.callback, Module.callback)
+local TupleResult = TModule.tuple(TModule.callback, TModule.callback)
 
-function Module.wrap(Callback, Callback1)
+function TModule.wrap(Callback, Callback1)
 	-- upvalues: TupleResult (copy)
 	assert(TupleResult(Callback, Callback1))
 	
@@ -660,43 +657,43 @@ function Module.wrap(Callback, Callback1)
 	end
 end
 
-function Module.strict(Callback)
+function TModule.strict(Callback)
 	return function(...)
 		-- upvalues: Callback (copy)
 		assert(Callback(...))
 	end
 end
 
-local MapResult1 = Module.map(Module.string, Module.callback)
+local MapResult1 = TModule.map(TModule.string, TModule.callback)
 
-function Module.children(p3)
-	-- upvalues: MapResult1 (copy), Module (copy)
+function TModule.children(p3)
+	-- upvalues: MapResult1 (copy), TModule (copy)
 	assert(MapResult1(p3))
 	
 	return function(Object)
-		-- upvalues: Module (upval), p3 (copy)
-		local v6, v7 = Module.Instance(Object)
+		-- upvalues: TModule (upval), p3 (copy)
+		local v6, v7 = TModule.Instance(Object)
 		
 		if not v6 then
 			return false, v7 or ""
 		end
-		local T = {}
+		local t = {}
 		local Name = nil
 		
-		for i, Child in ipairs(Object:GetChildren()) do
-			Name = Child.Name
+		for i, child in ipairs(Object:GetChildren()) do
+			Name = child.Name
 			
 			if p3[Name] then
-				if T[Name] then
+				if t[Name] then
 					return false, string.format("Cannot process multiple children with the same name %q", Name)
 				end
-				T[Name] = Child
+				t[Name] = child
 			end
 		end
 		local v8 = nil
-		for i, Value in pairs(p3) do
+		for i, value in pairs(p3) do
 			local v9
-			v9, v100 = Value(T[i])
+			v9, v100 = value(t[i])
 			
 			if not v9 then
 				return false, string.format("[%s.%s] %s", Object:GetFullName(), i, v8 or "")
@@ -706,4 +703,4 @@ function Module.children(p3)
 	end
 end
 
-return Module
+return TModule

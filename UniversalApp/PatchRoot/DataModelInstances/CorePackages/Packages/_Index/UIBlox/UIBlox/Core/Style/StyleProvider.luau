@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Style = Parent1.App.Style
 local RoactModule = require(Parent1.Parent.Roact)
@@ -26,7 +23,7 @@ StyleProvider.validateProps = TModule.strictInterface({
 	derivedValues = TModule.optional(TModule.table),
 	[RoactModule.Children] = TModule.table
 })
-local Data = {
+local config = {
 	Theme = ThemesModule.DarkTheme,
 	Settings = {
 		PreferredTransparency = 1,
@@ -35,7 +32,7 @@ local Data = {
 		PreferredTextSize = if EnablePreferredTextSizeSetting then Enum.PreferredTextSize.Medium else nil
 	}
 }
-local Config = { textSizeOffset = 0 }
+local config1 = { textSizeOffset = 0 }
 
 function StyleProvider.init(p1)
 	p1:setState({
@@ -62,9 +59,9 @@ function StyleProvider.didUpdate(p1, _, p2)
 end
 
 function StyleProvider.render(p1)
-	-- upvalues: Object (copy), Data (copy), Config (copy), ThemesModule (copy), ConstantsModule (copy), GetTokensFunction (copy), GetFoundationTokensFunction (copy), Mappers (copy), GetFontFromNameModule (copy), RoactModule (copy), StyleContextModule (copy)
-	local AssignResult = Object.assign({}, Data, p1.state.style)
-	local AssignResult1 = Object.assign({}, Config, p1.state.derivedValues)
+	-- upvalues: Object (copy), config (copy), config1 (copy), ThemesModule (copy), ConstantsModule (copy), GetTokensFunction (copy), GetFoundationTokensFunction (copy), Mappers (copy), GetFontFromNameModule (copy), RoactModule (copy), StyleContextModule (copy)
+	local AssignResult = Object.assign({}, config, p1.state.style)
+	local AssignResult1 = Object.assign({}, config1, p1.state.derivedValues)
 	
 	if AssignResult.Tokens == nil then
 		local Light = if AssignResult.Theme == ThemesModule.LightTheme then ConstantsModule.ThemeName.Light else ConstantsModule.ThemeName.Dark

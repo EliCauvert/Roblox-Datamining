@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local PlatformModule = require(script.Parent.Platform)
+﻿local PlatformModule = require(script.Parent.Platform)
 local IconModule = require(script.Parent.Parent.Icon)
 
-local function merge(ButtonInfo, List) --[[ Line: 4 | Recovered 2 calls inlined by the compiler ]]
-	for i, Value in List do
-		ButtonInfo[i] = Value
+local function _(p1, List)
+	for i, value in List do
+		p1[i] = value
 	end
-	return ButtonInfo
+	return p1
 end
 
-local ButtonInfo = {
+local config = {
 	ButtonA = IconModule.PsX,
 	ButtonB = IconModule.PsCircle,
 	ButtonX = IconModule.PsSquare,
@@ -29,18 +26,26 @@ local ButtonInfo = {
 	DPadLeft = IconModule.PsDpadLeft,
 	DPadRight = IconModule.PsDpadRight
 }
-local Module = {}
-local Ps4 = PlatformModule.PS4
-Module[Ps4] = merge(ButtonInfo, {
+local KeycodeMappingsModule = {}
+local PS4 = PlatformModule.PS4
+
+for i, value in {
 	ButtonStart = IconModule.Ps4Options,
 	ButtonSelect = IconModule.Ps4Share
-})
-local Ps5 = PlatformModule.PS5
-Module[Ps5] = merge(ButtonInfo, {
+} do
+	config[i] = value
+end
+KeycodeMappingsModule[PS4] = config
+local PS5 = PlatformModule.PS5
+
+for i1, value1 in {
 	ButtonStart = IconModule.Ps5Options,
 	ButtonSelect = IconModule.Ps5Share
-})
-Module[PlatformModule.Xbox] = {
+} do
+	config[i1] = value1
+end
+KeycodeMappingsModule[PS5] = config
+KeycodeMappingsModule[PlatformModule.Xbox] = {
 	ButtonA = IconModule.XboxA,
 	ButtonB = IconModule.XboxB,
 	ButtonX = IconModule.XboxX,
@@ -60,7 +65,7 @@ Module[PlatformModule.Xbox] = {
 	DPadLeft = IconModule.XboxDpadLeft,
 	DPadRight = IconModule.XboxDpadRight
 }
-Module[PlatformModule.Default] = {
+KeycodeMappingsModule[PlatformModule.Default] = {
 	LeftAlt = IconModule.KeyAlt,
 	RightAlt = IconModule.KeyAlt,
 	Down = IconModule.KeyArrowDown,
@@ -91,4 +96,4 @@ Module[PlatformModule.Default] = {
 	Thumbstick2Up = IconModule.GenericStickRUp
 }
 
-return Module
+return KeycodeMappingsModule

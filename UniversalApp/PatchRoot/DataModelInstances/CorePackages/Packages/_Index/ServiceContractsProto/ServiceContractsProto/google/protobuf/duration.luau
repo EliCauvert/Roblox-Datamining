@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.3ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.proto.typeRegistry)
 local Module = {}
 Module.__index = Module
@@ -36,29 +33,29 @@ end
 function Module.decode(Buf)
 	-- upvalues: Module (copy), ProtoModule (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v13 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
-				NewModule.seconds, A = ProtoModule.readVarIntI64(Buf, A)
+				NewModule.seconds, v13 = ProtoModule.readVarIntI64(Buf, v1)
 			elseif Tag == 2 then
-				NewModule.nanos, A = ProtoModule.readVarIntI32(Buf, A)
+				NewModule.nanos, v13 = ProtoModule.readVarIntI32(Buf, v1)
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v13 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
-			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-			A = VarInt2 + VarInt
+			local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v1)
+			v1 = VarInt2 + VarInt
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v13 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v13 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -75,7 +72,7 @@ local function serializeFractionalNanos(Nanos: number): string
 	return `.{Repeated}{Text}s`
 end
 
-local function deserializeFractionalNanos(p1) --[[ Line: 139 | Recovered 1 call inlined by the compiler ]]
+local function _(p1)
 	local InvalidNanosStringReceivedCouldnTTurnIntoANumber = assert(tonumber(p1), "Invalid nanos string received, couldn't turn into a number")
 	
 	for _ = #p1 + 1, 9 do
@@ -89,15 +86,11 @@ function Module:jsonEncode(): string
 	assert(self.seconds == nil or self.seconds >= -315576000000 and self.seconds <= 315576000000, "Seconds out of range")
 	assert(self.nanos == nil or self.nanos >= -999999999 and self.nanos <= 999999999, "Nanoseconds out of range")
 	
-	if self.nanos == nil or self.nanos == 0 or self.nanos % 1000000000 == 0 then
-		return `{self.seconds}s`
-	else
-		return string.format("%s%d%s", if self.seconds == 0 and math.sign(self.nanos) == -1 then "-" else "", self.seconds or 0, (serializeFractionalNanos(self.nanos)))
-	end
+	return if self.nanos == nil or self.nanos == 0 or self.nanos % 1000000000 == 0 then `{self.seconds}s` else string.format("%s%d%s", if self.seconds == 0 and math.sign(self.nanos) == -1 then "-" else "", self.seconds or 0, (serializeFractionalNanos(self.nanos)))
 end
 
 function Module.jsonDecode(Text: string)
-	-- upvalues: Module (copy), deserializeFractionalNanos (copy)
+	-- upvalues: Module (copy)
 	local Match: string? = string.match(Text, "^([%-0-9]+)s$")
 	local Nanos = 0
 	local InvalidDurationStringReceivedWasFormattedAsJustHavingSecondsButWasnTAProperlyFormattedInt = nil
@@ -107,7 +100,12 @@ function Module.jsonDecode(Text: string)
 		assert(Match1 ~= nil, "Invalid duration string received--seconds provided are invalid")
 		assert(Match2 ~= nil, "Invalid duration string received--nanos provided are invalid")
 		InvalidDurationStringReceivedWasFormattedAsJustHavingSecondsButWasnTAProperlyFormattedInt = assert(tonumber(Match1), "Invalid duration string received--seconds provided are invalid")
-		Nanos = deserializeFractionalNanos(Match2) * (if Match1:sub(1, 1) == "-" then -1 else 1)
+		local InvalidNanosStringReceivedCouldnTTurnIntoANumber = assert(tonumber(Match2), "Invalid nanos string received, couldn't turn into a number")
+		
+		for _ = #Match2 + 1, 9 do
+			InvalidNanosStringReceivedCouldnTTurnIntoANumber *= 10
+		end
+		Nanos = InvalidNanosStringReceivedCouldnTTurnIntoANumber * (if Match1:sub(1, 1) == "-" then -1 else 1)
 	else
 		InvalidDurationStringReceivedWasFormattedAsJustHavingSecondsButWasnTAProperlyFormattedInt = assert(tonumber(Match), "Invalid duration string received--was formatted as just having seconds, but wasn't a properly formatted int")
 	end
@@ -123,7 +121,7 @@ function Module.jsonDecode(Text: string)
 end
 
 Module.descriptor = { name = "Duration", fullName = "google.protobuf.Duration" }
-local Data = { Duration = Module }
-TypeRegistryModule.default:register(Data.Duration)
+local config = { Duration = Module }
+TypeRegistryModule.default:register(config.Duration)
 
-return { Duration = Data.Duration }
+return { Duration = config.Duration }

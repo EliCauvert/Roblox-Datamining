@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -16,13 +13,13 @@ local PresentationContextModule = require(Foundation.Providers.Style.Presentatio
 local _ = require(Foundation.Components.Types)
 local IconMigrationUtilsModule = require(Foundation.Utility.iconMigrationUtils)
 local IconVariant = BuilderIconsModule.IconVariant
-local Data = {
+local config = {
 	isIconSize = true,
 	colorNamespace = ColorNamespaceModule.Color
 }
 
 return function(p1)
-	-- upvalues: ReactModule (copy), ImageModule (copy), AccessoryTypeModule (copy), PresentationContextModule (copy), Data (copy), AvatarModule (copy), AvatarSizeModule (copy), IconModule (copy), IconMigrationUtilsModule (copy), IconVariant (copy)
+	-- upvalues: ReactModule (copy), ImageModule (copy), AccessoryTypeModule (copy), PresentationContextModule (copy), config (copy), AvatarModule (copy), AvatarSizeModule (copy), IconModule (copy), IconMigrationUtilsModule (copy), IconVariant (copy)
 	local Icon = p1.icon
 	local Name = nil
 	local Variant = nil
@@ -37,7 +34,7 @@ return function(p1)
 			})
 		end
 		if Icon.type == AccessoryTypeModule.Avatar then
-			return ReactModule.createElement(PresentationContextModule.Provider, { value = Data }, {
+			return ReactModule.createElement(PresentationContextModule.Provider, { value = config }, {
 				Avatar = ReactModule.createElement(AvatarModule, {
 					userId = Icon.userId,
 					size = AvatarSizeModule.Large,
@@ -50,15 +47,11 @@ return function(p1)
 	elseif typeof(Icon) == "string" then
 		Name = Icon
 	end
-	if Name == nil then
-		return nil
-	else
-		return ReactModule.createElement(IconModule, {
-			name = Name,
-			variant = Variant or (if p1.isActive and IconMigrationUtilsModule.isBuilderOrMigratedIcon(Name) then IconVariant.Filled else nil),
-			size = p1.size,
-			style = p1.style,
-			testId = p1.testId
-		})
-	end
+	return if Name == nil then nil else ReactModule.createElement(IconModule, {
+		name = Name,
+		variant = Variant or (if p1.isActive and IconMigrationUtilsModule.isBuilderOrMigratedIcon(Name) then IconVariant.Filled else nil),
+		size = p1.size,
+		style = p1.style,
+		testId = p1.testId
+	})
 end

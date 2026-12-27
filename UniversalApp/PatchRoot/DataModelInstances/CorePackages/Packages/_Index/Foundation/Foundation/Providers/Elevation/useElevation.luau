@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local _ = require(Foundation.Enums.ElevationLayer)
 local ElevationProviderModule = require(script.Parent.ElevationProvider)
@@ -17,19 +14,11 @@ return function(Layer, p1)
 		-- upvalues: UseOwnerTokenResult (copy), Layer (copy), p1 (copy), UseElevationManagerResult (copy)
 		local IsLayerMatch: boolean = UseOwnerTokenResult ~= nil and UseOwnerTokenResult.layer == Layer
 		
-		if not p1.stackAboveOwner then
-			return UseElevationManagerResult.acquire(Layer, { reserve = IsLayerMatch })
-		elseif not UseOwnerTokenResult then
-			return UseElevationManagerResult.acquire(Layer, { reserve = false })
-		elseif IsLayerMatch then
-			return UseElevationManagerResult.acquire(Layer, { reserve = true, owner = UseOwnerTokenResult })
-		else
-			return {
-				index = -1,
-				layer = Layer,
-				zIndex = UseOwnerTokenResult.zIndex + 1
-			}
-		end
+		return if p1.stackAboveOwner then if UseOwnerTokenResult then if IsLayerMatch then UseElevationManagerResult.acquire(Layer, { reserve = true, owner = UseOwnerTokenResult }) else {
+			index = -1,
+			layer = Layer,
+			zIndex = UseOwnerTokenResult.zIndex + 1
+		} else UseElevationManagerResult.acquire(Layer, { reserve = false }) else UseElevationManagerResult.acquire(Layer, { reserve = IsLayerMatch })
 	end, {
 		Layer,
 		UseOwnerTokenResult,

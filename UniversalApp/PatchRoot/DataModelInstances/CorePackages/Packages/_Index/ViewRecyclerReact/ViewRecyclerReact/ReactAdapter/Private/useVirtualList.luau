@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 12.0ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local ViewRecyclerRobloxModule = require(ViewRecyclerReact.Parent.ViewRecyclerRoblox)
@@ -18,10 +15,12 @@ local UseRecyclingScopeModule = require(script.Parent.useRecyclingScope)
 local VirtualizerConfigurationModule = require(script.Parent.virtualizerConfiguration)
 local UseLayoutEffect = if FFlagViewRecyclerReact084 then ReactModule.useLayoutEffect else ReactModule.useEffect
 
-local function assignRef(Callback: (any) -> (), Current) --[[ Line: 23 | Recovered 2 calls inlined by the compiler ]]
+local function _(Callback: (any) -> (), Current)
 	if Callback == nil then return end
 	if type(Callback) == "function" then
 		Callback(Current)
+		
+		return
 	else
 		Callback.current = Current
 	end
@@ -76,26 +75,27 @@ if not FFlagViewRecyclerReact084 then
 		end
 	end
 end
-local function hostTarget(p1, p2)
+local _ = function(p1, p2)
 	return {
 		scrollingFrame = p1.current,
 		viewportOverlay = p2.current
 	}
 end
 
-local function assertAttachable(Current) --[[ Line: 94 | Recovered 1 call inlined by the compiler ]]
-	assert(Current.scrollingFrameProps == nil, "VirtualList: `scrollingFrameProps` cannot style an attached `scrollingFrame`")
-	assert(Current.tag == nil, "VirtualList: `tag` cannot style an attached `scrollingFrame`")
+local _ = function(p1)
+	assert(p1.scrollingFrameProps == nil, "VirtualList: `scrollingFrameProps` cannot style an attached `scrollingFrame`")
+	assert(p1.tag == nil, "VirtualList: `tag` cannot style an attached `scrollingFrame`")
 end
 
 return function(Current)
-	-- upvalues: ReactModule (copy), FFlagViewRecyclerReact084 (copy), UseRecyclingScopeModule (copy), FFlagViewRecyclerReact08 (copy), RecyclingScopeContextModule (copy), RecyclingViewportContextModule (copy), SignalsModule (copy), UseCompositionPlacementModule (copy), VirtualizerConfigurationModule (copy), Configuration (ref), ViewRecyclerRobloxModule (copy), RecyclableViewRegistryModule (copy), DestinationModule (copy), PlacementKindModule (copy), UseLayoutEffect (copy), assertAttachable (copy), assignRef (copy)
+	-- upvalues: ReactModule (copy), FFlagViewRecyclerReact084 (copy), UseRecyclingScopeModule (copy), FFlagViewRecyclerReact08 (copy), RecyclingScopeContextModule (copy), RecyclingViewportContextModule (copy), SignalsModule (copy), UseCompositionPlacementModule (copy), VirtualizerConfigurationModule (copy), Configuration (ref), ViewRecyclerRobloxModule (copy), RecyclableViewRegistryModule (copy), DestinationModule (copy), PlacementKindModule (copy), UseLayoutEffect (copy)
 	local UseRefResult = ReactModule.useRef(nil)
 	local UseStateResult = ReactModule.useState(Current.scrollingFrame ~= nil)
-	assert((Current.scrollingFrame ~= nil) == UseStateResult, "VirtualList: `scrollingFrame` cannot be added or removed during the list's lifetime")
+	assert(Current.scrollingFrame ~= nil == UseStateResult, "VirtualList: `scrollingFrame` cannot be added or removed during the list's lifetime")
 	
 	if UseStateResult then
-		assertAttachable(Current)
+		assert(Current.scrollingFrameProps == nil, "VirtualList: `scrollingFrameProps` cannot style an attached `scrollingFrame`")
+		assert(Current.tag == nil, "VirtualList: `tag` cannot style an attached `scrollingFrame`")
 	end
 	local VirtualList = nil
 	local UseContextResult = nil
@@ -243,37 +243,37 @@ return function(Current)
 		-- upvalues: UseRefResult (copy), Current (copy), FFlagViewRecyclerReact084 (upval), FFlagViewRecyclerReact08 (upval), VirtualizerConfigurationModule (upval), Configuration (upval), UseRefResult2 (copy), UseRefResult3 (copy), VirtualList (ref), RecyclableViewRegistryModule (upval), UseContextResult1 (copy), UseStateResult1 (copy), DestinationModule (upval), PlacementKindModule (upval), v1 (ref), ViewRecyclerRobloxModule (upval), UseRefResult4 (copy), SignalsModule (upval)
 		UseRefResult.current = Current
 		
-		local function instrumentation() --[[ Line: 279 | Recovered 2 calls inlined by the compiler ]]
+		local function _()
 			-- upvalues: UseRefResult (upval)
 			local Current = UseRefResult.current
 			
 			return if Current == nil then nil else Current._instrumentation
 		end
 		
-		local Meta = nil
+		local self = nil
 		local Callback: ((any, any) -> any)? = nil
 		
 		if not FFlagViewRecyclerReact084 then
-			Meta = nil
+			self = nil
 			Callback = nil
 			
 			if not FFlagViewRecyclerReact08 then
-				Meta = setmetatable({}, { __mode = "k" })
+				self = setmetatable({}, { __mode = "k" })
 				
 				Callback = function(Key, p1)
-					-- upvalues: Meta (ref)
-					local Entry = Meta[Key]
+					-- upvalues: self (ref)
+					local SelfEntry = self[Key]
 					
-					if Entry == nil then
-						Entry = table.freeze({
+					if SelfEntry == nil then
+						SelfEntry = table.freeze({
 							apply = function(Key1)
 								-- upvalues: p1 (copy), Key (copy)
 								p1.apply(Key, Key1)
 							end
 						})
-						Meta[Key] = Entry
+						self[Key] = SelfEntry
 					end
-					return Entry
+					return SelfEntry
 				end
 			end
 		end
@@ -302,7 +302,7 @@ return function(Current)
 			end
 		end
 		function v2.presentItemView(p1, State, p2, p3)
-			-- upvalues: FFlagViewRecyclerReact084 (upval), DestinationModule (upval), FFlagViewRecyclerReact08 (upval), PlacementKindModule (upval), Callback (ref), v1 (upval), UseRefResult (upval), instrumentation (copy)
+			-- upvalues: FFlagViewRecyclerReact084 (upval), DestinationModule (upval), FFlagViewRecyclerReact08 (upval), PlacementKindModule (upval), Callback (ref), v1 (upval), UseRefResult (upval)
 			p1.transition(if State == nil then nil else table.freeze({
 				assignment = State.assignment,
 				index = State.index,
@@ -313,19 +313,21 @@ return function(Current)
 					compositionPlacement = if FFlagViewRecyclerReact084 then nil elseif FFlagViewRecyclerReact08 then nil else v1
 				})
 			}))
-			local InstrumentationResult = instrumentation()
+			local Current = UseRefResult.current
+			local Instrumentation = if Current == nil then nil else Current._instrumentation
 			
-			if p2 and InstrumentationResult ~= nil and InstrumentationResult.assignmentChanged ~= nil then
-				InstrumentationResult.assignmentChanged(p1, if State == nil then nil else State.assignment)
+			if p2 and Instrumentation ~= nil and Instrumentation.assignmentChanged ~= nil then
+				Instrumentation.assignmentChanged(p1, if State == nil then nil else State.assignment)
 			end
 		end
 		
 		function v2.onItemViewPresentationChanged(p1, p2)
-			-- upvalues: UseRefResult (upval), instrumentation (copy)
-			local InstrumentationResult = instrumentation()
+			-- upvalues: UseRefResult (upval)
+			local Current = UseRefResult.current
+			local Instrumentation = if Current == nil then nil else Current._instrumentation
 			
-			if InstrumentationResult ~= nil and InstrumentationResult.presentationChanged ~= nil then
-				InstrumentationResult.presentationChanged(p1, p2)
+			if Instrumentation ~= nil and Instrumentation.presentationChanged ~= nil then
+				Instrumentation.presentationChanged(p1, p2)
 			end
 		end
 		
@@ -398,13 +400,13 @@ return function(Current)
 		end
 	end, { Current.itemType })
 	UseLayoutEffect(function()
-		-- upvalues: UseRefResult4 (copy), FFlagViewRecyclerReact084 (upval), Current (copy), assignRef (upval)
-		local function runtime()
+		-- upvalues: UseRefResult4 (copy), FFlagViewRecyclerReact084 (upval), Current (copy)
+		local function _()
 			-- upvalues: UseRefResult4 (upval)
 			return assert(UseRefResult4.current, "VirtualList: list handle used after unmount")
 		end
 		
-		local ScrollInfo = {
+		local Current1 = {
 			scrollToIndex = function(p1, p2)
 				-- upvalues: UseRefResult4 (upval)
 				assert(UseRefResult4.current, "VirtualList: list handle used after unmount").scrollToIndex(p1, p2)
@@ -447,8 +449,15 @@ return function(Current)
 				return assert(UseRefResult4.current, "VirtualList: list handle used after unmount").restoreScrollAnchorSnapshot(p1)
 			end
 		}
-		local ListRef: (any) -> () = Current.listRef
-		assignRef(ListRef, ScrollInfo)
+		local ListRefFunction: (any) -> () = Current.listRef
+		
+		if ListRefFunction ~= nil then
+			if type(ListRefFunction) == "function" then
+				ListRefFunction(Current1)
+			else
+				ListRefFunction.current = Current1
+			end
+		end
 		return function()
 			-- upvalues: Current (upval)
 			local ListRefFunction: (any) -> () = Current.listRef
@@ -456,16 +465,25 @@ return function(Current)
 			if ListRefFunction == nil then return end
 			if type(ListRefFunction) == "function" then
 				ListRefFunction(nil)
+				
+				return
 			else
 				ListRefFunction.current = nil
 			end
 		end
 	end, { Current.listRef })
 	UseLayoutEffect(function()
-		-- upvalues: Current (copy), UseRefResult2 (copy), assignRef (upval)
-		local ScrollingFrameRef: (any) -> () = Current.scrollingFrameRef
+		-- upvalues: Current (copy), UseRefResult2 (copy)
+		local ScrollingFrameRefFunction: (any) -> () = Current.scrollingFrameRef
 		local Current1 = UseRefResult2.current
-		assignRef(ScrollingFrameRef, Current1)
+		
+		if ScrollingFrameRefFunction ~= nil then
+			if type(ScrollingFrameRefFunction) == "function" then
+				ScrollingFrameRefFunction(Current1)
+			else
+				ScrollingFrameRefFunction.current = Current1
+			end
+		end
 		return function()
 			-- upvalues: Current (upval)
 			local ScrollingFrameRefFunction: (any) -> () = Current.scrollingFrameRef
@@ -473,6 +491,8 @@ return function(Current)
 			if ScrollingFrameRefFunction == nil then return end
 			if type(ScrollingFrameRefFunction) == "function" then
 				ScrollingFrameRefFunction(nil)
+				
+				return
 			else
 				ScrollingFrameRefFunction.current = nil
 			end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Module = {}
+﻿local MaybeDeepFreezeModule = {}
 local LuauPolyfillModule = require(script.Parent.Parent.Parent.Parent.LuauPolyfill)
 local Object = LuauPolyfillModule.Object
 local Set = LuauPolyfillModule.Set
@@ -13,15 +10,15 @@ local function deepFreeze(p1)
 	-- upvalues: Set (copy), IsNonNullObjectFunction (copy), Object (copy), Array (copy)
 	local NewSet = Set.new({ p1 })
 	
-	for _, Value in NewSet do
-		if IsNonNullObjectFunction(Value) then
-			if not table.isfrozen(Value) then
-				Object.freeze(Value)
+	for _, value in NewSet do
+		if IsNonNullObjectFunction(value) then
+			if not table.isfrozen(value) then
+				Object.freeze(value)
 			end
-			Array.forEach(Object.keys(Value), function(p2)
-				-- upvalues: IsNonNullObjectFunction (upval), Value (copy), NewSet (copy)
-				if IsNonNullObjectFunction(Value[p2]) then
-					NewSet:add(Value[p2])
+			Array.forEach(Object.keys(value), function(p2)
+				-- upvalues: IsNonNullObjectFunction (upval), value (copy), NewSet (copy)
+				if IsNonNullObjectFunction(value[p2]) then
+					NewSet:add(value[p2])
 				end
 			end)
 		end
@@ -29,7 +26,7 @@ local function deepFreeze(p1)
 	return p1
 end
 
-function Module.maybeDeepFreeze(p2)
+function MaybeDeepFreezeModule.maybeDeepFreeze(p2)
 	-- upvalues: deepFreeze (copy)
 	if _G.__DEV__ then
 		deepFreeze(p2)
@@ -37,4 +34,4 @@ function Module.maybeDeepFreeze(p2)
 	return p2
 end
 
-return Module
+return MaybeDeepFreezeModule

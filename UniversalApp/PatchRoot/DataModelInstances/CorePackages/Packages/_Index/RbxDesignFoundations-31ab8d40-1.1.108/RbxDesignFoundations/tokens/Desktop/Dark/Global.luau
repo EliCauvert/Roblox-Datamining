@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-return {
+﻿return {
 	Size_0 = 0,
 	Size_25 = 2,
 	Size_50 = 4,

@@ -1,16 +1,13 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent.Parent
 local ReactModule = require(Parent1.React)
 local Object = require(Parent1.LuauPolyfill).Object
 local _ = require(Parent.Style.StyleTypes)
-local Config = { zIndex = 1 }
+local config = { zIndex = 1 }
 
 return function(p1)
-	-- upvalues: Object (copy), Config (copy), ReactModule (copy)
-	local AssignResult = Object.assign({}, Config, p1)
+	-- upvalues: Object (copy), config (copy), ReactModule (copy)
+	local AssignResult = Object.assign({}, config, p1)
 	
 	return ReactModule.createElement("Frame", {
 		BackgroundTransparency = 1,

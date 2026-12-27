@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local Module = {}
-Module.__index = Module
+﻿local SourceSpanModule = {}
+SourceSpanModule.__index = SourceSpanModule
 
 local function new(LineIndex: number, _columnIndex: number, _inputIndex: number, _length: number)
-	-- upvalues: Module (copy)
+	-- upvalues: SourceSpanModule (copy)
 	if LineIndex < 0 then
 		error(`lineIndex {LineIndex} must be >= 0`)
 	end
@@ -23,31 +20,31 @@ local function new(LineIndex: number, _columnIndex: number, _inputIndex: number,
 		_columnIndex = _columnIndex,
 		_inputIndex = _inputIndex,
 		_length = _length
-	}, Module))
+	}, SourceSpanModule))
 end
 
-function Module.of(LineIndex, ColumnIndex, InputIndex, Length)
+function SourceSpanModule.of(LineIndex, ColumnIndex, InputIndex, Length)
 	-- upvalues: new (copy)
 	return (new(LineIndex, ColumnIndex, InputIndex, Length))
 end
 
-function Module.getLineIndex(p1)
+function SourceSpanModule.getLineIndex(p1)
 	return p1._lineIndex
 end
 
-function Module.getColumnIndex(p1)
+function SourceSpanModule.getColumnIndex(p1)
 	return p1._columnIndex
 end
 
-function Module.getInputIndex(p1)
+function SourceSpanModule.getInputIndex(p1)
 	return p1._inputIndex
 end
 
-function Module.getLength(p1)
+function SourceSpanModule.getLength(p1)
 	return p1._length
 end
 
-function Module.subSpan(p1, p2: number, Length: number)
+function SourceSpanModule.subSpan(p1, p2: number, Length: number)
 	-- upvalues: new (copy)
 	local Length1 = p1._length
 	
@@ -72,12 +69,12 @@ function Module.subSpan(p1, p2: number, Length: number)
 	return if p2 == 0 and Length == Length1 then p1 else new(p1._lineIndex, p1._columnIndex + p2, p1._inputIndex + p2, Length - p2)
 end
 
-function Module.equals(p1, p2): boolean
+function SourceSpanModule.equals(p1, p2): boolean
 	return p1 == p2 or p2 ~= nil and (p1._lineIndex == p2._lineIndex and (p1._columnIndex == p2._columnIndex and p1._inputIndex == p2._inputIndex) and p1._length == p2._length)
 end
 
-function Module.toString(p1): string
+function SourceSpanModule.toString(p1): string
 	return `SourceSpan\{line={p1._lineIndex}, column={p1._columnIndex}, input={p1._inputIndex}, length={p1._length}}`
 end
 
-return Module
+return SourceSpanModule

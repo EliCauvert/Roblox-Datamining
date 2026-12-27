@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local _ = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -34,12 +31,12 @@ return ReactModule.memo(function(p1)
 	})
 	local Elements = {}
 	
-	for LayoutOrder, Action in p1.actions do
-		Elements[tostring(Action.id)] = ReactModule.createElement(IconButtonModule, {
-			icon = Action.icon,
-			onActivated = Action.onActivated,
+	for LayoutOrder, action in p1.actions do
+		Elements[tostring(action.id)] = ReactModule.createElement(IconButtonModule, {
+			icon = action.icon,
+			onActivated = action.onActivated,
 			LayoutOrder = LayoutOrder,
-			testId = `{UseHeaderBarContextModuleResult.testId}--actions--{Action.id}`
+			testId = `{UseHeaderBarContextModuleResult.testId}--actions--{action.id}`
 		})
 	end
 	return ReactModule.createElement(ViewModule, {

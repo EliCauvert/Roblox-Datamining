@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.4ms ]]
-
-local Module = {}
+﻿local ValidationEnumsModule = {}
 
 local function createEnumMetatable(p1)
 	return {
@@ -17,21 +14,21 @@ local function createEnumMetatable(p1)
 end
 
 local function finalizeEnumTable(Text)
-	-- upvalues: Module (copy), createEnumMetatable (copy)
-	if Module[Text] == nil then
+	-- upvalues: ValidationEnumsModule (copy), createEnumMetatable (copy)
+	if ValidationEnumsModule[Text] == nil then
 		error(Text .. " enum table is not found")
 	end
-	for i, Value in Module[Text] do
+	for i, value in ValidationEnumsModule[Text] do
 		if typeof(i) ~= "string" then
 			error(Text .. " enum table has non string key " .. tostring(i))
-		elseif i ~= Value then
+		elseif i ~= value then
 			error(Text .. " enum table has non-matching key and value for key " .. tostring(i))
 		end
 	end
-	setmetatable(Module[Text], (createEnumMetatable(Text)))
+	setmetatable(ValidationEnumsModule[Text], (createEnumMetatable(Text)))
 end
 
-Module.ValidationModule = {
+ValidationEnumsModule.ValidationModule = {
 	ExpectedRootSchema = "ExpectedRootSchema",
 	SingleInstanceSelected = "SingleInstanceSelected",
 	SerializedAssetSizeBounded = "SerializedAssetSizeBounded",
@@ -136,7 +133,7 @@ Module.ValidationModule = {
 	EmissiveMapAllowed = "EmissiveMapAllowed",
 	EmissiveAreaChecks = "EmissiveAreaChecks"
 }
-Module.SharedDataMember = {
+ValidationEnumsModule.SharedDataMember = {
 	jobId = "jobId",
 	entrypointInput = "entrypointInput",
 	rootInstance = "rootInstance",
@@ -158,7 +155,7 @@ Module.SharedDataMember = {
 	fullBodyPartsMetrics = "fullBodyPartsMetrics"
 }
 finalizeEnumTable("SharedDataMember")
-Module.ValidationConfig = {
+ValidationEnumsModule.ValidationConfig = {
 	categories = "categories",
 	fflag = "fflag",
 	shadowFlag = "shadowFlag",
@@ -170,18 +167,18 @@ Module.ValidationConfig = {
 	run = "run"
 }
 finalizeEnumTable("ValidationConfig")
-Module.AssetQualityFetchStatus = {
+ValidationEnumsModule.AssetQualityFetchStatus = {
 	assetQualityFetchNA = "assetQualityFetchNA",
 	assetQualityFetchInProgress = "assetQualityFetchInProgress",
 	assetQualityFetchSuccess = "assetQualityFetchSuccess",
 	assetQualityFetchFailure = "assetQualityFetchFailure"
 }
 finalizeEnumTable("AssetQualityFetchStatus")
-Module.ConsumerEnv = { Studio = "Studio", Backend = "Backend", IEC = "IEC" }
+ValidationEnumsModule.ConsumerEnv = { Studio = "Studio", Backend = "Backend", IEC = "IEC" }
 finalizeEnumTable("ConsumerEnv")
-Module.ValidationEnv = { Studio = "Studio", Backend = "Backend", IEC = "IEC" }
+ValidationEnumsModule.ValidationEnv = { Studio = "Studio", Backend = "Backend", IEC = "IEC" }
 finalizeEnumTable("ValidationEnv")
-Module.Status = {
+ValidationEnumsModule.Status = {
 	CANNOT_START = "CANNOT_START",
 	TIMEOUT = "TIMEOUT",
 	ERROR = "ERROR",
@@ -190,7 +187,7 @@ Module.Status = {
 	IN_PROGRESS = "IN_PROGRESS"
 }
 finalizeEnumTable("Status")
-Module.AssetQualityCheck = {
+ValidationEnumsModule.AssetQualityCheck = {
 	Measure_Dynamic_Head = "Measure_Dynamic_Head",
 	Measure_Cage_Distance_Head = "Measure_Cage_Distance_Head",
 	Measure_Cage_Mesh_Distance = "Measure_Cage_Mesh_Distance",
@@ -216,7 +213,7 @@ Module.AssetQualityCheck = {
 }
 finalizeEnumTable("AssetQualityCheck")
 finalizeEnumTable("ValidationModule")
-Module.UploadCategory = {
+ValidationEnumsModule.UploadCategory = {
 	TORSO_AND_LIMBS = "TORSO_AND_LIMBS",
 	DYNAMIC_HEAD = "DYNAMIC_HEAD",
 	LAYERED_CLOTHING = "LAYERED_CLOTHING",
@@ -231,4 +228,4 @@ Module.UploadCategory = {
 }
 finalizeEnumTable("UploadCategory")
 
-return Module
+return ValidationEnumsModule

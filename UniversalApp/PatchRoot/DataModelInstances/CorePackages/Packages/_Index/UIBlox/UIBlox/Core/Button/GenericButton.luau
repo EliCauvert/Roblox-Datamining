@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 15.4ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
@@ -60,6 +57,8 @@ function GenericButton.init(p1)
 		-- upvalues: p1 (copy)
 		if p2 then
 			p1:setState({ targetLoadingProgress = 1, isButtonUnfocused = true })
+			
+			return
 		else
 			p1:setState({ isButtonUnfocused = false })
 		end
@@ -122,17 +121,12 @@ end
 function GenericButton.render(p1)
 	-- upvalues: WithAnimationModule (copy)
 	local DelayInputSeconds: number = p1.props.delayInputSeconds
+	local NoIsButtonUnfocused: boolean = p1.props.isDelayedInput and not p1.state.isButtonUnfocused
 	
-	if p1.props.isDelayedInput and not p1.state.isButtonUnfocused then
-		return WithAnimationModule({ loadingProgress = p1.state.targetLoadingProgress }, function(p2)
-			-- upvalues: p1 (copy)
-			return p1:renderButton((math.clamp(p2.loadingProgress, 0, 1)))
-		end, { dampingRatio = 0.8, frequency = 1 / DelayInputSeconds })
-	elseif p1.state.isButtonUnfocused then
-		return p1:renderButton(1)
-	else
-		return p1:renderButton()
-	end
+	return if NoIsButtonUnfocused then WithAnimationModule({ loadingProgress = p1.state.targetLoadingProgress }, function(p2)
+		-- upvalues: p1 (copy)
+		return p1:renderButton((math.clamp(p2.loadingProgress, 0, 1)))
+	end, { dampingRatio = 0.8, frequency = 1 / DelayInputSeconds }) elseif p1.state.isButtonUnfocused then p1:renderButton(1) else p1:renderButton()
 end
 
 function GenericButton.renderButton(p1, XScale)
@@ -220,9 +214,9 @@ function GenericButton.renderButton(p1, XScale)
 			end
 			Size = UDim2.new(if FitContent then 0 else 1, 0, 0, YOffset)
 		end
-		local Property = nil
+		local Prop = nil
 		if IsLoading then
-			Property = {
+			Prop = {
 				isLoadingShimmer = RoactModule.createElement(Skeleton, {
 					Size = if StandardSize then UDim2.new(1, Offset * 2, 1, 0) else UDim2.new(1, 0, 1, 0),
 					Position = if StandardSize then UDim2.new(0, -Offset, 0, 0) else nil,
@@ -244,7 +238,7 @@ function GenericButton.renderButton(p1, XScale)
 				X -= 5 + GetIconSizeModule(IconSizeModule.Medium)
 			end
 			local _Vector2 = Vector2.new(X, YDelta)
-			local Property1 = p1.props[RoactModule.Children] or {
+			local Prop1 = p1.props[RoactModule.Children] or {
 				UIListLayout = RoactModule.createElement("UIListLayout", {
 					FillDirection = Enum.FillDirection.Horizontal,
 					VerticalAlignment = Enum.VerticalAlignment.Center,
@@ -272,12 +266,12 @@ function GenericButton.renderButton(p1, XScale)
 					TextXAlignment = if StandardSize and Icon then Enum.TextXAlignment.Left else nil
 				}, p1.props.buttonTextOverride or {})) or nil
 			}
-			Property = p1.props[RoactModule.Children] or {
+			Prop = p1.props[RoactModule.Children] or {
 				ButtonMiddleContent = RoactModule.createElement("Frame", {
 					BackgroundTransparency = 1,
 					AutomaticSize = if FitContent then Enum.AutomaticSize.X else nil,
 					Size = if FitContent then UDim2.fromScale(0, 1) else UDim2.fromScale(1, 1)
-				}, Property1),
+				}, Prop1),
 				ButtonIcon = InputIcon and RoactModule.createElement(ImageSetComponentModule.Label, {
 					BackgroundTransparency = 1,
 					AnchorPoint = Vector2.new(1, 0.5),
@@ -329,7 +323,7 @@ function GenericButton.renderButton(p1, XScale)
 			[RoactModule.Event.Activated] = p1.props.onActivated,
 			[RoactModule.Change.AbsoluteSize] = p1.onAbsoluteSizeChanged
 		}), {
-			UISizeConstraint = if StandardSize and MaxWidth then RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(MaxWidth, math.huge) }) else nil,
+			UISizeConstraint = if StandardSize and MaxWidth then RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(MaxWidth, 1e999) }) else nil,
 			UIPadding = if StandardSize then RoactModule.createElement("UIPadding", {
 				PaddingLeft = UDim.new(0, Offset),
 				PaddingRight = UDim.new(0, Offset)
@@ -338,7 +332,7 @@ function GenericButton.renderButton(p1, XScale)
 				BackgroundTransparency = 1,
 				AutomaticSize = if FitContent then Enum.AutomaticSize.X else nil,
 				Size = if FitContent then UDim2.fromScale(0, 1) else UDim2.fromScale(1, 1)
-			}, Property),
+			}, Prop),
 			LoadingImage = IsDelayedInput and RoactModule.createElement(ImageSetComponentModule.Label, {
 				BackgroundTransparency = 1,
 				ImageTransparency = 0.5,

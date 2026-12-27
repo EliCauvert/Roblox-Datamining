@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local ScrollViewModule = require(Foundation.Components.ScrollView)
 local _ = require(Foundation.Components.Types)
@@ -32,10 +29,6 @@ return function(p1)
 			return p2.maxHeight ~= nil and p2.maxHeight < p2.canvasSize.Y.Offset
 		end)
 	end, { MaxHeight })
-	local UseResult = ReactModule.useCallback(function(Frame: Frame)
-		-- upvalues: UseBindingResult21 (copy)
-		return UseBindingResult21(UDim2.fromOffset(Frame.AbsoluteSize.X, Frame.AbsoluteSize.Y))
-	end, { UseBindingResult21 })
 	local MapResult = ReactModule.joinBindings({ autoSize = AutoSize, isOverMaxHeight = UseMemoResult }):map(computeAutomaticSize)
 	
 	return ReactModule.createElement(ScrollViewModule, WithCommonPropsModule(p1.scrollViewProps, {
@@ -58,6 +51,9 @@ return function(p1)
 		}):map(computeSize)
 	}), ReactModule.createElement(ViewModule, {
 		tag = "col size-full-0 auto-y",
-		onAbsoluteSizeChanged = UseResult
+		onAbsoluteSizeChanged = ReactModule.useCallback(function(Frame: Frame)
+			-- upvalues: UseBindingResult21 (copy)
+			return UseBindingResult21(UDim2.fromOffset(Frame.AbsoluteSize.X, Frame.AbsoluteSize.Y))
+		end, { UseBindingResult21 })
 	}, p1.children))
 end

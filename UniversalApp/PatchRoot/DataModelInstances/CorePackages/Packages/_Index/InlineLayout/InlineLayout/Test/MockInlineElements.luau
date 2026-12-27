@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.9ms ]]
-
-local InlineLayout = script:FindFirstAncestor("InlineLayout")
+﻿local InlineLayout = script:FindFirstAncestor("InlineLayout")
 local ReactModule = require(InlineLayout.Parent.React)
 local InlineElementTypeModule = require(InlineLayout.Utils.InlineElementType)
 local Module = {}
@@ -10,11 +7,11 @@ Module.__type = InlineElementTypeModule
 
 function Module.new(Width, CanForceSplit)
 	-- upvalues: Module (copy)
-	local Meta = setmetatable({}, Module)
-	Meta.width = Width
-	Meta.canForceSplit = CanForceSplit
+	local self = setmetatable({}, Module)
+	self.width = Width
+	self.canForceSplit = CanForceSplit
 	
-	return Meta
+	return self
 end
 
 function Module:getWidth()
@@ -42,11 +39,11 @@ Module1.__type = InlineElementTypeModule
 
 function Module1.new(Width, CanForceSplit)
 	-- upvalues: Module1 (copy)
-	local Meta = setmetatable({}, Module1)
-	Meta.width = Width
-	Meta.canForceSplit = CanForceSplit
+	local self = setmetatable({}, Module1)
+	self.width = Width
+	self.canForceSplit = CanForceSplit
 	
-	return Meta
+	return self
 end
 
 function Module1:getWidth()
@@ -55,11 +52,11 @@ end
 
 function Module1:split(p1, p2)
 	-- upvalues: Module1 (copy)
-	local FlooredWidth = math.floor(self.width / 2)
-	local Width: number = FlooredWidth
-	local WidthDelta = self.width - FlooredWidth
+	local Floored = math.floor(self.width / 2)
+	local Width: number = Floored
+	local WidthDelta = self.width - Floored
 	
-	if p2 and p1 < FlooredWidth then
+	if p2 and p1 < Floored then
 		Width = p1
 		WidthDelta = self.width - p1
 	end

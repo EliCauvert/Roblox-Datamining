@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Object = LuauPolyfillModule.Object
 local Error1 = LuauPolyfillModule.Error
-local Dev = ReactGlobalsModule.__DEV__
-local DisableAllWarningsExceptPropValidation = ReactGlobalsModule.__DISABLE_ALL_WARNINGS_EXCEPT_PROP_VALIDATION__
+local DEV = ReactGlobalsModule.__DEV__
+local DISABLEALLWARNINGSEXCEPTPROPVALIDATION = ReactGlobalsModule.__DISABLE_ALL_WARNINGS_EXCEPT_PROP_VALIDATION__
 local Console = require(Parent.Shared).console
 local _ = require(script.Parent.ReactInternalTypes)
 local ReactFiberStackNewModule = require(script.Parent["ReactFiberStack.new"])
@@ -21,10 +18,10 @@ local CheckPropTypesFunction = require(Parent.Shared).checkPropTypes
 local CreateCursorFunction = ReactFiberStackNewModule.createCursor
 local PushFunction = ReactFiberStackNewModule.push
 local PopFunction = ReactFiberStackNewModule.pop
-local T = if Dev then {} else nil
+local T = if DEV then {} else nil
 local EmptyContextObject = {}
 
-if Dev then
+if DEV then
 	Object.freeze(EmptyContextObject)
 end
 local Cursor = CreateCursorFunction(EmptyContextObject)
@@ -42,12 +39,12 @@ Callback = function(Callback): boolean
 end
 
 local function processChildContext(p1, p2, Current)
-	-- upvalues: Dev (copy), GetComponentNameFunction (copy), T (ref), Console (copy), Error1 (copy), DisableAllWarningsExceptPropValidation (copy), CheckPropTypesFunction (copy), Object (copy)
+	-- upvalues: DEV (copy), GetComponentNameFunction (copy), T (ref), Console (copy), Error1 (copy), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), CheckPropTypesFunction (copy), Object (copy)
 	local StateNode = p1.stateNode
 	local ChildContextTypes = p2.childContextTypes
 	
 	if StateNode.getChildContext == nil or type(StateNode.getChildContext) ~= "function" then
-		if Dev then
+		if DEV then
 			local ComponentName = GetComponentNameFunction(p2) or "Unknown"
 			
 			if not T[ComponentName] then
@@ -64,7 +61,7 @@ local function processChildContext(p1, p2, Current)
 				error(Error1.new(string.format("%s.getChildContext(): key \"%s\" is not defined in childContextTypes.", GetComponentNameFunction(p2) or "Unknown", i)))
 			end
 		end
-		if Dev or DisableAllWarningsExceptPropValidation then
+		if DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION then
 			CheckPropTypesFunction(ChildContextTypes, nil, ChildContext, "child context", GetComponentNameFunction(p2) or "Unknown")
 		end
 		return Object.assign({}, Current, ChildContext)
@@ -80,7 +77,7 @@ return {
 		StateNode.__reactInternalMemoizedMaskedChildContext = p5
 	end,
 	getMaskedContext = function(p3, ReactInternalMemoizedUnmaskedChildContext)
-		-- upvalues: EmptyContextObject (copy), Dev (copy), DisableAllWarningsExceptPropValidation (copy), GetComponentNameFunction (copy), CheckPropTypesFunction (copy)
+		-- upvalues: EmptyContextObject (copy), DEV (copy), DISABLEALLWARNINGSEXCEPTPROPVALIDATION (copy), GetComponentNameFunction (copy), CheckPropTypesFunction (copy)
 		local TypeFunction = p3.type
 		
 		if type(TypeFunction) == "function" then
@@ -96,20 +93,20 @@ return {
 		if StateNode and StateNode.__reactInternalMemoizedUnmaskedChildContext == ReactInternalMemoizedUnmaskedChildContext then
 			return StateNode.__reactInternalMemoizedMaskedChildContext
 		end
-		local T = {}
+		local t = {}
 		
 		for i, _ in ContextTypes do
-			T[i] = ReactInternalMemoizedUnmaskedChildContext[i]
+			t[i] = ReactInternalMemoizedUnmaskedChildContext[i]
 		end
-		if Dev or DisableAllWarningsExceptPropValidation then
-			CheckPropTypesFunction(ContextTypes, nil, T, "context", GetComponentNameFunction(TypeFunction) or "Unknown")
+		if DEV or DISABLEALLWARNINGSEXCEPTPROPVALIDATION then
+			CheckPropTypesFunction(ContextTypes, nil, t, "context", GetComponentNameFunction(TypeFunction) or "Unknown")
 		end
 		if StateNode then
 			local StateNode1 = p3.stateNode
 			StateNode1.__reactInternalMemoizedUnmaskedChildContext = ReactInternalMemoizedUnmaskedChildContext
-			StateNode1.__reactInternalMemoizedMaskedChildContext = T
+			StateNode1.__reactInternalMemoizedMaskedChildContext = t
 		end
-		return T
+		return t
 	end,
 	hasContextChanged = function()
 		-- upvalues: DisableLegacyContext (copy), Cursor1 (copy)
@@ -158,6 +155,8 @@ return {
 			PopFunction(Cursor, p4)
 			PushFunction(Cursor, ProcessChildContextResult, p4)
 			PushFunction(Cursor1, p6, p4)
+			
+			return
 		else
 			PopFunction(Cursor1, p4)
 			PushFunction(Cursor1, p6, p4)
@@ -172,11 +171,11 @@ return {
 		repeat
 			if Return1.tag == HostRoot then
 				return Return1.stateNode.context
-			end
-			if Return1.tag == ClassComponent and Return1.type.childContextTypes ~= nil then
+			elseif Return1.tag == ClassComponent and Return1.type.childContextTypes ~= nil then
 				return Return1.stateNode.__reactInternalMemoizedMergedChildContext
+			else
+				Return1 = Return1.return_
 			end
-			Return1 = Return1.return_
 		until Return1 == nil
 		error(Error1.new("Found unexpected detached subtree parent. This error is likely caused by a bug in React. Please file an issue."))
 	end

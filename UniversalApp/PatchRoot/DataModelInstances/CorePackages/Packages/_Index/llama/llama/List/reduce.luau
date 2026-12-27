@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-return function(Entry, Callback, p1)
+﻿return function(Entry, Callback, p1)
 	local ValueType = type(Entry)
 	assert(ValueType == "table", "expected a table for first argument, got " .. ValueType)
 	local ValueType1 = type(Callback)
@@ -11,8 +8,8 @@ return function(Entry, Callback, p1)
 	if v1 == nil then
 		v1 = Entry[1]
 	end
-	local A: number = if p1 == nil then 2 else 1
-	for i = A, #Entry do
+	local v2: number = if p1 == nil then 2 else 1
+	for i = v2, #Entry do
 		v1 = Callback(v1, Entry[i], i)
 	end
 	return v1

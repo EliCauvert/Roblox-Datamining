@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 6.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local ReactModule = require(Foundation.Parent.React)
 local BaseTileContentModule = require(script.Parent.BaseTileContent)
 local BaseTileMediaModule = require(script.Parent.BaseTileMedia)
@@ -16,11 +13,11 @@ local UseGuiControlStateModule = require(Foundation.Utility.Control.useGuiContro
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 
-local function isHeightBounded(Size): boolean --[[ Line: 39 | Recovered 2 calls inlined by the compiler ]]
-	return Size.Y.Scale ~= 0 or Size.Y.Offset ~= 0
+local function _(Vector): boolean
+	return Vector.Y.Scale ~= 0 or Vector.Y.Offset ~= 0
 end
 
-local Data = {
+local config = {
 	isContained = false,
 	testId = "--foundation-base-tile",
 	mediaAspectRatio = TileAspectRatioModule.Ratio16x9,
@@ -28,8 +25,8 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ReactModule (copy), UseCursorModule (copy), MapBindableModule (copy), JoinBindablesModule (copy), UseGuiControlStateModule (copy), GetTestIdTagModule (copy), BaseTileMediaModule (copy), BaseTileContentModule (copy), isHeightBounded (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), UseCursorModule (copy), MapBindableModule (copy), JoinBindablesModule (copy), UseGuiControlStateModule (copy), GetTestIdTagModule (copy), BaseTileMediaModule (copy), BaseTileContentModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseCursorModuleResult = UseCursorModule((ReactModule.useMemo(function()
 		-- upvalues: UseTokensModuleResult (copy)
@@ -40,11 +37,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		}
 	end, { UseTokensModuleResult })))
 	local Size = WithDefaultsModuleResult.Size or UDim2.fromOffset(250 * UseTokensModuleResult.Config.UI.Scale, 0)
-	local MapBindableModuleResult = MapBindableModule(Size, function(p3)
-		-- upvalues: isHeightBounded (upval)
-		local IsHeightBounded: boolean = isHeightBounded(p3)
+	local MapBindableModuleResult = MapBindableModule(Size, function(Vector)
+		local IsNotScaleMatch: boolean = Vector.Y.Scale ~= 0 or Vector.Y.Offset ~= 0
 		
-		return if IsHeightBounded then Enum.AutomaticSize.None else Enum.AutomaticSize.Y
+		return if IsNotScaleMatch then Enum.AutomaticSize.None else Enum.AutomaticSize.Y
 	end)
 	local IsNotUDim2: boolean = typeof(Size) ~= "UDim2" or Size.Y.Scale ~= 0 or Size.Y.Offset ~= 0
 	local UseRefResult = ReactModule.useRef(nil)
@@ -61,7 +57,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	end
 	local OnAbsoluteSizeChangedFunction = WithDefaultsModuleResult.onAbsoluteSizeChanged
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: UseRefResult (copy), IsNotUDim2 (copy), JoinBindablesModule (upval), Size (copy), OnAbsoluteSizeChangedFunction (copy), isHeightBounded (upval)
+		-- upvalues: UseRefResult (copy), IsNotUDim2 (copy), JoinBindablesModule (upval), Size (copy), OnAbsoluteSizeChangedFunction (copy)
 		local Current = UseRefResult.current
 		
 		return if IsNotUDim2 and Current ~= nil then {
@@ -70,11 +66,10 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 				tileHeight = Current.tileHeight,
 				contentHeight = Current.contentHeight
 			}, function(Current)
-				-- upvalues: isHeightBounded (upval)
 				local Size = Current.size
-				local IsHeightBounded: boolean = isHeightBounded(Size)
+				local IsNotScaleMatch: boolean = Size.Y.Scale ~= 0 or Size.Y.Offset ~= 0
 				
-				return if IsHeightBounded then math.max(Current.tileHeight - Current.contentHeight, 0) else nil
+				return if IsNotScaleMatch then math.max(Current.tileHeight - Current.contentHeight, 0) else nil
 			end),
 			onTileAbsoluteSizeChanged = function(Frame)
 				-- upvalues: Current (copy), OnAbsoluteSizeChangedFunction (upval)
@@ -99,7 +94,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	local ContainedBackgroundStyle = if WithDefaultsModuleResult.isContained then WithDefaultsModuleResult.containedBackgroundStyle or UseTokensModuleResult.Color.Shift.Shift_200 else nil
 	local UseGuiControlStateModuleResult = UseGuiControlStateModule(if HasOnStateChanged then p2 else nil, OnStateChanged)
 	local HasOnActivated1: boolean = HasOnActivated or HasOnStateChanged
-	local Map = {
+	local config1 = {
 		AnchorPoint = WithDefaultsModuleResult.AnchorPoint,
 		AutomaticSize = MapBindableModuleResult,
 		BackgroundColor3 = if ContainedBackgroundStyle == nil then nil else MapBindableModule(ContainedBackgroundStyle, function(p3)
@@ -121,15 +116,15 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	}
 	
 	if HasOnActivated1 then
-		Map.Active = HasOnActivated
-		Map.AutoButtonColor = false
-		Map.Selectable = HasOnActivated
-		Map.SelectionImageObject = UseCursorModuleResult
-		Map.Text = ""
-		Map[ReactModule.Event.Activated] = OnActivated
-		Map[ReactModule.Event.SecondaryActivated] = OnSecondaryActivated
+		config1.Active = HasOnActivated
+		config1.AutoButtonColor = false
+		config1.Selectable = HasOnActivated
+		config1.SelectionImageObject = UseCursorModuleResult
+		config1.Text = ""
+		config1[ReactModule.Event.Activated] = OnActivated
+		config1[ReactModule.Event.SecondaryActivated] = OnSecondaryActivated
 	end
-	return ReactModule.createElement(if HasOnActivated1 then "TextButton" else "Frame", Map, {
+	return ReactModule.createElement(if HasOnActivated1 then "TextButton" else "Frame", config1, {
 		Corner = ReactModule.createElement("UICorner", {
 			CornerRadius = UDim.new(0, UseTokensModuleResult.Radius.Medium)
 		}),

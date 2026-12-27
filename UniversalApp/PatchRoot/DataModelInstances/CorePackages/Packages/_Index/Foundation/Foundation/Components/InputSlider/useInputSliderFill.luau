@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.7ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactIsModule = require(Parent.ReactIs)
@@ -11,58 +8,47 @@ local MapBindableModule = require(Foundation.Utility.mapBindable)
 local UsePreferencesModule = require(Foundation.Providers.Preferences.usePreferences)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
-local function getFraction(Value: number, p1): number --[[ Line: 22 | Recovered 3 calls inlined by the compiler ]]
+local function _(Value: number, p1): number
 	local MaxDelta = p1.Max - p1.Min
 	
 	return if MaxDelta <= 0 then 1 else (math.clamp(Value, p1.Min, p1.Max) - p1.Min) / MaxDelta
 end
 
-local function getGradientOffset(A: number): Vector2
-	if A <= 0 then
-		return Vector2.new(-1, 0)
-	elseif A >= 1 then
-		return Vector2.new(1, 0)
-	else
-		return Vector2.new(A - 0.5, 0)
-	end
+local function getGradientOffset(p1: number): Vector2
+	return if p1 <= 0 then Vector2.new(-1, 0) elseif p1 >= 1 then Vector2.new(1, 0) else Vector2.new(p1 - 0.5, 0)
 end
 
 return function(p1, p2, p3, p4, p5)
-	-- upvalues: UseTokensModule (copy), UsePreferencesModule (copy), ReactIsModule (copy), ReactOtterModule (copy), ReactModule (copy), MapBindableModule (copy), getGradientOffset (copy), getFraction (copy)
+	-- upvalues: UseTokensModule (copy), UsePreferencesModule (copy), ReactIsModule (copy), ReactOtterModule (copy), ReactModule (copy), MapBindableModule (copy), getGradientOffset (copy)
 	local UseTokensModuleResult = UseTokensModule()
 	local UsePreferencesModuleResult = UsePreferencesModule()
 	local IsBinding = ReactIsModule.isBinding(p1)
-	local v1 = if IsBinding then nil else p1
-	local v2 = v1 or 0
-	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(getFraction(v2, p2))
+	local Value = if IsBinding then nil else p1
+	local Value1 = Value or 0
+	local MaxDelta = p2.Max - p2.Min
+	local UseAnimatedBindingResult, UseAnimatedBindingResult2 = ReactOtterModule.useAnimatedBinding(if MaxDelta <= 0 then 1 else (math.clamp(Value1, p2.Min, p2.Max) - p2.Min) / MaxDelta)
 	ReactModule.useEffect(function()
-		-- upvalues: v1 (copy), p2 (copy), p5 (copy), UsePreferencesModuleResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseTokensModuleResult (copy), getFraction (upval)
-		if v1 == nil then return end
-		local Fraction = getFraction(v1, p2)
+		-- upvalues: Value (copy), p2 (copy), p5 (copy), UsePreferencesModuleResult (copy), UseAnimatedBindingResult2 (copy), ReactOtterModule (upval), UseTokensModuleResult (copy)
+		if Value == nil then return end
+		local MaxDelta = p2.Max - p2.Min
+		local ClampedValueRatio = if MaxDelta <= 0 then 1 else (math.clamp(Value, p2.Min, p2.Max) - p2.Min) / MaxDelta
 		
 		if p5.current and not UsePreferencesModuleResult.reducedMotion then
-			UseAnimatedBindingResult2(ReactOtterModule.ease(Fraction, {
+			UseAnimatedBindingResult2(ReactOtterModule.ease(ClampedValueRatio, {
 				easingStyle = UseTokensModuleResult.Ease.StandardOut,
 				duration = UseTokensModuleResult.Time.Time_300
 			}))
 		else
-			UseAnimatedBindingResult2((ReactOtterModule.instant(Fraction)))
+			UseAnimatedBindingResult2((ReactOtterModule.instant(ClampedValueRatio)))
 		end
 		p5.current = false
 	end, {
-		v1,
+		Value,
 		p2,
 		UsePreferencesModuleResult.reducedMotion,
 		UseTokensModuleResult
 	})
 	local UseMemoResult = ReactModule.useMemo(function()
-		-- upvalues: IsBinding (copy), MapBindableModule (upval), p1 (copy), p2 (copy), UseAnimatedBindingResult (copy), getGradientOffset (upval), getFraction (upval)
-		return MapBindableModule(if IsBinding then MapBindableModule(p1, function(A: number): number
-			-- upvalues: p2 (upval), getFraction (upval)
-			return getFraction(A, p2)
-		end) else UseAnimatedBindingResult, getGradientOffset)
-	end, { IsBinding, p1, p2, UseAnimatedBindingResult })
-	local UseMemoResult1 = ReactModule.useMemo(function()
 		-- upvalues: p3 (copy), p4 (copy)
 		return {
 			color = ColorSequence.new({
@@ -81,8 +67,16 @@ return function(p1, p2, p3, p4, p5)
 	end, { p3, p4 })
 	
 	return {
-		color = UseMemoResult1.color,
-		transparency = UseMemoResult1.transparency,
-		offset = UseMemoResult
+		color = UseMemoResult.color,
+		transparency = UseMemoResult.transparency,
+		offset = ReactModule.useMemo(function()
+			-- upvalues: IsBinding (copy), MapBindableModule (upval), p1 (copy), p2 (copy), UseAnimatedBindingResult (copy), getGradientOffset (upval)
+			return MapBindableModule(if IsBinding then MapBindableModule(p1, function(Value: number): number
+				-- upvalues: p2 (upval)
+				local MaxDelta = p2.Max - p2.Min
+				
+				return if MaxDelta <= 0 then 1 else (math.clamp(Value, p2.Min, p2.Max) - p2.Min) / MaxDelta
+			end) else UseAnimatedBindingResult, getGradientOffset)
+		end, { IsBinding, p1, p2, UseAnimatedBindingResult })
 	}
 end

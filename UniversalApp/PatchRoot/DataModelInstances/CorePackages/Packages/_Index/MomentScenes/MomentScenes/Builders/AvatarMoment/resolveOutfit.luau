@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.0ms ]]
-
-local Players = game:GetService("Players")
+﻿local Players = game:GetService("Players")
 local R15 = Enum.HumanoidRigType.R15
 
 local function gearAssetIdFromAssets(Assets)
@@ -9,12 +6,12 @@ local function gearAssetIdFromAssets(Assets)
 		return nil
 	end
 	local Id = nil
-	for _, Asset in Assets do
-		if typeof(Asset) == "table" then
-			local AssetType = Asset.AssetType or Asset.assetType
+	for _, asset in Assets do
+		if typeof(asset) == "table" then
+			local AssetType = asset.AssetType or asset.assetType
 			
 			if (if typeof(AssetType) == "table" then AssetType.Id or AssetType.id else nil) == Enum.AssetType.Gear.Value then
-				Id = Asset.Id or Asset.id
+				Id = asset.Id or asset.id
 				
 				if typeof(Id) == "number" and Id > 0 then
 					return Id
@@ -37,16 +34,16 @@ local function resolveDetails(OutfitId)
 		
 		return { gearAssetId = nil, rigType = R15 }
 	end
-	local T = {}
+	local t = {}
 	local PlayerAvatarType = Result.PlayerAvatarType
 	
 	if PlayerAvatarType ~= "R6" and PlayerAvatarType ~= "R15" then
 		warn(`resolveOutfit: unrecognized PlayerAvatarType {PlayerAvatarType}, assuming R15`)
 	end
-	T.rigType = if PlayerAvatarType == "R6" then Enum.HumanoidRigType.R6 else R15
-	T.gearAssetId = gearAssetIdFromAssets(Result.Assets)
+	t.rigType = if PlayerAvatarType == "R6" then Enum.HumanoidRigType.R6 else R15
+	t.gearAssetId = gearAssetIdFromAssets(Result.Assets)
 	
-	return T
+	return t
 end
 
 local function resolveUserDetails(UserId)
@@ -61,16 +58,16 @@ local function resolveUserDetails(UserId)
 		
 		return { gearAssetId = nil, rigType = R15 }
 	end
-	local T = {}
+	local t = {}
 	local PlayerAvatarType = Result.playerAvatarType
 	
 	if PlayerAvatarType ~= "R6" and PlayerAvatarType ~= "R15" then
 		warn(`resolveOutfit: unrecognized PlayerAvatarType {PlayerAvatarType}, assuming R15`)
 	end
-	T.rigType = if PlayerAvatarType == "R6" then Enum.HumanoidRigType.R6 else R15
-	T.gearAssetId = gearAssetIdFromAssets(Result.assets)
+	t.rigType = if PlayerAvatarType == "R6" then Enum.HumanoidRigType.R6 else R15
+	t.gearAssetId = gearAssetIdFromAssets(Result.assets)
 	
-	return T
+	return t
 end
 
 return {

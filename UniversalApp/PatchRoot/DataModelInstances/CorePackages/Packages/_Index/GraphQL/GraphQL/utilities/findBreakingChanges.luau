@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 10.8ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Object = LuauPolyfillModule.Object
@@ -97,29 +94,29 @@ Callback2 = function(p1, p2)
 	local List = {}
 	local CallbackResult = Callback3(p1:getDirectives(), p2:getDirectives())
 	
-	for _, Value in ipairs(CallbackResult.removed) do
+	for _, value in ipairs(CallbackResult.removed) do
 		table.insert(List, {
 			type = FreezeResult.DIRECTIVE_REMOVED,
-			description = ("%s was removed."):format(Value.name)
+			description = ("%s was removed."):format(value.name)
 		})
 	end
-	for _, Value1 in ipairs(CallbackResult.persisted) do
-		local v1 = Value1[1]
-		local v2 = Value1[2]
+	for _, value1 in ipairs(CallbackResult.persisted) do
+		local v1 = value1[1]
+		local v2 = value1[2]
 		local CallbackResult1 = Callback3(v1.args, v2.args)
 		
-		for _, Value2 in ipairs(CallbackResult1.added) do
-			if IsRequiredArgumentFunction(Value2) then
+		for _, value2 in ipairs(CallbackResult1.added) do
+			if IsRequiredArgumentFunction(value2) then
 				table.insert(List, {
 					type = FreezeResult.REQUIRED_DIRECTIVE_ARG_ADDED,
-					description = ("A required arg %s on directive %s was added."):format(Value2.name, v1.name)
+					description = ("A required arg %s on directive %s was added."):format(value2.name, v1.name)
 				})
 			end
 		end
-		for _, Value3 in ipairs(CallbackResult1.removed) do
+		for _, value3 in ipairs(CallbackResult1.removed) do
 			table.insert(List, {
 				type = FreezeResult.DIRECTIVE_ARG_REMOVED,
-				description = ("%s was removed from %s."):format(Value3.name, v1.name)
+				description = ("%s was removed from %s."):format(value3.name, v1.name)
 			})
 		end
 		if v1.isRepeatable and not v2.isRepeatable then
@@ -128,11 +125,11 @@ Callback2 = function(p1, p2)
 				description = ("Repeatable flag was removed from %s."):format(v1.name)
 			})
 		end
-		for _, Location in ipairs(v1.locations) do
-			if table.find(v2.locations, Location) == nil then
+		for _, location in ipairs(v1.locations) do
+			if table.find(v2.locations, location) == nil then
 				table.insert(List, {
 					type = FreezeResult.DIRECTIVE_LOCATION_REMOVED,
-					description = ("%s was removed from %s."):format(Location, v1.name)
+					description = ("%s was removed from %s."):format(location, v1.name)
 				})
 			end
 		end
@@ -145,36 +142,36 @@ Callback1 = function(p3, p4)
 	local List = {}
 	local CallbackResult = Callback3(p3:getTypeMap():values(), p4:getTypeMap():values())
 	
-	for _, Value in ipairs(CallbackResult.removed) do
+	for _, value in ipairs(CallbackResult.removed) do
 		table.insert(List, {
 			type = FreezeResult.TYPE_REMOVED,
-			description = IsSpecifiedScalarTypeFunction(Value) and ("Standard scalar %s was removed because it is not referenced anymore."):format(Value.name) or ("%s was removed."):format(Value.name)
+			description = IsSpecifiedScalarTypeFunction(value) and ("Standard scalar %s was removed because it is not referenced anymore."):format(value.name) or ("%s was removed."):format(value.name)
 		})
 	end
-	for _, Value1 in ipairs(CallbackResult.persisted) do
-		local v3 = Value1[1]
-		local v4 = Value1[2]
+	for _, value1 in ipairs(CallbackResult.persisted) do
+		local v3 = value1[1]
+		local v4 = value1[2]
 		
 		if IsEnumTypeFunction(v3) and IsEnumTypeFunction(v4) then
-			for _, Value2 in ipairs(Callback4(v3, v4)) do
-				table.insert(List, Value2)
+			for _, value2 in ipairs(Callback4(v3, v4)) do
+				table.insert(List, value2)
 			end
 		elseif IsUnionTypeFunction(v3) and IsUnionTypeFunction(v4) then
-			for _, Value3 in ipairs(Callback5(v3, v4)) do
-				table.insert(List, Value3)
+			for _, value3 in ipairs(Callback5(v3, v4)) do
+				table.insert(List, value3)
 			end
 		else
 			if IsInputObjectTypeFunction(v3) and IsInputObjectTypeFunction(v4) then
-				for _, Value4 in ipairs(Callback6(v3, v4)) do
-					table.insert(List, Value4)
+				for _, value4 in ipairs(Callback6(v3, v4)) do
+					table.insert(List, value4)
 				end
 			elseif IsObjectTypeFunction(v3) and IsObjectTypeFunction(v4) then
-				for _, Value5 in ipairs(Array.concat(Callback7(v3, v4), Callback8(v3, v4))) do
-					table.insert(List, Value5)
+				for _, value5 in ipairs(Array.concat(Callback7(v3, v4), Callback8(v3, v4))) do
+					table.insert(List, value5)
 				end
 			elseif IsInterfaceTypeFunction(v3) and IsInterfaceTypeFunction(v4) then
-				for _, Value6 in ipairs(Array.concat(Callback7(v3, v4), Callback8(v3, v4))) do
-					table.insert(List, Value6)
+				for _, value6 in ipairs(Array.concat(Callback7(v3, v4), Callback8(v3, v4))) do
+					table.insert(List, value6)
 				end
 			elseif v3.new ~= v4.new then
 				table.insert(List, {
@@ -192,28 +189,28 @@ Callback6 = function(p5, p6)
 	local List = {}
 	local CallbackResult = Callback3(p5:getFields():values(), p6:getFields():values())
 	
-	for _, Value in ipairs(CallbackResult.added) do
-		if IsRequiredInputFieldFunction(Value) then
+	for _, value in ipairs(CallbackResult.added) do
+		if IsRequiredInputFieldFunction(value) then
 			table.insert(List, {
 				type = FreezeResult.REQUIRED_INPUT_FIELD_ADDED,
-				description = ("A required field %s on input type %s was added."):format(Value.name, p5.name)
+				description = ("A required field %s on input type %s was added."):format(value.name, p5.name)
 			})
 		else
 			table.insert(List, {
 				type = FreezeResult1.OPTIONAL_INPUT_FIELD_ADDED,
-				description = ("An optional field %s on input type %s was added."):format(Value.name, p5.name)
+				description = ("An optional field %s on input type %s was added."):format(value.name, p5.name)
 			})
 		end
 	end
-	for _, Value in ipairs(CallbackResult.removed) do
+	for _, value1 in ipairs(CallbackResult.removed) do
 		table.insert(List, {
 			type = FreezeResult.FIELD_REMOVED,
-			description = ("%s.%s was removed."):format(p5.name, Value.name)
+			description = ("%s.%s was removed."):format(p5.name, value1.name)
 		})
 	end
-	for _, Value1 in ipairs(CallbackResult.persisted) do
-		local v5 = Value1[1]
-		local v6 = Value1[2]
+	for _, value2 in ipairs(CallbackResult.persisted) do
+		local v5 = value2[1]
+		local v6 = value2[2]
 		
 		if not Callback10(v5.type, v6.type) then
 			table.insert(List, {
@@ -230,16 +227,16 @@ Callback5 = function(p7, p8)
 	local List = {}
 	local CallbackResult = Callback3(p7:getTypes(), p8:getTypes())
 	
-	for _, Value in ipairs(CallbackResult.added) do
+	for _, value in ipairs(CallbackResult.added) do
 		table.insert(List, {
 			type = FreezeResult1.TYPE_ADDED_TO_UNION,
-			description = ("%s was added to union type %s."):format(Value.name, p7.name)
+			description = ("%s was added to union type %s."):format(value.name, p7.name)
 		})
 	end
-	for _, Value1 in ipairs(CallbackResult.removed) do
+	for _, value1 in ipairs(CallbackResult.removed) do
 		table.insert(List, {
 			type = FreezeResult.TYPE_REMOVED_FROM_UNION,
-			description = ("%s was removed from union type %s."):format(Value1.name, p7.name)
+			description = ("%s was removed from union type %s."):format(value1.name, p7.name)
 		})
 	end
 	return List
@@ -250,16 +247,16 @@ Callback4 = function(p9, p10)
 	local List = {}
 	local CallbackResult = Callback3(p9:getValues(), p10:getValues())
 	
-	for _, Value in ipairs(CallbackResult.added) do
+	for _, value in ipairs(CallbackResult.added) do
 		table.insert(List, {
 			type = FreezeResult1.VALUE_ADDED_TO_ENUM,
-			description = ("%s was added to enum type %s."):format(Value.name, p9.name)
+			description = ("%s was added to enum type %s."):format(value.name, p9.name)
 		})
 	end
-	for _, Value1 in ipairs(CallbackResult.removed) do
+	for _, value1 in ipairs(CallbackResult.removed) do
 		table.insert(List, {
 			type = FreezeResult.VALUE_REMOVED_FROM_ENUM,
-			description = ("%s was removed from enum type %s."):format(Value1.name, p9.name)
+			description = ("%s was removed from enum type %s."):format(value1.name, p9.name)
 		})
 	end
 	return List
@@ -270,16 +267,16 @@ Callback8 = function(p11, p12)
 	local List = {}
 	local CallbackResult = Callback3(p11:getInterfaces(), p12:getInterfaces())
 	
-	for _, Value in ipairs(CallbackResult.added) do
+	for _, value in ipairs(CallbackResult.added) do
 		table.insert(List, {
 			type = FreezeResult1.IMPLEMENTED_INTERFACE_ADDED,
-			description = ("%s added to interfaces implemented by %s."):format(Value.name, p11.name)
+			description = ("%s added to interfaces implemented by %s."):format(value.name, p11.name)
 		})
 	end
-	for _, Value1 in ipairs(CallbackResult.removed) do
+	for _, value1 in ipairs(CallbackResult.removed) do
 		table.insert(List, {
 			type = FreezeResult.IMPLEMENTED_INTERFACE_REMOVED,
-			description = ("%s no longer implements interface %s."):format(p11.name, Value1.name)
+			description = ("%s no longer implements interface %s."):format(p11.name, value1.name)
 		})
 	end
 	return List
@@ -290,18 +287,18 @@ Callback7 = function(p13, p14)
 	local List = {}
 	local CallbackResult = Callback3(p13:getFields():values(), p14:getFields():values())
 	
-	for _, Value in ipairs(CallbackResult.removed) do
+	for _, value in ipairs(CallbackResult.removed) do
 		table.insert(List, {
 			type = FreezeResult.FIELD_REMOVED,
-			description = ("%s.%s was removed."):format(p13.name, Value.name)
+			description = ("%s.%s was removed."):format(p13.name, value.name)
 		})
 	end
-	for _, Value1 in ipairs(CallbackResult.persisted) do
-		local v7 = Value1[1]
-		local v8 = Value1[2]
+	for _, value1 in ipairs(CallbackResult.persisted) do
+		local v7 = value1[1]
+		local v8 = value1[2]
 		
-		for _, Value2 in ipairs(Callback11(p13, v7, v8)) do
-			table.insert(List, Value2)
+		for _, value2 in ipairs(Callback11(p13, v7, v8)) do
+			table.insert(List, value2)
 		end
 		if not Callback12(v7.type, v8.type) then
 			table.insert(List, {
@@ -318,15 +315,15 @@ Callback11 = function(p15, p16, p17)
 	local List = {}
 	local CallbackResult = Callback3(p16.args, p17.args)
 	
-	for _, Value in ipairs(CallbackResult.removed) do
+	for _, value in ipairs(CallbackResult.removed) do
 		table.insert(List, {
 			type = FreezeResult.ARG_REMOVED,
-			description = ("%s.%s arg %s was removed."):format(p15.name, p16.name, Value.name)
+			description = ("%s.%s arg %s was removed."):format(p15.name, p16.name, value.name)
 		})
 	end
-	for _, Value1 in ipairs(CallbackResult.persisted) do
-		local v9 = Value1[1]
-		local v10 = Value1[2]
+	for _, value1 in ipairs(CallbackResult.persisted) do
+		local v9 = value1[1]
+		local v10 = value1[2]
 		
 		if not Callback10(v9.type, v10.type) then
 			table.insert(List, {
@@ -352,16 +349,16 @@ Callback11 = function(p15, p16, p17)
 			end
 		end
 	end
-	for _, Value2 in ipairs(CallbackResult.added) do
-		if IsRequiredArgumentFunction(Value2) then
+	for _, value2 in ipairs(CallbackResult.added) do
+		if IsRequiredArgumentFunction(value2) then
 			table.insert(List, {
 				type = FreezeResult.REQUIRED_ARG_ADDED,
-				description = ("A required arg %s on %s.%s was added."):format(Value2.name, p15.name, p16.name)
+				description = ("A required arg %s on %s.%s was added."):format(value2.name, p15.name, p16.name)
 			})
 		else
 			table.insert(List, {
 				type = FreezeResult1.OPTIONAL_ARG_ADDED,
-				description = ("An optional arg %s on %s.%s was added."):format(Value2.name, p15.name, p16.name)
+				description = ("An optional arg %s on %s.%s was added."):format(value2.name, p15.name, p16.name)
 			})
 		end
 	end
@@ -430,18 +427,18 @@ Callback3 = function(ValuesResult, ValuesResult1)
 		return p18.name
 	end)
 	
-	for _, Value in ipairs(ValuesResult) do
-		local GetResult = KeyMapOrderedResult1:get(Value.name)
+	for _, value in ipairs(ValuesResult) do
+		local GetResult = KeyMapOrderedResult1:get(value.name)
 		
 		if GetResult == nil then
-			table.insert(Removed, Value)
+			table.insert(Removed, value)
 		else
-			table.insert(Persisted, { Value, GetResult })
+			table.insert(Persisted, { value, GetResult })
 		end
 	end
-	for _, Value in ipairs(ValuesResult1) do
-		if KeyMapOrderedResult:get(Value.name) == nil then
-			table.insert(Added, Value)
+	for _, value1 in ipairs(ValuesResult1) do
+		if KeyMapOrderedResult:get(value1.name) == nil then
+			table.insert(Added, value1)
 		end
 	end
 	return { added = Added, persisted = Persisted, removed = Removed }

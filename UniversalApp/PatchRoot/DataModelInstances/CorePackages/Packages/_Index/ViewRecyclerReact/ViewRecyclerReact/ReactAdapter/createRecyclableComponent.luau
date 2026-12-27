@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
+﻿local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local ReactModule = require(ViewRecyclerReact.Parent.React)
 local RecyclableViewReadinessModule = require(ViewRecyclerReact.ReactAdapter.RecyclableViewReadiness)
 local SignalsReactModule = require(ViewRecyclerReact.Parent.SignalsReact)
@@ -18,11 +15,7 @@ return function(Callback, p1)
 		local Copy = table.clone(UseSignalStateResult)
 		Copy.pending = p2.pending
 		
-		if IsFunction then
-			return Callback(Copy)
-		else
-			return ReactModule.createElement(Callback, Copy)
-		end
+		return if IsFunction then Callback(Copy) else ReactModule.createElement(Callback, Copy)
 	end
 	
 	local Copy = table.clone(p1 or {})

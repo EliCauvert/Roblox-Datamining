@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script:FindFirstAncestor("Graphing").Parent
+﻿local Parent = script:FindFirstAncestor("Graphing").Parent
 local ReactModule = require(Parent.React)
 local SignalsModule = require(Parent.Signals)
 local MaxControlPoints = nil
 
-local function getMaxPointsPerPath() --[[ Line: 42 | Recovered 1 call inlined by the compiler ]]
+local function _()
 	-- upvalues: MaxControlPoints (ref)
 	if not MaxControlPoints then
 		local Path2D = Instance.new("Path2D")
@@ -19,28 +16,35 @@ local function getMaxPointsPerPath() --[[ Line: 42 | Recovered 1 call inlined by
 end
 
 function Path2DWrapper(p1)
-	-- upvalues: ReactModule (copy), MaxControlPoints (ref), SignalsModule (copy), getMaxPointsPerPath (copy)
+	-- upvalues: ReactModule (copy), MaxControlPoints (ref), SignalsModule (copy)
 	local UseRefResult = ReactModule.useRef(nil)
-	local MaxPointsPerPath: number = getMaxPointsPerPath()
+	
+	if not MaxControlPoints then
+		local Path2D = Instance.new("Path2D")
+		MaxControlPoints = Path2D:GetMaxControlPoints()
+		Path2D:Destroy()
+	end
+	assert(MaxControlPoints, "MAX_POINTS_PER_PATH was nil")
+	local MaxControlPoints1: number = MaxControlPoints
 	local PointCount = p1.PointCount or (p1.ControlPoints and #p1.ControlPoints or 0)
 	
 	local function applyControlPoints(ControlPoints)
-		-- upvalues: UseRefResult (copy), MaxPointsPerPath (copy)
+		-- upvalues: UseRefResult (copy), MaxControlPoints1 (copy)
 		local Current = UseRefResult.current
 		
 		if not Current then return end
 		local Total = 1
 		
-		for _, Child in Current:GetChildren() do
+		for _, child in Current:GetChildren() do
 			local List = {}
 			local CountControlPoints = #ControlPoints
 			
-			for i = Total, Total + MaxPointsPerPath - 1 do
+			for i = Total, Total + MaxControlPoints1 - 1 do
 				if CountControlPoints < i then break end
 				table.insert(List, ControlPoints[i])
 			end
-			Child:SetControlPoints(List)
-			Total += MaxPointsPerPath - 1
+			child:SetControlPoints(List)
+			Total += MaxControlPoints1 - 1
 		end
 	end
 	
@@ -64,7 +68,7 @@ function Path2DWrapper(p1)
 	local Path2Ds = {}
 	local Count = 1
 	
-	for _ = 2, PointCount, MaxPointsPerPath - 1 do
+	for _ = 2, PointCount, MaxControlPoints1 - 1 do
 		Path2Ds[tostring(Count)] = ReactModule.createElement("Path2D", {
 			Color3 = p1.Color3,
 			Thickness = p1.Thickness,

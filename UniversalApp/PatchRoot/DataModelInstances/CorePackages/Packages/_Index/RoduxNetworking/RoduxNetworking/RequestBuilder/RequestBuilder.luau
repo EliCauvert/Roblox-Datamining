@@ -1,37 +1,34 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.8ms ]]
+﻿local CryoModule = require(script.Parent.Cryo)
+local Module = {}
+Module.__index = Module
 
-local CryoModule = require(script.Parent.Cryo)
-local Module1 = {}
-Module1.__index = Module1
-
-function Module1.new(p1, JoinResult, IdsDelimiter)
-	-- upvalues: Module1 (copy)
+function Module.new(p1, JoinResult, IdsDelimiter)
+	-- upvalues: Module (copy)
 	return (setmetatable({
-		ids = Module1.makeArray(JoinResult),
+		ids = Module.makeArray(JoinResult),
 		delimiter = IdsDelimiter
 	}, p1))
 end
 
-function Module1:setIds(p1)
-	-- upvalues: Module1 (copy)
-	self.ids = Module1.makeArray(p1)
+function Module:setIds(p1)
+	-- upvalues: Module (copy)
+	self.ids = Module.makeArray(p1)
 end
 
-function Module1.makeArray(p1)
+function Module.makeArray(p1)
 	return if type(p1) == "table" then p1 else { p1 }
 end
 
-function Module1:__tostring(): string
+function Module:__tostring(): string
 	return table.concat(self.ids, self.delimiter)
 end
 
-local Module = {}
-Module.__index = Module
+local RequestBuilderModule = {}
+RequestBuilderModule.__index = RequestBuilderModule
 
-function Module.new(Text: string, p1)
-	-- upvalues: Module (copy)
-	local Data = {
+function RequestBuilderModule.new(Text: string, p1)
+	-- upvalues: RequestBuilderModule (copy)
+	local config = {
 		configurableIds = nil,
 		idsDelimiter = ",",
 		statusIds = nil,
@@ -43,47 +40,47 @@ function Module.new(Text: string, p1)
 		useExpandedForm = {},
 		additionalData = p1 or {}
 	}
-	setmetatable(Data, Module)
+	setmetatable(config, RequestBuilderModule)
 	
-	return Data
+	return config
 end
 
-function Module:path(Text: string)
+function RequestBuilderModule:path(Text: string)
 	table.insert(self.pathElements, (Text:gsub("^/", ""):gsub("/$", "")))
 	
 	return self
 end
 
-function Module:id(p1, p2)
-	-- upvalues: Module1 (copy)
+function RequestBuilderModule:id(p1, p2)
+	-- upvalues: Module (copy)
 	if not p2 and #self.pathElements < 1 then
 		warn("Cannot name id or ids because there is no leading path segment and no name is provided")
 	end
 	self.namedIds[p2 or self.pathElements[#self.pathElements]] = p1
-	self.configurableIds = Module1:new(p1, self.idsDelimiter)
+	self.configurableIds = Module:new(p1, self.idsDelimiter)
 	table.insert(self.pathElements, self.configurableIds)
 	
 	return self
 end
 
-function Module:queryArgWithIds(p1, p2)
-	-- upvalues: CryoModule (copy), Module1 (copy)
+function RequestBuilderModule:queryArgWithIds(p1, p2)
+	-- upvalues: CryoModule (copy), Module (copy)
 	local JoinResult = CryoModule.List.join(p2, self.namedIds[p1] or {})
 	self.namedIds[p1] = JoinResult
-	self.configurableIds = Module1:new(JoinResult, self.idsDelimiter)
+	self.configurableIds = Module:new(JoinResult, self.idsDelimiter)
 	self.args = CryoModule.Dictionary.join(self.args, { [p1] = self.configurableIds })
 	
 	return self
 end
 
-function Module:expandedQueryArgsWithIds(p1, p2)
+function RequestBuilderModule:expandedQueryArgsWithIds(p1, p2)
 	self.useExpandedForm[p1] = true
 	self:queryArgWithIds(p1, p2)
 	
 	return self
 end
 
-function Module:queryArgs(p1)
+function RequestBuilderModule:queryArgs(p1)
 	-- upvalues: CryoModule (copy)
 	self.args = CryoModule.Dictionary.join(self.args, p1)
 	self.options.queryArgs = CryoModule.Dictionary.join(p1, self.options.queryArgs or {})
@@ -91,34 +88,34 @@ function Module:queryArgs(p1)
 	return self
 end
 
-function Module:body(PostBody)
+function RequestBuilderModule:body(PostBody)
 	self.options.postBody = PostBody
 	
 	return self
 end
 
-function Module:headers(Headers)
+function RequestBuilderModule:headers(Headers)
 	self.options.headers = Headers
 	
 	return self
 end
 
-function Module.makeKeyMapper(p1)
+function RequestBuilderModule.makeKeyMapper(p1)
 	return function(p2)
 		-- upvalues: p1 (copy)
 		return p1:getStatusIds() and p1:makeStatusUrl(p2) or p1:makeNamedIdsUrl(p2)
 	end
 end
 
-function Module:_normalize(Text: string): string
+function RequestBuilderModule:_normalize(Text: string): string
 	return Text:gsub("/+", "/")
 end
 
-function Module:makeUri()
+function RequestBuilderModule:makeUri()
 	local Text = ""
 	
-	for _, PathElement in ipairs(self.pathElements) do
-		Text ..= "/" .. tostring(PathElement)
+	for _, pathElement in ipairs(self.pathElements) do
+		Text ..= "/" .. tostring(pathElement)
 	end
 	return self:_normalize(Text)
 end
@@ -130,32 +127,32 @@ local function concatArguments(Text, p1, p2, UseExpandedFormEntry)
 		
 		return if Text:len() > 1 then Text .. "&" .. Text1 else Text1
 	end
-	for _, Id in pairs(p2.ids) do
-		Text = concatArguments(Text, p1, Id)
+	for _, id in pairs(p2.ids) do
+		Text = concatArguments(Text, p1, id)
 	end
 	return Text
 end
 
-function Module:makeQueryArgs(p3, p4): string
+function RequestBuilderModule:makeQueryArgs(p3, p4): string
 	-- upvalues: concatArguments (copy)
 	self:_plugInConfigurableIds(p3)
 	local Text = ""
 	
-	for i, Arg in pairs(self.args) do
+	for i, arg in pairs(self.args) do
 		if p4 and self.namedIds[i] or not p4 then
-			Text = concatArguments(Text, i, Arg, self.useExpandedForm[i])
+			Text = concatArguments(Text, i, arg, self.useExpandedForm[i])
 		end
 	end
 	return if Text:len() > 1 then "?" .. Text else ""
 end
 
-function Module:makeUrl(p5, p6): string
+function RequestBuilderModule:makeUrl(p5, p6): string
 	self:_plugInConfigurableIds(p5)
 	
 	return self.baseUrl .. self:makeUri() .. self:makeQueryArgs(p5, p6)
 end
 
-function Module:makeStatusUrl(p5): string
+function RequestBuilderModule:makeStatusUrl(p5): string
 	local Text = self.baseUrl .. self:makeUri()
 	
 	if not p5 then
@@ -163,35 +160,35 @@ function Module:makeStatusUrl(p5): string
 	end
 	local v1 = ""
 	
-	for i, Value in pairs(type(p5) == "table" and p5 or { p5 }) do
-		v1 = i > 1 and v1 .. "&" .. Value or Value
+	for i, value in pairs(type(p5) == "table" and p5 or { p5 }) do
+		v1 = i > 1 and v1 .. "&" .. value or value
 	end
 	return Text .. "?" .. v1
 end
 
-function Module:makeNamedIdsUrl(p6)
+function RequestBuilderModule:makeNamedIdsUrl(p6)
 	return self:makeUrl(p6, true)
 end
 
-function Module:makeOptions()
+function RequestBuilderModule:makeOptions()
 	return self.options
 end
 
-function Module:_plugInConfigurableIds(p6)
+function RequestBuilderModule:_plugInConfigurableIds(p6)
 	if p6 ~= nil and self.configurableIds then
 		self.configurableIds:setIds(p6)
 	end
 end
 
-function Module.getIds(p6)
+function RequestBuilderModule.getIds(p6)
 	return if p6.configurableIds and p6.configurableIds.ids then p6.configurableIds.ids elseif p6.statusIds then p6.statusIds else {}
 end
 
-function Module:getNamedIds()
+function RequestBuilderModule:getNamedIds()
 	return self.namedIds
 end
 
-function Module:setStatusIds(p6)
+function RequestBuilderModule:setStatusIds(p6)
 	-- upvalues: CryoModule (copy)
 	if self.configurableIds then
 		warn("Cannot set statusIds because ids already provided in URl")
@@ -204,12 +201,12 @@ function Module:setStatusIds(p6)
 	end
 end
 
-function Module.getStatusIds(p6)
+function RequestBuilderModule.getStatusIds(p6)
 	return if p6.configurableIds then nil else p6.statusIds
 end
 
-function Module:getAdditionalData()
+function RequestBuilderModule:getAdditionalData()
 	return self.additionalData or {}
 end
 
-return Module
+return RequestBuilderModule

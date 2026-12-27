@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local _ = require(Parent.BuilderIcons)
 local DashModule = require(Parent.Dash)
@@ -21,7 +18,7 @@ local UseKnobVariantsModule = require(script.Parent.useKnobVariants)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local UsePresentationContextFunction = require(Foundation.Providers.Style.PresentationContext).usePresentationContext
 local ColorNamespaceModule = require(Foundation.Enums.ColorNamespace)
-local Data = {
+local config = {
 	hasShadow = true,
 	isDisabled = false,
 	testId = "--foundation-knob",
@@ -29,8 +26,8 @@ local Data = {
 }
 
 return ReactModule.memo(function(p1)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseKnobVariantsModule (copy), ColorNamespaceModule (copy), MapBindableModule (copy), UseBindableModule (copy), ReactModule (copy), ReactIsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), DashModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), UsePresentationContextFunction (copy), UseKnobVariantsModule (copy), ColorNamespaceModule (copy), MapBindableModule (copy), UseBindableModule (copy), ReactModule (copy), ReactIsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), IconModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), DashModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local UsePresentationContextResult = UsePresentationContextFunction()
 	local UseKnobVariantsModuleResult = UseKnobVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, UsePresentationContextResult and UsePresentationContextResult.colorNamespace == ColorNamespaceModule.Inverse)
@@ -47,9 +44,9 @@ return ReactModule.memo(function(p1)
 		
 		if WithDefaultsModuleResult.stroke and WithDefaultsModuleResult.stroke.Thickness then
 			if ReactIsModule.isBinding(WithDefaultsModuleResult.stroke.Thickness) then
-				return WithDefaultsModuleResult.stroke.Thickness:map(function(Scale: number): UDim2
+				return WithDefaultsModuleResult.stroke.Thickness:map(function(p2: number): UDim2
 					-- upvalues: Size (ref)
-					return Size - UDim2.fromOffset(Scale * 2, Scale * 2)
+					return Size - UDim2.fromOffset(p2 * 2, p2 * 2)
 				end)
 			end
 			local Thickness: number = WithDefaultsModuleResult.stroke.Thickness
@@ -111,8 +108,8 @@ return ReactModule.memo(function(p1)
 			ZIndex = 3,
 			GroupTransparency = MapBindableModuleResult,
 			Size = UseMemoResult,
-			Visible = MapBindableModule(MapBindableModuleResult, function(A: number): boolean
-				return A < 1
+			Visible = MapBindableModule(MapBindableModuleResult, function(p2: number): boolean
+				return p2 < 1
 			end),
 			testId = `{WithDefaultsModuleResult.testId}--shadow`
 		}) else nil

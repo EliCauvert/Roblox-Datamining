@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.8ms ]]
-
-local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
+﻿local MomentsCreationFlow = script:FindFirstAncestor("MomentsCreationFlow")
 local Parent = MomentsCreationFlow.Parent
 local FoundationModule = require(Parent.Foundation)
 local MomentsCommonModule = require(Parent.MomentsCommon)
@@ -33,25 +30,6 @@ return function(p1)
 		-- upvalues: ConstantsModule (upval)
 		return p2[ConstantsModule.RoduxKey].CreationFlow.description
 	end)))
-	local UseCallbackResult = UseCallbackFunction(function()
-		-- upvalues: UseDispatchResult (copy), DescriptionUpdatedModule (upval), UseStateResult (copy), UseContextResult (copy), EventNamesModule (upval)
-		UseDispatchResult(DescriptionUpdatedModule(UseStateResult))
-		UseContextResult.fireEvent(EventNamesModule.EditingFlowDescriptionEdited)
-	end, { UseStateResult })
-	local UseCallbackResult1 = UseCallbackFunction(function(p2)
-		-- upvalues: UseStateResult2 (copy)
-		local Text: string = p2.Text:gsub("[\r\n]+", " ")
-		local Length = utf8.len(Text)
-		
-		if Length ~= nil and Length >= 140 then
-			local Segment = string.sub(Text, 1, utf8.offset(Text, 141) - 1)
-			UseStateResult2(Segment)
-			p2.Text = Segment
-		else
-			UseStateResult2(Text)
-			p2.Text = Text
-		end
-	end, {})
 	
 	return ReactModule.createElement(View, {
 		tag = "align-x-center auto-y size-full-0",
@@ -87,8 +65,27 @@ return function(p1)
 					TextWrapped = true,
 					TextXAlignment = Enum.TextXAlignment.Left,
 					TextYAlignment = Enum.TextYAlignment.Top,
-					[ReactModule.Change.Text] = UseCallbackResult1,
-					[ReactModule.Event.FocusLost] = UseCallbackResult
+					[ReactModule.Change.Text] = UseCallbackFunction(function(p2)
+						-- upvalues: UseStateResult2 (copy)
+						local Text: string = p2.Text:gsub("[\r\n]+", " ")
+						local Length = utf8.len(Text)
+						
+						if Length == nil or Length < 140 then
+							UseStateResult2(Text)
+							p2.Text = Text
+							
+							return
+						else
+							local Segment = string.sub(Text, 1, utf8.offset(Text, 141) - 1)
+							UseStateResult2(Segment)
+							p2.Text = Segment
+						end
+					end, {}),
+					[ReactModule.Event.FocusLost] = UseCallbackFunction(function()
+						-- upvalues: UseDispatchResult (copy), DescriptionUpdatedModule (upval), UseStateResult (copy), UseContextResult (copy), EventNamesModule (upval)
+						UseDispatchResult(DescriptionUpdatedModule(UseStateResult))
+						UseContextResult.fireEvent(EventNamesModule.EditingFlowDescriptionEdited)
+					end, { UseStateResult })
 				})
 			}),
 			CTAs = ReactModule.createElement(View, {

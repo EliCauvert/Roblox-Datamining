@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local FireEventStreamModule = require(script.Parent.Parent.FireEvent.fireEventStream)
+﻿local FireEventStreamModule = require(script.Parent.Parent.FireEvent.fireEventStream)
 local FireDiagCounterModule = require(script.Parent.Parent.FireEvent.fireDiagCounter)
 local DiagEventListModule = require(script.Parent.DiagEventList)
 local EventStreamEventListModule = require(script.Parent.EventStreamEventList)

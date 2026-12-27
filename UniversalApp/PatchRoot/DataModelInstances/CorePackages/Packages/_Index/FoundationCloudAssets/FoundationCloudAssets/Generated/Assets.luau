@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-return {
+﻿return {
 	message_cards = {
 		tilt_celebration = "rbxassetid://116145997810429",
 		tilt_education = "rbxassetid://84968634269004",

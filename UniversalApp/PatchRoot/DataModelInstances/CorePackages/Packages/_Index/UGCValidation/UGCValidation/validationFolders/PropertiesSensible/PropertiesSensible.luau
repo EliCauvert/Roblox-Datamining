@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local UGCValidationService = game:GetService("UGCValidationService")
+﻿local UGCValidationService = game:GetService("UGCValidationService")
 local Parent = script.Parent.Parent.Parent
 local ConstantsModule = require(Parent.Constants)
 local _ = require(Parent.util.Types)
@@ -28,14 +25,14 @@ local function walkInstanceTree(p1, RootInstance, p2)
 	local Descendants = RootInstance:GetDescendants()
 	table.insert(Descendants, RootInstance)
 	
-	for _, Descendant in Descendants do
-		local StringLenRestrictions = p2[Descendant.ClassName]
-		local ValidatePropertiesSensibleResult, ValidatePropertiesSensibleResult2 = UGCValidationService:ValidatePropertiesSensible(Descendant, StringLenRestrictions)
+	for _, descendant in Descendants do
+		local StringLenRestrictions = p2[descendant.ClassName]
+		local ValidatePropertiesSensibleResult, ValidatePropertiesSensibleResult2 = UGCValidationService:ValidatePropertiesSensible(descendant, StringLenRestrictions)
 		
 		if not ValidatePropertiesSensibleResult then
 			p1:fail(ErrorSourceStringsModule.Keys.PropertiesNotSensible, {
-				ClassName = Descendant.ClassName,
-				InstancePath = Descendant:GetFullName(),
+				ClassName = descendant.ClassName,
+				InstancePath = descendant:GetFullName(),
 				ProblematicProperties = DescribeProblematicPropertiesModule(ValidatePropertiesSensibleResult2, StringLenRestrictions)
 			})
 		end
@@ -54,12 +51,12 @@ return {
 	run = function(p3, p4)
 		-- upvalues: GetEngineFeatureEngineUGCValidatePropertiesSensibleModule (copy), GetFIntUGCValidateMaxHSRDataLenModule (copy), GetFFlagUGCValidateDisallowAeroMeshDataModule (copy), GetFFlagUGCValidateWrapDataCapsModule (copy), ValidationEnumsModule (copy), GetFFlagUGCValidateTemporaryIdsBackendOnlyModule (copy), List (copy), GetFIntUGCValidateMaxHSRMeshIdDataLenModule (copy), walkInstanceTree (copy)
 		if not GetEngineFeatureEngineUGCValidatePropertiesSensibleModule() then return end
-		local Data = {
+		local config = {
 			HiddenSurfaceRemovalAsset = { HSRData = GetFIntUGCValidateMaxHSRDataLenModule() }
 		}
 		
 		if GetFFlagUGCValidateDisallowAeroMeshDataModule() then
-			Data.MeshPart = { AeroMeshData = 0 }
+			config.MeshPart = { AeroMeshData = 0 }
 		end
 		if GetFFlagUGCValidateWrapDataCapsModule() then
 			local ConsumerEnv = p4.consumerConfig.consumerEnv
@@ -81,14 +78,14 @@ return {
 				WrapLayer.TemporaryCageMeshId = 0
 				WrapLayer.TemporaryReferenceId = 0
 			end
-			Data.WrapTarget = WrapTarget
-			Data.WrapLayer = WrapLayer
+			config.WrapTarget = WrapTarget
+			config.WrapLayer = WrapLayer
 		end
-		walkInstanceTree(p3, p4.rootInstance, Data)
+		walkInstanceTree(p3, p4.rootInstance, config)
 		
-		for _, HsrAsset in p4.hsrAssets do
-			for _, Value in HsrAsset do
-				walkInstanceTree(p3, Value, Data)
+		for _, hsrAsset in p4.hsrAssets do
+			for _, value in hsrAsset do
+				walkInstanceTree(p3, value, config)
 			end
 		end
 	end

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 14.4ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local CryoModule = require(Parent1.Cryo)
@@ -28,8 +25,8 @@ local StatusIndicator = FoundationModule.StatusIndicator
 local Text = FoundationModule.Text
 local View = FoundationModule.View
 local MigrateBadgeVariantModule = require(Parent.Utility.migrateBadgeVariant)
-local _Vector2 = Vector2.new(math.huge, math.huge)
-local Data = {
+local _Vector2 = Vector2.new(1e999, 1e999)
+local config = {
 	hasLabel = false,
 	isChecked = false,
 	badgeValue = nil,
@@ -64,8 +61,8 @@ local function NavigationTabTooltip(p1)
 end
 
 return (ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: CryoModule (copy), Data (copy), UseStyleModule (copy), UIBloxConfigModule (copy), NavigationTabLayoutModule (copy), ReactModule (copy), LoggerModule (copy), ControlStateModule (copy), GetTextSizeModule (copy), _Vector2 (copy), IsBuilderIconFunction (copy), View (copy), Icon (copy), InputSize (copy), Label (copy), StatusIndicator (copy), MigrateBadgeVariantModule (copy), NormalizeFontFaceFunction (copy), StateLayerModule (copy), NavigationTabTooltip (copy)
-	local JoinResult = CryoModule.Dictionary.join(Data, p1)
+	-- upvalues: CryoModule (copy), config (copy), UseStyleModule (copy), UIBloxConfigModule (copy), NavigationTabLayoutModule (copy), ReactModule (copy), LoggerModule (copy), ControlStateModule (copy), GetTextSizeModule (copy), _Vector2 (copy), IsBuilderIconFunction (copy), View (copy), Icon (copy), InputSize (copy), Label (copy), StatusIndicator (copy), MigrateBadgeVariantModule (copy), NormalizeFontFaceFunction (copy), StateLayerModule (copy), NavigationTabTooltip (copy)
+	local JoinResult = CryoModule.Dictionary.join(config, p1)
 	local Tokens = UseStyleModule().Tokens
 	local HasWidth: boolean = UIBloxConfigModule.addNavigationTabTooltipAndTruncation and (JoinResult.layout == NavigationTabLayoutModule.Stacked and (JoinResult.width ~= nil or JoinResult.fillWidth == true))
 	local Scale = if JoinResult.width then JoinResult.width.Scale else 0
@@ -84,11 +81,7 @@ return (ReactModule.forwardRef(function(p1, Ref)
 		-- upvalues: UseBindingResult (copy), HasWidth (copy), Scale (copy), Offset (copy)
 		return UseBindingResult:map(function(Vector): UDim2
 			-- upvalues: HasWidth (upval), Scale (upval), Offset (upval)
-			if HasWidth then
-				return UDim2.new(Scale, Offset, 0, Vector.Y)
-			else
-				return UDim2.fromOffset(Vector.X, Vector.Y)
-			end
+			return if HasWidth then UDim2.new(Scale, Offset, 0, Vector.Y) else UDim2.fromOffset(Vector.X, Vector.Y)
 		end)
 	end, { HasWidth, Scale, Offset })
 	local UseRefResult = ReactModule.useRef(nil)
@@ -125,9 +118,13 @@ return (ReactModule.forwardRef(function(p1, Ref)
 				if UseRefResult1.current == Current then
 					UseRefResult1.current = nil
 					UseStateResult2(true)
+					
+					return
 				end
 			end)
 			UseRefResult1.current = Current
+			
+			return
 		else
 			UseStateResult2(false)
 		end

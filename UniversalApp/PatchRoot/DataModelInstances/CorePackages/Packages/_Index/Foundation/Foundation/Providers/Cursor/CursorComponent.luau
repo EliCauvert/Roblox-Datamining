@@ -1,10 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local _ = require(Foundation.Enums.ColorNamespace)
-local ReactModule = require(Parent.React)
+local ReactModule = require(Foundation.Parent.React)
 local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 
 return ReactModule.memo((ReactModule.forwardRef(function(p1, Ref)

@@ -1,9 +1,6 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.9ms ]]
-
-local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
+﻿local ProtoModule = require(script.Parent.Parent.Parent.Parent.Parent.proto)
 local TypeRegistryModule = require(script.Parent.Parent.Parent.Parent.Parent.proto.typeRegistry)
-local T = {}
+local t = {}
 local HydrationContentTypeModule = require(script.Parent.hydration_content_type)
 local Module = {}
 Module.__index = Module
@@ -44,9 +41,9 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult4, WriteTagResult2_3, if self.client_fetch then 1 else 0)
 	end
 	if self.required_fields ~= nil and #self.required_fields > 0 then
-		for _, RequiredField in self.required_fields do
+		for _, requiredField in self.required_fields do
 			local WriteTagResult5, WriteTagResult2_4 = ProtoModule.writeTag(Buf, Count, 5, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, RequiredField)
+			Buf, Count = ProtoModule.writeString(WriteTagResult5, WriteTagResult2_4, requiredField)
 		end
 	end
 	if self.required then
@@ -54,9 +51,9 @@ function Module:encode()
 		Buf, Count = ProtoModule.writeVarInt(WriteTagResult6, WriteTagResult2_5, if self.required then 1 else 0)
 	end
 	if self.client_hints ~= nil and #self.client_hints > 0 then
-		for _, ClientHint in self.client_hints do
+		for _, clientHint in self.client_hints do
 			local WriteTagResult7, WriteTagResult2_6 = ProtoModule.writeTag(Buf, Count, 7, ProtoModule.wireTypes.lengthDelimited)
-			Buf, Count = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, ClientHint)
+			Buf, Count = ProtoModule.writeString(WriteTagResult7, WriteTagResult2_6, clientHint)
 		end
 	end
 	local Buf1 = buffer.create(Count)
@@ -66,57 +63,57 @@ function Module:encode()
 end
 
 function Module.decode(Buf)
-	-- upvalues: Module (copy), ProtoModule (copy), HydrationContentTypeModule (copy), T (copy)
+	-- upvalues: Module (copy), ProtoModule (copy), HydrationContentTypeModule (copy), t (copy)
 	local NewModule = Module.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v1 = 0
+	while v1 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v24 = ProtoModule.readTag(Buf, v1)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			if Tag == 1 then
 				local VarIntI32
-				VarIntI32, A = ProtoModule.readVarIntI32(Buf, A)
+				VarIntI32, v24 = ProtoModule.readVarIntI32(Buf, v1)
 				NewModule.content_type = HydrationContentTypeModule.HydrationContentType.fromNumber(VarIntI32) or VarIntI32
 			elseif Tag == 4 then
 				local VarInt
-				VarInt, A = ProtoModule.readVarInt(Buf, A)
+				VarInt, v24 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.client_fetch = VarInt ~= 0
 			elseif Tag == 6 then
 				local VarInt1
-				VarInt1, A = ProtoModule.readVarInt(Buf, A)
+				VarInt1, v24 = ProtoModule.readVarInt(Buf, v1)
 				NewModule.required = VarInt1 ~= 0
 			else
 				local _
-				_, A = ProtoModule.readVarInt(Buf, A)
+				_, v24 = ProtoModule.readVarInt(Buf, v1)
 			end
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 2 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
-				NewModule.id_binding = T.IdBinding.decode(Buffer1)
+				Buffer1, v24 = ProtoModule.readBuffer(Buf, v1)
+				NewModule.id_binding = t.IdBinding.decode(Buffer1)
 			elseif Tag == 3 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v24 = ProtoModule.readBuffer(Buf, v1)
 				NewModule.alias = buffer.tostring(Buffer2)
 			elseif Tag == 5 then
 				local Buffer3
-				Buffer3, A = ProtoModule.readBuffer(Buf, A)
+				Buffer3, v24 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.required_fields, buffer.tostring(Buffer3))
 			elseif Tag == 7 then
 				local Buffer4
-				Buffer4, A = ProtoModule.readBuffer(Buf, A)
+				Buffer4, v24 = ProtoModule.readBuffer(Buf, v1)
 				table.insert(NewModule.client_hints, buffer.tostring(Buffer4))
 			else
-				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2_1 + VarInt2
+				local VarInt2, VarInt2_1 = ProtoModule.readVarInt(Buf, v1)
+				v1 = VarInt2_1 + VarInt2
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v24 = ProtoModule.readFixed32(Buf, v1)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v24 = ProtoModule.readFixed64(Buf, v1)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -126,44 +123,44 @@ end
 
 function Module:jsonEncode()
 	-- upvalues: HydrationContentTypeModule (copy)
-	local T = {}
+	local t = {}
 	
 	if self.content_type ~= nil and (self.content_type ~= nil and self.content_type ~= 0 or self.content_type ~= HydrationContentTypeModule.HydrationContentType.fromNumber(0)) then
-		T.contentType = if typeof(self.content_type) == "number" then self.content_type else HydrationContentTypeModule.HydrationContentType.toNumber(self.content_type)
+		t.contentType = if typeof(self.content_type) == "number" then self.content_type else HydrationContentTypeModule.HydrationContentType.toNumber(self.content_type)
 	end
 	if self.id_binding ~= nil then
-		T.idBinding = self.id_binding:jsonEncode()
+		t.idBinding = self.id_binding:jsonEncode()
 	end
 	if self.alias ~= nil and self.alias ~= "" then
-		T.alias = self.alias
+		t.alias = self.alias
 	end
 	if self.client_fetch then
-		T.clientFetch = self.client_fetch
+		t.clientFetch = self.client_fetch
 	end
 	if self.required_fields ~= nil and #self.required_fields > 0 then
 		local RequiredFields = {}
 		
-		for _, RequiredField in self.required_fields do
-			table.insert(RequiredFields, RequiredField)
+		for _, requiredField in self.required_fields do
+			table.insert(RequiredFields, requiredField)
 		end
-		T.requiredFields = RequiredFields
+		t.requiredFields = RequiredFields
 	end
 	if self.required then
-		T.required = self.required
+		t.required = self.required
 	end
 	if self.client_hints ~= nil and #self.client_hints > 0 then
 		local ClientHints = {}
 		
-		for _, ClientHint in self.client_hints do
-			table.insert(ClientHints, ClientHint)
+		for _, clientHint in self.client_hints do
+			table.insert(ClientHints, clientHint)
 		end
-		T.clientHints = ClientHints
+		t.clientHints = ClientHints
 	end
-	return T
+	return t
 end
 
 function Module:jsonDecode()
-	-- upvalues: Module (copy), HydrationContentTypeModule (copy), T (copy)
+	-- upvalues: Module (copy), HydrationContentTypeModule (copy), t (copy)
 	local NewModule = Module.new()
 	
 	if self.content_type ~= nil then
@@ -173,10 +170,10 @@ function Module:jsonDecode()
 		NewModule.content_type = (if typeof(self.contentType) == "number" then HydrationContentTypeModule.HydrationContentType.fromNumber(self.contentType) else HydrationContentTypeModule.HydrationContentType.fromName(self.contentType)) or self.contentType
 	end
 	if self.id_binding ~= nil then
-		NewModule.id_binding = T.IdBinding.jsonDecode(self.id_binding)
+		NewModule.id_binding = t.IdBinding.jsonDecode(self.id_binding)
 	end
 	if self.idBinding ~= nil then
-		NewModule.id_binding = T.IdBinding.jsonDecode(self.idBinding)
+		NewModule.id_binding = t.IdBinding.jsonDecode(self.idBinding)
 	end
 	if self.alias ~= nil then
 		NewModule.alias = self.alias
@@ -190,16 +187,16 @@ function Module:jsonDecode()
 	if self.required_fields ~= nil then
 		local Required_fields = {}
 		
-		for _, RequiredField in self.required_fields do
-			table.insert(Required_fields, RequiredField)
+		for _, requiredField in self.required_fields do
+			table.insert(Required_fields, requiredField)
 		end
 		NewModule.required_fields = Required_fields
 	end
 	if self.requiredFields ~= nil then
 		local Required_fields = {}
 		
-		for _, RequiredField1 in self.requiredFields do
-			table.insert(Required_fields, RequiredField1)
+		for _, requiredField1 in self.requiredFields do
+			table.insert(Required_fields, requiredField1)
 		end
 		NewModule.required_fields = Required_fields
 	end
@@ -209,16 +206,16 @@ function Module:jsonDecode()
 	if self.client_hints ~= nil then
 		local Client_hints = {}
 		
-		for _, ClientHint in self.client_hints do
-			table.insert(Client_hints, ClientHint)
+		for _, clientHint in self.client_hints do
+			table.insert(Client_hints, clientHint)
 		end
 		NewModule.client_hints = Client_hints
 	end
 	if self.clientHints ~= nil then
 		local Client_hints = {}
 		
-		for _, ClientHint1 in self.clientHints do
-			table.insert(Client_hints, ClientHint1)
+		for _, clientHint1 in self.clientHints do
+			table.insert(Client_hints, clientHint1)
 		end
 		NewModule.client_hints = Client_hints
 	end
@@ -229,8 +226,8 @@ Module.descriptor = {
 	name = "HydrationDataSpec",
 	fullName = "roblox.apppageplatform.shared.v1beta1.HydrationDataSpec"
 }
-T.HydrationDataSpec = Module
-TypeRegistryModule.default:register(T.HydrationDataSpec)
+t.HydrationDataSpec = Module
+TypeRegistryModule.default:register(t.HydrationDataSpec)
 local Module1 = {}
 Module1.__index = Module1
 
@@ -264,33 +261,33 @@ end
 function Module1.decode(Buf)
 	-- upvalues: Module1 (copy), ProtoModule (copy)
 	local NewModule = Module1.new()
-	local A = 0
-	while A < buffer.len(Buf) do
+	local v2 = 0
+	while v2 < buffer.len(Buf) do
 		local Tag, Tag2
-		Tag, Tag2, A = ProtoModule.readTag(Buf, A)
+		Tag, Tag2, v54 = ProtoModule.readTag(Buf, v2)
 		
 		if Tag2 == ProtoModule.wireTypes.varint then
 			local _
-			_, A = ProtoModule.readVarInt(Buf, A)
+			_, v54 = ProtoModule.readVarInt(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.lengthDelimited then
 			if Tag == 1 then
 				local Buffer1
-				Buffer1, A = ProtoModule.readBuffer(Buf, A)
+				Buffer1, v54 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.kind = { type = "literal", value = buffer.tostring(Buffer1) }
 			elseif Tag == 2 then
 				local Buffer2
-				Buffer2, A = ProtoModule.readBuffer(Buf, A)
+				Buffer2, v54 = ProtoModule.readBuffer(Buf, v2)
 				NewModule.kind = { type = "input_path", value = buffer.tostring(Buffer2) }
 			else
-				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, A)
-				A = VarInt2 + VarInt
+				local VarInt, VarInt2 = ProtoModule.readVarInt(Buf, v2)
+				v2 = VarInt2 + VarInt
 			end
 		elseif Tag2 == ProtoModule.wireTypes.i32 then
 			local _
-			_, A = ProtoModule.readFixed32(Buf, A)
+			_, v54 = ProtoModule.readFixed32(Buf, v2)
 		elseif Tag2 == ProtoModule.wireTypes.i64 then
 			local _
-			_, A = ProtoModule.readFixed64(Buf, A)
+			_, v54 = ProtoModule.readFixed64(Buf, v2)
 		else
 			error("Unsupported wire type: " .. Tag2)
 		end
@@ -299,19 +296,19 @@ function Module1.decode(Buf)
 end
 
 function Module1:jsonEncode()
-	local T = {}
+	local t = {}
 	
 	if self.kind ~= nil then
 		if self.kind.type == "literal" then
-			T.literal = self.kind.value
+			t.literal = self.kind.value
 			
-			return T
+			return t
 		end
 		if self.kind.type == "input_path" then
-			T.inputPath = self.kind.value
+			t.inputPath = self.kind.value
 		end
 	end
-	return T
+	return t
 end
 
 function Module1:jsonDecode()
@@ -334,10 +331,10 @@ Module1.descriptor = {
 	name = "IdBinding",
 	fullName = "roblox.apppageplatform.shared.v1beta1.IdBinding"
 }
-T.IdBinding = Module1
-TypeRegistryModule.default:register(T.IdBinding)
+t.IdBinding = Module1
+TypeRegistryModule.default:register(t.IdBinding)
 
 return {
-	HydrationDataSpec = T.HydrationDataSpec,
-	IdBinding = T.IdBinding
+	HydrationDataSpec = t.HydrationDataSpec,
+	IdBinding = t.IdBinding
 }

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 57.1ms ]]
-
-return {
+﻿return {
 	Head = {
 		Vector2.new(3.72477, 0.110715), Vector2.new(3.84084, 0.1997),
 		Vector2.new(3.89078, 0.110715), Vector2.new(3.72112, 0.178862),

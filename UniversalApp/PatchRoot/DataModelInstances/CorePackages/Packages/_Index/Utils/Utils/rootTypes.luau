@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -23,14 +20,14 @@ local function getDefinedRootType(p1, p2)
 	return GetResult
 end
 
-local function setToArray(p1)
-	local T = {}
+local function _(p1)
+	local List = {}
 	p1:forEach(function(p2)
-		-- upvalues: T (copy)
-		table.insert(T, p2)
+		-- upvalues: List (copy)
+		table.insert(List, p2)
 	end)
 	
-	return T
+	return List
 end
 
 local Memoize1Result = Memoize1Function(function(p1)
@@ -38,22 +35,20 @@ local Memoize1Result = Memoize1Function(function(p1)
 	local NewFunction = Set.new
 	local MapFunction = Array.map
 	local ConcatFunction = Array.concat
-	local T = {}
+	local t = {}
 	local List = {}
 	Callback1(p1):forEach(function(p2)
 		-- upvalues: List (copy)
 		table.insert(List, p2)
 	end)
 	
-	return NewFunction(MapFunction(ConcatFunction(T, List), function(p2)
+	return NewFunction(MapFunction(ConcatFunction(t, List), function(p2)
 		return p2.name
 	end))
 end)
 Callback1 = Memoize1Function(function(p1)
 	-- upvalues: Callback (ref), Set (copy)
-	local CallbackResult = Callback(p1)
-	
-	return Set.new(CallbackResult:values())
+	return Set.new(Callback(p1):values())
 end)
 Callback = Memoize1Function(function(p1)
 	-- upvalues: Map (copy), Boolean (copy)

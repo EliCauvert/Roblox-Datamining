@@ -1,14 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.5ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
-local Parent = Foundation.Parent
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local LoggerModule = require(Foundation.Utility.Logger)
-local ReactModule = require(Parent.React)
 local _ = require(Foundation.Utility.Plugin.StudioUri)
 local _ = require(Foundation.Components.Types)
 
-return ReactModule.createContext({
+return require(Foundation.Parent.React).createContext({
 	anchor = nil,
 	anchorUri = nil,
 	isOpen = false,

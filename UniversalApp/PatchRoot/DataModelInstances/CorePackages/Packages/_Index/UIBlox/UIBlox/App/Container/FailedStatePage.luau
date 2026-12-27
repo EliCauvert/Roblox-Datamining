@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoactModule = require(Parent1.Roact)
 local TModule = require(Parent1.t)
@@ -30,6 +27,8 @@ function FailedStatePage.render(p1)
 		})
 	elseif p1.props.renderOnFailed ~= RenderOnFailedStyleModule.RetryButton then
 		error("Failed to provide proper RenderOnFailedStyle")
+		
+		return
 	else
 		if p1.props.onRetry then
 			return RoactModule.createElement(ButtonModule, {

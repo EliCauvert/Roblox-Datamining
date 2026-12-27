@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -26,20 +23,20 @@ return {
 		local NewMap = Map.new()
 		
 		if List then
-			for _, Value in List do
-				NewMap:set(Value.name.value, Value)
+			for _, value in List do
+				NewMap:set(value.name.value, value)
 			end
 		end
 		if ConcatResult then
-			for _, Value2 in ConcatResult do
-				local Value1 = Value2.name.value
+			for _, value1 in ConcatResult do
+				local Value = value1.name.value
 				
-				if Boolean.toJSBoolean(NewMap:has(Value1)) then
-					local GetResult = NewMap:get(Value1)
-					GetResult.description = Boolean.toJSBoolean(Value2.description) and Value2.description or GetResult.description
-					GetResult.directives = MergeDirectivesFunction(Value2.directives, GetResult.directives)
+				if Boolean.toJSBoolean(NewMap:has(Value)) then
+					local GetResult = NewMap:get(Value)
+					GetResult.description = Boolean.toJSBoolean(value1.description) and value1.description or GetResult.description
+					GetResult.directives = MergeDirectivesFunction(value1.directives, GetResult.directives)
 				else
-					NewMap:set(Value1, Value2)
+					NewMap:set(Value, value1)
 				end
 			end
 		end

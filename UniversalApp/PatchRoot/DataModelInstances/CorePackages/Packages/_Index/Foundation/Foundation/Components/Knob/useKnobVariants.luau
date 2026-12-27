@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.8ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local InputSizeModule = require(Foundation.Enums.InputSize)
 local ComposeStyleVariantModule = require(Foundation.Utility.composeStyleVariant)
 local _ = require(Foundation.Components.Types)
@@ -10,32 +7,38 @@ local VariantsContextModule = require(Foundation.Providers.Style.VariantsContext
 local GetKnobSizeModule = require(script.Parent.getKnobSize)
 local IconSizeModule = require(Foundation.Enums.IconSize)
 
-local function computeProps(p1)
+local function _(p1)
 	return { knob = { size = p1.size, iconSize = p1.iconSize } }
 end
 
 local function variantsFactory(p1)
 	-- upvalues: InputSizeModule (copy), IconSizeModule (copy), GetKnobSizeModule (copy)
 	local XSmall = InputSizeModule.XSmall
-	local Data = {
+	local config = {
 		iconSize = IconSizeModule.XSmall,
 		size = GetKnobSizeModule(p1, InputSizeModule.XSmall)
 	}
-	local Data1 = { knob = { size = Data.size, iconSize = Data.iconSize } }
+	local config1 = {
+		knob = { size = config.size, iconSize = config.iconSize }
+	}
 	local Small = InputSizeModule.Small
-	local Data2 = {
+	local config2 = {
 		iconSize = IconSizeModule.Small,
 		size = GetKnobSizeModule(p1, InputSizeModule.Small)
 	}
-	local Data21 = { knob = { size = Data2.size, iconSize = Data2.iconSize } }
+	local config21 = {
+		knob = { size = config2.size, iconSize = config2.iconSize }
+	}
 	local Medium = InputSizeModule.Medium
-	local Data3 = {
+	local config3 = {
 		iconSize = IconSizeModule.Small,
 		size = GetKnobSizeModule(p1, InputSizeModule.Medium)
 	}
-	local Data31 = { knob = { size = Data3.size, iconSize = Data3.iconSize } }
+	local config31 = {
+		knob = { size = config3.size, iconSize = config3.iconSize }
+	}
 	local Large = InputSizeModule.Large
-	local Data4 = {
+	local config4 = {
 		iconSize = IconSizeModule.Small,
 		size = GetKnobSizeModule(p1, InputSizeModule.Large)
 	}
@@ -47,10 +50,12 @@ local function variantsFactory(p1)
 			}
 		},
 		sizes = {
-			[XSmall] = Data1,
-			[Small] = Data21,
-			[Medium] = Data31,
-			[Large] = { knob = { size = Data4.size, iconSize = Data4.iconSize } }
+			[XSmall] = config1,
+			[Small] = config21,
+			[Medium] = config31,
+			[Large] = {
+				knob = { size = config4.size, iconSize = config4.iconSize }
+			}
 		},
 		isInverse = {
 			[false] = {

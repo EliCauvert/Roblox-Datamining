@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 22.6ms ]]
-
-return {
+﻿return {
 	["bg-surface-200"] = {
 		properties = {
 			BackgroundTransparency = "$ColorSurfaceSurface200Transparency",

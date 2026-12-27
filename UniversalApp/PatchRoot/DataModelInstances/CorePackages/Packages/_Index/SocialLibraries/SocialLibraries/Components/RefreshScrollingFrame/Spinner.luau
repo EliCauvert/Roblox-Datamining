@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.2ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local DependenciesModule = require(script:FindFirstAncestor("SocialLibraries").dependencies)
 local Roact = DependenciesModule.Roact
 local UIBlox = DependenciesModule.UIBlox
@@ -25,12 +22,12 @@ Spinner.validateProps = T.interface({
 })
 
 function Spinner.init(p1)
-	function p1.renderSteppedCallback(Scale)
+	function p1.renderSteppedCallback(p2)
 		-- upvalues: p1 (copy)
 		local SpinSpeed = p1.props.spinSpeed
 		
 		if p1.props.isSpinning and p1.ref.current then
-			p1.ref.current.Rotation += SpinSpeed * Scale
+			p1.ref.current.Rotation += SpinSpeed * p2
 		end
 	end
 end

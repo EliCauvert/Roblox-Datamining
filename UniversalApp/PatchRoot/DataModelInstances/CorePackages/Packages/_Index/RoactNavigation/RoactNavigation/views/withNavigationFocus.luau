@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.5ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local Object = require(Parent2.LuauPolyfill).Object
@@ -9,15 +6,16 @@ local ReactModule = require(Parent2.React)
 local EventsModule = require(Parent1.Events)
 local WithNavigationModule = require(Parent.withNavigation)
 
-local function isComponent(p1): boolean --[[ Line: 12 | Recovered 1 call inlined by the compiler ]]
+local function _(p1): boolean
 	local ValueType = type(p1)
 	
 	return ValueType == "function" or ValueType == "table"
 end
 
 return function(p1)
-	-- upvalues: ReactModule (copy), EventsModule (copy), Object (copy), WithNavigationModule (copy), isComponent (copy)
-	assert(isComponent(p1), "withNavigationFocus must be called with a Roact component (stateful or functional)")
+	-- upvalues: ReactModule (copy), EventsModule (copy), Object (copy), WithNavigationModule (copy)
+	local ValueType = type(p1)
+	assert(ValueType == "function" or ValueType == "table", "withNavigationFocus must be called with a Roact component (stateful or functional)")
 	local NavigationFocusComponent = ReactModule.Component:extend("NavigationFocusComponent")
 	
 	function NavigationFocusComponent.init(p2)
@@ -40,8 +38,8 @@ return function(p1)
 	end
 	
 	function NavigationFocusComponent.willUnmount(p2)
-		for _, Subscription in p2.subscriptions do
-			Subscription.remove()
+		for _, subscription in p2.subscriptions do
+			subscription.remove()
 		end
 	end
 	

@@ -1,8 +1,5 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local InputModeModule = require(script:FindFirstAncestor("Foundation").Utility.Input.InputMode)
-local Map = {
+﻿local InputModeModule = require(script:FindFirstAncestor("Foundation").Utility.Input.InputMode)
+local config = {
 	[Enum.UserInputType.MouseButton1] = InputModeModule.Pointer,
 	[Enum.UserInputType.MouseButton2] = InputModeModule.Pointer,
 	[Enum.UserInputType.MouseButton3] = InputModeModule.Pointer,
@@ -23,6 +20,6 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: Map (copy)
-	return Map[p1]
+	-- upvalues: config (copy)
+	return config[p1]
 end

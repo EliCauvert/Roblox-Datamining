@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.4ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local UIBlox = Parent.UIBlox
 local RoactModule = require(Parent.Roact)
 local RoactGamepadModule = require(Parent.RoactGamepad)
@@ -11,12 +8,11 @@ local CryoModule = require(Parent.Cryo)
 local UseCursorByTypeModule = require(UIBlox.App.SelectionCursor.useCursorByType)
 local CursorTypeModule = require(UIBlox.App.SelectionCursor.CursorType)
 local RadioButtonList = RoactModule.PureComponent:extend("RadioButtonList")
-local StrictInterfaceResult = TModule.strictInterface({
-	label = TModule.string,
-	isDisabled = TModule.optional(TModule.boolean)
-})
 RadioButtonList.validateProps = TModule.strictInterface({
-	radioButtons = TModule.array(TModule.union(TModule.string, StrictInterfaceResult)),
+	radioButtons = TModule.array(TModule.union(TModule.string, (TModule.strictInterface({
+		label = TModule.string,
+		isDisabled = TModule.optional(TModule.boolean)
+	})))),
 	onActivated = TModule.callback,
 	elementSize = TModule.UDim2,
 	initialValue = TModule.optional(TModule.number),
@@ -39,8 +35,8 @@ function RadioButtonList.init(p1)
 	p1.state = { currentValue = p1.props.initialValue or 0 }
 	local DisabledIndices = {}
 	
-	for i, RadioButton in ipairs(p1.props.radioButtons) do
-		DisabledIndices[i] = type(RadioButton) == "table" and RadioButton.isDisabled or false
+	for i, radioButton in ipairs(p1.props.radioButtons) do
+		DisabledIndices[i] = type(radioButton) == "table" and radioButton.isDisabled or false
 	end
 	p1.state.disabledIndices = DisabledIndices
 	
@@ -49,6 +45,8 @@ function RadioButtonList.init(p1)
 		if not p1.state.disabledIndices[CurrentValue] then
 			p1:setState({ currentValue = CurrentValue })
 			p1.props.onActivated(CurrentValue)
+			
+			return
 		end
 	end
 	
@@ -57,19 +55,19 @@ end
 
 function RadioButtonList.renderWithProviders(p2, _, SelectionImageObject)
 	-- upvalues: RoactModule (copy), RoactGamepadModule (copy), RadioButtonModule (copy)
-	local Data = {
+	local config = {
 		layout = RoactModule.createElement("UIListLayout", {
 			SortOrder = Enum.SortOrder.LayoutOrder,
 			Padding = p2.props.padding
 		})
 	}
 	
-	for CurrentValue, RadioButton in ipairs(p2.props.radioButtons) do
+	for CurrentValue, radioButton in ipairs(p2.props.radioButtons) do
 		if not p2.props.isRoactGamepadEnabled then
 			p2.gamepadRefs[CurrentValue] = p2.gamepadRefs[CurrentValue] or RoactModule.createRef()
 		end
-		Data["RadioButton" .. CurrentValue] = RoactModule.createElement(if p2.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable[RadioButtonModule] else RadioButtonModule, {
-			text = type(RadioButton) == "table" and RadioButton.label or RadioButton,
+		config["RadioButton" .. CurrentValue] = RoactModule.createElement(if p2.props.isRoactGamepadEnabled then RoactGamepadModule.Focusable[RadioButtonModule] else RadioButtonModule, {
+			text = type(radioButton) == "table" and radioButton.label or radioButton,
 			isSelected = if p2.props.currentValue == nil then CurrentValue == p2.state.currentValue else CurrentValue == p2.props.currentValue,
 			isDisabled = p2.state.disabledIndices[CurrentValue],
 			onActivated = p2.doLogic,
@@ -99,7 +97,7 @@ function RadioButtonList.renderWithProviders(p2, _, SelectionImageObject)
 		NextSelectionRight = p2.props.NextSelectionRight,
 		NextSelectionDown = p2.props.NextSelectionDown,
 		NextSelectionUp = p2.props.NextSelectionUp
-	}, Data)
+	}, config)
 end
 
 function RadioButtonList.render(p3)

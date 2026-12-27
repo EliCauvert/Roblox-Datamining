@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 23.4ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local ReactModule = require(Parent.React)
 local ReactUtilsModule = require(Parent.ReactUtils)
@@ -28,17 +25,15 @@ local UseTokensModule = require(Foundation.Providers.Style.useTokens)
 local WithCommonPropsModule = require(Foundation.Utility.withCommonProps)
 local WithDefaultsModule = require(Foundation.Utility.withDefaults)
 local InputFocusBehaviorModule = require(Foundation.Enums.InputFocusBehavior)
-local InputSizeModule = require(Foundation.Enums.InputSize)
-local InputVariantModule = require(Foundation.Enums.InputVariant)
 local RadiusModule = require(Foundation.Enums.Radius)
 local _ = require(Foundation.Enums.ControlState)
 local StateLayerAffordanceModule = require(Foundation.Enums.StateLayerAffordance)
-local Data = {
+local config = {
 	numLines = 1,
 	testId = "--foundation-internal-text-input",
 	Selectable = true,
-	size = InputSizeModule.Large,
-	variant = InputVariantModule.Standard
+	size = require(Foundation.Enums.InputSize).Large,
+	variant = require(Foundation.Enums.InputVariant).Standard
 }
 local MemoResult = ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 	-- upvalues: ReactModule (copy), NormalizeFontFaceModule (copy), IsPluginSecurityModule (copy), PaddingModule (copy)
@@ -79,11 +74,11 @@ local MemoResult = ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 end))
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), ReactModule (copy), GetBindableValueModule (copy), UseTextInputVariantsModule (copy), UseStyleTagsModule (copy), UsePreferredInputModule (copy), GetDisabledStyleModule (copy), InputFocusBehaviorModule (copy), GetMultiLineTextHeightModule (copy), TruncateTextToCursorModule (copy), UseBindableModule (copy), ReactUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), RadiusModule (copy), StateLayerAffordanceModule (copy), ScrollViewModule (copy), MemoResult (copy), MapBindableModule (copy), IconModule (copy)
+	-- upvalues: WithDefaultsModule (copy), config (copy), UseTokensModule (copy), ReactModule (copy), GetBindableValueModule (copy), UseTextInputVariantsModule (copy), UseStyleTagsModule (copy), UsePreferredInputModule (copy), GetDisabledStyleModule (copy), InputFocusBehaviorModule (copy), GetMultiLineTextHeightModule (copy), TruncateTextToCursorModule (copy), UseBindableModule (copy), ReactUtilsModule (copy), ViewModule (copy), WithCommonPropsModule (copy), BlendTransparenciesModule (copy), ConstantsModule (copy), RadiusModule (copy), StateLayerAffordanceModule (copy), ScrollViewModule (copy), MemoResult (copy), MapBindableModule (copy), IconModule (copy)
 	if p1.Selectable == nil then
 		p1.Selectable = true
 	end
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config)
 	local UseTokensModuleResult = UseTokensModule()
 	local Largest = math.max(1, WithDefaultsModuleResult.numLines)
 	local IsLargestAbove = Largest > 1
@@ -109,8 +104,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	local UseStateResult1, UseStateResult2_1 = ReactModule.useState(false)
 	local IsUsePreferredInputModuleResultMatch = UsePreferredInputModuleResult == Enum.PreferredInput.Touch
 	local Standard: number = UseTokensModuleResult.Stroke.Standard
-	local ScaledCeiledStandard = math.ceil(Standard) * 2
-	local ScaledCeiledThick = math.ceil(UseTokensModuleResult.Stroke.Thick) * 2
+	local ScaledCeiled = math.ceil(Standard) * 2
+	local ScaledCeiled1 = math.ceil(UseTokensModuleResult.Stroke.Thick) * 2
 	local DisabledStyleModule = GetDisabledStyleModule(UseTokensModuleResult.Color.Content.Emphasis, WithDefaultsModuleResult.isDisabled)
 	local FontStyle = UseTextInputVariantsModuleResult.textBox.fontStyle
 	local FontSize = FontStyle.FontSize
@@ -235,6 +230,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			end
 			if UseRefResult1.current then
 				UseRefResult1.current.Text = ""
+				
+				return
 			end
 		elseif FocusBehavior == InputFocusBehaviorModule.Highlight then
 			UseRefResult8.current = true
@@ -259,6 +256,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		
 		if Input.UserInputType == Enum.UserInputType.MouseButton1 then
 			UseResult3()
+			
+			return
 		end
 	end, { UseResult1, UseResult2, UseResult3 })
 	local UseResult14 = ReactModule.useCallback(function(_, p3, p4)
@@ -321,18 +320,18 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 		return GetMultiLineTextHeightModule(FontSize, Largest, LineHeight)
 	end, { FontSize, Largest, LineHeight })
 	local UseMemoResult2, UseMemoResult2_1 = ReactModule.useMemo(function()
-		-- upvalues: Container (copy), ScaledCeiledStandard (copy), GetMultiLineTextHeightModule (upval), FontSize (copy), LineHeight (copy), UseMemoResult1 (copy)
-		local RoundedMinHeightRatio = math.round((Container.minHeight - ScaledCeiledStandard - GetMultiLineTextHeightModule(FontSize, 1, LineHeight)) * 2) / 2
+		-- upvalues: Container (copy), ScaledCeiled (copy), GetMultiLineTextHeightModule (upval), FontSize (copy), LineHeight (copy), UseMemoResult1 (copy)
+		local RoundedRatio = math.round((Container.minHeight - ScaledCeiled - GetMultiLineTextHeightModule(FontSize, 1, LineHeight)) * 2) / 2
 		
 		return {
-			top = UDim.new(0, (math.floor(RoundedMinHeightRatio / 2))),
-			bottom = UDim.new(0, (math.ceil(RoundedMinHeightRatio / 2))),
+			top = UDim.new(0, (math.floor(RoundedRatio / 2))),
+			bottom = UDim.new(0, (math.ceil(RoundedRatio / 2))),
 			left = UDim.new(0, 0),
 			right = UDim.new(0, 0)
-		}, UseMemoResult1 + math.round(RoundedMinHeightRatio) + ScaledCeiledStandard
+		}, UseMemoResult1 + math.round(RoundedRatio) + ScaledCeiled
 	end, {
-		Container.minHeight, ScaledCeiledStandard, ScaledCeiledThick, FontSize,
-		UseMemoResult1, LineHeight
+		Container.minHeight, ScaledCeiled, ScaledCeiled1, FontSize, UseMemoResult1,
+		LineHeight
 	})
 	local UseMemoResult3 = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy)
@@ -385,6 +384,8 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 			UseRefResult3.current = Current
 			Current.ClipsDescendants = true
 			Current.CanvasPosition = UseRefResult7.current
+			
+			return
 		end
 	end, {})
 	local UseResult20 = ReactModule.useCallback(function(TextBox)
@@ -406,17 +407,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, p2)
 	end, {})
 	local UseMemoResult6 = ReactModule.useMemo(function()
 		-- upvalues: WithDefaultsModuleResult (copy), ReactModule (upval), UseResult15 (copy), UseResult16 (copy), UseResult17 (copy), UseStateResult (copy)
-		if WithDefaultsModuleResult.onDragStarted or WithDefaultsModuleResult.onDrag or WithDefaultsModuleResult.onDragEnded then
-			return ReactModule.createElement("UIDragDetector", {
-				DragStyle = Enum.UIDragDetectorDragStyle.Scriptable,
-				[ReactModule.Event.DragStart] = UseResult15,
-				[ReactModule.Event.DragContinue] = UseResult16,
-				[ReactModule.Event.DragEnd] = UseResult17,
-				Enabled = not UseStateResult and not WithDefaultsModuleResult.isDisabled
-			})
-		else
-			return nil
-		end
+		return if WithDefaultsModuleResult.onDragStarted or WithDefaultsModuleResult.onDrag or WithDefaultsModuleResult.onDragEnded then ReactModule.createElement("UIDragDetector", {
+			DragStyle = Enum.UIDragDetectorDragStyle.Scriptable,
+			[ReactModule.Event.DragStart] = UseResult15,
+			[ReactModule.Event.DragContinue] = UseResult16,
+			[ReactModule.Event.DragEnd] = UseResult17,
+			Enabled = not UseStateResult and not WithDefaultsModuleResult.isDisabled
+		}) else nil
 	end, {
 		UseResult15,
 		UseResult16,

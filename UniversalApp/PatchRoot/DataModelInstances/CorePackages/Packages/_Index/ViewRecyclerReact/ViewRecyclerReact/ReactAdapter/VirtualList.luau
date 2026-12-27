@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.2ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerReact").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerReact = script:FindFirstAncestor("ViewRecyclerReact")
 local _ = require(ViewRecyclerReact.Parent.ViewRecycler)
@@ -26,11 +23,7 @@ return {
 			-- upvalues: UseVirtualListModule (upval), CreateElementFunction (upval), VirtualListShellModule (upval)
 			local UseVirtualListModuleResult = UseVirtualListModule(p2)
 			
-			if p2.scrollingFrame == nil then
-				return CreateElementFunction(VirtualListShellModule, UseVirtualListModuleResult)
-			else
-				return nil
-			end
+			return if p2.scrollingFrame == nil then CreateElementFunction(VirtualListShellModule, UseVirtualListModuleResult) else nil
 		end
 		
 		local MemoResult = nil
@@ -48,10 +41,9 @@ return {
 		else
 			DeclarativeVirtualList = function(Tbl)
 				-- upvalues: UseReconciledDataSourceModule (upval), CreateElementFunction (upval), VirtualListRenderer (copy)
-				local UseReconciledDataSourceModuleResult = UseReconciledDataSourceModule(Tbl.data.items, Tbl.data.getItemKey)
 				local Copy = table.clone(Tbl)
 				Copy.data = nil
-				Copy.dataSource = UseReconciledDataSourceModuleResult
+				Copy.dataSource = UseReconciledDataSourceModule(Tbl.data.items, Tbl.data.getItemKey)
 				
 				return CreateElementFunction(VirtualListRenderer, Copy)
 			end

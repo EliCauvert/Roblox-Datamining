@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 68.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 local Set = require(Parent.LuauPolyfill).Set
-local Dev = ReactGlobalsModule.__DEV__
-local Yolo = ReactGlobalsModule.__YOLO__
-local Module = {}
+local DEV = ReactGlobalsModule.__DEV__
+local YOLO = ReactGlobalsModule.__YOLO__
+local ReactFiberWorkLoopModule = {}
 local _ = require(Parent.Shared)
 local _ = require(script.Parent.ReactInternalTypes)
 local ReactFiberLaneModule = require(script.Parent.ReactFiberLane)
@@ -105,7 +102,7 @@ local EnqueueUpdateFunction = require(script.Parent["ReactUpdateQueue.new"]).enq
 local ResetContextDependenciesFunction = require(script.Parent["ReactFiberNewContext.new"]).resetContextDependencies
 local RobloxReactProfilingModule = require(script.Parent.RobloxReactProfiling)
 local Callback = nil
-local Config = {
+local config = {
 	resetHooksAfterThrowRef = nil,
 	ContextOnlyDispatcherRef = nil,
 	getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = nil,
@@ -114,62 +111,62 @@ local Config = {
 }
 
 local function BeginWork(p1, p2, p3)
-	-- upvalues: Config (copy)
-	if not Config.originalBeginWorkRef then
-		Config.originalBeginWorkRef = require(script.Parent["ReactFiberBeginWork.new"]).beginWork
+	-- upvalues: config (copy)
+	if not config.originalBeginWorkRef then
+		config.originalBeginWorkRef = require(script.Parent["ReactFiberBeginWork.new"]).beginWork
 	end
-	return Config.originalBeginWorkRef(p1, p2, p3)
+	return config.originalBeginWorkRef(p1, p2, p3)
 end
 
 local function _(p1, p2, p3)
-	-- upvalues: Config (copy)
-	if not Config.completeWorkRef then
-		Config.completeWorkRef = require(script.Parent["ReactFiberCompleteWork.new"]).completeWork
+	-- upvalues: config (copy)
+	if not config.completeWorkRef then
+		config.completeWorkRef = require(script.Parent["ReactFiberCompleteWork.new"]).completeWork
 	end
-	return Config.completeWorkRef(p1, p2, p3)
+	return config.completeWorkRef(p1, p2, p3)
 end
 
 local ReactFiberHooksNewModule = nil
 
-local function initReactFiberHooks()
-	-- upvalues: ReactFiberHooksNewModule (ref), Config (copy)
+local _ = function()
+	-- upvalues: ReactFiberHooksNewModule (ref), config (copy)
 	ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-	Config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
-	Config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
-	Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
+	config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
+	config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
+	config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
 end
 
 local _ = function()
-	-- upvalues: Config (copy), ReactFiberHooksNewModule (ref)
-	if not Config.resetHooksAfterThrowRef then
+	-- upvalues: config (copy), ReactFiberHooksNewModule (ref)
+	if not config.resetHooksAfterThrowRef then
 		ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-		Config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
-		Config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
-		Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
+		config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
+		config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
+		config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
 	end
-	return Config.resetHooksAfterThrowRef()
-end
-
-local function getContextOnlyDispatcherRef() --[[ Line: 289 | Recovered 2 calls inlined by the compiler ]]
-	-- upvalues: Config (copy), ReactFiberHooksNewModule (ref)
-	if not Config.ContextOnlyDispatcherRef then
-		ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-		Config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
-		Config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
-		Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
-	end
-	return Config.ContextOnlyDispatcherRef
+	return config.resetHooksAfterThrowRef()
 end
 
 local _ = function()
-	-- upvalues: Config (copy), ReactFiberHooksNewModule (ref)
-	if not Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef then
+	-- upvalues: config (copy), ReactFiberHooksNewModule (ref)
+	if not config.ContextOnlyDispatcherRef then
 		ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-		Config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
-		Config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
-		Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
+		config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
+		config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
+		config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
 	end
-	return Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef()
+	return config.ContextOnlyDispatcherRef
+end
+
+local _ = function()
+	-- upvalues: config (copy), ReactFiberHooksNewModule (ref)
+	if not config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef then
+		ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
+		config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
+		config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
+		config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
+	end
+	return config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef()
 end
 
 local CreateCapturedValueFunction = require(script.Parent.ReactCapturedValue).createCapturedValue
@@ -187,8 +184,8 @@ local ReactErrorUtils = require(Parent.Shared).ReactErrorUtils
 local InvokeGuardedCallbackFunction = ReactErrorUtils.invokeGuardedCallback
 local HasCaughtErrorFunction = ReactErrorUtils.hasCaughtError
 local ClearCaughtErrorFunction = ReactErrorUtils.clearCaughtError
-local OnCommitRootFunction = require(script.Parent["ReactFiberDevToolsHook.new"]).onCommitRoot
-local OnCommitRootFunction1 = require(script.Parent.ReactTestSelectors).onCommitRoot
+local OnCommitRootFunction1 = require(script.Parent["ReactFiberDevToolsHook.new"]).onCommitRoot
+local OnCommitRootFunction = require(script.Parent.ReactTestSelectors).onCommitRoot
 local EnqueueTask = require(Parent.Shared).enqueueTask
 local DoesFiberContainFunction = require(script.Parent.ReactFiberTreeReflection).doesFiberContain
 local ReactCurrentDispatcher = ReactSharedInternals.ReactCurrentDispatcher
@@ -196,49 +193,49 @@ local ReactCurrentOwner = ReactSharedInternals.ReactCurrentOwner
 local IsSomeRendererActing = ReactSharedInternals.IsSomeRendererActing
 local Callback1 = nil
 local _ = nil
-local Data = {
+local config1 = {
 	MutationWorkFlags = bit32.bor(ReactFiberFlagsModule.Placement, ReactFiberFlagsModule.Update, ReactFiberFlagsModule.Ref, ReactFiberFlagsModule.HostUpdate)
 }
-Module.NoContext = 0
-Module.RetryAfterError = 64
+ReactFiberWorkLoopModule.NoContext = 0
+ReactFiberWorkLoopModule.RetryAfterError = 64
 local Bits = 0
 local v1 = nil
 local WorkInProgress = nil
 local NoLanes = ReactFiberLaneModule.NoLanes
-Module.subtreeRenderLanes = ReactFiberLaneModule.NoLanes
+ReactFiberWorkLoopModule.subtreeRenderLanes = ReactFiberLaneModule.NoLanes
 local Cursor = CreateCursorFunction(ReactFiberLaneModule.NoLanes)
-local A = 0
-local v2 = nil
+local v2 = 0
+local v3 = nil
 local NoLanes1 = ReactFiberLaneModule.NoLanes
 local ReactFiberWorkInProgressModule = require(script.Parent.ReactFiberWorkInProgress)
 local WorkInProgressRootSkippedLanesFunction = ReactFiberWorkInProgressModule.workInProgressRootSkippedLanes
 local NoLanes2 = ReactFiberLaneModule.NoLanes
 local NoLanes3 = ReactFiberLaneModule.NoLanes
-local v3 = nil
-local v4 = 0
-local B = math.huge
-local v5 = nil
+local v4 = nil
+local v5 = 0
+local v6 = 1e999
+local v7 = nil
 
-local function resetRenderTimer()
-	-- upvalues: B (ref), NowFunction (copy)
-	B = NowFunction() + 500
+local _ = function()
+	-- upvalues: v6 (ref), NowFunction (copy)
+	v6 = NowFunction() + 500
 end
 
-function Module.getRenderTargetTime()
-	-- upvalues: B (ref)
-	return B
+function ReactFiberWorkLoopModule.getRenderTargetTime()
+	-- upvalues: v6 (ref)
+	return v6
 end
 
 local Flag = false
-local v6 = nil
+local v8 = nil
 local NewResult = nil
 local Flag1 = false
-local v7 = nil
+local v9 = nil
 local NoPriority1 = NoPriority
 local NoLanes4 = ReactFiberLaneModule.NoLanes
 local NewResult1 = nil
 local Count = 0
-local v8 = nil
+local v10 = nil
 local Count1 = 0
 local List = nil
 local NoTimestamp1 = NoTimestamp
@@ -247,12 +244,12 @@ local NoLanes6 = ReactFiberLaneModule.NoLanes
 local PrepareForCommitResult = nil
 local Flag2 = false
 
-function Module.getWorkInProgressRoot()
+function ReactFiberWorkLoopModule.getWorkInProgressRoot()
 	-- upvalues: v1 (ref)
 	return v1
 end
 
-function Module.requestEventTime()
+function ReactFiberWorkLoopModule.requestEventTime()
 	-- upvalues: Bits (ref), NowFunction (copy), NoTimestamp1 (ref), NoTimestamp (copy)
 	if bit32.band(Bits, 48) ~= 0 then
 		return NowFunction()
@@ -265,8 +262,8 @@ function Module.requestEventTime()
 	end
 end
 
-function Module.requestUpdateLane(p1)
-	-- upvalues: ReactTypeOfModeModule (copy), SyncLane (copy), GetCurrentPriorityLevelFunction (copy), ImmediatePriority (copy), SyncBatchedLane (copy), ReactFeatureFlags (copy), Bits (ref), NoLanes (ref), ReactFiberLaneModule (copy), PickArbitraryLaneFunction (copy), NoLanes5 (ref), NoLanes1 (ref), ReactFiberTransitionModule (copy), NoLanes6 (ref), v3 (ref), FindTransitionLaneFunction (copy), UserBlockingPriority (copy), FindUpdateLaneFunction (copy), SchedulerPriorityToLanePriorityFunction (copy), GetCurrentUpdateLanePriorityFunction (copy), Dev (copy), Console (copy)
+function ReactFiberWorkLoopModule.requestUpdateLane(p1)
+	-- upvalues: ReactTypeOfModeModule (copy), SyncLane (copy), GetCurrentPriorityLevelFunction (copy), ImmediatePriority (copy), SyncBatchedLane (copy), ReactFeatureFlags (copy), Bits (ref), NoLanes (ref), ReactFiberLaneModule (copy), PickArbitraryLaneFunction (copy), NoLanes5 (ref), NoLanes1 (ref), ReactFiberTransitionModule (copy), NoLanes6 (ref), v4 (ref), FindTransitionLaneFunction (copy), UserBlockingPriority (copy), FindUpdateLaneFunction (copy), SchedulerPriorityToLanePriorityFunction (copy), GetCurrentUpdateLanePriorityFunction (copy), DEV (copy), Console (copy)
 	local Mode: number = p1.mode
 	
 	if bit32.band(Mode, ReactTypeOfModeModule.BlockingMode) == ReactTypeOfModeModule.NoMode then
@@ -283,7 +280,7 @@ function Module.requestUpdateLane(p1)
 	end
 	if ReactFiberTransitionModule.requestCurrentTransition() ~= ReactFiberTransitionModule.NoTransition then
 		if NoLanes6 ~= ReactFiberLaneModule.NoLanes then
-			NoLanes6 = if v3 == nil then ReactFiberLaneModule.NoLanes else v3.pendingLanes
+			NoLanes6 = if v4 == nil then ReactFiberLaneModule.NoLanes else v4.pendingLanes
 		end
 		return FindTransitionLaneFunction(NoLanes5, NoLanes6)
 	else
@@ -297,7 +294,7 @@ function Module.requestUpdateLane(p1)
 		if ReactFeatureFlags.decoupleUpdatePriorityFromScheduler then
 			local CurrentUpdateLanePriority = GetCurrentUpdateLanePriorityFunction()
 			
-			if SchedulerPriorityToLanePriorityResult ~= CurrentUpdateLanePriority and CurrentUpdateLanePriority ~= ReactFiberLaneModule.NoLanePriority and Dev then
+			if SchedulerPriorityToLanePriorityResult ~= CurrentUpdateLanePriority and CurrentUpdateLanePriority ~= ReactFiberLaneModule.NoLanePriority and DEV then
 				Console.error("Expected current scheduler lane priority %s to match current update lane priority %s", tostring(SchedulerPriorityToLanePriorityResult), (tostring(CurrentUpdateLanePriority)))
 			end
 		end
@@ -321,10 +318,10 @@ function requestRetryLane(p1)
 	return FindRetryLaneFunction(NoLanes5)
 end
 
-function Module.scheduleUpdateOnFiber(p1, SyncLane1, p2)
-	-- upvalues: Data (copy), MarkRootUpdatedFunction (copy), v1 (ref), ReactFeatureFlags (copy), Bits (ref), NoLanes2 (ref), MergeLanesFunction (copy), A (ref), NoLanes (ref), GetCurrentPriorityLevelFunction (copy), SyncLane (copy), Callback (ref), B (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy), UserBlockingPriority (copy), ImmediatePriority (copy), NewResult1 (ref), Set (copy), v3 (ref)
-	Data.checkForNestedUpdates()
-	local MarkUpdateLaneFromFiberToRootResult = Data.markUpdateLaneFromFiberToRoot(p1, SyncLane1)
+function ReactFiberWorkLoopModule.scheduleUpdateOnFiber(p1, SyncLane1, p2)
+	-- upvalues: config1 (copy), MarkRootUpdatedFunction (copy), v1 (ref), ReactFeatureFlags (copy), Bits (ref), NoLanes2 (ref), MergeLanesFunction (copy), v2 (ref), NoLanes (ref), GetCurrentPriorityLevelFunction (copy), SyncLane (copy), Callback (ref), v6 (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy), UserBlockingPriority (copy), ImmediatePriority (copy), NewResult1 (ref), Set (copy), v4 (ref)
+	config1.checkForNestedUpdates()
+	local MarkUpdateLaneFromFiberToRootResult = config1.markUpdateLaneFromFiberToRoot(p1, SyncLane1)
 	
 	if MarkUpdateLaneFromFiberToRootResult == nil then
 		return nil
@@ -332,13 +329,13 @@ function Module.scheduleUpdateOnFiber(p1, SyncLane1, p2)
 	MarkRootUpdatedFunction(MarkUpdateLaneFromFiberToRootResult, SyncLane1, p2)
 	
 	if MarkUpdateLaneFromFiberToRootResult == v1 then
-		Data.warnAboutRenderPhaseUpdatesInDEV(p1)
+		config1.warnAboutRenderPhaseUpdatesInDEV(p1)
 		
 		if ReactFeatureFlags.deferRenderPhaseUpdateToNextBatch or bit32.band(Bits, 16) == 0 then
 			NoLanes2 = MergeLanesFunction(NoLanes2, SyncLane1)
 		end
-		if A == 4 then
-			Data.markRootSuspended(MarkUpdateLaneFromFiberToRootResult, NoLanes)
+		if v2 == 4 then
+			config1.markRootSuspended(MarkUpdateLaneFromFiberToRootResult, NoLanes)
 		end
 	end
 	local CurrentPriorityLevel = GetCurrentPriorityLevelFunction()
@@ -346,15 +343,15 @@ function Module.scheduleUpdateOnFiber(p1, SyncLane1, p2)
 	if SyncLane1 == SyncLane then
 		if bit32.band(Bits, 8) == 0 or bit32.band(Bits, 48) ~= 0 then
 			Callback(MarkUpdateLaneFromFiberToRootResult, p2)
-			Data.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane1)
+			config1.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane1)
 			
 			if Bits == 0 then
-				B = NowFunction() + 500
+				v6 = NowFunction() + 500
 				FlushSyncCallbackQueueFunction()
 			end
 		else
-			Data.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane1)
-			Data.performSyncWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
+			config1.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane1)
+			config1.performSyncWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
 		end
 	else
 		if bit32.band(Bits, 4) ~= 0 and (CurrentPriorityLevel == UserBlockingPriority or CurrentPriorityLevel == ImmediatePriority) then
@@ -365,23 +362,23 @@ function Module.scheduleUpdateOnFiber(p1, SyncLane1, p2)
 			end
 		end
 		Callback(MarkUpdateLaneFromFiberToRootResult, p2)
-		Data.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane1)
+		config1.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane1)
 	end
-	v3 = MarkUpdateLaneFromFiberToRootResult
+	v4 = MarkUpdateLaneFromFiberToRootResult
 	
 	return MarkUpdateLaneFromFiberToRootResult
 end
 
-function Data.markUpdateLaneFromFiberToRoot(Return, SyncLane)
-	-- upvalues: MergeLanesFunction (copy), Dev (copy), ReactFiberFlagsModule (copy), Data (copy), ReactWorkTagsModule (copy)
+function config1.markUpdateLaneFromFiberToRoot(Return, SyncLane)
+	-- upvalues: MergeLanesFunction (copy), DEV (copy), ReactFiberFlagsModule (copy), config1 (copy), ReactWorkTagsModule (copy)
 	Return.lanes = MergeLanesFunction(Return.lanes, SyncLane)
 	local Alternate = Return.alternate
 	
 	if Alternate ~= nil then
 		Alternate.lanes = MergeLanesFunction(Alternate.lanes, SyncLane)
 	end
-	if Dev and Alternate == nil and bit32.band(Return.flags, (bit32.bor(ReactFiberFlagsModule.Placement, ReactFiberFlagsModule.Hydrating))) ~= ReactFiberFlagsModule.NoFlags then
-		Data.warnAboutUpdateOnNotYetMountedFiberInDEV(Return)
+	if DEV and Alternate == nil and bit32.band(Return.flags, (bit32.bor(ReactFiberFlagsModule.Placement, ReactFiberFlagsModule.Hydrating))) ~= ReactFiberFlagsModule.NoFlags then
+		config1.warnAboutUpdateOnNotYetMountedFiberInDEV(Return)
 	end
 	local Return1 = Return
 	local Return2 = Return.return_
@@ -390,8 +387,8 @@ function Data.markUpdateLaneFromFiberToRoot(Return, SyncLane)
 		local Alternate1 = Return2.alternate
 		
 		if Alternate1 == nil then
-			if Dev and bit32.band(Return2.flags, (bit32.bor(ReactFiberFlagsModule.Placement, ReactFiberFlagsModule.Hydrating))) ~= ReactFiberFlagsModule.NoFlags then
-				Data.warnAboutUpdateOnNotYetMountedFiberInDEV(Return)
+			if DEV and bit32.band(Return2.flags, (bit32.bor(ReactFiberFlagsModule.Placement, ReactFiberFlagsModule.Hydrating))) ~= ReactFiberFlagsModule.NoFlags then
+				config1.warnAboutUpdateOnNotYetMountedFiberInDEV(Return)
 			end
 		else
 			Alternate1.childLanes = MergeLanesFunction(Alternate1.childLanes, SyncLane)
@@ -403,7 +400,7 @@ function Data.markUpdateLaneFromFiberToRoot(Return, SyncLane)
 end
 
 Callback = function(MarkUpdateLaneFromFiberToRootResult, RequestEventTimeResult)
-	-- upvalues: MarkStarvedLanesAsExpiredFunction (copy), v1 (ref), NoLanes (ref), ReactFiberLaneModule (copy), GetNextLanesFunction (copy), ReturnNextLanesPriorityFunction (copy), CancelCallbackFunction (copy), ScheduleSyncCallbackFunction (copy), RobloxReactProfilingModule (copy), Data (copy), ScheduleCallbackFunction (copy), ImmediatePriority (copy), LanePriorityToSchedulerPriorityFunction (copy)
+	-- upvalues: MarkStarvedLanesAsExpiredFunction (copy), v1 (ref), NoLanes (ref), ReactFiberLaneModule (copy), GetNextLanesFunction (copy), ReturnNextLanesPriorityFunction (copy), CancelCallbackFunction (copy), ScheduleSyncCallbackFunction (copy), RobloxReactProfilingModule (copy), config1 (copy), ScheduleCallbackFunction (copy), ImmediatePriority (copy), LanePriorityToSchedulerPriorityFunction (copy)
 	local CallbackNode = MarkUpdateLaneFromFiberToRootResult.callbackNode
 	MarkStarvedLanesAsExpiredFunction(MarkUpdateLaneFromFiberToRootResult, RequestEventTimeResult)
 	local NextLanes = GetNextLanesFunction(MarkUpdateLaneFromFiberToRootResult, if MarkUpdateLaneFromFiberToRootResult == v1 then NoLanes else ReactFiberLaneModule.NoLanes)
@@ -414,30 +411,28 @@ Callback = function(MarkUpdateLaneFromFiberToRootResult, RequestEventTimeResult)
 			if MarkUpdateLaneFromFiberToRootResult.callbackPriority == NextLanesPriority then return end
 			CancelCallbackFunction(CallbackNode)
 		end
-		local ScheduleSyncCallbackResult = if NextLanesPriority == ReactFiberLaneModule.SyncLanePriority then ScheduleSyncCallbackFunction(function()
-			-- upvalues: RobloxReactProfilingModule (upval), MarkUpdateLaneFromFiberToRootResult (copy), Data (upval)
-			local ProfileRootBeforeUnitOfWorkResult = RobloxReactProfilingModule.profileRootBeforeUnitOfWork(MarkUpdateLaneFromFiberToRootResult)
-			local PerformSyncWorkOnRootResult = Data.performSyncWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
-			RobloxReactProfilingModule.profileRootAfterYielding(ProfileRootBeforeUnitOfWorkResult)
+		MarkUpdateLaneFromFiberToRootResult.callbackPriority = NextLanesPriority
+		MarkUpdateLaneFromFiberToRootResult.callbackNode = if NextLanesPriority == ReactFiberLaneModule.SyncLanePriority then ScheduleSyncCallbackFunction(function()
+			-- upvalues: RobloxReactProfilingModule (upval), MarkUpdateLaneFromFiberToRootResult (copy), config1 (upval)
+			local PerformSyncWorkOnRootResult = config1.performSyncWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
+			RobloxReactProfilingModule.profileRootAfterYielding((RobloxReactProfilingModule.profileRootBeforeUnitOfWork(MarkUpdateLaneFromFiberToRootResult)))
 			
 			return PerformSyncWorkOnRootResult
 		end) elseif NextLanesPriority == ReactFiberLaneModule.SyncBatchedLanePriority then ScheduleCallbackFunction(ImmediatePriority, function()
-			-- upvalues: RobloxReactProfilingModule (upval), MarkUpdateLaneFromFiberToRootResult (copy), Data (upval)
-			local ProfileRootBeforeUnitOfWorkResult = RobloxReactProfilingModule.profileRootBeforeUnitOfWork(MarkUpdateLaneFromFiberToRootResult)
-			local PerformSyncWorkOnRootResult = Data.performSyncWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
-			RobloxReactProfilingModule.profileRootAfterYielding(ProfileRootBeforeUnitOfWorkResult)
+			-- upvalues: RobloxReactProfilingModule (upval), MarkUpdateLaneFromFiberToRootResult (copy), config1 (upval)
+			local PerformSyncWorkOnRootResult = config1.performSyncWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
+			RobloxReactProfilingModule.profileRootAfterYielding((RobloxReactProfilingModule.profileRootBeforeUnitOfWork(MarkUpdateLaneFromFiberToRootResult)))
 			
 			return PerformSyncWorkOnRootResult
 		end) else ScheduleCallbackFunction(LanePriorityToSchedulerPriorityFunction(NextLanesPriority), function()
-			-- upvalues: RobloxReactProfilingModule (upval), MarkUpdateLaneFromFiberToRootResult (copy), Data (upval)
-			local ProfileRootBeforeUnitOfWorkResult = RobloxReactProfilingModule.profileRootBeforeUnitOfWork(MarkUpdateLaneFromFiberToRootResult)
-			local PerformConcurrentWorkOnRootResult = Data.performConcurrentWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
-			RobloxReactProfilingModule.profileRootAfterYielding(ProfileRootBeforeUnitOfWorkResult)
+			-- upvalues: RobloxReactProfilingModule (upval), MarkUpdateLaneFromFiberToRootResult (copy), config1 (upval)
+			local PerformConcurrentWorkOnRootResult = config1.performConcurrentWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
+			RobloxReactProfilingModule.profileRootAfterYielding((RobloxReactProfilingModule.profileRootBeforeUnitOfWork(MarkUpdateLaneFromFiberToRootResult)))
 			
 			return PerformConcurrentWorkOnRootResult
 		end)
-		MarkUpdateLaneFromFiberToRootResult.callbackPriority = NextLanesPriority
-		MarkUpdateLaneFromFiberToRootResult.callbackNode = ScheduleSyncCallbackResult
+		
+		return
 	elseif CallbackNode ~= nil then
 		CancelCallbackFunction(CallbackNode)
 		MarkUpdateLaneFromFiberToRootResult.callbackNode = nil
@@ -445,15 +440,15 @@ Callback = function(MarkUpdateLaneFromFiberToRootResult, RequestEventTimeResult)
 	end
 end
 
-function Data.performConcurrentWorkOnRoot(p1)
-	-- upvalues: NoTimestamp1 (ref), NoTimestamp (copy), NoLanes5 (ref), ReactFiberLaneModule (copy), NoLanes6 (ref), InvariantFunction (copy), Bits (ref), Module (copy), GetNextLanesFunction (copy), v1 (ref), NoLanes (ref), Data (copy), IncludesSomeLaneFunction (copy), NoLanes1 (ref), NoLanes2 (ref), ReactFiberHostConfigModule (copy), GetLanesToRetrySynchronouslyOnErrorFunction (copy), v2 (ref), Callback (ref), NowFunction (copy), RobloxReactProfilingModule (copy)
+function config1.performConcurrentWorkOnRoot(p1)
+	-- upvalues: NoTimestamp1 (ref), NoTimestamp (copy), NoLanes5 (ref), ReactFiberLaneModule (copy), NoLanes6 (ref), InvariantFunction (copy), Bits (ref), ReactFiberWorkLoopModule (copy), GetNextLanesFunction (copy), v1 (ref), NoLanes (ref), config1 (copy), IncludesSomeLaneFunction (copy), NoLanes1 (ref), NoLanes2 (ref), ReactFiberHostConfigModule (copy), GetLanesToRetrySynchronouslyOnErrorFunction (copy), v3 (ref), Callback (ref), NowFunction (copy), RobloxReactProfilingModule (copy)
 	NoTimestamp1 = NoTimestamp
 	NoLanes5 = ReactFiberLaneModule.NoLanes
 	NoLanes6 = ReactFiberLaneModule.NoLanes
 	InvariantFunction(bit32.band(Bits, 48) == 0, "Should not already be working.")
 	local CallbackNode = p1.callbackNode
 	
-	if Module.flushPassiveEffects() and p1.callbackNode ~= CallbackNode then
+	if ReactFiberWorkLoopModule.flushPassiveEffects() and p1.callbackNode ~= CallbackNode then
 		return nil
 	end
 	local NextLanes = GetNextLanesFunction(p1, if p1 == v1 then NoLanes else ReactFiberLaneModule.NoLanes)
@@ -461,10 +456,10 @@ function Data.performConcurrentWorkOnRoot(p1)
 	if NextLanes == ReactFiberLaneModule.NoLanes then
 		return nil
 	end
-	local RenderRootConcurrentResult = Data.renderRootConcurrent(p1, NextLanes)
+	local RenderRootConcurrentResult = config1.renderRootConcurrent(p1, NextLanes)
 	
 	if IncludesSomeLaneFunction(NoLanes1, NoLanes2) then
-		Data.prepareFreshStack(p1, ReactFiberLaneModule.NoLanes)
+		config1.prepareFreshStack(p1, ReactFiberLaneModule.NoLanes)
 	elseif RenderRootConcurrentResult ~= 0 then
 		if RenderRootConcurrentResult == 2 then
 			Bits = bit32.bor(Bits, 64)
@@ -476,126 +471,130 @@ function Data.performConcurrentWorkOnRoot(p1)
 			NextLanes = GetLanesToRetrySynchronouslyOnErrorFunction(p1)
 			
 			if NextLanes ~= ReactFiberLaneModule.NoLanes then
-				RenderRootConcurrentResult = Data.renderRootSync(p1, NextLanes)
+				RenderRootConcurrentResult = config1.renderRootSync(p1, NextLanes)
 			end
 		end
 		if RenderRootConcurrentResult == 1 then
-			local v9 = v2
-			Data.prepareFreshStack(p1, ReactFiberLaneModule.NoLanes)
-			Data.markRootSuspended(p1, NextLanes)
+			local v11 = v3
+			config1.prepareFreshStack(p1, ReactFiberLaneModule.NoLanes)
+			config1.markRootSuspended(p1, NextLanes)
 			Callback(p1, NowFunction())
-			error(v9)
+			error(v11)
 		end
 		p1.finishedWork = p1.current.alternate
 		p1.finishedLanes = NextLanes
-		Data.finishConcurrentRender(p1, RenderRootConcurrentResult, NextLanes)
+		config1.finishConcurrentRender(p1, RenderRootConcurrentResult, NextLanes)
 	end
 	Callback(p1, NowFunction())
 	
 	return if p1.callbackNode == CallbackNode then function()
-		-- upvalues: RobloxReactProfilingModule (upval), p1 (copy), Data (upval)
-		local ProfileRootBeforeUnitOfWorkResult = RobloxReactProfilingModule.profileRootBeforeUnitOfWork(p1)
-		local PerformConcurrentWorkOnRootResult = Data.performConcurrentWorkOnRoot(p1)
-		RobloxReactProfilingModule.profileRootAfterYielding(ProfileRootBeforeUnitOfWorkResult)
+		-- upvalues: RobloxReactProfilingModule (upval), p1 (copy), config1 (upval)
+		local PerformConcurrentWorkOnRootResult = config1.performConcurrentWorkOnRoot(p1)
+		RobloxReactProfilingModule.profileRootAfterYielding((RobloxReactProfilingModule.profileRootBeforeUnitOfWork(p1)))
 		
 		return PerformConcurrentWorkOnRootResult
 	end else nil
 end
 
 local Count2 = 0
-local Enabled1 = false
+local Enabled = false
 
 function shouldForceFlushFallbacksInDEV(): boolean
-	-- upvalues: Dev (copy), Count2 (ref)
-	return Dev and Count2 > 0
+	-- upvalues: DEV (copy), Count2 (ref)
+	return DEV and Count2 > 0
 end
 
-function Data.finishConcurrentRender(p1, RenderRootConcurrentResult, FinishedLanes)
-	-- upvalues: InvariantFunction (copy), Data (copy), IncludesOnlyRetriesFunction (copy), v4 (ref), NowFunction (copy), GetNextLanesFunction (copy), ReactFiberLaneModule (copy), IsSubsetOfLanesFunction (copy), Module (copy), MarkRootPingedFunction (copy), ReactFiberHostConfigModule (copy), IncludesOnlyTransitionsFunction (copy)
+function config1.finishConcurrentRender(p1, RenderRootConcurrentResult, FinishedLanes)
+	-- upvalues: InvariantFunction (copy), config1 (copy), IncludesOnlyRetriesFunction (copy), v5 (ref), NowFunction (copy), GetNextLanesFunction (copy), ReactFiberLaneModule (copy), IsSubsetOfLanesFunction (copy), ReactFiberWorkLoopModule (copy), MarkRootPingedFunction (copy), ReactFiberHostConfigModule (copy), IncludesOnlyTransitionsFunction (copy)
 	if RenderRootConcurrentResult == 0 or RenderRootConcurrentResult == 1 then
 		InvariantFunction(false, "Root did not complete. This is a bug in React.")
 		
 		return
 	end
 	if RenderRootConcurrentResult == 2 then
-		Data.commitRoot(p1)
+		config1.commitRoot(p1)
 		
 		return
 	end
 	if RenderRootConcurrentResult == 3 then
-		Data.markRootSuspended(p1, FinishedLanes)
+		config1.markRootSuspended(p1, FinishedLanes)
 		
 		if IncludesOnlyRetriesFunction(FinishedLanes) and not shouldForceFlushFallbacksInDEV() then
-			local A = v4 + 500 - NowFunction()
+			local v11 = v5 + 500 - NowFunction()
 			
-			if A > 10 then
+			if v11 > 10 then
 				if GetNextLanesFunction(p1, ReactFiberLaneModule.NoLanes) ~= ReactFiberLaneModule.NoLanes then return end
 				local SuspendedLanes = p1.suspendedLanes
 				
 				if IsSubsetOfLanesFunction(SuspendedLanes, FinishedLanes) then
 					p1.timeoutHandle = ReactFiberHostConfigModule.scheduleTimeout(function()
-						-- upvalues: Data (upval), p1 (copy)
-						return Data.commitRoot(p1)
-					end, A)
+						-- upvalues: config1 (upval), p1 (copy)
+						return config1.commitRoot(p1)
+					end, v11)
 					
 					return
 				else
-					MarkRootPingedFunction(p1, SuspendedLanes, (Module.requestEventTime()))
+					MarkRootPingedFunction(p1, SuspendedLanes, (ReactFiberWorkLoopModule.requestEventTime()))
 					
 					return
 				end
 			end
 		end
-		Data.commitRoot(p1)
+		config1.commitRoot(p1)
+		
+		return
 	elseif RenderRootConcurrentResult == 4 then
-		Data.markRootSuspended(p1, FinishedLanes)
+		config1.markRootSuspended(p1, FinishedLanes)
 		
 		if IncludesOnlyTransitionsFunction(FinishedLanes) then return end
 		if not shouldForceFlushFallbacksInDEV() then
-			local MostRecentEventTime = ReactFiberLaneModule.getMostRecentEventTime(p1, FinishedLanes)
-			local NowResultDelta = NowFunction() - MostRecentEventTime
+			local NowResultDelta = NowFunction() - ReactFiberLaneModule.getMostRecentEventTime(p1, FinishedLanes)
 			local JndResultDelta = jnd(NowResultDelta) - NowResultDelta
 			
 			if JndResultDelta > 10 then
 				p1.timeoutHandle = ReactFiberHostConfigModule.scheduleTimeout(function()
-					-- upvalues: Data (upval), p1 (copy)
-					return Data.commitRoot(p1)
+					-- upvalues: config1 (upval), p1 (copy)
+					return config1.commitRoot(p1)
 				end, JndResultDelta)
 				
 				return
 			end
 		end
-		Data.commitRoot(p1)
+		config1.commitRoot(p1)
+		
+		return
 	elseif RenderRootConcurrentResult == 5 then
-		Data.commitRoot(p1)
+		config1.commitRoot(p1)
+		
+		return
 	else
 		InvariantFunction(false, "Unknown root exit status.")
 	end
 end
 
-function Data.markRootSuspended(MarkUpdateLaneFromFiberToRootResult, FinishedLanes)
+function config1.markRootSuspended(MarkUpdateLaneFromFiberToRootResult, FinishedLanes)
 	-- upvalues: RemoveLanesFunction (copy), NoLanes3 (ref), NoLanes2 (ref), ReactFiberLaneModule (copy)
 	ReactFiberLaneModule.markRootSuspended(MarkUpdateLaneFromFiberToRootResult, (RemoveLanesFunction(RemoveLanesFunction(FinishedLanes, NoLanes3), NoLanes2)))
 end
 
-function Data.performSyncWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
-	-- upvalues: InvariantFunction (copy), Bits (ref), Module (copy), v1 (ref), IncludesSomeLaneFunction (copy), NoLanes (ref), Data (copy), NoLanes1 (ref), NoLanes2 (ref), GetNextLanesFunction (copy), ReactFiberLaneModule (copy), LegacyRoot (copy), ReactFiberHostConfigModule (copy), GetLanesToRetrySynchronouslyOnErrorFunction (copy), v2 (ref), Callback (ref), NowFunction (copy)
+function config1.performSyncWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
+	-- upvalues: InvariantFunction (copy), Bits (ref), ReactFiberWorkLoopModule (copy), v1 (ref), IncludesSomeLaneFunction (copy), NoLanes (ref), config1 (copy), NoLanes1 (ref), NoLanes2 (ref), GetNextLanesFunction (copy), ReactFiberLaneModule (copy), LegacyRoot (copy), ReactFiberHostConfigModule (copy), GetLanesToRetrySynchronouslyOnErrorFunction (copy), v3 (ref), Callback (ref), NowFunction (copy)
 	InvariantFunction(bit32.band(Bits, 48) == 0, "Should not already be working.")
-	Module.flushPassiveEffects()
+	ReactFiberWorkLoopModule.flushPassiveEffects()
 	local NextLanes = nil
 	local RenderRootSyncResult = nil
 	
 	if MarkUpdateLaneFromFiberToRootResult == v1 and IncludesSomeLaneFunction(MarkUpdateLaneFromFiberToRootResult.expiredLanes, NoLanes) then
 		NextLanes = NoLanes
-		RenderRootSyncResult = Data.renderRootSync(MarkUpdateLaneFromFiberToRootResult, NextLanes)
+		RenderRootSyncResult = config1.renderRootSync(MarkUpdateLaneFromFiberToRootResult, NextLanes)
 		
 		if IncludesSomeLaneFunction(NoLanes1, NoLanes2) then
 			NextLanes = GetNextLanesFunction(MarkUpdateLaneFromFiberToRootResult, NextLanes)
-			RenderRootSyncResult = Data.renderRootSync(MarkUpdateLaneFromFiberToRootResult, NextLanes)
+			RenderRootSyncResult = config1.renderRootSync(MarkUpdateLaneFromFiberToRootResult, NextLanes)
 		end
 	else
 		NextLanes = GetNextLanesFunction(MarkUpdateLaneFromFiberToRootResult, ReactFiberLaneModule.NoLanes)
-		RenderRootSyncResult = Data.renderRootSync(MarkUpdateLaneFromFiberToRootResult, NextLanes)
+		RenderRootSyncResult = config1.renderRootSync(MarkUpdateLaneFromFiberToRootResult, NextLanes)
 	end
 	if MarkUpdateLaneFromFiberToRootResult.tag ~= LegacyRoot and RenderRootSyncResult == 2 then
 		Bits = bit32.bor(Bits, 64)
@@ -607,55 +606,55 @@ function Data.performSyncWorkOnRoot(MarkUpdateLaneFromFiberToRootResult)
 		NextLanes = GetLanesToRetrySynchronouslyOnErrorFunction(MarkUpdateLaneFromFiberToRootResult)
 		
 		if NextLanes ~= ReactFiberLaneModule.NoLanes then
-			RenderRootSyncResult = Data.renderRootSync(MarkUpdateLaneFromFiberToRootResult, NextLanes)
+			RenderRootSyncResult = config1.renderRootSync(MarkUpdateLaneFromFiberToRootResult, NextLanes)
 		end
 	end
 	if RenderRootSyncResult == 1 then
-		local v9 = v2
-		Data.prepareFreshStack(MarkUpdateLaneFromFiberToRootResult, ReactFiberLaneModule.NoLanes)
-		Data.markRootSuspended(MarkUpdateLaneFromFiberToRootResult, NextLanes)
+		local v11 = v3
+		config1.prepareFreshStack(MarkUpdateLaneFromFiberToRootResult, ReactFiberLaneModule.NoLanes)
+		config1.markRootSuspended(MarkUpdateLaneFromFiberToRootResult, NextLanes)
 		Callback(MarkUpdateLaneFromFiberToRootResult, NowFunction())
-		error(v9)
+		error(v11)
 	end
 	MarkUpdateLaneFromFiberToRootResult.finishedWork = MarkUpdateLaneFromFiberToRootResult.current.alternate
 	MarkUpdateLaneFromFiberToRootResult.finishedLanes = NextLanes
-	Data.commitRoot(MarkUpdateLaneFromFiberToRootResult)
+	config1.commitRoot(MarkUpdateLaneFromFiberToRootResult)
 	Callback(MarkUpdateLaneFromFiberToRootResult, NowFunction())
 	
 	return nil
 end
 
-function Module.flushRoot(p1, p2)
-	-- upvalues: MarkRootExpiredFunction (copy), Callback (ref), NowFunction (copy), Bits (ref), B (ref), FlushSyncCallbackQueueFunction (copy)
+function ReactFiberWorkLoopModule.flushRoot(p1, p2)
+	-- upvalues: MarkRootExpiredFunction (copy), Callback (ref), NowFunction (copy), Bits (ref), v6 (ref), FlushSyncCallbackQueueFunction (copy)
 	MarkRootExpiredFunction(p1, p2)
 	Callback(p1, NowFunction())
 	
 	if bit32.band(Bits, 48) == 0 then
-		B = NowFunction() + 500
+		v6 = NowFunction() + 500
 		FlushSyncCallbackQueueFunction()
 	end
 end
 
-function Module.getExecutionContext()
+function ReactFiberWorkLoopModule.getExecutionContext()
 	-- upvalues: Bits (ref)
 	return Bits
 end
 
-function Module.flushDiscreteUpdates()
-	-- upvalues: Bits (ref), Dev (copy), Console (copy), Data (copy), Module (copy)
+function ReactFiberWorkLoopModule.flushDiscreteUpdates()
+	-- upvalues: Bits (ref), DEV (copy), Console (copy), config1 (copy), ReactFiberWorkLoopModule (copy)
 	if bit32.band(Bits, 49) == 0 then
-		Data.flushPendingDiscreteUpdates()
-		Module.flushPassiveEffects()
+		config1.flushPendingDiscreteUpdates()
+		ReactFiberWorkLoopModule.flushPassiveEffects()
 		
 		return
 	end
-	if Dev and bit32.band(Bits, 16) ~= 0 then
+	if DEV and bit32.band(Bits, 16) ~= 0 then
 		Console.error("unstable_flushDiscreteUpdates: Cannot flush updates when React is already rendering.")
 	end
 end
 
-function Module.deferredUpdates(p1)
-	-- upvalues: ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), Yolo (copy), SetCurrentUpdateLanePriorityFunction (copy), ReactFiberLaneModule (copy), RunWithPriorityFunction (copy), DescribeError (copy), NormalPriority (copy)
+function ReactFiberWorkLoopModule.deferredUpdates(p1)
+	-- upvalues: ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), YOLO (copy), SetCurrentUpdateLanePriorityFunction (copy), ReactFiberLaneModule (copy), RunWithPriorityFunction (copy), DescribeError (copy), NormalPriority (copy)
 	if not ReactFeatureFlags.decoupleUpdatePriorityFromScheduler then
 		return RunWithPriorityFunction(NormalPriority, p1)
 	end
@@ -663,7 +662,7 @@ function Module.deferredUpdates(p1)
 	local Success = nil
 	local Result = nil
 	
-	if Yolo then
+	if YOLO then
 		Success = true
 		SetCurrentUpdateLanePriorityFunction(ReactFiberLaneModule.DefaultLanePriority)
 		Result = RunWithPriorityFunction(NormalPriority, p1)
@@ -680,7 +679,7 @@ function Module.deferredUpdates(p1)
 	end
 end
 
-function Data.flushPendingDiscreteUpdates()
+function config1.flushPendingDiscreteUpdates()
 	-- upvalues: NewResult1 (ref), MarkDiscreteUpdatesExpiredFunction (copy), Callback (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
 	if NewResult1 ~= nil then
 		local NewResult = NewResult1
@@ -694,14 +693,14 @@ function Data.flushPendingDiscreteUpdates()
 	FlushSyncCallbackQueueFunction()
 end
 
-function Module.batchedUpdates(Callback, p1)
-	-- upvalues: Bits (ref), Yolo (copy), DescribeError (copy), B (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
+function ReactFiberWorkLoopModule.batchedUpdates(Callback, p1)
+	-- upvalues: Bits (ref), YOLO (copy), DescribeError (copy), v6 (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
 	local Bits1: number = Bits
 	Bits = bit32.bor(Bits, 1)
 	local Success = nil
 	local Result = nil
 	
-	if Yolo then
+	if YOLO then
 		Success = true
 		Result = Callback(p1)
 	else
@@ -710,7 +709,7 @@ function Module.batchedUpdates(Callback, p1)
 	Bits = Bits1
 	
 	if Bits == 0 then
-		B = NowFunction() + 500
+		v6 = NowFunction() + 500
 		FlushSyncCallbackQueueFunction()
 	end
 	if Success then
@@ -720,14 +719,14 @@ function Module.batchedUpdates(Callback, p1)
 	end
 end
 
-function Module.batchedEventUpdates(Callback, p1)
-	-- upvalues: Bits (ref), Yolo (copy), DescribeError (copy), B (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
+function ReactFiberWorkLoopModule.batchedEventUpdates(Callback, p1)
+	-- upvalues: Bits (ref), YOLO (copy), DescribeError (copy), v6 (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
 	local Bits1: number = Bits
 	Bits = bit32.bor(Bits, 2)
 	local Success = nil
 	local Result = nil
 	
-	if Yolo then
+	if YOLO then
 		Success = true
 		Result = Callback(p1)
 	else
@@ -736,7 +735,7 @@ function Module.batchedEventUpdates(Callback, p1)
 	Bits = Bits1
 	
 	if Bits == 0 then
-		B = NowFunction() + 500
+		v6 = NowFunction() + 500
 		FlushSyncCallbackQueueFunction()
 	end
 	if Success then
@@ -746,8 +745,8 @@ function Module.batchedEventUpdates(Callback, p1)
 	end
 end
 
-function Module.discreteUpdates(Callback, p1, p2, p3, p4)
-	-- upvalues: Bits (ref), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), ReactFiberLaneModule (copy), RunWithPriorityFunction (copy), DescribeError (copy), UserBlockingPriority (copy), B (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
+function ReactFiberWorkLoopModule.discreteUpdates(Callback, p1, p2, p3, p4)
+	-- upvalues: Bits (ref), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), ReactFiberLaneModule (copy), RunWithPriorityFunction (copy), DescribeError (copy), UserBlockingPriority (copy), v6 (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
 	local Bits1: number = Bits
 	Bits = bit32.bor(Bits, 4)
 	
@@ -762,13 +761,15 @@ function Module.discreteUpdates(Callback, p1, p2, p3, p4)
 		Bits = Bits1
 		
 		if Bits == 0 then
-			B = NowFunction() + 500
+			v6 = NowFunction() + 500
 			FlushSyncCallbackQueueFunction()
 		end
 		if Success then
 			return Result
 		else
 			error(Result)
+			
+			return
 		end
 	else
 		local Success1, Result1 = xpcall(RunWithPriorityFunction, DescribeError, UserBlockingPriority, function()
@@ -778,7 +779,7 @@ function Module.discreteUpdates(Callback, p1, p2, p3, p4)
 		Bits = Bits1
 		
 		if Bits == 0 then
-			B = NowFunction() + 500
+			v6 = NowFunction() + 500
 			FlushSyncCallbackQueueFunction()
 		end
 		if Success1 then
@@ -789,15 +790,15 @@ function Module.discreteUpdates(Callback, p1, p2, p3, p4)
 	end
 end
 
-function Module.unbatchedUpdates(Callback, p1)
-	-- upvalues: Bits (ref), Yolo (copy), DescribeError (copy), B (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
+function ReactFiberWorkLoopModule.unbatchedUpdates(Callback, p1)
+	-- upvalues: Bits (ref), YOLO (copy), DescribeError (copy), v6 (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
 	local Bits1: number = Bits
 	Bits = bit32.band(Bits, 4294967294)
 	Bits = bit32.bor(Bits, 8)
 	local Success = nil
 	local Result = nil
 	
-	if Yolo then
+	if YOLO then
 		Success = true
 		Result = Callback(p1)
 	else
@@ -806,7 +807,7 @@ function Module.unbatchedUpdates(Callback, p1)
 	Bits = Bits1
 	
 	if Bits == 0 then
-		B = NowFunction() + 500
+		v6 = NowFunction() + 500
 		FlushSyncCallbackQueueFunction()
 	end
 	if Success then
@@ -816,8 +817,8 @@ function Module.unbatchedUpdates(Callback, p1)
 	end
 end
 
-function Module.flushSync(Callback, p1)
-	-- upvalues: Bits (ref), Dev (copy), Console (copy), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), ReactFiberLaneModule (copy), Yolo (copy), RunWithPriorityFunction (copy), DescribeError (copy), ImmediatePriority (copy), FlushSyncCallbackQueueFunction (copy)
+function ReactFiberWorkLoopModule.flushSync(Callback, p1)
+	-- upvalues: Bits (ref), DEV (copy), Console (copy), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), ReactFiberLaneModule (copy), YOLO (copy), RunWithPriorityFunction (copy), DescribeError (copy), ImmediatePriority (copy), FlushSyncCallbackQueueFunction (copy)
 	local Value: number = Bits
 	
 	if bit32.band(Value, 48) == 0 then
@@ -829,7 +830,7 @@ function Module.flushSync(Callback, p1)
 			local RunWithPriorityResult = nil
 			local Flag = nil
 			
-			if Yolo then
+			if YOLO then
 				Flag = true
 				SetCurrentUpdateLanePriorityFunction(ReactFiberLaneModule.SyncLanePriority)
 				RunWithPriorityResult = if Callback then RunWithPriorityFunction(ImmediatePriority, function()
@@ -856,7 +857,7 @@ function Module.flushSync(Callback, p1)
 		else
 			local RunWithPriorityResult = nil
 			local Flag = nil
-			if Yolo then
+			if YOLO then
 				Flag = true
 				RunWithPriorityResult = if Callback then RunWithPriorityFunction(ImmediatePriority, function()
 					-- upvalues: Callback (copy), p1 (copy)
@@ -880,15 +881,15 @@ function Module.flushSync(Callback, p1)
 			return RunWithPriorityResult
 		end
 	else
-		if Dev then
+		if DEV then
 			Console.error("flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.")
 		end
 		return Callback(p1)
 	end
 end
 
-function Module.flushControlled(p1)
-	-- upvalues: Bits (ref), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), ReactFiberLaneModule (copy), RunWithPriorityFunction (copy), DescribeError (copy), ImmediatePriority (copy), B (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
+function ReactFiberWorkLoopModule.flushControlled(p1)
+	-- upvalues: Bits (ref), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), ReactFiberLaneModule (copy), RunWithPriorityFunction (copy), DescribeError (copy), ImmediatePriority (copy), v6 (ref), NowFunction (copy), FlushSyncCallbackQueueFunction (copy)
 	local Bits1: number = Bits
 	Bits = bit32.bor(Bits, 1)
 	
@@ -900,18 +901,20 @@ function Module.flushControlled(p1)
 		Bits = Bits1
 		
 		if Bits == 0 then
-			B = NowFunction() + 500
+			v6 = NowFunction() + 500
 			FlushSyncCallbackQueueFunction()
 		end
 		if not Success then
 			error(Result)
+			
+			return
 		end
 	else
 		local Success1, Result1 = xpcall(RunWithPriorityFunction, DescribeError, ImmediatePriority, p1)
 		Bits = Bits1
 		
 		if Bits == 0 then
-			B = NowFunction() + 500
+			v6 = NowFunction() + 500
 			FlushSyncCallbackQueueFunction()
 		end
 		if not Success1 then
@@ -920,21 +923,21 @@ function Module.flushControlled(p1)
 	end
 end
 
-function Module.pushRenderLanes(p1, p2)
-	-- upvalues: PushFunction (copy), Cursor (copy), Module (copy), MergeLanesFunction (copy), NoLanes1 (ref)
-	PushFunction(Cursor, Module.subtreeRenderLanes, p1)
-	Module.subtreeRenderLanes = MergeLanesFunction(Module.subtreeRenderLanes, p2)
+function ReactFiberWorkLoopModule.pushRenderLanes(p1, p2)
+	-- upvalues: PushFunction (copy), Cursor (copy), ReactFiberWorkLoopModule (copy), MergeLanesFunction (copy), NoLanes1 (ref)
+	PushFunction(Cursor, ReactFiberWorkLoopModule.subtreeRenderLanes, p1)
+	ReactFiberWorkLoopModule.subtreeRenderLanes = MergeLanesFunction(ReactFiberWorkLoopModule.subtreeRenderLanes, p2)
 	NoLanes1 = MergeLanesFunction(NoLanes1, p2)
 end
 
-function Module.popRenderLanes(p1)
-	-- upvalues: Module (copy), Cursor (copy), PopFunction (copy)
-	Module.subtreeRenderLanes = Cursor.current
+function ReactFiberWorkLoopModule.popRenderLanes(p1)
+	-- upvalues: ReactFiberWorkLoopModule (copy), Cursor (copy), PopFunction (copy)
+	ReactFiberWorkLoopModule.subtreeRenderLanes = Cursor.current
 	PopFunction(Cursor, p1)
 end
 
-function Data.prepareFreshStack(p1, NoLanes4)
-	-- upvalues: ReactFiberLaneModule (copy), ReactFiberHostConfigModule (copy), WorkInProgress (ref), UnwindInterruptedWorkFunction (copy), v1 (ref), ReactFiberNewModule (copy), NoLanes (ref), Module (copy), NoLanes1 (ref), A (ref), v2 (ref), WorkInProgressRootSkippedLanesFunction (copy), NoLanes2 (ref), NoLanes3 (ref), ReactFeatureFlags (copy), List (ref), Dev (copy), ReactStrictModeWarningsNewModule (copy)
+function config1.prepareFreshStack(p1, NoLanes4)
+	-- upvalues: ReactFiberLaneModule (copy), ReactFiberHostConfigModule (copy), WorkInProgress (ref), UnwindInterruptedWorkFunction (copy), v1 (ref), ReactFiberNewModule (copy), NoLanes (ref), ReactFiberWorkLoopModule (copy), NoLanes1 (ref), v2 (ref), v3 (ref), WorkInProgressRootSkippedLanesFunction (copy), NoLanes2 (ref), NoLanes3 (ref), ReactFeatureFlags (copy), List (ref), DEV (copy), ReactStrictModeWarningsNewModule (copy)
 	p1.finishedWork = nil
 	p1.finishedLanes = ReactFiberLaneModule.NoLanes
 	local TimeoutHandle = p1.timeoutHandle
@@ -953,10 +956,10 @@ function Data.prepareFreshStack(p1, NoLanes4)
 	v1 = p1
 	WorkInProgress = ReactFiberNewModule.createWorkInProgress(p1.current, nil)
 	NoLanes = NoLanes4
-	Module.subtreeRenderLanes = NoLanes4
+	ReactFiberWorkLoopModule.subtreeRenderLanes = NoLanes4
 	NoLanes1 = NoLanes4
-	A = 0
-	v2 = nil
+	v2 = 0
+	v3 = nil
 	WorkInProgressRootSkippedLanesFunction(ReactFiberLaneModule.NoLanes)
 	NoLanes2 = ReactFiberLaneModule.NoLanes
 	NoLanes3 = ReactFiberLaneModule.NoLanes
@@ -964,32 +967,32 @@ function Data.prepareFreshStack(p1, NoLanes4)
 	if ReactFeatureFlags.enableSchedulerTracing then
 		List = nil
 	end
-	if Dev then
+	if DEV then
 		ReactStrictModeWarningsNewModule.discardPendingWarnings()
 	end
 end
 
-function Data.handleError(p2, p3)
-	-- upvalues: WorkInProgress (ref), ResetContextDependenciesFunction (copy), Config (copy), ReactFiberHooksNewModule (ref), ResetCurrentFiberFunction (copy), ReactCurrentOwner (copy), A (ref), v2 (ref), ReactFeatureFlags (copy), ReactTypeOfModeModule (copy), ReactProfilerTimerNewModule (copy), ThrowExceptionFunction (copy), NoLanes (ref), Module (copy), Data (copy)
+function config1.handleError(p2, p3)
+	-- upvalues: WorkInProgress (ref), ResetContextDependenciesFunction (copy), config (copy), ReactFiberHooksNewModule (ref), ResetCurrentFiberFunction (copy), ReactCurrentOwner (copy), v2 (ref), v3 (ref), ReactFeatureFlags (copy), ReactTypeOfModeModule (copy), ReactProfilerTimerNewModule (copy), ThrowExceptionFunction (copy), NoLanes (ref), ReactFiberWorkLoopModule (copy), config1 (copy)
 	while true do
 		local Return = WorkInProgress
 		local Success, Result = pcall(function()
-			-- upvalues: ResetContextDependenciesFunction (upval), Config (upval), ReactFiberHooksNewModule (upval), ResetCurrentFiberFunction (upval), ReactCurrentOwner (upval), Return (ref), A (upval), v2 (upval), p3 (ref), WorkInProgress (upval), ReactFeatureFlags (upval), ReactTypeOfModeModule (upval), ReactProfilerTimerNewModule (upval), ThrowExceptionFunction (upval), p2 (copy), NoLanes (upval), Module (upval), Data (upval)
+			-- upvalues: ResetContextDependenciesFunction (upval), config (upval), ReactFiberHooksNewModule (upval), ResetCurrentFiberFunction (upval), ReactCurrentOwner (upval), Return (ref), v2 (upval), v3 (upval), p3 (ref), WorkInProgress (upval), ReactFeatureFlags (upval), ReactTypeOfModeModule (upval), ReactProfilerTimerNewModule (upval), ThrowExceptionFunction (upval), p2 (copy), NoLanes (upval), ReactFiberWorkLoopModule (upval), config1 (upval)
 			ResetContextDependenciesFunction()
 			
-			if not Config.resetHooksAfterThrowRef then
+			if not config.resetHooksAfterThrowRef then
 				ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-				Config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
-				Config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
-				Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
+				config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
+				config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
+				config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
 			end
-			local _ = Config.resetHooksAfterThrowRef()
+			local _ = config.resetHooksAfterThrowRef()
 			ResetCurrentFiberFunction()
 			ReactCurrentOwner.current = nil
 			
 			if Return == nil or Return.return_ == nil then
-				A = 1
-				v2 = p3
+				v2 = 1
+				v3 = p3
 				WorkInProgress = nil
 				
 				return
@@ -997,8 +1000,8 @@ function Data.handleError(p2, p3)
 			if ReactFeatureFlags.enableProfilerTimer and bit32.band(Return.mode, ReactTypeOfModeModule.ProfileMode) ~= 0 then
 				ReactProfilerTimerNewModule.stopProfilerTimerIfRunningAndRecordDelta(Return, true)
 			end
-			ThrowExceptionFunction(p2, Return.return_, Return, p3, NoLanes, Module.onUncaughtError, Module.renderDidError)
-			Data.completeUnitOfWork(Return)
+			ThrowExceptionFunction(p2, Return.return_, Return, p3, NoLanes, ReactFiberWorkLoopModule.onUncaughtError, ReactFiberWorkLoopModule.renderDidError)
+			config1.completeUnitOfWork(Return)
 		end)
 		if Success then return end
 		p3 = Result
@@ -1012,23 +1015,36 @@ function Data.handleError(p2, p3)
 	end
 end
 
-function Data.pushDispatcher()
-	-- upvalues: ReactCurrentDispatcher (copy), Config (copy), ReactFiberHooksNewModule (ref), getContextOnlyDispatcherRef (copy)
+function config1.pushDispatcher()
+	-- upvalues: ReactCurrentDispatcher (copy), config (copy), ReactFiberHooksNewModule (ref)
 	local Current = ReactCurrentDispatcher.current
-	ReactCurrentDispatcher.current = getContextOnlyDispatcherRef()
+	
+	if not config.ContextOnlyDispatcherRef then
+		ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
+		config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
+		config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
+		config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
+	end
+	ReactCurrentDispatcher.current = config.ContextOnlyDispatcherRef
 	
 	if Current ~= nil then
 		return Current
 	end
-	return getContextOnlyDispatcherRef()
+	if not config.ContextOnlyDispatcherRef then
+		ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
+		config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
+		config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
+		config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
+	end
+	return config.ContextOnlyDispatcherRef
 end
 
-function Data.popDispatcher(PushDispatcherResult)
+function config1.popDispatcher(PushDispatcherResult)
 	-- upvalues: ReactCurrentDispatcher (copy)
 	ReactCurrentDispatcher.current = PushDispatcherResult
 end
 
-function Data.pushInteractions(p4)
+function config1.pushInteractions(p4)
 	-- upvalues: ReactFeatureFlags (copy), InteractionsRef (copy)
 	if ReactFeatureFlags.enableSchedulerTracing then
 		local Current = InteractionsRef.current
@@ -1040,65 +1056,65 @@ function Data.pushInteractions(p4)
 	end
 end
 
-function Data.popInteractions(PushInteractionsResult)
+function config1.popInteractions(PushInteractionsResult)
 	-- upvalues: ReactFeatureFlags (copy), InteractionsRef (copy)
 	if ReactFeatureFlags.enableSchedulerTracing then
 		InteractionsRef.current = PushInteractionsResult
 	end
 end
 
-function Module.markCommitTimeOfFallback()
-	-- upvalues: v4 (ref), NowFunction (copy)
-	v4 = NowFunction()
+function ReactFiberWorkLoopModule.markCommitTimeOfFallback()
+	-- upvalues: v5 (ref), NowFunction (copy)
+	v5 = NowFunction()
 end
 
-function Module.markSkippedUpdateLanes(p4)
+function ReactFiberWorkLoopModule.markSkippedUpdateLanes(p4)
 	-- upvalues: ReactFiberWorkInProgressModule (copy)
 	ReactFiberWorkInProgressModule.markSkippedUpdateLanes(p4)
 end
 
-function Module.renderDidSuspend()
-	-- upvalues: A (ref)
-	if A == 0 then
-		A = 3
+function ReactFiberWorkLoopModule.renderDidSuspend()
+	-- upvalues: v2 (ref)
+	if v2 == 0 then
+		v2 = 3
 	end
 end
 
-function Module.renderDidSuspendDelayIfPossible()
-	-- upvalues: A (ref), v1 (ref), IncludesNonIdleWorkFunction (copy), WorkInProgressRootSkippedLanesFunction (copy), NoLanes2 (ref), Data (copy), NoLanes (ref)
-	if A == 0 or A == 3 then
-		A = 4
+function ReactFiberWorkLoopModule.renderDidSuspendDelayIfPossible()
+	-- upvalues: v2 (ref), v1 (ref), IncludesNonIdleWorkFunction (copy), WorkInProgressRootSkippedLanesFunction (copy), NoLanes2 (ref), config1 (copy), NoLanes (ref)
+	if v2 == 0 or v2 == 3 then
+		v2 = 4
 	end
 	if v1 ~= nil and (IncludesNonIdleWorkFunction(WorkInProgressRootSkippedLanesFunction()) or IncludesNonIdleWorkFunction(NoLanes2)) then
-		Data.markRootSuspended(v1, NoLanes)
+		config1.markRootSuspended(v1, NoLanes)
 	end
 end
 
-function Module.renderDidError()
-	-- upvalues: A (ref)
-	if A ~= 5 then
-		A = 2
+function ReactFiberWorkLoopModule.renderDidError()
+	-- upvalues: v2 (ref)
+	if v2 ~= 5 then
+		v2 = 2
 	end
 end
 
-function Module.renderHasNotSuspendedYet(): boolean
-	-- upvalues: A (ref)
-	return A == 0
+function ReactFiberWorkLoopModule.renderHasNotSuspendedYet(): boolean
+	-- upvalues: v2 (ref)
+	return v2 == 0
 end
 
-function Data.renderRootSync(p4, FinishedLanes)
-	-- upvalues: Bits (ref), Data (copy), v1 (ref), NoLanes (ref), Dev (copy), EnableDebugTracing (copy), DebugTracingModule (copy), EnableSchedulingProfiler (copy), SchedulingProfilerModule (copy), Yolo (copy), DescribeError (copy), ResetContextDependenciesFunction (copy), ReactFeatureFlags (copy), WorkInProgress (ref), InvariantFunction (copy), ReactFiberLaneModule (copy), A (ref)
+function config1.renderRootSync(p4, FinishedLanes)
+	-- upvalues: Bits (ref), config1 (copy), v1 (ref), NoLanes (ref), DEV (copy), EnableDebugTracing (copy), DebugTracingModule (copy), EnableSchedulingProfiler (copy), SchedulingProfilerModule (copy), YOLO (copy), DescribeError (copy), ResetContextDependenciesFunction (copy), ReactFeatureFlags (copy), WorkInProgress (ref), InvariantFunction (copy), ReactFiberLaneModule (copy), v2 (ref)
 	local Bits1: number = Bits
 	Bits = bit32.bor(Bits, 16)
-	local PushDispatcherResult = Data.pushDispatcher()
+	local PushDispatcherResult = config1.pushDispatcher()
 	
 	if v1 ~= p4 or NoLanes ~= FinishedLanes then
-		Data.prepareFreshStack(p4, FinishedLanes)
-		Data.startWorkOnPendingInteractions(p4, FinishedLanes)
+		config1.prepareFreshStack(p4, FinishedLanes)
+		config1.startWorkOnPendingInteractions(p4, FinishedLanes)
 	end
-	local PushInteractionsResult = Data.pushInteractions(p4)
+	local PushInteractionsResult = config1.pushInteractions(p4)
 	
-	if Dev and EnableDebugTracing then
+	if DEV and EnableDebugTracing then
 		DebugTracingModule.logRenderStarted(FinishedLanes)
 	end
 	if EnableSchedulingProfiler then
@@ -1106,28 +1122,28 @@ function Data.renderRootSync(p4, FinishedLanes)
 	end
 	local Success = nil
 	while true do
-		local v9 = nil
-		if Yolo then
+		local v11 = nil
+		if YOLO then
 			Success = true
-			Data.workLoopSync()
+			config1.workLoopSync()
 		else
-			Success, v194 = xpcall(Data.workLoopSync, DescribeError)
+			Success, v188 = xpcall(config1.workLoopSync, DescribeError)
 		end
 		if Success then break end
-		Data.handleError(p4, v9)
+		config1.handleError(p4, v11)
 	end
 	ResetContextDependenciesFunction()
 	
 	if ReactFeatureFlags.enableSchedulerTracing then
-		Data.popInteractions(PushInteractionsResult)
+		config1.popInteractions(PushInteractionsResult)
 	end
 	Bits = Bits1
-	Data.popDispatcher(PushDispatcherResult)
+	config1.popDispatcher(PushDispatcherResult)
 	
 	if WorkInProgress ~= nil then
 		InvariantFunction(false, "Cannot commit an incomplete root. This error is likely caused by a bug in React. Please file an issue.")
 	end
-	if Dev and EnableDebugTracing then
+	if DEV and EnableDebugTracing then
 		DebugTracingModule.logRenderStopped()
 	end
 	if EnableSchedulingProfiler then
@@ -1136,30 +1152,30 @@ function Data.renderRootSync(p4, FinishedLanes)
 	v1 = nil
 	NoLanes = ReactFiberLaneModule.NoLanes
 	
-	return A
+	return v2
 end
 
-function Data.workLoopSync()
-	-- upvalues: WorkInProgress (ref), Data (copy)
+function config1.workLoopSync()
+	-- upvalues: WorkInProgress (ref), config1 (copy)
 	while WorkInProgress ~= nil do
-		Data.performUnitOfWork(WorkInProgress)
+		config1.performUnitOfWork(WorkInProgress)
 	end
 end
 
-function Data.renderRootConcurrent(p5, FinishedLanes)
-	-- upvalues: Bits (ref), Data (copy), v1 (ref), NoLanes (ref), B (ref), NowFunction (copy), Dev (copy), EnableDebugTracing (copy), DebugTracingModule (copy), EnableSchedulingProfiler (copy), SchedulingProfilerModule (copy), Yolo (copy), DescribeError (copy), ResetContextDependenciesFunction (copy), ReactFeatureFlags (copy), WorkInProgress (ref), ReactFiberLaneModule (copy), A (ref)
+function config1.renderRootConcurrent(p5, FinishedLanes)
+	-- upvalues: Bits (ref), config1 (copy), v1 (ref), NoLanes (ref), v6 (ref), NowFunction (copy), DEV (copy), EnableDebugTracing (copy), DebugTracingModule (copy), EnableSchedulingProfiler (copy), SchedulingProfilerModule (copy), YOLO (copy), DescribeError (copy), ResetContextDependenciesFunction (copy), ReactFeatureFlags (copy), WorkInProgress (ref), ReactFiberLaneModule (copy), v2 (ref)
 	local Bits1: number = Bits
 	Bits = bit32.bor(Bits, 16)
-	local PushDispatcherResult = Data.pushDispatcher()
+	local PushDispatcherResult = config1.pushDispatcher()
 	
 	if v1 ~= p5 or NoLanes ~= FinishedLanes then
-		B = NowFunction() + 500
-		Data.prepareFreshStack(p5, FinishedLanes)
-		Data.startWorkOnPendingInteractions(p5, FinishedLanes)
+		v6 = NowFunction() + 500
+		config1.prepareFreshStack(p5, FinishedLanes)
+		config1.startWorkOnPendingInteractions(p5, FinishedLanes)
 	end
-	local PushInteractionsResult = Data.pushInteractions(p5)
+	local PushInteractionsResult = config1.pushInteractions(p5)
 	
-	if Dev and EnableDebugTracing then
+	if DEV and EnableDebugTracing then
 		DebugTracingModule.logRenderStarted(FinishedLanes)
 	end
 	if EnableSchedulingProfiler then
@@ -1168,12 +1184,12 @@ function Data.renderRootConcurrent(p5, FinishedLanes)
 	local Success = nil
 	local Result = nil
 	while true do
-		if Yolo then
+		if YOLO then
 			Success = true
 			Result = "break"
-			Data.workLoopConcurrent()
+			config1.workLoopConcurrent()
 		else
-			Success, Result = xpcall(Data.workLoopConcurrent, DescribeError)
+			Success, Result = xpcall(config1.workLoopConcurrent, DescribeError)
 			
 			if Success then
 				Result = "break"
@@ -1181,18 +1197,18 @@ function Data.renderRootConcurrent(p5, FinishedLanes)
 		end
 		if Result == "break" then break end
 		if not Success then
-			Data.handleError(p5, Result)
+			config1.handleError(p5, Result)
 		end
 	end
 	ResetContextDependenciesFunction()
 	
 	if ReactFeatureFlags.enableSchedulerTracing then
-		Data.popInteractions(PushInteractionsResult)
+		config1.popInteractions(PushInteractionsResult)
 	end
-	Data.popDispatcher(PushDispatcherResult)
+	config1.popDispatcher(PushDispatcherResult)
 	Bits = Bits1
 	
-	if Dev and EnableDebugTracing then
+	if DEV and EnableDebugTracing then
 		DebugTracingModule.logRenderStopped()
 	end
 	if WorkInProgress == nil then
@@ -1202,7 +1218,7 @@ function Data.renderRootConcurrent(p5, FinishedLanes)
 		v1 = nil
 		NoLanes = ReactFiberLaneModule.NoLanes
 		
-		return A
+		return v2
 	else
 		if EnableSchedulingProfiler then
 			SchedulingProfilerModule.markRenderYielded()
@@ -1211,38 +1227,38 @@ function Data.renderRootConcurrent(p5, FinishedLanes)
 	end
 end
 
-function Data.workLoopConcurrent()
-	-- upvalues: WorkInProgress (ref), ShouldYield (copy), Data (copy)
+function config1.workLoopConcurrent()
+	-- upvalues: WorkInProgress (ref), ShouldYield (copy), config1 (copy)
 	while WorkInProgress ~= nil and not ShouldYield() do
-		Data.performUnitOfWork(WorkInProgress)
+		config1.performUnitOfWork(WorkInProgress)
 	end
 end
 
 if ReactFeatureFlags.enableWorkLoopTrims then
-	function Data.performUnitOfWork(WorkInProgress1)
-		-- upvalues: RobloxReactProfilingModule (copy), Dev (copy), SetCurrentFiberFunction (copy), ReactFeatureFlags (copy), ReactTypeOfModeModule (copy), ReactProfilerTimerNewModule (copy), Data (copy), Module (copy), ResetCurrentFiberFunction (copy), WorkInProgress (ref), ReactCurrentOwner (copy)
+	function config1.performUnitOfWork(WorkInProgress1)
+		-- upvalues: RobloxReactProfilingModule (copy), DEV (copy), SetCurrentFiberFunction (copy), ReactFeatureFlags (copy), ReactTypeOfModeModule (copy), ReactProfilerTimerNewModule (copy), config1 (copy), ReactFiberWorkLoopModule (copy), ResetCurrentFiberFunction (copy), WorkInProgress (ref), ReactCurrentOwner (copy)
 		local EnableUnitOfWorkProfiling = RobloxReactProfilingModule.enableUnitOfWorkProfiling
 		local ProfileUnitOfWorkBeforeResult = if EnableUnitOfWorkProfiling then RobloxReactProfilingModule.profileUnitOfWorkBefore(WorkInProgress1) else nil
 		local Alternate = WorkInProgress1.alternate
 		
-		if Dev then
+		if DEV then
 			SetCurrentFiberFunction(WorkInProgress1)
 		end
 		local BeginWorkResult = nil
 		if ReactFeatureFlags.enableProfilerTimer and bit32.band(WorkInProgress1.mode, ReactTypeOfModeModule.ProfileMode) ~= ReactTypeOfModeModule.NoMode then
 			ReactProfilerTimerNewModule.startProfilerTimer(WorkInProgress1)
-			BeginWorkResult = Data.beginWork(Alternate, WorkInProgress1, Module.subtreeRenderLanes)
+			BeginWorkResult = config1.beginWork(Alternate, WorkInProgress1, ReactFiberWorkLoopModule.subtreeRenderLanes)
 			ReactProfilerTimerNewModule.stopProfilerTimerIfRunningAndRecordDelta(WorkInProgress1, true)
 		else
-			BeginWorkResult = Data.beginWork(Alternate, WorkInProgress1, Module.subtreeRenderLanes)
+			BeginWorkResult = config1.beginWork(Alternate, WorkInProgress1, ReactFiberWorkLoopModule.subtreeRenderLanes)
 		end
-		if Dev then
+		if DEV then
 			ResetCurrentFiberFunction()
 		end
 		WorkInProgress1.memoizedProps = WorkInProgress1.pendingProps
 		
 		if BeginWorkResult == nil then
-			Data.completeUnitOfWork(WorkInProgress1)
+			config1.completeUnitOfWork(WorkInProgress1)
 		else
 			WorkInProgress = BeginWorkResult
 		end
@@ -1253,8 +1269,8 @@ if ReactFeatureFlags.enableWorkLoopTrims then
 		end
 	end
 else
-	function Data.performUnitOfWork(p6)
-		-- upvalues: RobloxReactProfilingModule (copy), SetCurrentFiberFunction (copy), ReactFeatureFlags (copy), ReactTypeOfModeModule (copy), ReactProfilerTimerNewModule (copy), Data (copy), Module (copy), ResetCurrentFiberFunction (copy), WorkInProgress (ref), ReactCurrentOwner (copy)
+	function config1.performUnitOfWork(p6)
+		-- upvalues: RobloxReactProfilingModule (copy), SetCurrentFiberFunction (copy), ReactFeatureFlags (copy), ReactTypeOfModeModule (copy), ReactProfilerTimerNewModule (copy), config1 (copy), ReactFiberWorkLoopModule (copy), ResetCurrentFiberFunction (copy), WorkInProgress (ref), ReactCurrentOwner (copy)
 		local ProfileUnitOfWorkBeforeResult = RobloxReactProfilingModule.profileUnitOfWorkBefore(p6)
 		local Alternate = p6.alternate
 		SetCurrentFiberFunction(p6)
@@ -1262,16 +1278,16 @@ else
 		
 		if ReactFeatureFlags.enableProfilerTimer and bit32.band(p6.mode, ReactTypeOfModeModule.ProfileMode) ~= ReactTypeOfModeModule.NoMode then
 			ReactProfilerTimerNewModule.startProfilerTimer(p6)
-			BeginWorkResult = Data.beginWork(Alternate, p6, Module.subtreeRenderLanes)
+			BeginWorkResult = config1.beginWork(Alternate, p6, ReactFiberWorkLoopModule.subtreeRenderLanes)
 			ReactProfilerTimerNewModule.stopProfilerTimerIfRunningAndRecordDelta(p6, true)
 		else
-			BeginWorkResult = Data.beginWork(Alternate, p6, Module.subtreeRenderLanes)
+			BeginWorkResult = config1.beginWork(Alternate, p6, ReactFiberWorkLoopModule.subtreeRenderLanes)
 		end
 		ResetCurrentFiberFunction()
 		p6.memoizedProps = p6.pendingProps
 		
 		if BeginWorkResult == nil then
-			Data.completeUnitOfWork(p6)
+			config1.completeUnitOfWork(p6)
 		else
 			WorkInProgress = BeginWorkResult
 		end
@@ -1279,8 +1295,8 @@ else
 		RobloxReactProfilingModule.profileUnitOfWorkAfter(ProfileUnitOfWorkBeforeResult)
 	end
 end
-function Data.completeUnitOfWork(Return)
-	-- upvalues: ReactFiberFlagsModule (copy), ReactFeatureFlags (copy), Dev (copy), SetCurrentFiberFunction (copy), ReactTypeOfModeModule (copy), Module (copy), Config (copy), ReactProfilerTimerNewModule (copy), ResetCurrentFiberFunction (copy), WorkInProgress (ref), UnwindWorkFunction (copy), A (ref)
+function config1.completeUnitOfWork(Return)
+	-- upvalues: ReactFiberFlagsModule (copy), ReactFeatureFlags (copy), DEV (copy), SetCurrentFiberFunction (copy), ReactTypeOfModeModule (copy), ReactFiberWorkLoopModule (copy), config (copy), ReactProfilerTimerNewModule (copy), ResetCurrentFiberFunction (copy), WorkInProgress (ref), UnwindWorkFunction (copy), v2 (ref)
 	local Return1 = Return
 	local CompleteWorkRefResult = nil
 	local Sibling = nil
@@ -1290,7 +1306,7 @@ function Data.completeUnitOfWork(Return)
 		local Return2 = Return1.return_
 		if bit32.band(Return1.flags, ReactFiberFlagsModule.Incomplete) == ReactFiberFlagsModule.NoFlags then
 			if ReactFeatureFlags.enableWorkLoopTrims then
-				if Dev then
+				if DEV then
 					SetCurrentFiberFunction(Return1)
 				end
 			else
@@ -1298,23 +1314,23 @@ function Data.completeUnitOfWork(Return)
 			end
 			if ReactFeatureFlags.enableProfilerTimer and bit32.band(Return1.mode, ReactTypeOfModeModule.ProfileMode) ~= ReactTypeOfModeModule.NoMode then
 				ReactProfilerTimerNewModule.startProfilerTimer(Return1)
-				local SubtreeRenderLanes1 = Module.subtreeRenderLanes
+				local SubtreeRenderLanes1 = ReactFiberWorkLoopModule.subtreeRenderLanes
 				
-				if not Config.completeWorkRef then
-					Config.completeWorkRef = require(script.Parent["ReactFiberCompleteWork.new"]).completeWork
+				if not config.completeWorkRef then
+					config.completeWorkRef = require(script.Parent["ReactFiberCompleteWork.new"]).completeWork
 				end
-				CompleteWorkRefResult = Config.completeWorkRef(Alternate, Return1, SubtreeRenderLanes1)
+				CompleteWorkRefResult = config.completeWorkRef(Alternate, Return1, SubtreeRenderLanes1)
 				ReactProfilerTimerNewModule.stopProfilerTimerIfRunningAndRecordDelta(Return1, false)
 			else
-				local SubtreeRenderLanes = Module.subtreeRenderLanes
+				local SubtreeRenderLanes = ReactFiberWorkLoopModule.subtreeRenderLanes
 				
-				if not Config.completeWorkRef then
-					Config.completeWorkRef = require(script.Parent["ReactFiberCompleteWork.new"]).completeWork
+				if not config.completeWorkRef then
+					config.completeWorkRef = require(script.Parent["ReactFiberCompleteWork.new"]).completeWork
 				end
-				CompleteWorkRefResult = Config.completeWorkRef(Alternate, Return1, SubtreeRenderLanes)
+				CompleteWorkRefResult = config.completeWorkRef(Alternate, Return1, SubtreeRenderLanes)
 			end
 			if ReactFeatureFlags.enableWorkLoopTrims then
-				if Dev then
+				if DEV then
 					ResetCurrentFiberFunction()
 				end
 			else
@@ -1326,15 +1342,14 @@ function Data.completeUnitOfWork(Return)
 				return
 			end
 		else
-			UnwindWorkResult = UnwindWorkFunction(Return1, Module.subtreeRenderLanes)
+			UnwindWorkResult = UnwindWorkFunction(Return1, ReactFiberWorkLoopModule.subtreeRenderLanes)
 			
 			if UnwindWorkResult ~= nil then
 				UnwindWorkResult.flags = bit32.band(UnwindWorkResult.flags, ReactFiberFlagsModule.HostEffectMask)
 				WorkInProgress = UnwindWorkResult
 				
 				return
-			end
-			if ReactFeatureFlags.enableProfilerTimer and bit32.band(Return1.mode, ReactTypeOfModeModule.ProfileMode) ~= ReactTypeOfModeModule.NoMode then
+			elseif ReactFeatureFlags.enableProfilerTimer and bit32.band(Return1.mode, ReactTypeOfModeModule.ProfileMode) ~= ReactTypeOfModeModule.NoMode then
 				ReactProfilerTimerNewModule.stopProfilerTimerIfRunningAndRecordDelta(Return1, false)
 				local ActualDuration = Return1.actualDuration or 0
 				local Child = Return1.child
@@ -1360,18 +1375,18 @@ function Data.completeUnitOfWork(Return)
 		Return1 = Return2
 		WorkInProgress = Return1
 	until Return1 == nil
-	if A == 0 then
-		A = 5
+	if v2 == 0 then
+		v2 = 5
 	end
 end
 
-function Data.commitRoot(p6)
-	-- upvalues: GetCurrentPriorityLevelFunction (copy), RunWithPriorityFunction (copy), ImmediatePriority (copy), RobloxReactProfilingModule (copy), Data (copy)
+function config1.commitRoot(p6)
+	-- upvalues: GetCurrentPriorityLevelFunction (copy), RunWithPriorityFunction (copy), ImmediatePriority (copy), RobloxReactProfilingModule (copy), config1 (copy)
 	local CurrentPriorityLevel = GetCurrentPriorityLevelFunction()
 	RunWithPriorityFunction(ImmediatePriority, function()
-		-- upvalues: RobloxReactProfilingModule (upval), Data (upval), p6 (copy), CurrentPriorityLevel (copy)
+		-- upvalues: RobloxReactProfilingModule (upval), config1 (upval), p6 (copy), CurrentPriorityLevel (copy)
 		RobloxReactProfilingModule.profileCommitBefore()
-		local CommitRootImplResult = Data.commitRootImpl(p6, CurrentPriorityLevel)
+		local CommitRootImplResult = config1.commitRootImpl(p6, CurrentPriorityLevel)
 		RobloxReactProfilingModule.profileCommitAfter()
 		
 		return CommitRootImplResult
@@ -1380,24 +1395,24 @@ function Data.commitRoot(p6)
 	return nil
 end
 
-function Data.commitRootImpl(p6, p7)
-	-- upvalues: Module (copy), v7 (ref), InvariantFunction (copy), Bits (ref), Dev (copy), EnableDebugTracing (copy), DebugTracingModule (copy), EnableSchedulingProfiler (copy), SchedulingProfilerModule (copy), ReactFiberLaneModule (copy), MergeLanesFunction (copy), MarkRootFinishedFunction (copy), NewResult1 (ref), HasDiscreteLanesFunction (copy), v1 (ref), WorkInProgress (ref), NoLanes (ref), ReactFiberFlagsModule (copy), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), Data (copy), ReactCurrentOwner (copy), Flag1 (ref), ScheduleCallbackFunction (copy), NormalPriority (copy), PrepareForCommitResult (ref), ReactFiberHostConfigModule (copy), Flag2 (ref), ReactProfilerTimerNewModule (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), RecursivelyCommitLayoutEffectsFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), Callback1 (ref), ResetCurrentFiberFunction (copy), Yolo (copy), DescribeError (copy), RequestPaintFunction (copy), NoLanes4 (ref), NoPriority1 (ref), List (ref), NewResult (ref), EnableDoubleInvokingEffects (copy), SyncLane (copy), v8 (ref), Count (ref), OnCommitRootFunction (copy), OnCommitRootFunction1 (copy), Callback (ref), NowFunction (copy), Flag (ref), v6 (ref), FlushSyncCallbackQueueFunction (copy)
+function config1.commitRootImpl(p6, p7)
+	-- upvalues: ReactFiberWorkLoopModule (copy), v9 (ref), InvariantFunction (copy), Bits (ref), DEV (copy), EnableDebugTracing (copy), DebugTracingModule (copy), EnableSchedulingProfiler (copy), SchedulingProfilerModule (copy), ReactFiberLaneModule (copy), MergeLanesFunction (copy), MarkRootFinishedFunction (copy), NewResult1 (ref), HasDiscreteLanesFunction (copy), v1 (ref), WorkInProgress (ref), NoLanes (ref), ReactFiberFlagsModule (copy), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), config1 (copy), ReactCurrentOwner (copy), Flag1 (ref), ScheduleCallbackFunction (copy), NormalPriority (copy), PrepareForCommitResult (ref), ReactFiberHostConfigModule (copy), Flag2 (ref), ReactProfilerTimerNewModule (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), RecursivelyCommitLayoutEffectsFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), Callback1 (ref), ResetCurrentFiberFunction (copy), YOLO (copy), DescribeError (copy), RequestPaintFunction (copy), NoLanes4 (ref), NoPriority1 (ref), List (ref), NewResult (ref), EnableDoubleInvokingEffects (copy), SyncLane (copy), v10 (ref), Count (ref), OnCommitRootFunction1 (copy), OnCommitRootFunction (copy), Callback (ref), NowFunction (copy), Flag (ref), v8 (ref), FlushSyncCallbackQueueFunction (copy)
 	repeat
-		Module.flushPassiveEffects()
-	until v7 == nil
+		ReactFiberWorkLoopModule.flushPassiveEffects()
+	until v9 == nil
 	flushRenderPhaseStrictModeWarningsInDEV()
 	InvariantFunction(bit32.band(Bits, 48) == 0, "Should not already be working.")
 	local FinishedWork = p6.finishedWork
 	local FinishedLanes = p6.finishedLanes
 	
-	if Dev and EnableDebugTracing then
+	if DEV and EnableDebugTracing then
 		DebugTracingModule.logCommitStarted(FinishedLanes)
 	end
 	if EnableSchedulingProfiler then
 		SchedulingProfilerModule.markCommitStarted(FinishedLanes)
 	end
 	if FinishedWork == nil then
-		if Dev and EnableDebugTracing then
+		if DEV and EnableDebugTracing then
 			DebugTracingModule.logCommitStopped()
 		end
 		if EnableSchedulingProfiler then
@@ -1420,39 +1435,38 @@ function Data.commitRootImpl(p6, p7)
 			WorkInProgress = nil
 			NoLanes = ReactFiberLaneModule.NoLanes
 		end
-		local IsNotBitsMatch = bit32.band(FinishedWork.subtreeFlags, (bit32.bor(ReactFiberFlagsModule.BeforeMutationMask, ReactFiberFlagsModule.MutationMask, ReactFiberFlagsModule.LayoutMask, ReactFiberFlagsModule.PassiveMask))) ~= ReactFiberFlagsModule.NoFlags
-		local IsNotBitsMatch1 = bit32.band(FinishedWork.flags, (bit32.bor(ReactFiberFlagsModule.BeforeMutationMask, ReactFiberFlagsModule.MutationMask, ReactFiberFlagsModule.LayoutMask, ReactFiberFlagsModule.PassiveMask))) ~= ReactFiberFlagsModule.NoFlags
+		local IsNotBitsMatch = bit32.band(FinishedWork.flags, (bit32.bor(ReactFiberFlagsModule.BeforeMutationMask, ReactFiberFlagsModule.MutationMask, ReactFiberFlagsModule.LayoutMask, ReactFiberFlagsModule.PassiveMask))) ~= ReactFiberFlagsModule.NoFlags
 		
-		if IsNotBitsMatch or IsNotBitsMatch1 then
-			local v10 = nil
+		if bit32.band(FinishedWork.subtreeFlags, (bit32.bor(ReactFiberFlagsModule.BeforeMutationMask, ReactFiberFlagsModule.MutationMask, ReactFiberFlagsModule.LayoutMask, ReactFiberFlagsModule.PassiveMask))) ~= ReactFiberFlagsModule.NoFlags or IsNotBitsMatch then
+			local v12 = nil
 			
 			if ReactFeatureFlags.decoupleUpdatePriorityFromScheduler then
-				v10 = GetCurrentUpdateLanePriorityFunction()
+				v12 = GetCurrentUpdateLanePriorityFunction()
 				SetCurrentUpdateLanePriorityFunction(ReactFiberLaneModule.SyncLanePriority)
 			end
 			local Bits1: number = Bits
 			Bits = bit32.bor(Bits, 32)
-			local PushInteractionsResult = Data.pushInteractions(p6)
+			local PushInteractionsResult = config1.pushInteractions(p6)
 			ReactCurrentOwner.current = nil
 			
 			if ReactFeatureFlags.enableCommitTraversalTrims and bit32.band(bit32.bor(FinishedWork.subtreeFlags, FinishedWork.flags), ReactFiberFlagsModule.Passive) ~= ReactFiberFlagsModule.NoFlags and not Flag1 then
 				Flag1 = true
 				ScheduleCallbackFunction(NormalPriority, function()
-					-- upvalues: Module (upval)
-					Module.flushPassiveEffects()
+					-- upvalues: ReactFiberWorkLoopModule (upval)
+					ReactFiberWorkLoopModule.flushPassiveEffects()
 					
 					return nil
 				end)
 			end
 			PrepareForCommitResult = ReactFiberHostConfigModule.prepareForCommit(p6.containerInfo)
 			Flag2 = false
-			Data.commitBeforeMutationEffects(FinishedWork)
+			config1.commitBeforeMutationEffects(FinishedWork)
 			PrepareForCommitResult = nil
 			
 			if ReactFeatureFlags.enableProfilerTimer then
 				ReactProfilerTimerNewModule.recordCommitTime()
 			end
-			Data.commitMutationEffects(FinishedWork, p6, p7)
+			config1.commitMutationEffects(FinishedWork, p6, p7)
 			
 			if Flag2 then
 				ReactFiberHostConfigModule.afterActiveInstanceBlur()
@@ -1460,35 +1474,35 @@ function Data.commitRootImpl(p6, p7)
 			ReactFiberHostConfigModule.resetAfterCommit(p6.containerInfo)
 			p6.current = FinishedWork
 			
-			if Dev and EnableDebugTracing then
+			if DEV and EnableDebugTracing then
 				DebugTracingModule.logLayoutEffectsStarted(FinishedLanes)
 			end
 			if EnableSchedulingProfiler then
 				SchedulingProfilerModule.markLayoutEffectsStarted(FinishedLanes)
 			end
-			if Dev then
+			if DEV then
 				SetCurrentFiberFunction(FinishedWork)
-				InvokeGuardedCallbackFunction(nil, RecursivelyCommitLayoutEffectsFunction, nil, FinishedWork, p6, Module.captureCommitPhaseError, Module.schedulePassiveEffectCallback)
+				InvokeGuardedCallbackFunction(nil, RecursivelyCommitLayoutEffectsFunction, nil, FinishedWork, p6, ReactFiberWorkLoopModule.captureCommitPhaseError, ReactFiberWorkLoopModule.schedulePassiveEffectCallback)
 				
 				if HasCaughtErrorFunction() then
 					Callback1(FinishedWork, FinishedWork, (ClearCaughtErrorFunction()))
 				end
 				ResetCurrentFiberFunction()
 			else
-				local v11 = nil
+				local v13 = nil
 				local Success = nil
 				
-				if Yolo then
+				if YOLO then
 					Success = true
-					RecursivelyCommitLayoutEffectsFunction(FinishedWork, p6, Module.captureCommitPhaseError, Module.schedulePassiveEffectCallback)
+					RecursivelyCommitLayoutEffectsFunction(FinishedWork, p6, ReactFiberWorkLoopModule.captureCommitPhaseError, ReactFiberWorkLoopModule.schedulePassiveEffectCallback)
 				else
-					Success, v228 = xpcall(RecursivelyCommitLayoutEffectsFunction, DescribeError, FinishedWork, p6, Module.captureCommitPhaseError, Module.schedulePassiveEffectCallback)
+					Success, v221 = xpcall(RecursivelyCommitLayoutEffectsFunction, DescribeError, FinishedWork, p6, ReactFiberWorkLoopModule.captureCommitPhaseError, ReactFiberWorkLoopModule.schedulePassiveEffectCallback)
 				end
 				if not Success then
-					Callback1(FinishedWork, FinishedWork, v11)
+					Callback1(FinishedWork, FinishedWork, v13)
 				end
 			end
-			if Dev and EnableDebugTracing then
+			if DEV and EnableDebugTracing then
 				DebugTracingModule.logLayoutEffectsStopped()
 			end
 			if EnableSchedulingProfiler then
@@ -1497,8 +1511,8 @@ function Data.commitRootImpl(p6, p7)
 			if (bit32.band(FinishedWork.subtreeFlags, ReactFiberFlagsModule.PassiveMask) ~= ReactFiberFlagsModule.NoFlags or bit32.band(FinishedWork.flags, ReactFiberFlagsModule.PassiveMask) ~= ReactFiberFlagsModule.NoFlags) and not Flag1 then
 				Flag1 = true
 				ScheduleCallbackFunction(NormalPriority, function()
-					-- upvalues: Module (upval)
-					Module.flushPassiveEffects()
+					-- upvalues: ReactFiberWorkLoopModule (upval)
+					ReactFiberWorkLoopModule.flushPassiveEffects()
 					
 					return nil
 				end)
@@ -1506,12 +1520,12 @@ function Data.commitRootImpl(p6, p7)
 			RequestPaintFunction()
 			
 			if ReactFeatureFlags.enableSchedulerTracing then
-				Data.popInteractions(PushInteractionsResult)
+				config1.popInteractions(PushInteractionsResult)
 			end
 			Bits = Bits1
 			
-			if ReactFeatureFlags.decoupleUpdatePriorityFromScheduler and v10 ~= nil then
-				SetCurrentUpdateLanePriorityFunction(v10)
+			if ReactFeatureFlags.decoupleUpdatePriorityFromScheduler and v12 ~= nil then
+				SetCurrentUpdateLanePriorityFunction(v12)
 			end
 		else
 			p6.current = FinishedWork
@@ -1524,7 +1538,7 @@ function Data.commitRootImpl(p6, p7)
 		
 		if Flag1 then
 			Flag1 = false
-			v7 = p6
+			v9 = p6
 			NoLanes4 = FinishedLanes
 			NoPriority1 = p7
 		end
@@ -1541,41 +1555,41 @@ function Data.commitRootImpl(p6, p7)
 					scheduleInteractions(p6, List1[i], p6.memoizedInteractions)
 				end
 			end
-			Data.schedulePendingInteractions(p6, PendingLanes)
+			config1.schedulePendingInteractions(p6, PendingLanes)
 		end
-		if Dev and EnableDoubleInvokingEffects and not Flag3 then
+		if DEV and EnableDoubleInvokingEffects and not Flag3 then
 			commitDoubleInvokeEffectsInDEV(p6.current, false)
 		end
 		if ReactFeatureFlags.enableSchedulerTracing and not Flag3 then
-			Data.finishPendingInteractions(p6, FinishedLanes)
+			config1.finishPendingInteractions(p6, FinishedLanes)
 		end
 		if PendingLanes == SyncLane then
-			if p6 == v8 then
+			if p6 == v10 then
 				Count += 1
 			else
 				Count = 0
-				v8 = p6
+				v10 = p6
 			end
 		else
 			Count = 0
 		end
-		OnCommitRootFunction(FinishedWork.stateNode, p7)
+		OnCommitRootFunction1(FinishedWork.stateNode, p7)
 		
-		if Dev then
-			OnCommitRootFunction1()
+		if DEV then
+			OnCommitRootFunction()
 		end
 		Callback(p6, NowFunction())
 		
 		if Flag then
 			Flag = false
-			local v12 = v6
-			v6 = nil
-			error(v12)
+			local v14 = v8
+			v8 = nil
+			error(v14)
 		end
 		if bit32.band(Bits, 8) == 0 then
 			FlushSyncCallbackQueueFunction()
 			
-			if Dev and EnableDebugTracing then
+			if DEV and EnableDebugTracing then
 				DebugTracingModule.logCommitStopped()
 			end
 			if EnableSchedulingProfiler then
@@ -1583,7 +1597,7 @@ function Data.commitRootImpl(p6, p7)
 			end
 			return nil
 		else
-			if Dev and EnableDebugTracing then
+			if DEV and EnableDebugTracing then
 				DebugTracingModule.logCommitStopped()
 			end
 			if EnableSchedulingProfiler then
@@ -1594,69 +1608,69 @@ function Data.commitRootImpl(p6, p7)
 	end
 end
 
-function Data.commitBeforeMutationEffects(Child)
-	-- upvalues: Data (copy), ReactFiberFlagsModule (copy), ReactFeatureFlags (copy), PrepareForCommitResult (ref), Dev (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), Module (copy), ResetCurrentFiberFunction (copy), Yolo (copy), DescribeError (copy)
+function config1.commitBeforeMutationEffects(Child)
+	-- upvalues: config1 (copy), ReactFiberFlagsModule (copy), ReactFeatureFlags (copy), PrepareForCommitResult (ref), DEV (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), ReactFiberWorkLoopModule (copy), ResetCurrentFiberFunction (copy), YOLO (copy), DescribeError (copy)
 	local Sibling = Child
 	while Sibling ~= nil do
 		if Sibling.deletions ~= nil then
-			Data.commitBeforeMutationEffectsDeletions(Sibling.deletions)
+			config1.commitBeforeMutationEffectsDeletions(Sibling.deletions)
 		end
 		if Sibling.child ~= nil and bit32.band(Sibling.subtreeFlags, ReactFiberFlagsModule.BeforeMutationMask) ~= ReactFiberFlagsModule.NoFlags then
-			Data.commitBeforeMutationEffects(Sibling.child)
+			config1.commitBeforeMutationEffects(Sibling.child)
 		end
 		if ReactFeatureFlags.enableCommitTraversalTrims then
 			if PrepareForCommitResult ~= nil or bit32.band(Sibling.flags, ReactFiberFlagsModule.Snapshot) ~= ReactFiberFlagsModule.NoFlags then
-				if Dev then
+				if DEV then
 					SetCurrentFiberFunction(Sibling)
-					InvokeGuardedCallbackFunction(nil, Data.commitBeforeMutationEffectsImpl, nil, Sibling)
+					InvokeGuardedCallbackFunction(nil, config1.commitBeforeMutationEffectsImpl, nil, Sibling)
 					
 					if HasCaughtErrorFunction() then
-						Module.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
+						ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
 					end
 					ResetCurrentFiberFunction()
 				else
-					local v13 = nil
+					local v15 = nil
 					local Success = nil
 					
-					if Yolo then
+					if YOLO then
 						Success = true
-						Data.commitBeforeMutationEffectsImpl(Sibling)
+						config1.commitBeforeMutationEffectsImpl(Sibling)
 					else
-						Success, v235 = xpcall(Data.commitBeforeMutationEffectsImpl, DescribeError, Sibling)
+						Success, v228 = xpcall(config1.commitBeforeMutationEffectsImpl, DescribeError, Sibling)
 					end
 					if not Success then
-						Module.captureCommitPhaseError(Sibling, Sibling.return_, v13)
+						ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, v15)
 					end
 				end
 			end
-		elseif Dev then
+		elseif DEV then
 			SetCurrentFiberFunction(Sibling)
-			InvokeGuardedCallbackFunction(nil, Data.commitBeforeMutationEffectsImpl, nil, Sibling)
+			InvokeGuardedCallbackFunction(nil, config1.commitBeforeMutationEffectsImpl, nil, Sibling)
 			
 			if HasCaughtErrorFunction() then
-				Module.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
+				ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
 			end
 			ResetCurrentFiberFunction()
 		else
-			local v14 = nil
+			local v16 = nil
 			local Success1 = nil
 			
-			if Yolo then
+			if YOLO then
 				Success1 = true
-				Data.commitBeforeMutationEffectsImpl(Sibling)
+				config1.commitBeforeMutationEffectsImpl(Sibling)
 			else
-				Success1, v237 = xpcall(Data.commitBeforeMutationEffectsImpl, DescribeError, Sibling)
+				Success1, v230 = xpcall(config1.commitBeforeMutationEffectsImpl, DescribeError, Sibling)
 			end
 			if not Success1 then
-				Module.captureCommitPhaseError(Sibling, Sibling.return_, v14)
+				ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, v16)
 			end
 		end
 		Sibling = Sibling.sibling
 	end
 end
 
-function Data.commitBeforeMutationEffectsImpl(Sibling)
-	-- upvalues: Flag2 (ref), PrepareForCommitResult (ref), ReactWorkTagsModule (copy), ReactFiberCommitWorkNewModule (copy), DoesFiberContainFunction (copy), ReactFiberHostConfigModule (copy), ReactFiberFlagsModule (copy), SetCurrentFiberFunction (copy), CommitBeforeMutationLifeCyclesFunction (copy), ResetCurrentFiberFunction (copy), ReactFeatureFlags (copy), Flag1 (ref), ScheduleCallbackFunction (copy), NormalPriority (copy), Module (copy)
+function config1.commitBeforeMutationEffectsImpl(Sibling)
+	-- upvalues: Flag2 (ref), PrepareForCommitResult (ref), ReactWorkTagsModule (copy), ReactFiberCommitWorkNewModule (copy), DoesFiberContainFunction (copy), ReactFiberHostConfigModule (copy), ReactFiberFlagsModule (copy), SetCurrentFiberFunction (copy), CommitBeforeMutationLifeCyclesFunction (copy), ResetCurrentFiberFunction (copy), ReactFeatureFlags (copy), Flag1 (ref), ScheduleCallbackFunction (copy), NormalPriority (copy), ReactFiberWorkLoopModule (copy)
 	local Alternate = Sibling.alternate
 	local Flags: number = Sibling.flags
 	
@@ -1672,15 +1686,15 @@ function Data.commitBeforeMutationEffectsImpl(Sibling)
 	if not ReactFeatureFlags.enableCommitTraversalTrims and bit32.band(Flags, ReactFiberFlagsModule.Passive) ~= ReactFiberFlagsModule.NoFlags and not Flag1 then
 		Flag1 = true
 		ScheduleCallbackFunction(NormalPriority, function()
-			-- upvalues: Module (upval)
-			Module.flushPassiveEffects()
+			-- upvalues: ReactFiberWorkLoopModule (upval)
+			ReactFiberWorkLoopModule.flushPassiveEffects()
 			
 			return nil
 		end)
 	end
 end
 
-function Data.commitBeforeMutationEffectsDeletions(Deletions)
+function config1.commitBeforeMutationEffectsDeletions(Deletions)
 	-- upvalues: DoesFiberContainFunction (copy), PrepareForCommitResult (ref), Flag2 (ref), ReactFiberHostConfigModule (copy)
 	for i = 1, #Deletions do
 		if DoesFiberContainFunction(Deletions[i], PrepareForCommitResult) then
@@ -1690,76 +1704,76 @@ function Data.commitBeforeMutationEffectsDeletions(Deletions)
 	end
 end
 
-function Data.commitMutationEffects(Child, p8, p9)
-	-- upvalues: CommitDeletion (copy), DescribeError (copy), Module (copy), ReactFiberFlagsModule (copy), Data (copy), ReactFeatureFlags (copy), Dev (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), ResetCurrentFiberFunction (copy), Yolo (copy)
+function config1.commitMutationEffects(Child, p8, p9)
+	-- upvalues: CommitDeletion (copy), DescribeError (copy), ReactFiberWorkLoopModule (copy), ReactFiberFlagsModule (copy), config1 (copy), ReactFeatureFlags (copy), DEV (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), ResetCurrentFiberFunction (copy), YOLO (copy)
 	local Sibling = Child
 	while Sibling ~= nil do
 		local Deletions = Sibling.deletions
 		
 		if Deletions ~= nil then
-			for _, Deletion in Deletions do
-				local Success, Result = xpcall(CommitDeletion, DescribeError, p8, Deletion, Sibling, p9)
+			for _, deletion in Deletions do
+				local Success, Result = xpcall(CommitDeletion, DescribeError, p8, deletion, Sibling, p9)
 				
 				if not Success then
-					Module.captureCommitPhaseError(Deletion, Sibling, Result)
+					ReactFiberWorkLoopModule.captureCommitPhaseError(deletion, Sibling, Result)
 				end
 			end
 		end
 		if Sibling.child ~= nil and bit32.band(Sibling.subtreeFlags, ReactFiberFlagsModule.MutationMask) ~= ReactFiberFlagsModule.NoFlags then
-			Data.commitMutationEffects(Sibling.child, p8, p9)
+			config1.commitMutationEffects(Sibling.child, p8, p9)
 		end
 		if ReactFeatureFlags.enableCommitTraversalTrims then
-			if bit32.band(Sibling.flags, Data.MutationWorkFlags) ~= ReactFiberFlagsModule.NoFlags then
-				if Dev then
+			if bit32.band(Sibling.flags, config1.MutationWorkFlags) ~= ReactFiberFlagsModule.NoFlags then
+				if DEV then
 					SetCurrentFiberFunction(Sibling)
-					InvokeGuardedCallbackFunction(nil, Data.commitMutationEffectsImpl, nil, Sibling, p8, p9)
+					InvokeGuardedCallbackFunction(nil, config1.commitMutationEffectsImpl, nil, Sibling, p8, p9)
 					
 					if HasCaughtErrorFunction() then
-						Module.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
+						ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
 					end
 					ResetCurrentFiberFunction()
 				else
-					local v15 = nil
+					local v17 = nil
 					local Success1 = nil
 					
-					if Yolo then
+					if YOLO then
 						Success1 = true
-						Data.commitMutationEffectsImpl(Sibling, p8, p9)
+						config1.commitMutationEffectsImpl(Sibling, p8, p9)
 					else
-						Success1, v245 = xpcall(Data.commitMutationEffectsImpl, DescribeError, Sibling, p8, p9)
+						Success1, v238 = xpcall(config1.commitMutationEffectsImpl, DescribeError, Sibling, p8, p9)
 					end
 					if not Success1 then
-						Module.captureCommitPhaseError(Sibling, Sibling.return_, v15)
+						ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, v17)
 					end
 				end
 			end
-		elseif Dev then
+		elseif DEV then
 			SetCurrentFiberFunction(Sibling)
-			InvokeGuardedCallbackFunction(nil, Data.commitMutationEffectsImpl, nil, Sibling, p8, p9)
+			InvokeGuardedCallbackFunction(nil, config1.commitMutationEffectsImpl, nil, Sibling, p8, p9)
 			
 			if HasCaughtErrorFunction() then
-				Module.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
+				ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
 			end
 			ResetCurrentFiberFunction()
 		else
-			local v16 = nil
+			local v18 = nil
 			local Success2 = nil
 			
-			if Yolo then
+			if YOLO then
 				Success2 = true
-				Data.commitMutationEffectsImpl(Sibling, p8, p9)
+				config1.commitMutationEffectsImpl(Sibling, p8, p9)
 			else
-				Success2, v247 = xpcall(Data.commitMutationEffectsImpl, DescribeError, Sibling, p8, p9)
+				Success2, v240 = xpcall(config1.commitMutationEffectsImpl, DescribeError, Sibling, p8, p9)
 			end
 			if not Success2 then
-				Module.captureCommitPhaseError(Sibling, Sibling.return_, v16)
+				ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, v18)
 			end
 		end
 		Sibling = Sibling.sibling
 	end
 end
 
-function Data.commitMutationEffectsImpl(Sibling, _, _)
+function config1.commitMutationEffectsImpl(Sibling, _, _)
 	-- upvalues: ReactFiberFlagsModule (copy), CommitDetachRefFunction (copy), ReactFeatureFlags (copy), CommitPlacementFunction (copy), CommitWorkFunction (copy)
 	local Flags: number = Sibling.flags
 	
@@ -1785,39 +1799,41 @@ function Data.commitMutationEffectsImpl(Sibling, _, _)
 		CommitPlacementFunction(Sibling)
 		Sibling.flags = bit32.band(Sibling.flags, (bit32.bnot(ReactFiberFlagsModule.Placement)))
 		CommitWorkFunction(Sibling.alternate, Sibling)
+		
+		return
 	elseif Bits == ReactFiberFlagsModule.Update then
 		CommitWorkFunction(Sibling.alternate, Sibling)
 	end
 end
 
-function Data.commitMutationEffectsDeletions(List, p10, p11, p12)
-	-- upvalues: CommitDeletion (copy), DescribeError (copy), Module (copy)
-	for _, Value in List do
-		local Success, Result = xpcall(CommitDeletion, DescribeError, p11, Value, p10, p12)
+function config1.commitMutationEffectsDeletions(List, p10, p11, p12)
+	-- upvalues: CommitDeletion (copy), DescribeError (copy), ReactFiberWorkLoopModule (copy)
+	for _, value in List do
+		local Success, Result = xpcall(CommitDeletion, DescribeError, p11, value, p10, p12)
 		
 		if not Success then
-			Module.captureCommitPhaseError(Value, p10, Result)
+			ReactFiberWorkLoopModule.captureCommitPhaseError(value, p10, Result)
 		end
 	end
 end
 
-function Module.schedulePassiveEffectCallback()
-	-- upvalues: Flag1 (ref), ScheduleCallbackFunction (copy), NormalPriority (copy), Module (copy)
+function ReactFiberWorkLoopModule.schedulePassiveEffectCallback()
+	-- upvalues: Flag1 (ref), ScheduleCallbackFunction (copy), NormalPriority (copy), ReactFiberWorkLoopModule (copy)
 	if not Flag1 then
 		Flag1 = true
 		ScheduleCallbackFunction(NormalPriority, function()
-			-- upvalues: Module (upval)
-			Module.flushPassiveEffects()
+			-- upvalues: ReactFiberWorkLoopModule (upval)
+			ReactFiberWorkLoopModule.flushPassiveEffects()
 			
 			return nil
 		end)
 	end
 end
 
-local v17 = nil
+local v19 = nil
 
-function Module.flushPassiveEffects()
-	-- upvalues: NoPriority1 (ref), NoPriority (copy), NormalPriority (copy), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), SchedulerPriorityToLanePriorityFunction (copy), Yolo (copy), RunWithPriorityFunction (copy), DescribeError (copy), v17 (ref)
+function ReactFiberWorkLoopModule.flushPassiveEffects()
+	-- upvalues: NoPriority1 (ref), NoPriority (copy), NormalPriority (copy), ReactFeatureFlags (copy), GetCurrentUpdateLanePriorityFunction (copy), SetCurrentUpdateLanePriorityFunction (copy), SchedulerPriorityToLanePriorityFunction (copy), YOLO (copy), RunWithPriorityFunction (copy), DescribeError (copy), v19 (ref)
 	if NoPriority1 == NoPriority then
 		return false
 	end
@@ -1825,19 +1841,19 @@ function Module.flushPassiveEffects()
 	NoPriority1 = NoPriority
 	
 	if not ReactFeatureFlags.decoupleUpdatePriorityFromScheduler then
-		return RunWithPriorityFunction(NormalPriority1, v17)
+		return RunWithPriorityFunction(NormalPriority1, v19)
 	end
 	local CurrentUpdateLanePriority = GetCurrentUpdateLanePriorityFunction()
 	SetCurrentUpdateLanePriorityFunction(SchedulerPriorityToLanePriorityFunction(NormalPriority1))
 	local Success = nil
 	local Result = nil
 	
-	if Yolo then
+	if YOLO then
 		Success = true
 		SetCurrentUpdateLanePriorityFunction(SchedulerPriorityToLanePriorityFunction(NormalPriority1))
-		Result = RunWithPriorityFunction(NormalPriority1, v17)
+		Result = RunWithPriorityFunction(NormalPriority1, v19)
 	else
-		Success, Result = xpcall(RunWithPriorityFunction, DescribeError, NormalPriority1, v17)
+		Success, Result = xpcall(RunWithPriorityFunction, DescribeError, NormalPriority1, v19)
 	end
 	SetCurrentUpdateLanePriorityFunction(CurrentUpdateLanePriority)
 	
@@ -1848,14 +1864,14 @@ function Module.flushPassiveEffects()
 end
 
 local function v107(p13, Current)
-	-- upvalues: ReactFeatureFlags (copy), ReactWorkTagsModule (copy), v5 (ref), ReactFiberFlagsModule (copy), v107 (ref), Dev (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), CommitPassiveMountFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), Module (copy), ResetCurrentFiberFunction (copy), Yolo (copy), DescribeError (copy)
+	-- upvalues: ReactFeatureFlags (copy), ReactWorkTagsModule (copy), v7 (ref), ReactFiberFlagsModule (copy), v107 (ref), DEV (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), CommitPassiveMountFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), ReactFiberWorkLoopModule (copy), ResetCurrentFiberFunction (copy), YOLO (copy), DescribeError (copy)
 	local Sibling = Current
 	while Sibling ~= nil do
-		local v18 = nil
+		local v20 = nil
 		
 		if ReactFeatureFlags.enableProfilerTimer and ReactFeatureFlags.enableProfilerCommitHooks and Sibling.tag == ReactWorkTagsModule.Profiler then
-			v18 = v5
-			v5 = Sibling
+			v20 = v7
+			v7 = Sibling
 		end
 		local Bits = bit32.band(Sibling.subtreeFlags, ReactFiberFlagsModule.PassiveMask)
 		
@@ -1863,72 +1879,72 @@ local function v107(p13, Current)
 			v107(p13, Sibling.child)
 		end
 		if bit32.band(Sibling.flags, ReactFiberFlagsModule.Passive) ~= ReactFiberFlagsModule.NoFlags then
-			if Dev then
+			if DEV then
 				SetCurrentFiberFunction(Sibling)
 				InvokeGuardedCallbackFunction(nil, CommitPassiveMountFunction, nil, p13, Sibling)
 				
 				if HasCaughtErrorFunction() then
-					Module.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
+					ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, (ClearCaughtErrorFunction()))
 				end
 				ResetCurrentFiberFunction()
 			else
-				local v19 = nil
+				local v21 = nil
 				local Success = nil
 				
-				if Yolo then
+				if YOLO then
 					Success = true
 					CommitPassiveMountFunction(p13, Sibling)
 				else
-					Success, v261 = xpcall(CommitPassiveMountFunction, DescribeError, p13, Sibling)
+					Success, v254 = xpcall(CommitPassiveMountFunction, DescribeError, p13, Sibling)
 				end
 				if not Success then
-					Module.captureCommitPhaseError(Sibling, Sibling.return_, v19)
+					ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Sibling.return_, v21)
 				end
 			end
 		end
 		if ReactFeatureFlags.enableProfilerTimer and ReactFeatureFlags.enableProfilerCommitHooks and Sibling.tag == ReactWorkTagsModule.Profiler then
-			if v18 ~= nil then
-				local StateNode = v18.stateNode
+			if v20 ~= nil then
+				local StateNode = v20.stateNode
 				StateNode.passiveEffectDuration += Sibling.stateNode.passiveEffectDuration
 			end
-			v5 = v18
+			v7 = v20
 		end
 		Sibling = Sibling.sibling
 	end
 end
 
-function Data.commitPassiveMountEffectsOnFibers(p14, PassiveMountFibers)
-	-- upvalues: Dev (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), CommitPassiveMountFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), Module (copy), ResetCurrentFiberFunction (copy), Yolo (copy), DescribeError (copy)
+function config1.commitPassiveMountEffectsOnFibers(p14, PassiveMountFibers)
+	-- upvalues: DEV (copy), SetCurrentFiberFunction (copy), InvokeGuardedCallbackFunction (copy), CommitPassiveMountFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy), ReactFiberWorkLoopModule (copy), ResetCurrentFiberFunction (copy), YOLO (copy), DescribeError (copy)
 	for i = 1, #PassiveMountFibers do
 		local PassiveMountFiber = PassiveMountFibers[i]
 		
-		if Dev then
+		if DEV then
 			SetCurrentFiberFunction(PassiveMountFiber)
 			InvokeGuardedCallbackFunction(nil, CommitPassiveMountFunction, nil, p14, PassiveMountFiber)
 			
 			if HasCaughtErrorFunction() then
-				Module.captureCommitPhaseError(PassiveMountFiber, PassiveMountFiber.return_, (ClearCaughtErrorFunction()))
+				ReactFiberWorkLoopModule.captureCommitPhaseError(PassiveMountFiber, PassiveMountFiber.return_, (ClearCaughtErrorFunction()))
 			end
 			ResetCurrentFiberFunction()
 		else
-			local v20 = nil
+			local v22 = nil
 			local Success = nil
 			
-			if Yolo then
+			if YOLO then
 				Success = true
 				CommitPassiveMountFunction(p14, PassiveMountFiber)
 			else
-				Success, v265 = xpcall(CommitPassiveMountFunction, DescribeError, p14, PassiveMountFiber)
+				Success, v258 = xpcall(CommitPassiveMountFunction, DescribeError, p14, PassiveMountFiber)
 			end
 			if not Success then
-				Module.captureCommitPhaseError(PassiveMountFiber, PassiveMountFiber.return_, v20)
+				ReactFiberWorkLoopModule.captureCommitPhaseError(PassiveMountFiber, PassiveMountFiber.return_, v22)
 			end
 		end
 	end
 end
 
 local function flushPassiveUnmountEffects(Current)
-	-- upvalues: Data (copy), EnableNewTreeCleanupPath (copy), DeletedTreeCleanUpLevel (copy), ReactFiberFlagsModule (copy), flushPassiveUnmountEffects (copy), SetCurrentFiberFunction (copy), CommitPassiveUnmountFunction (copy), ResetCurrentFiberFunction (copy)
+	-- upvalues: config1 (copy), EnableNewTreeCleanupPath (copy), DeletedTreeCleanUpLevel (copy), ReactFiberFlagsModule (copy), flushPassiveUnmountEffects (copy), SetCurrentFiberFunction (copy), CommitPassiveUnmountFunction (copy), ResetCurrentFiberFunction (copy)
 	local Sibling = Current
 	while Sibling ~= nil do
 		local Deletions = Sibling.deletions
@@ -1936,26 +1952,27 @@ local function flushPassiveUnmountEffects(Current)
 		if Deletions ~= nil then
 			for i = 1, #Deletions do
 				local Deletion = Deletions[i]
-				Data.flushPassiveUnmountEffectsInsideOfDeletedTree(Deletion, Sibling)
+				config1.flushPassiveUnmountEffectsInsideOfDeletedTree(Deletion, Sibling)
 				
-				if not (EnableNewTreeCleanupPath and DeletedTreeCleanUpLevel >= 2) then
-					Data.detachFiberAfterEffects(Deletion)
+				if not EnableNewTreeCleanupPath or DeletedTreeCleanUpLevel < 2 then
+					config1.detachFiberAfterEffects(Deletion)
 				end
 			end
 			if EnableNewTreeCleanupPath and DeletedTreeCleanUpLevel >= 1 then
 				local Alternate = Sibling.alternate
+				local NoAlternate = Alternate == nil
+				local Child1 = nil
 				
-				if Alternate ~= nil then
-					local Child1 = Alternate.child
-					
-					if Child1 ~= nil then
-						Alternate.child = nil
-						repeat
-							local Sibling1 = Child1.sibling
-							Child1.sibling = nil
-							Child1 = Sibling1
-						until Child1 == nil
-					end
+				if not NoAlternate then
+					Child1 = Alternate.child
+					NoAlternate = Child1 == nil
+				end
+				if not NoAlternate then
+					Alternate.child = nil
+					repeat
+						Child1.sibling = nil
+						Child1 = Child1.sibling
+					until Child1 == nil
 				end
 			end
 		end
@@ -1973,8 +1990,8 @@ local function flushPassiveUnmountEffects(Current)
 	end
 end
 
-function Data.flushPassiveUnmountEffectsCollecting(Child, List)
-	-- upvalues: Data (copy), EnableNewTreeCleanupPath (copy), DeletedTreeCleanUpLevel (copy), ReactFiberFlagsModule (copy), SetCurrentFiberFunction (copy), CommitPassiveUnmountFunction (copy), ResetCurrentFiberFunction (copy)
+function config1.flushPassiveUnmountEffectsCollecting(Child, List)
+	-- upvalues: config1 (copy), EnableNewTreeCleanupPath (copy), DeletedTreeCleanUpLevel (copy), ReactFiberFlagsModule (copy), SetCurrentFiberFunction (copy), CommitPassiveUnmountFunction (copy), ResetCurrentFiberFunction (copy)
 	local Sibling = Child
 	while Sibling ~= nil do
 		local Deletions = Sibling.deletions
@@ -1982,33 +1999,34 @@ function Data.flushPassiveUnmountEffectsCollecting(Child, List)
 		if Deletions ~= nil then
 			for i = 1, #Deletions do
 				local Deletion = Deletions[i]
-				Data.flushPassiveUnmountEffectsInsideOfDeletedTree(Deletion, Sibling)
+				config1.flushPassiveUnmountEffectsInsideOfDeletedTree(Deletion, Sibling)
 				
-				if not (EnableNewTreeCleanupPath and DeletedTreeCleanUpLevel >= 2) then
-					Data.detachFiberAfterEffects(Deletion)
+				if not EnableNewTreeCleanupPath or DeletedTreeCleanUpLevel < 2 then
+					config1.detachFiberAfterEffects(Deletion)
 				end
 			end
 			if EnableNewTreeCleanupPath and DeletedTreeCleanUpLevel >= 1 then
 				local Alternate = Sibling.alternate
+				local NoAlternate = Alternate == nil
+				local Child2 = nil
 				
-				if Alternate ~= nil then
-					local Child2 = Alternate.child
-					
-					if Child2 ~= nil then
-						Alternate.child = nil
-						repeat
-							local Sibling1 = Child2.sibling
-							Child2.sibling = nil
-							Child2 = Sibling1
-						until Child2 == nil
-					end
+				if not NoAlternate then
+					Child2 = Alternate.child
+					NoAlternate = Child2 == nil
+				end
+				if not NoAlternate then
+					Alternate.child = nil
+					repeat
+						Child2.sibling = nil
+						Child2 = Child2.sibling
+					until Child2 == nil
 				end
 			end
 		end
 		local Child1 = Sibling.child
 		
 		if Child1 ~= nil and bit32.band(Sibling.subtreeFlags, ReactFiberFlagsModule.PassiveMask) ~= ReactFiberFlagsModule.NoFlags then
-			Data.flushPassiveUnmountEffectsCollecting(Child1, List)
+			config1.flushPassiveUnmountEffectsCollecting(Child1, List)
 		end
 		if bit32.band(Sibling.flags, ReactFiberFlagsModule.Passive) ~= ReactFiberFlagsModule.NoFlags then
 			table.insert(List, Sibling)
@@ -2020,13 +2038,13 @@ function Data.flushPassiveUnmountEffectsCollecting(Child, List)
 	end
 end
 
-function Data.flushPassiveUnmountEffectsInsideOfDeletedTree(Child, Sibling)
-	-- upvalues: ReactFiberFlagsModule (copy), EnableNewTreeCleanupPath (copy), DeletedTreeCleanUpLevel (copy), Data (copy), SetCurrentFiberFunction (copy), CommitPassiveUnmountInsideDeletedTreeFunction (copy), ResetCurrentFiberFunction (copy)
+function config1.flushPassiveUnmountEffectsInsideOfDeletedTree(Child, Sibling)
+	-- upvalues: ReactFiberFlagsModule (copy), EnableNewTreeCleanupPath (copy), DeletedTreeCleanUpLevel (copy), config1 (copy), SetCurrentFiberFunction (copy), CommitPassiveUnmountInsideDeletedTreeFunction (copy), ResetCurrentFiberFunction (copy)
 	if bit32.band(Child.subtreeFlags, ReactFiberFlagsModule.PassiveStatic) ~= ReactFiberFlagsModule.NoFlags or EnableNewTreeCleanupPath and DeletedTreeCleanUpLevel >= 2 then
 		local Child1 = Child.child
 		while Child1 ~= nil do
 			local Sibling1 = Child1.sibling
-			Data.flushPassiveUnmountEffectsInsideOfDeletedTree(Child1, Sibling)
+			config1.flushPassiveUnmountEffectsInsideOfDeletedTree(Child1, Sibling)
 			Child1 = Sibling1
 		end
 	end
@@ -2036,22 +2054,22 @@ function Data.flushPassiveUnmountEffectsInsideOfDeletedTree(Child, Sibling)
 		ResetCurrentFiberFunction()
 	end
 	if EnableNewTreeCleanupPath and DeletedTreeCleanUpLevel >= 2 then
-		Data.detachFiberAfterEffects(Child)
+		config1.detachFiberAfterEffects(Child)
 	end
 end
 
-v17 = function(): boolean
-	-- upvalues: v7 (ref), NoLanes4 (ref), ReactFiberLaneModule (copy), InvariantFunction (copy), Bits (ref), Dev (copy), EnableDebugTracing (copy), DebugTracingModule (copy), EnableSchedulingProfiler (copy), SchedulingProfilerModule (copy), Data (copy), ReactFeatureFlags (copy), flushPassiveUnmountEffects (copy), v107 (ref), EnableDoubleInvokingEffects (copy), FlushSyncCallbackQueueFunction (copy), Count1 (ref)
-	if v7 == nil then
+v19 = function(): boolean
+	-- upvalues: v9 (ref), NoLanes4 (ref), ReactFiberLaneModule (copy), InvariantFunction (copy), Bits (ref), DEV (copy), EnableDebugTracing (copy), DebugTracingModule (copy), EnableSchedulingProfiler (copy), SchedulingProfilerModule (copy), config1 (copy), ReactFeatureFlags (copy), flushPassiveUnmountEffects (copy), v107 (ref), EnableDoubleInvokingEffects (copy), FlushSyncCallbackQueueFunction (copy), Count1 (ref)
+	if v9 == nil then
 		return false
 	end
-	local v21 = v7
+	local v23 = v9
 	local NoLanes = NoLanes4
-	v7 = nil
+	v9 = nil
 	NoLanes4 = ReactFiberLaneModule.NoLanes
 	InvariantFunction(bit32.band(Bits, 48) == 0, "Cannot flush passive effects while already rendering.")
 	
-	if Dev and EnableDebugTracing then
+	if DEV and EnableDebugTracing then
 		DebugTracingModule.logPassiveEffectsStarted(NoLanes)
 	end
 	if EnableSchedulingProfiler then
@@ -2059,41 +2077,41 @@ v17 = function(): boolean
 	end
 	local Bits1: number = Bits
 	Bits = bit32.bor(Bits, 32)
-	local PushInteractionsResult = Data.pushInteractions(v21)
+	local PushInteractionsResult = config1.pushInteractions(v23)
 	
 	if ReactFeatureFlags.enableCommitTraversalTrims then
 		if ReactFeatureFlags.enableProfilerTimer and ReactFeatureFlags.enableProfilerCommitHooks then
-			flushPassiveUnmountEffects(v21.current)
-			v107(v21, v21.current)
+			flushPassiveUnmountEffects(v23.current)
+			v107(v23, v23.current)
 		else
-			local PassiveMountFibers = Data.passiveMountFibers or {}
-			Data.passiveMountFibers = nil
-			Data.flushPassiveUnmountEffectsCollecting(v21.current, PassiveMountFibers)
-			Data.commitPassiveMountEffectsOnFibers(v21, PassiveMountFibers)
+			local PassiveMountFibers = config1.passiveMountFibers or {}
+			config1.passiveMountFibers = nil
+			config1.flushPassiveUnmountEffectsCollecting(v23.current, PassiveMountFibers)
+			config1.commitPassiveMountEffectsOnFibers(v23, PassiveMountFibers)
 			table.clear(PassiveMountFibers)
-			Data.passiveMountFibers = PassiveMountFibers
+			config1.passiveMountFibers = PassiveMountFibers
 		end
 	else
-		flushPassiveUnmountEffects(v21.current)
-		v107(v21, v21.current)
+		flushPassiveUnmountEffects(v23.current)
+		v107(v23, v23.current)
 	end
-	if Dev and EnableDebugTracing then
+	if DEV and EnableDebugTracing then
 		DebugTracingModule.logPassiveEffectsStopped()
 	end
 	if EnableSchedulingProfiler then
-		SchedulingProfilerModule.markPassiveEffectsStopped(v21)
+		SchedulingProfilerModule.markPassiveEffectsStopped(v23)
 	end
-	if Dev and EnableDoubleInvokingEffects then
-		commitDoubleInvokeEffectsInDEV(v21.current, true)
+	if DEV and EnableDoubleInvokingEffects then
+		commitDoubleInvokeEffectsInDEV(v23.current, true)
 	end
 	if ReactFeatureFlags.enableSchedulerTracing then
-		Data.popInteractions(PushInteractionsResult)
-		Data.finishPendingInteractions(v21, NoLanes)
+		config1.popInteractions(PushInteractionsResult)
+		config1.finishPendingInteractions(v23, NoLanes)
 	end
 	Bits = Bits1
 	FlushSyncCallbackQueueFunction()
 	
-	if v7 == nil then
+	if v9 == nil then
 		Count1 = 0
 	else
 		Count1 += 1
@@ -2101,43 +2119,45 @@ v17 = function(): boolean
 	return true
 end
 
-function Module.isAlreadyFailedLegacyErrorBoundary(StateNode)
+function ReactFiberWorkLoopModule.isAlreadyFailedLegacyErrorBoundary(StateNode)
 	-- upvalues: NewResult (ref)
 	return NewResult ~= nil and NewResult:has(StateNode)
 end
 
-function Module.markLegacyErrorBoundaryAsFailed(p15)
+function ReactFiberWorkLoopModule.markLegacyErrorBoundaryAsFailed(p15)
 	-- upvalues: NewResult (ref), Set (copy)
 	if NewResult == nil then
 		NewResult = Set.new({ p15 })
+		
+		return
 	else
 		NewResult:add(p15)
 	end
 end
 
-function Module.onUncaughtError(p15)
-	-- upvalues: Flag (ref), v6 (ref)
+function ReactFiberWorkLoopModule.onUncaughtError(p15)
+	-- upvalues: Flag (ref), v8 (ref)
 	if not Flag then
 		Flag = true
-		v6 = p15
+		v8 = p15
 	end
 end
 
 Callback1 = function(FinishedWork, FinishedWork1, p15)
-	-- upvalues: CreateCapturedValueFunction (copy), CreateRootErrorUpdateFunction (copy), SyncLane (copy), Module (copy), EnqueueUpdateFunction (copy), Data (copy), MarkRootUpdatedFunction (copy), Callback (ref)
-	EnqueueUpdateFunction(FinishedWork, (CreateRootErrorUpdateFunction(FinishedWork, CreateCapturedValueFunction(p15, FinishedWork1), SyncLane, Module.onUncaughtError)))
-	local RequestEventTimeResult = Module.requestEventTime()
-	local MarkUpdateLaneFromFiberToRootResult = Data.markUpdateLaneFromFiberToRoot(FinishedWork, SyncLane)
+	-- upvalues: CreateCapturedValueFunction (copy), CreateRootErrorUpdateFunction (copy), SyncLane (copy), ReactFiberWorkLoopModule (copy), EnqueueUpdateFunction (copy), config1 (copy), MarkRootUpdatedFunction (copy), Callback (ref)
+	EnqueueUpdateFunction(FinishedWork, (CreateRootErrorUpdateFunction(FinishedWork, CreateCapturedValueFunction(p15, FinishedWork1), SyncLane, ReactFiberWorkLoopModule.onUncaughtError)))
+	local RequestEventTimeResult = ReactFiberWorkLoopModule.requestEventTime()
+	local MarkUpdateLaneFromFiberToRootResult = config1.markUpdateLaneFromFiberToRoot(FinishedWork, SyncLane)
 	
 	if MarkUpdateLaneFromFiberToRootResult ~= nil then
 		MarkRootUpdatedFunction(MarkUpdateLaneFromFiberToRootResult, SyncLane, RequestEventTimeResult)
 		Callback(MarkUpdateLaneFromFiberToRootResult, RequestEventTimeResult)
-		Data.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane)
+		config1.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane)
 	end
 end
 
-function Module.captureCommitPhaseError(Sibling, Return, p15)
-	-- upvalues: ReactWorkTagsModule (copy), Callback1 (ref), SkipUnmountedBoundaries (copy), Module (copy), CreateCapturedValueFunction (copy), CreateClassErrorUpdateFunction (copy), SyncLane (copy), EnqueueUpdateFunction (copy), Data (copy), MarkRootUpdatedFunction (copy), Callback (ref)
+function ReactFiberWorkLoopModule.captureCommitPhaseError(Sibling, Return, p15)
+	-- upvalues: ReactWorkTagsModule (copy), Callback1 (ref), SkipUnmountedBoundaries (copy), ReactFiberWorkLoopModule (copy), CreateCapturedValueFunction (copy), CreateClassErrorUpdateFunction (copy), SyncLane (copy), EnqueueUpdateFunction (copy), config1 (copy), MarkRootUpdatedFunction (copy), Callback (ref)
 	if Sibling.tag == ReactWorkTagsModule.HostRoot then
 		Callback1(Sibling, Sibling, p15)
 		
@@ -2152,15 +2172,15 @@ function Module.captureCommitPhaseError(Sibling, Return, p15)
 		if Return1.tag == ReactWorkTagsModule.ClassComponent then
 			local StateNode = Return1.stateNode
 			
-			if typeof(Return1.type.getDerivedStateFromError) == "function" or typeof(StateNode.componentDidCatch) == "function" and not Module.isAlreadyFailedLegacyErrorBoundary(StateNode) then
+			if typeof(Return1.type.getDerivedStateFromError) == "function" or typeof(StateNode.componentDidCatch) == "function" and not ReactFiberWorkLoopModule.isAlreadyFailedLegacyErrorBoundary(StateNode) then
 				EnqueueUpdateFunction(Return1, (CreateClassErrorUpdateFunction(Return1, CreateCapturedValueFunction(p15, Sibling), SyncLane)))
-				local RequestEventTimeResult = Module.requestEventTime()
-				local MarkUpdateLaneFromFiberToRootResult = Data.markUpdateLaneFromFiberToRoot(Return1, SyncLane)
+				local RequestEventTimeResult = ReactFiberWorkLoopModule.requestEventTime()
+				local MarkUpdateLaneFromFiberToRootResult = config1.markUpdateLaneFromFiberToRoot(Return1, SyncLane)
 				
 				if MarkUpdateLaneFromFiberToRootResult ~= nil then
 					MarkRootUpdatedFunction(MarkUpdateLaneFromFiberToRootResult, SyncLane, RequestEventTimeResult)
 					Callback(MarkUpdateLaneFromFiberToRootResult, RequestEventTimeResult)
-					Data.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane)
+					config1.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane)
 				end
 				break
 			end
@@ -2169,43 +2189,43 @@ function Module.captureCommitPhaseError(Sibling, Return, p15)
 	end
 end
 
-function Module.pingSuspendedRoot(p16, Key, p17)
-	-- upvalues: Module (copy), MarkRootPingedFunction (copy), v1 (ref), IsSubsetOfLanesFunction (copy), NoLanes (ref), A (ref), IncludesOnlyRetriesFunction (copy), NowFunction (copy), v4 (ref), Data (copy), ReactFiberLaneModule (copy), NoLanes3 (ref), MergeLanesFunction (copy), Callback (ref)
+function ReactFiberWorkLoopModule.pingSuspendedRoot(p16, Key, p17)
+	-- upvalues: ReactFiberWorkLoopModule (copy), MarkRootPingedFunction (copy), v1 (ref), IsSubsetOfLanesFunction (copy), NoLanes (ref), v2 (ref), IncludesOnlyRetriesFunction (copy), NowFunction (copy), v5 (ref), config1 (copy), ReactFiberLaneModule (copy), NoLanes3 (ref), MergeLanesFunction (copy), Callback (ref)
 	local PingCache = p16.pingCache
 	
 	if PingCache ~= nil then
 		PingCache[Key] = nil
 	end
-	local RequestEventTimeResult = Module.requestEventTime()
+	local RequestEventTimeResult = ReactFiberWorkLoopModule.requestEventTime()
 	MarkRootPingedFunction(p16, p17, RequestEventTimeResult)
 	
 	if v1 == p16 and IsSubsetOfLanesFunction(NoLanes, p17) then
-		if A == 4 or A == 3 and IncludesOnlyRetriesFunction(NoLanes) and NowFunction() - v4 < 500 then
-			Data.prepareFreshStack(p16, ReactFiberLaneModule.NoLanes)
+		if v2 == 4 or v2 == 3 and IncludesOnlyRetriesFunction(NoLanes) and NowFunction() - v5 < 500 then
+			config1.prepareFreshStack(p16, ReactFiberLaneModule.NoLanes)
 		else
 			NoLanes3 = MergeLanesFunction(NoLanes3, p17)
 		end
 	end
 	Callback(p16, RequestEventTimeResult)
-	Data.schedulePendingInteractions(p16, p17)
+	config1.schedulePendingInteractions(p16, p17)
 end
 
 function retryTimedOutBoundary(p16, NoLane)
-	-- upvalues: ReactFiberLaneModule (copy), Module (copy), Data (copy), MarkRootUpdatedFunction (copy), Callback (ref)
+	-- upvalues: ReactFiberLaneModule (copy), ReactFiberWorkLoopModule (copy), config1 (copy), MarkRootUpdatedFunction (copy), Callback (ref)
 	if NoLane == ReactFiberLaneModule.NoLane then
 		NoLane = requestRetryLane(p16)
 	end
-	local RequestEventTimeResult = Module.requestEventTime()
-	local MarkUpdateLaneFromFiberToRootResult = Data.markUpdateLaneFromFiberToRoot(p16, NoLane)
+	local RequestEventTimeResult = ReactFiberWorkLoopModule.requestEventTime()
+	local MarkUpdateLaneFromFiberToRootResult = config1.markUpdateLaneFromFiberToRoot(p16, NoLane)
 	
 	if MarkUpdateLaneFromFiberToRootResult ~= nil then
 		MarkRootUpdatedFunction(MarkUpdateLaneFromFiberToRootResult, NoLane, RequestEventTimeResult)
 		Callback(MarkUpdateLaneFromFiberToRootResult, RequestEventTimeResult)
-		Data.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, NoLane)
+		config1.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, NoLane)
 	end
 end
 
-function Module.resolveRetryWakeable(p16, p17)
+function ReactFiberWorkLoopModule.resolveRetryWakeable(p16, p17)
 	-- upvalues: ReactFiberLaneModule (copy)
 	local NoLane = ReactFiberLaneModule.NoLane
 	local StateNode = p16.stateNode
@@ -2216,26 +2236,26 @@ function Module.resolveRetryWakeable(p16, p17)
 	retryTimedOutBoundary(p16, NoLane)
 end
 
-function jnd(A: number): number
-	return if A < 120 then 120 elseif A < 480 then 480 elseif A < 1080 then 1080 elseif A < 1920 then 1920 elseif A < 3000 then 3000 elseif A < 4320 then 4320 else math.ceil(A / 1960) * 1960
+function jnd(p16: number): number
+	return if p16 < 120 then 120 elseif p16 < 480 then 480 elseif p16 < 1080 then 1080 elseif p16 < 1920 then 1920 elseif p16 < 3000 then 3000 elseif p16 < 4320 then 4320 else math.ceil(p16 / 1960) * 1960
 end
 
-function Data.checkForNestedUpdates()
-	-- upvalues: Count (ref), v8 (ref), InvariantFunction (copy), Dev (copy), Count1 (ref), Console (copy)
+function config1.checkForNestedUpdates()
+	-- upvalues: Count (ref), v10 (ref), InvariantFunction (copy), DEV (copy), Count1 (ref), Console (copy)
 	if Count > 50 then
 		Count = 0
-		v8 = nil
+		v10 = nil
 		InvariantFunction(false, "Maximum update depth exceeded. This can happen when a component repeatedly calls setState inside componentWillUpdate or componentDidUpdate. React limits the number of nested updates to prevent infinite loops.")
 	end
-	if Dev and Count1 > 50 then
+	if DEV and Count1 > 50 then
 		Count1 = 0
 		Console.error("Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render.")
 	end
 end
 
 function flushRenderPhaseStrictModeWarningsInDEV()
-	-- upvalues: Dev (copy), ReactStrictModeWarningsNewModule (copy), ReactFeatureFlags (copy)
-	if Dev then
+	-- upvalues: DEV (copy), ReactStrictModeWarningsNewModule (copy), ReactFeatureFlags (copy)
+	if DEV then
 		ReactStrictModeWarningsNewModule.flushLegacyContextWarning()
 		
 		if ReactFeatureFlags.warnAboutDeprecatedLifecycles then
@@ -2245,8 +2265,8 @@ function flushRenderPhaseStrictModeWarningsInDEV()
 end
 
 function commitDoubleInvokeEffectsInDEV(p16, p17)
-	-- upvalues: Dev (copy), EnableDoubleInvokingEffects (copy), SetCurrentFiberFunction (copy), ReactFiberFlagsModule (copy), InvokeLayoutEffectUnmountInDEV (copy), InvokePassiveEffectUnmountInDEV (copy), InvokeLayoutEffectMountInDEV (copy), InvokePassiveEffectMountInDEV (copy), ResetCurrentFiberFunction (copy)
-	if Dev and EnableDoubleInvokingEffects then
+	-- upvalues: DEV (copy), EnableDoubleInvokingEffects (copy), SetCurrentFiberFunction (copy), ReactFiberFlagsModule (copy), InvokeLayoutEffectUnmountInDEV (copy), InvokePassiveEffectUnmountInDEV (copy), InvokeLayoutEffectMountInDEV (copy), InvokePassiveEffectMountInDEV (copy), ResetCurrentFiberFunction (copy)
+	if DEV and EnableDoubleInvokingEffects then
 		SetCurrentFiberFunction(p16)
 		invokeEffectsInDev(p16, ReactFiberFlagsModule.MountLayoutDev, InvokeLayoutEffectUnmountInDEV)
 		
@@ -2263,8 +2283,8 @@ function commitDoubleInvokeEffectsInDEV(p16, p17)
 end
 
 function invokeEffectsInDev(Sibling, Mask: number, Callback: (any) -> ())
-	-- upvalues: Dev (copy), EnableDoubleInvokingEffects (copy), ReactFiberFlagsModule (copy)
-	if Dev and EnableDoubleInvokingEffects then
+	-- upvalues: DEV (copy), EnableDoubleInvokingEffects (copy), ReactFiberFlagsModule (copy)
+	if DEV and EnableDoubleInvokingEffects then
 		local Sibling1 = Sibling
 		while Sibling1 ~= nil do
 			if Sibling1.child ~= nil and bit32.band(Sibling1.subtreeFlags, Mask) ~= ReactFiberFlagsModule.NoFlags then
@@ -2278,11 +2298,11 @@ function invokeEffectsInDev(Sibling, Mask: number, Callback: (any) -> ())
 	end
 end
 
-local Map = nil
+local Config = nil
 
-function Data.warnAboutUpdateOnNotYetMountedFiberInDEV(p16)
-	-- upvalues: Dev (copy), Bits (ref), ReactTypeOfModeModule (copy), ReactWorkTagsModule (copy), GetComponentNameFunction (copy), Map (ref), ReactCurrentFiberModule (copy), SetCurrentFiberFunction (copy), Console (copy), ResetCurrentFiberFunction (copy)
-	if Dev then
+function config1.warnAboutUpdateOnNotYetMountedFiberInDEV(p16)
+	-- upvalues: DEV (copy), Bits (ref), ReactTypeOfModeModule (copy), ReactWorkTagsModule (copy), GetComponentNameFunction (copy), Config (ref), ReactCurrentFiberModule (copy), SetCurrentFiberFunction (copy), Console (copy), ResetCurrentFiberFunction (copy)
+	if DEV then
 		if bit32.band(Bits, 16) ~= 0 then return end
 		if bit32.band(p16.mode, (bit32.bor(ReactTypeOfModeModule.BlockingMode, ReactTypeOfModeModule.ConcurrentMode))) == 0 then return end
 		local Tag = p16.tag
@@ -2290,11 +2310,11 @@ function Data.warnAboutUpdateOnNotYetMountedFiberInDEV(p16)
 		if Tag ~= ReactWorkTagsModule.IndeterminateComponent and Tag ~= ReactWorkTagsModule.HostRoot and Tag ~= ReactWorkTagsModule.ClassComponent and Tag ~= ReactWorkTagsModule.FunctionComponent and Tag ~= ReactWorkTagsModule.ForwardRef and Tag ~= ReactWorkTagsModule.MemoComponent and Tag ~= ReactWorkTagsModule.SimpleMemoComponent and Tag ~= ReactWorkTagsModule.Block then return end
 		local ComponentName = GetComponentNameFunction(p16.type) or "ReactComponent"
 		
-		if Map == nil then
-			Map = { [ComponentName] = true }
+		if Config == nil then
+			Config = { [ComponentName] = true }
 		else
-			if Map[ComponentName] then return end
-			Map[ComponentName] = true
+			if Config[ComponentName] then return end
+			Config[ComponentName] = true
 		end
 		local Current = ReactCurrentFiberModule.current
 		local Success, Result = pcall(function()
@@ -2314,9 +2334,9 @@ function Data.warnAboutUpdateOnNotYetMountedFiberInDEV(p16)
 	end
 end
 
-if Dev and ReactFeatureFlags.replayFailedUnitOfWorkWithInvokeGuardedCallback then
-	function Data.beginWork(Alternate, p16, SubtreeRenderLanes)
-		-- upvalues: ReactFiberNewModule (copy), BeginWork (copy), DescribeError (copy), ResetContextDependenciesFunction (copy), Config (copy), ReactFiberHooksNewModule (ref), UnwindInterruptedWorkFunction (copy), ReactFeatureFlags (copy), ReactTypeOfModeModule (copy), ReactProfilerTimerNewModule (copy), InvokeGuardedCallbackFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy)
+if DEV and ReactFeatureFlags.replayFailedUnitOfWorkWithInvokeGuardedCallback then
+	function config1.beginWork(Alternate, p16, SubtreeRenderLanes)
+		-- upvalues: ReactFiberNewModule (copy), BeginWork (copy), DescribeError (copy), ResetContextDependenciesFunction (copy), config (copy), ReactFiberHooksNewModule (ref), UnwindInterruptedWorkFunction (copy), ReactFeatureFlags (copy), ReactTypeOfModeModule (copy), ReactProfilerTimerNewModule (copy), InvokeGuardedCallbackFunction (copy), HasCaughtErrorFunction (copy), ClearCaughtErrorFunction (copy)
 		local AssignFiberPropertiesInDEVResult = ReactFiberNewModule.assignFiberPropertiesInDEV(nil, p16)
 		local Success, Result = xpcall(BeginWork, DescribeError, Alternate, p16, SubtreeRenderLanes)
 		
@@ -2326,13 +2346,13 @@ if Dev and ReactFeatureFlags.replayFailedUnitOfWorkWithInvokeGuardedCallback the
 			end
 			ResetContextDependenciesFunction()
 			
-			if not Config.resetHooksAfterThrowRef then
+			if not config.resetHooksAfterThrowRef then
 				ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-				Config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
-				Config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
-				Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
+				config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
+				config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
+				config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
 			end
-			local _ = Config.resetHooksAfterThrowRef()
+			local _ = config.resetHooksAfterThrowRef()
 			UnwindInterruptedWorkFunction(p16)
 			ReactFiberNewModule.assignFiberPropertiesInDEV(p16, AssignFiberPropertiesInDEVResult)
 			
@@ -2351,27 +2371,29 @@ if Dev and ReactFeatureFlags.replayFailedUnitOfWorkWithInvokeGuardedCallback the
 		return Result
 	end
 else
-	Data.beginWork = BeginWork
+	config1.beginWork = BeginWork
 end
 local Flag3 = false
-local T = if Dev then {} else nil
+local T = if DEV then {} else nil
 
-function Data.warnAboutRenderPhaseUpdatesInDEV(p16)
-	-- upvalues: Dev (copy), ReactCurrentFiberModule (copy), Bits (ref), Config (copy), ReactFiberHooksNewModule (ref), ReactWorkTagsModule (copy), WorkInProgress (ref), GetComponentNameFunction (copy), T (ref), Console (copy), Flag3 (ref)
-	if Dev and ReactCurrentFiberModule.isRendering and bit32.band(Bits, 16) ~= 0 then
-		if not Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef then
+function config1.warnAboutRenderPhaseUpdatesInDEV(p16)
+	-- upvalues: DEV (copy), ReactCurrentFiberModule (copy), Bits (ref), config (copy), ReactFiberHooksNewModule (ref), ReactWorkTagsModule (copy), WorkInProgress (ref), GetComponentNameFunction (copy), T (ref), Console (copy), Flag3 (ref)
+	if DEV and ReactCurrentFiberModule.isRendering and bit32.band(Bits, 16) ~= 0 then
+		if not config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef then
 			ReactFiberHooksNewModule = require(script.Parent["ReactFiberHooks.new"])
-			Config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
-			Config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
-			Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
+			config.resetHooksAfterThrowRef = ReactFiberHooksNewModule.resetHooksAfterThrow
+			config.ContextOnlyDispatcherRef = ReactFiberHooksNewModule.ContextOnlyDispatcher
+			config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef = ReactFiberHooksNewModule.getIsUpdatingOpaqueValueInRenderPhaseInDEV
 		end
-		if not Config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef() then
+		if not config.getIsUpdatingOpaqueValueInRenderPhaseInDEVRef() then
 			if p16.tag == ReactWorkTagsModule.FunctionComponent or p16.tag == ReactWorkTagsModule.ForwardRef or p16.tag == ReactWorkTagsModule.SimpleMemoComponent then
 				local ComponentName = WorkInProgress and GetComponentNameFunction(WorkInProgress.type) or "Unknown"
 				
 				if T[ComponentName] == nil then
 					T[ComponentName] = true
 					Console.error("Cannot update a component (`%s`) while rendering a different component (`%s`). To locate the bad setState() call inside `%s`, follow the stack trace as described in https://reactjs.org/link/setstate-in-render", GetComponentNameFunction(p16.type) or "Unknown", ComponentName, ComponentName)
+					
+					return
 				end
 			elseif p16.tag == ReactWorkTagsModule.ClassComponent and not Flag3 then
 				Console.error("Cannot update during an existing state transition (such as within `render`). Render methods should be a pure function of props and state.")
@@ -2381,11 +2403,11 @@ function Data.warnAboutRenderPhaseUpdatesInDEV(p16)
 	end
 end
 
-Module.IsThisRendererActing = { current = false }
+ReactFiberWorkLoopModule.IsThisRendererActing = { current = false }
 
-function Module.warnIfNotScopedWithMatchingAct(p16)
-	-- upvalues: Dev (copy), ReactFiberHostConfigModule (copy), IsSomeRendererActing (copy), Module (copy), ReactCurrentFiberModule (copy), SetCurrentFiberFunction (copy), Console (copy), ResetCurrentFiberFunction (copy)
-	if Dev and ReactFiberHostConfigModule.warnsIfNotActing == true and IsSomeRendererActing.current == true and Module.IsThisRendererActing.current ~= true then
+function ReactFiberWorkLoopModule.warnIfNotScopedWithMatchingAct(p16)
+	-- upvalues: DEV (copy), ReactFiberHostConfigModule (copy), IsSomeRendererActing (copy), ReactFiberWorkLoopModule (copy), ReactCurrentFiberModule (copy), SetCurrentFiberFunction (copy), Console (copy), ResetCurrentFiberFunction (copy)
+	if DEV and ReactFiberHostConfigModule.warnsIfNotActing == true and IsSomeRendererActing.current == true and ReactFiberWorkLoopModule.IsThisRendererActing.current ~= true then
 		local Current = ReactCurrentFiberModule.current
 		local Success, Result = pcall(function()
 			-- upvalues: SetCurrentFiberFunction (upval), p16 (copy), Console (upval)
@@ -2404,16 +2426,16 @@ function Module.warnIfNotScopedWithMatchingAct(p16)
 	end
 end
 
-function Module.warnIfNotCurrentlyActingEffectsInDEV(p16)
-	-- upvalues: Dev (copy), ReactFiberHostConfigModule (copy), ReactTypeOfModeModule (copy), IsSomeRendererActing (copy), Module (copy), Console (copy), GetComponentNameFunction (copy)
-	if Dev and ReactFiberHostConfigModule.warnsIfNotActing == true and bit32.band(p16.mode, ReactTypeOfModeModule.StrictMode) ~= ReactTypeOfModeModule.NoMode and IsSomeRendererActing.current == false and Module.IsThisRendererActing.current == false then
+function ReactFiberWorkLoopModule.warnIfNotCurrentlyActingEffectsInDEV(p16)
+	-- upvalues: DEV (copy), ReactFiberHostConfigModule (copy), ReactTypeOfModeModule (copy), IsSomeRendererActing (copy), ReactFiberWorkLoopModule (copy), Console (copy), GetComponentNameFunction (copy)
+	if DEV and ReactFiberHostConfigModule.warnsIfNotActing == true and bit32.band(p16.mode, ReactTypeOfModeModule.StrictMode) ~= ReactTypeOfModeModule.NoMode and IsSomeRendererActing.current == false and ReactFiberWorkLoopModule.IsThisRendererActing.current == false then
 		Console.error("An update to %s ran an effect, but was not wrapped in act(...).\n\nWhen testing, code that causes React state updates should be wrapped into act(...):\n\nact(function()\n  --[[ fire events that update state ]]\nend)\n--[[ assert on the output ]]\n\nThis ensures that you're testing the behavior the user would see in the real client. Learn more at https://reactjs.org/link/wrap-tests-with-act", GetComponentNameFunction(p16.type))
 	end
 end
 
-function Module.warnIfNotCurrentlyActingUpdatesInDEV(p16)
-	-- upvalues: Dev (copy), ReactFiberHostConfigModule (copy), Bits (ref), IsSomeRendererActing (copy), Module (copy), Current (copy), SetCurrentFiberFunction (copy), Console (copy), GetComponentNameFunction (copy), ResetCurrentFiberFunction (copy)
-	if Dev and ReactFiberHostConfigModule.warnsIfNotActing == true and Bits == 0 and IsSomeRendererActing.current == false and Module.IsThisRendererActing.current == false then
+function ReactFiberWorkLoopModule.warnIfNotCurrentlyActingUpdatesInDEV(p16)
+	-- upvalues: DEV (copy), ReactFiberHostConfigModule (copy), Bits (ref), IsSomeRendererActing (copy), ReactFiberWorkLoopModule (copy), Current (copy), SetCurrentFiberFunction (copy), Console (copy), GetComponentNameFunction (copy), ResetCurrentFiberFunction (copy)
+	if DEV and ReactFiberHostConfigModule.warnsIfNotActing == true and Bits == 0 and IsSomeRendererActing.current == false and ReactFiberWorkLoopModule.IsThisRendererActing.current == false then
 		local Success, Result = pcall(function()
 			-- upvalues: SetCurrentFiberFunction (upval), p16 (copy), Console (upval), GetComponentNameFunction (upval)
 			SetCurrentFiberFunction(p16)
@@ -2431,33 +2453,35 @@ function Module.warnIfNotCurrentlyActingUpdatesInDEV(p16)
 	end
 end
 
-local Enabled = false
+local Enabled1 = false
 
-function Module.warnIfUnmockedScheduler(p16)
-	-- upvalues: Dev (copy), Enabled (ref), SchedulerModule (copy), ReactTypeOfModeModule (copy), Console (copy), ReactFeatureFlags (copy)
-	if Dev and Enabled == false and SchedulerModule.unstable_flushAllWithoutAsserting == nil then
+function ReactFiberWorkLoopModule.warnIfUnmockedScheduler(p16)
+	-- upvalues: DEV (copy), Enabled1 (ref), SchedulerModule (copy), ReactTypeOfModeModule (copy), Console (copy), ReactFeatureFlags (copy)
+	if DEV and Enabled1 == false and SchedulerModule.unstable_flushAllWithoutAsserting == nil then
 		if bit32.band(p16.mode, ReactTypeOfModeModule.BlockingMode) ~= 0 or bit32.band(p16.mode, ReactTypeOfModeModule.ConcurrentMode) ~= 0 then
-			Enabled = true
+			Enabled1 = true
 			Console.error("In Concurrent or Sync modes, the 'scheduler' module needs to be mocked to guarantee consistent behaviour across tests and client application. For example, with Jest: \njest.mock('scheduler', function() return require(Packages.Scheduler).unstable_mock end)\n\nFor more info, visit https://reactjs.org/link/mock-scheduler")
 			
 			return
 		end
 		if ReactFeatureFlags.warnAboutUnmockedScheduler == true then
-			Enabled = true
+			Enabled1 = true
 			Console.error("Starting from React v18, the 'scheduler' module will need to be mocked to guarantee consistent behaviour across tests and client applications. For example, with Jest: \njest.mock('scheduler', function() return require(Packages.Scheduler).unstable_mock end)\n\nFor more info, visit https://reactjs.org/link/mock-scheduler")
 		end
 	end
 end
 
-function computeThreadID(p16, Scale: number): number
-	return Scale * 1000 + p16.interactionThreadID
+function computeThreadID(p16, p17: number): number
+	return p17 * 1000 + p16.interactionThreadID
 end
 
-function Module.markSpawnedWork(p16)
+function ReactFiberWorkLoopModule.markSpawnedWork(p16)
 	-- upvalues: ReactFeatureFlags (copy), List (ref)
 	if not ReactFeatureFlags.enableSchedulerTracing then return end
 	if List == nil then
 		List = { p16 }
+		
+		return
 	else
 		table.insert(List, p16)
 	end
@@ -2473,8 +2497,8 @@ function scheduleInteractions(p16, p17, List)
 		if GetResult == nil then
 			PendingInteractionMap:set(p17, Set.new(List))
 			
-			for _, Value in List do
-				Value.__count += 1
+			for _, value in List do
+				value.__count += 1
 			end
 		else
 			List:forEach(function(p18)
@@ -2493,14 +2517,16 @@ function scheduleInteractions(p16, p17, List)
 	end
 end
 
-function Data.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane)
+function config1.schedulePendingInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane)
 	-- upvalues: ReactFeatureFlags (copy), InteractionsRef (copy)
 	if ReactFeatureFlags.enableSchedulerTracing then
 		scheduleInteractions(MarkUpdateLaneFromFiberToRootResult, SyncLane, InteractionsRef.current)
+		
+		return
 	end
 end
 
-function Data.startWorkOnPendingInteractions(p18, SubtreeRenderLanes)
+function config1.startWorkOnPendingInteractions(p18, SubtreeRenderLanes)
 	-- upvalues: ReactFeatureFlags (copy), Set (copy), IncludesSomeLaneFunction (copy), SubscriberRef (copy), DescribeError (copy), ScheduleCallbackFunction (copy), ImmediatePriority (copy)
 	if not ReactFeatureFlags.enableSchedulerTracing then return end
 	local NewSet = Set.new()
@@ -2531,17 +2557,17 @@ function Data.startWorkOnPendingInteractions(p18, SubtreeRenderLanes)
 	end
 end
 
-function Data.finishPendingInteractions(p18, FinishedLanes)
+function config1.finishPendingInteractions(p18, FinishedLanes)
 	-- upvalues: ReactFeatureFlags (copy), SubscriberRef (copy), DescribeError (copy), IncludesSomeLaneFunction (copy), ScheduleCallbackFunction (copy), ImmediatePriority (copy)
 	if not ReactFeatureFlags.enableSchedulerTracing then return end
 	local PendingLanes = p18.pendingLanes
 	local Current = nil
-	local Enabled = true
-	local v21 = nil
+	local v23 = true
+	local v24 = nil
 	
 	if Current ~= nil and p18.memoizedInteractions.size > 0 then
 		Current = SubscriberRef.current
-		Enabled, v326 = xpcall(Current.onWorkStopped, DescribeError, p18.memoizedInteractions, (computeThreadID(p18, FinishedLanes)))
+		v23, v319 = xpcall(Current.onWorkStopped, DescribeError, p18.memoizedInteractions, (computeThreadID(p18, FinishedLanes)))
 	end
 	local PendingInteractionMap = p18.pendingInteractionMap
 	PendingInteractionMap:forEach(function(p19, p20)
@@ -2566,10 +2592,10 @@ function Data.finishPendingInteractions(p18, FinishedLanes)
 		end
 	end)
 	
-	if not Enabled then
+	if not v23 then
 		ScheduleCallbackFunction(ImmediatePriority, function()
-			-- upvalues: v21 (ref)
-			error(v21)
+			-- upvalues: v24 (ref)
+			error(v24)
 		end)
 	end
 end
@@ -2580,14 +2606,14 @@ local UnstableFlushAllWithoutAsserting = SchedulerModule.unstable_flushAllWithou
 local IsFunction = typeof(UnstableFlushAllWithoutAsserting) == "function"
 
 local function flushActWork()
-	-- upvalues: UnstableFlushAllWithoutAsserting (copy), Flag4 (ref), DescribeError (copy), Module (copy)
+	-- upvalues: UnstableFlushAllWithoutAsserting (copy), Flag4 (ref), DescribeError (copy), ReactFiberWorkLoopModule (copy)
 	if UnstableFlushAllWithoutAsserting == nil then
 		local Flag: boolean = Flag4
 		Flag4 = true
 		local Success1, Result1 = xpcall(function(): boolean
-			-- upvalues: Module (upval)
+			-- upvalues: ReactFiberWorkLoopModule (upval)
 			local Flag = false
-			while Module.flushPassiveEffects() do
+			while ReactFiberWorkLoopModule.flushPassiveEffects() do
 				Flag = true
 			end
 			return Flag
@@ -2598,6 +2624,8 @@ local function flushActWork()
 			return Result1
 		else
 			error(Result1)
+			
+			return
 		end
 	else
 		local Flag: boolean = Flag4
@@ -2622,6 +2650,8 @@ local function flushWorkAndMicroTasks(Callback: (any) -> ())
 			-- upvalues: flushActWork (upval), flushWorkAndMicroTasks (upval), Callback (copy)
 			if flushActWork() then
 				flushWorkAndMicroTasks(Callback)
+				
+				return
 			else
 				Callback()
 			end
@@ -2632,99 +2662,149 @@ local function flushWorkAndMicroTasks(Callback: (any) -> ())
 	end
 end
 
-function Module.act(p18)
-	-- upvalues: Dev (copy), ReactGlobalsModule (copy), Enabled1 (ref), Console (copy), Count2 (ref), IsSomeRendererActing (copy), Module (copy), Flag5 (ref), DescribeError (copy), PromiseModule (copy), IsFunction (copy), flushWorkAndMicroTasks (copy), flushActWork (copy)
-	if not Dev and not ReactGlobalsModule.__ROACT_17_MOCK_SCHEDULER__ and Enabled1 == false then
-		Enabled1 = true
+function ReactFiberWorkLoopModule.act(p18)
+	-- upvalues: DEV (copy), ReactGlobalsModule (copy), Enabled (ref), Console (copy), Count2 (ref), IsSomeRendererActing (copy), ReactFiberWorkLoopModule (copy), Flag5 (ref), DescribeError (copy), PromiseModule (copy), IsFunction (copy), flushWorkAndMicroTasks (copy), flushActWork (copy)
+	if not DEV and not ReactGlobalsModule.__ROACT_17_MOCK_SCHEDULER__ and Enabled == false then
+		Enabled = true
 		Console.error("act(...) is not supported in production builds of React, and might not behave as expected.")
 	end
 	local Count: number = Count2
 	Count2 += 1
 	local Current = IsSomeRendererActing.current
-	local Current1 = Module.IsThisRendererActing.current
+	local Current1 = ReactFiberWorkLoopModule.IsThisRendererActing.current
 	local Flag: boolean = Flag5
 	IsSomeRendererActing.current = true
-	Module.IsThisRendererActing.current = true
+	ReactFiberWorkLoopModule.IsThisRendererActing.current = true
 	Flag5 = true
 	
-	local function onDone() --[[ Line: 4338 | Recovered 6 calls inlined by the compiler ]]
-		-- upvalues: Count2 (upval), IsSomeRendererActing (upval), Current (copy), Module (upval), Current1 (copy), Flag5 (upval), Flag (copy), Dev (upval), Count (copy), Console (upval)
+	local function _()
+		-- upvalues: Count2 (upval), IsSomeRendererActing (upval), Current (copy), ReactFiberWorkLoopModule (upval), Current1 (copy), Flag5 (upval), Flag (copy), DEV (upval), Count (copy), Console (upval)
 		Count2 -= 1
 		IsSomeRendererActing.current = Current
-		Module.IsThisRendererActing.current = Current1
+		ReactFiberWorkLoopModule.IsThisRendererActing.current = Current1
 		Flag5 = Flag
 		
-		if Dev and Count < Count2 then
+		if DEV and Count < Count2 then
 			Console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. ")
 		end
 	end
 	
-	local Success, Result = xpcall(Module.batchedUpdates, DescribeError, p18)
+	local Success, Result = xpcall(ReactFiberWorkLoopModule.batchedUpdates, DescribeError, p18)
 	
 	if not Success then
-		onDone()
+		Count2 -= 1
+		IsSomeRendererActing.current = Current
+		ReactFiberWorkLoopModule.IsThisRendererActing.current = Current1
+		Flag5 = Flag
+		
+		if DEV and Count < Count2 then
+			Console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. ")
+		end
 		error(Result)
 	end
 	if Result == nil or typeof(Result) ~= "table" or typeof(Result.andThen) ~= "function" then
-		if Dev and Result ~= nil then
-			Console.error("The callback passed to act(...) function must return nil, or a Promise. You returned %s", (tostring(Result)))
+		local Enabled1 = DEV
+		
+		if Enabled1 and Result ~= nil then
+			Enabled1 = Console
+			Enabled1 = Enabled1.error
+			Enabled1("The callback passed to act(...) function must return nil, or a Promise. You returned %s", (tostring(Result)))
 		end
-		local Success1, Result1 = xpcall(function()
-			-- upvalues: Count2 (upval), IsFunction (upval), Current (copy), flushActWork (upval), IsSomeRendererActing (upval), Module (upval), Current1 (copy), Flag5 (upval), Flag (copy), Dev (upval), Count (copy), Console (upval), onDone (copy)
+		Enabled1 = xpcall
+		local CallbackResult, CallbackResult2 = Enabled1(function()
+			-- upvalues: Count2 (upval), IsFunction (upval), Current (copy), flushActWork (upval), IsSomeRendererActing (upval), ReactFiberWorkLoopModule (upval), Current1 (copy), Flag5 (upval), Flag (copy), DEV (upval), Count (copy), Console (upval)
 			if Count2 == 1 and (IsFunction == false or Current == false) then
 				flushActWork()
 			end
-			onDone()
+			Count2 -= 1
+			IsSomeRendererActing.current = Current
+			ReactFiberWorkLoopModule.IsThisRendererActing.current = Current1
+			Flag5 = Flag
+			
+			if DEV and Count < Count2 then
+				Console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. ")
+			end
 		end, DescribeError)
 		
-		if not Success1 then
-			onDone()
-			error(Result1)
+		if not CallbackResult then
+			Count2 -= 1
+			IsSomeRendererActing.current = Current
+			ReactFiberWorkLoopModule.IsThisRendererActing.current = Current1
+			Flag5 = Flag
+			
+			if DEV and Count < Count2 then
+				Console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. ")
+			end
+			error(CallbackResult2)
 		end
 		return {
 			andThen = function(_, Callback: () -> (), _)
-				-- upvalues: Dev (upval), Console (upval)
-				if Dev then
+				-- upvalues: DEV (upval), Console (upval)
+				if DEV then
 					Console.error("Do not await the result of calling act(...) with sync logic, it is not a Promise.")
 				end
 				Callback()
 			end
 		}
 	else
-		local Enabled = false
+		local Enabled1 = false
 		
-		if Dev and typeof(PromiseModule) ~= nil then
+		if DEV and typeof(PromiseModule) ~= nil then
 			PromiseModule.resolve():andThen(function() end):andThen(function()
-				-- upvalues: Enabled (ref), Console (upval)
-				if Enabled == false then
+				-- upvalues: Enabled1 (ref), Console (upval)
+				if Enabled1 == false then
 					Console.error("You called act(Promise.new(function() --[[ ... ]] end)) without :await() or :expect(). This could lead to unexpected testing behaviour, interleaving multiple act calls and mixing their scopes. You should - act(function() Promise.new(function() --[[ ... ]] end):await() end);")
 				end
 			end)
 		end
 		return {
 			andThen = function(_, Callback, Callback1)
-				-- upvalues: Enabled (ref), Result (copy), Count2 (upval), IsFunction (upval), Current (copy), IsSomeRendererActing (upval), Module (upval), Current1 (copy), Flag5 (upval), Flag (copy), Dev (upval), Count (copy), Console (upval), flushWorkAndMicroTasks (upval), onDone (copy)
-				Enabled = true
+				-- upvalues: Enabled1 (ref), Result (copy), Count2 (upval), IsFunction (upval), Current (copy), IsSomeRendererActing (upval), ReactFiberWorkLoopModule (upval), Current1 (copy), Flag5 (upval), Flag (copy), DEV (upval), Count (copy), Console (upval), flushWorkAndMicroTasks (upval)
+				Enabled1 = true
 				
 				return Result:andThen(function()
-					-- upvalues: Count2 (upval), IsFunction (upval), Current (upval), IsSomeRendererActing (upval), Module (upval), Current1 (upval), Flag5 (upval), Flag (upval), Dev (upval), Count (upval), Console (upval), Callback (copy), flushWorkAndMicroTasks (upval), Callback1 (copy), onDone (upval)
-					if Count2 > 1 or IsFunction == true and Current == true then
-						onDone()
-						Callback()
-					else
+					-- upvalues: Count2 (upval), IsFunction (upval), Current (upval), IsSomeRendererActing (upval), ReactFiberWorkLoopModule (upval), Current1 (upval), Flag5 (upval), Flag (upval), DEV (upval), Count (upval), Console (upval), Callback (copy), flushWorkAndMicroTasks (upval), Callback1 (copy)
+					if Count2 <= 1 and (IsFunction ~= true or Current ~= true) then
 						flushWorkAndMicroTasks(function(p19)
-							-- upvalues: Count2 (upval), IsSomeRendererActing (upval), Current (upval), Module (upval), Current1 (upval), Flag5 (upval), Flag (upval), Dev (upval), Count (upval), Console (upval), Callback1 (upval), Callback (upval), onDone (upval)
-							onDone()
+							-- upvalues: Count2 (upval), IsSomeRendererActing (upval), Current (upval), ReactFiberWorkLoopModule (upval), Current1 (upval), Flag5 (upval), Flag (upval), DEV (upval), Count (upval), Console (upval), Callback1 (upval), Callback (upval)
+							Count2 -= 1
+							IsSomeRendererActing.current = Current
+							ReactFiberWorkLoopModule.IsThisRendererActing.current = Current1
+							Flag5 = Flag
+							
+							if DEV and Count < Count2 then
+								Console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. ")
+							end
 							if p19 then
 								Callback1(p19)
+								
+								return
 							else
 								Callback()
 							end
 						end)
+						
+						return
 					end
+					Count2 -= 1
+					IsSomeRendererActing.current = Current
+					ReactFiberWorkLoopModule.IsThisRendererActing.current = Current1
+					Flag5 = Flag
+					
+					if DEV and Count < Count2 then
+						Console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. ")
+					end
+					Callback()
 				end, function(p19)
-					-- upvalues: Count2 (upval), IsSomeRendererActing (upval), Current (upval), Module (upval), Current1 (upval), Flag5 (upval), Flag (upval), Dev (upval), Count (upval), Console (upval), Callback1 (copy), onDone (upval)
-					onDone()
+					-- upvalues: Count2 (upval), IsSomeRendererActing (upval), Current (upval), ReactFiberWorkLoopModule (upval), Current1 (upval), Flag5 (upval), Flag (upval), DEV (upval), Count (upval), Console (upval), Callback1 (copy)
+					Count2 -= 1
+					IsSomeRendererActing.current = Current
+					ReactFiberWorkLoopModule.IsThisRendererActing.current = Current1
+					Flag5 = Flag
+					
+					if DEV and Count < Count2 then
+						Console.error("You seem to have overlapping act() calls, this is not supported. Be sure to await previous act() calls before making a new one. ")
+					end
 					Callback1(p19)
 				end)
 			end
@@ -2732,14 +2812,14 @@ function Module.act(p18)
 	end
 end
 
-function Data.detachFiberAfterEffects(Alternate)
-	-- upvalues: EnableNewTreeCleanupPath (copy), Data (copy), DeletedTreeCleanUpLevel (copy), Dev (copy)
+function config1.detachFiberAfterEffects(Alternate)
+	-- upvalues: EnableNewTreeCleanupPath (copy), config1 (copy), DeletedTreeCleanUpLevel (copy), DEV (copy)
 	if EnableNewTreeCleanupPath then
 		local Alternate1 = Alternate.alternate
 		
 		if Alternate1 ~= nil then
 			Alternate.alternate = nil
-			Data.detachFiberAfterEffects(Alternate1)
+			config1.detachFiberAfterEffects(Alternate1)
 		end
 	end
 	if EnableNewTreeCleanupPath and DeletedTreeCleanUpLevel >= 2 then
@@ -2747,7 +2827,7 @@ function Data.detachFiberAfterEffects(Alternate)
 		Alternate.deletions = nil
 		Alternate.sibling = nil
 		
-		if Dev then
+		if DEV then
 			Alternate._debugOwner = nil
 		end
 		if DeletedTreeCleanUpLevel >= 3 then
@@ -2770,10 +2850,12 @@ function Data.detachFiberAfterEffects(Alternate)
 		Alternate.stateNode = nil
 		Alternate.updateQueue = nil
 		
-		if Dev then
+		if DEV then
 			Alternate._debugOwner = nil
+			
+			return
 		end
 	end
 end
 
-return Module
+return ReactFiberWorkLoopModule

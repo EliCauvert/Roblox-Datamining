@@ -1,25 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.6ms ]]
-
-local TypeRobloxModule = require(script.Parent.Parent["Type.roblox"])
-local Module = {}
-local Metatable = {
+﻿local TypeRobloxModule = require(script.Parent.Parent["Type.roblox"])
+local ChangeModule = {}
+local config = {
 	__tostring = function(p1): string
 		return string.format("RoactHostChangeEvent(%s)", p1.name)
 	end
 }
-setmetatable(Module, {
+setmetatable(ChangeModule, {
 	__index = function(_, Name)
-		-- upvalues: TypeRobloxModule (copy), Metatable (copy), Module (copy)
-		local Map = {
+		-- upvalues: TypeRobloxModule (copy), config (copy), ChangeModule (copy)
+		local config1 = {
 			[TypeRobloxModule] = TypeRobloxModule.HostChangeEvent,
 			name = Name
 		}
-		setmetatable(Map, Metatable)
-		Module[Name] = Map
+		setmetatable(config1, config)
+		ChangeModule[Name] = config1
 		
-		return Map
+		return config1
 	end
 })
 
-return Module
+return ChangeModule

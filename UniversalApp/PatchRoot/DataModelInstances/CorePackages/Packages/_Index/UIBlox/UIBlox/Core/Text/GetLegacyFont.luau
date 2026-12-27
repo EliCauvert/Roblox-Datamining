@@ -1,20 +1,17 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Unknowns = {}
+﻿local Unknowns = {}
 local Family = Font.fromEnum(Enum.Font.Cartoon).Family
 local ComicNeueFontFamily = require(script.Parent.Parent.Parent.App.Style.Constants).ComicNeueFontFamily
 
-local function getFaceKey(Unknown): string --[[ Line: 8 | Recovered 2 calls inlined by the compiler ]]
-	return `{Unknown.Family}|{Unknown.Weight.Value}|{Unknown.Style.Value}`
+local function _(p1): string
+	return `{p1.Family}|{p1.Weight.Value}|{p1.Style.Value}`
 end
 
-for _, EnumItem in Enum.Font:GetEnumItems() do
-	if EnumItem ~= Enum.Font.Unknown then
-		local Success, Result = pcall(Font.fromEnum, EnumItem)
+for _, enumItem in Enum.Font:GetEnumItems() do
+	if enumItem ~= Enum.Font.Unknown then
+		local Success, Result = pcall(Font.fromEnum, enumItem)
 		
 		if Success then
-			Unknowns[getFaceKey(Result)] = EnumItem
+			Unknowns[`{Result.Family}|{Result.Weight.Value}|{Result.Style.Value}`] = enumItem
 		end
 	end
 end
@@ -22,23 +19,23 @@ local function getBuilderSansFallback(Weight)
 	return if Enum.FontWeight.ExtraBold.Value <= Weight.Value then Enum.Font.BuilderSansExtraBold elseif Enum.FontWeight.SemiBold.Value <= Weight.Value then Enum.Font.BuilderSansBold elseif Enum.FontWeight.Medium.Value <= Weight.Value then Enum.Font.BuilderSansMedium else Enum.Font.BuilderSans
 end
 
-local function getComicNeueFallback(Unknown) --[[ Line: 32 | Recovered 1 call inlined by the compiler ]]
+local _ = function(p1)
 	-- upvalues: ComicNeueFontFamily (copy), Family (copy)
-	return if Unknown.Family == ComicNeueFontFamily or Unknown.Family == Family then Enum.Font.Cartoon else nil
+	return if p1.Family == ComicNeueFontFamily or p1.Family == Family then Enum.Font.Cartoon else nil
 end
 
 return function(Unknown)
-	-- upvalues: Unknowns (copy), ComicNeueFontFamily (copy), Family (copy), getBuilderSansFallback (copy), getFaceKey (copy), getComicNeueFallback (copy)
+	-- upvalues: Unknowns (copy), ComicNeueFontFamily (copy), Family (copy), getBuilderSansFallback (copy)
 	if typeof(Unknown) ~= "EnumItem" then
-		local Unknown1 = Unknowns[getFaceKey(Unknown)]
+		local Unknown1 = Unknowns[`{Unknown.Family}|{Unknown.Weight.Value}|{Unknown.Style.Value}`]
 		
 		if Unknown1 then
 			return Unknown1, false
 		end
-		local ComicNeueFallback = getComicNeueFallback(Unknown)
+		local Cartoon = if Unknown.Family == ComicNeueFontFamily or Unknown.Family == Family then Enum.Font.Cartoon else nil
 		
-		if ComicNeueFallback then
-			return ComicNeueFallback, true
+		if Cartoon then
+			return Cartoon, true
 		else
 			return getBuilderSansFallback(Unknown.Weight), true
 		end

@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactGlobalsModule = require(Parent.ReactGlobals)
 local Console = require(Parent.Shared).console
 
-local function unimplemented(Text) --[[ Line: 18 | Recovered 2 calls inlined by the compiler ]]
+local function _(Text)
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
 	print("UNIMPLEMENTED ERROR: " .. Text)
@@ -78,13 +75,18 @@ function reenterHydrationStateFromDehydratedSuspenseInstance(p1, p2): boolean
 end
 
 function deleteHydratableInstance(_, _)
-	-- upvalues: unimplemented (copy)
-	unimplemented("deleteHydratableInstance")
+	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+	print("UNIMPLEMENTED ERROR: deleteHydratableInstance")
+	error("FIXME (roblox): deleteHydratableInstance is unimplemented", 2)
 end
 
 function insertNonHydratedInstance(_, p1)
-	-- upvalues: Hydrating (copy), Placement (copy), ReactGlobalsModule (copy), unimplemented (copy)
-	unimplemented("insertNonHydratedInstance")
+	-- upvalues: Hydrating (copy), Placement (copy), ReactGlobalsModule (copy)
+	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+	print("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
+	print("UNIMPLEMENTED ERROR: insertNonHydratedInstance")
+	error("FIXME (roblox): insertNonHydratedInstance is unimplemented", 2)
 	p1.flags = bit32.bor(bit32.band(p1.flags, (bit32.bnot(Hydrating))), Placement)
 	local _ = ReactGlobalsModule.__DEV__
 end
@@ -268,6 +270,8 @@ function resetHydrationState()
 		v1 = nil
 		SkipPastDehydratedSuspenseInstanceResult = nil
 		Flag = false
+		
+		return
 	end
 end
 

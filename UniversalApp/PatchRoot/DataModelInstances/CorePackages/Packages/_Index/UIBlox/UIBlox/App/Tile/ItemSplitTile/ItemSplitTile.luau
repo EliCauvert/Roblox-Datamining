@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 7.1ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Core = Parent1.Core
 local Parent2 = Parent1.Parent
@@ -48,7 +45,7 @@ end
 function ItemSplitTile:renderImageFrame(Image, p1, p2, p3)
 	-- upvalues: RoactModule (copy), ImageSetComponentModule (copy), _UDim (copy), LoadableImageModule (copy)
 	local Theme = p3.Theme
-	local p4 = p2 or not p1
+	local P6 = p2 or not p1
 	
 	return RoactModule.createElement("Frame", {
 		ClipsDescendants = true,
@@ -63,7 +60,7 @@ function ItemSplitTile:renderImageFrame(Image, p1, p2, p3)
 			Position = UDim2.fromScale(0, if p1 then -1 else 0),
 			Size = UDim2.fromScale(1, if p2 then 1 else 2)
 		}, {
-			UICorner = if p4 then RoactModule.createElement("UICorner", { CornerRadius = _UDim }) else nil
+			UICorner = if P6 then RoactModule.createElement("UICorner", { CornerRadius = _UDim }) else nil
 		}) else RoactModule.createElement(LoadableImageModule, {
 			BackgroundTransparency = 1,
 			showFailedStateWhenLoadingFailed = true,
@@ -73,7 +70,7 @@ function ItemSplitTile:renderImageFrame(Image, p1, p2, p3)
 			Position = UDim2.fromScale(0.5, if p1 then 0 else 1),
 			Size = UDim2.fromScale(1, if p2 then 1 else 2),
 			AnchorPoint = Vector2.new(0.5, if p2 then 1 else 0.5),
-			cornerRadius = if p4 then _UDim else nil
+			cornerRadius = if P6 then _UDim else nil
 		})
 	})
 end
@@ -120,7 +117,7 @@ function ItemSplitTile.renderBottomContent(p1, p2)
 	local ItemName: string = p1.props.itemName
 	local HasBackground = p1.props.hasBackground
 	local _Font = p2.Font
-	local CeiledBaseSize = math.ceil(p2.Font.BaseSize * p2.Font.Header2.RelativeSize)
+	local Ceiled = math.ceil(p2.Font.BaseSize * p2.Font.Header2.RelativeSize)
 	local ControlState = p1.state.controlState
 	local _UDim = if (p1.props.isHovered or ControlState == ControlStateModule.Pressed) and HasBackground then _UDim2 else _UDim1
 	local TextEmphasis = p2.Theme.TextEmphasis
@@ -128,7 +125,7 @@ function ItemSplitTile.renderBottomContent(p1, p2)
 	return RoactModule.createElement("Frame", {
 		BackgroundTransparency = 1,
 		LayoutOrder = 2,
-		Size = UDim2.new(1, 0, 0, CeiledBaseSize * 3 + _UDim1.Offset + _UDim.Offset * 2)
+		Size = UDim2.new(1, 0, 0, Ceiled * 3 + _UDim1.Offset + _UDim.Offset * 2)
 	}, {
 		UIListLayout = RoactModule.createElement("UIListLayout", {
 			FillDirection = Enum.FillDirection.Vertical,
@@ -149,14 +146,14 @@ function ItemSplitTile.renderBottomContent(p1, p2)
 			AutomaticSize = Enum.AutomaticSize.Y,
 			Text = ItemName,
 			FontFace = NormalizeFontFaceFunction(_Font.Header2.Font),
-			TextSize = CeiledBaseSize,
+			TextSize = Ceiled,
 			TextTransparency = TextEmphasis.Transparency,
 			TextColor3 = TextEmphasis.Color,
 			TextTruncate = Enum.TextTruncate.AtEnd,
 			TextXAlignment = Enum.TextXAlignment.Left,
 			TextYAlignment = Enum.TextYAlignment.Top
 		}, {
-			UISizeConstraint = RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(math.huge, CeiledBaseSize * 2) })
+			UISizeConstraint = RoactModule.createElement("UISizeConstraint", { MaxSize = Vector2.new(1e999, Ceiled * 2) })
 		}) else nil,
 		Footer = RoactModule.createElement(ItemSplitTileFooterModule, {
 			layoutOrder = 2,

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent
 local Parent2 = Parent1.Parent
 local Parent3 = Parent2.Parent
@@ -41,71 +38,30 @@ function ModalWindow.render(p1)
 		local ScreenSize = p1.props.screenSize
 		local _UDim = UDim.new(0, GetModalWindowWidthModule(ScreenSize.X))
 		local _Vector2 = nil
-		local Str = nil
+		local v1 = nil
 		local Position = nil
 		
 		if p1:isFullWidth(ScreenSize.X) then
 			_Vector2 = Vector2.new(0.5, 1)
-			Str = "component_assets/bullet_17"
+			v1 = "component_assets/bullet_17"
 			Position = p1.props.position or UDim2.new(0.5, 0, 1, 0)
 		else
 			_Vector2 = Vector2.new(0.5, 0.5)
-			Str = "component_assets/circle_17"
+			v1 = "component_assets/circle_17"
 			Position = p1.props.position or UDim2.new(0.5, 0, 0.5, 0)
 		end
 		local AnchorPoint = p1.props.anchorPoint or _Vector2
 		
-		if not p1.props.isFullHeight then
-			return RoactModule.createElement(ImageSetComponentModule.Button, {
-				BackgroundTransparency = 1,
-				BorderSizePixel = 0,
-				AutoButtonColor = false,
-				ClipsDescendants = true,
-				Selectable = false,
-				Position = Position,
-				Size = p1.contentSize:map(function(Vector): UDim2
-					return UDim2.new(0, Vector.X, 0, Vector.Y)
-				end),
-				AnchorPoint = AnchorPoint,
-				Image = ImagesModule[Str],
-				ImageColor3 = Theme.BackgroundUIDefault.Color,
-				ImageTransparency = Theme.BackgroundUIDefault.Transparency,
-				ScaleType = Enum.ScaleType.Slice,
-				SliceCenter = _Rect
-			}, {
-				BackgroundImage = RoactModule.createElement(FitFrameVertical, {
-					Position = UDim2.new(0.5, 0, 0.5, 0),
-					AnchorPoint = Vector2.new(0.5, 0.5),
-					BackgroundTransparency = 1,
-					BorderSizePixel = 0,
-					width = _UDim,
-					[RoactModule.Change.AbsoluteSize] = function(Frame)
-						-- upvalues: p1 (upval)
-						p1.changeContentSize(Frame.AbsoluteSize)
-					end
-				}, p1.props[RoactModule.Children])
-			})
-		end
-		local _UDim1 = nil
-		if p1.props.distanceFromTop > 0 then
-			_UDim1 = UDim.new(1, -p1.props.distanceFromTop)
-		else
-			_UDim1 = UDim.new(1, 0)
-			
-			if ScreenSize.X >= 540 and ScreenSize.Y >= 700 then
-				_UDim1 = UDim.new(0.8, 0)
-			end
-		end
-		return RoactModule.createElement(ImageSetComponentModule.Button, {
+		return if p1.props.isFullHeight then RoactModule.createElement(ImageSetComponentModule.Button, {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
 			AutoButtonColor = false,
 			ClipsDescendants = true,
 			Selectable = false,
 			Position = Position,
-			Size = UDim2.new(_UDim, _UDim1),
+			Size = UDim2.new(_UDim, if p1.props.distanceFromTop > 0 then UDim.new(1, -p1.props.distanceFromTop) elseif ScreenSize.X >= 540 and ScreenSize.Y >= 700 then UDim.new(0.8, 0) else UDim.new(1, 0)),
 			AnchorPoint = AnchorPoint,
-			Image = ImagesModule[Str],
+			Image = ImagesModule[v1],
 			ImageColor3 = Theme.BackgroundUIDefault.Color,
 			ImageTransparency = Theme.BackgroundUIDefault.Transparency,
 			ScaleType = Enum.ScaleType.Slice,
@@ -117,6 +73,34 @@ function ModalWindow.render(p1)
 				Size = UDim2.new(1, 0, 1, 0),
 				AnchorPoint = Vector2.new(0.5, 0.5),
 				Position = UDim2.new(0.5, 0, 0.5, 0)
+			}, p1.props[RoactModule.Children])
+		}) else RoactModule.createElement(ImageSetComponentModule.Button, {
+			BackgroundTransparency = 1,
+			BorderSizePixel = 0,
+			AutoButtonColor = false,
+			ClipsDescendants = true,
+			Selectable = false,
+			Position = Position,
+			Size = p1.contentSize:map(function(Vector): UDim2
+				return UDim2.new(0, Vector.X, 0, Vector.Y)
+			end),
+			AnchorPoint = AnchorPoint,
+			Image = ImagesModule[v1],
+			ImageColor3 = Theme.BackgroundUIDefault.Color,
+			ImageTransparency = Theme.BackgroundUIDefault.Transparency,
+			ScaleType = Enum.ScaleType.Slice,
+			SliceCenter = _Rect
+		}, {
+			BackgroundImage = RoactModule.createElement(FitFrameVertical, {
+				Position = UDim2.new(0.5, 0, 0.5, 0),
+				AnchorPoint = Vector2.new(0.5, 0.5),
+				BackgroundTransparency = 1,
+				BorderSizePixel = 0,
+				width = _UDim,
+				[RoactModule.Change.AbsoluteSize] = function(Frame)
+					-- upvalues: p1 (upval)
+					p1.changeContentSize(Frame.AbsoluteSize)
+				end
 			}, p1.props[RoactModule.Children])
 		})
 	end)

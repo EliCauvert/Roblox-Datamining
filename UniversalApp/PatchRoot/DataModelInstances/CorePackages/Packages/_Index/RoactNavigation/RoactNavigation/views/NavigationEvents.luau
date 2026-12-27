@@ -1,11 +1,8 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.4ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local ReactModule = require(Parent.Parent.React)
 local WithNavigationModule = require(script.Parent.withNavigation)
 local EventsModule = require(Parent.Events)
-local Map = {
+local config = {
 	[EventsModule.WillFocus] = "onWillFocus",
 	[EventsModule.DidFocus] = "onDidFocus",
 	[EventsModule.WillBlur] = "onWillBlur",
@@ -29,16 +26,16 @@ function NavigationEvents.willUnmount(p1)
 end
 
 function NavigationEvents.getPropListener(p1, p2)
-	-- upvalues: Map (copy)
-	return p1.props[Map[p2]]
+	-- upvalues: config (copy)
+	return p1.props[config[p2]]
 end
 
 function NavigationEvents.subscribeAll(p1)
-	-- upvalues: Map (copy)
+	-- upvalues: config (copy)
 	local Navigation = p1.props.navigation
 	p1.subscriptions = {}
 	
-	for i in Map do
+	for i in config do
 		p1.subscriptions[i] = Navigation.addListener(i, function(...)
 			-- upvalues: p1 (copy), i (copy)
 			local PropListener: (any) -> () = p1:getPropListener(i)
@@ -51,8 +48,8 @@ function NavigationEvents.subscribeAll(p1)
 end
 
 function NavigationEvents.removeAll(p2)
-	-- upvalues: Map (copy)
-	for i in Map do
+	-- upvalues: config (copy)
+	for i in config do
 		local Subscription = p2.subscriptions[i]
 		
 		if Subscription then

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.0ms ]]
-
-local _Color3 = Color3.fromRGB(255, 255, 255)
+﻿local _Color3 = Color3.fromRGB(255, 255, 255)
 local _Color3_1 = Color3.fromRGB(155, 155, 155)
 local _Color3_2 = Color3.fromRGB(25, 25, 25)
 local _Color3_3 = Color3.fromRGB(255, 100, 100)

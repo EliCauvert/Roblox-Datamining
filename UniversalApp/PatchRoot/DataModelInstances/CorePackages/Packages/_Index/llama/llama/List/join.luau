@@ -1,12 +1,9 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.9ms ]]
-
-local NoneModule = require(script.Parent.Parent.None)
+﻿local NoneModule = require(script.Parent.Parent.None)
 
 return function(...)
 	-- upvalues: NoneModule (copy)
-	local T = {}
-	local Index = 1
+	local t = {}
+	local Count = 1
 	
 	for i = 1, select("#", ...) do
 		local Selected = select(i, ...)
@@ -14,11 +11,11 @@ return function(...)
 		if Selected then
 			for i1 = 1, #Selected do
 				if Selected[i1] ~= NoneModule then
-					T[Index] = Selected[i1]
-					Index += 1
+					t[Count] = Selected[i1]
+					Count += 1
 				end
 			end
 		end
 	end
-	return T
+	return t
 end

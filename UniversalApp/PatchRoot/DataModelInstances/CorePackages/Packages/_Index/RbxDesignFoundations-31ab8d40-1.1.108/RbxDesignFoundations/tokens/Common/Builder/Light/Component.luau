@@ -1,28 +1,25 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 9.2ms ]]
-
-return function(Scale: number)
+﻿return function(p1: number)
 	return {
 		VerticalTile = {
 			Base = {
 				Container = {
 					Background = { Transparency = 0, Color3 = Color3.new(1, 1, 1) },
-					BorderWidth = 1 * Scale,
+					BorderWidth = 1 * p1,
 					BorderColor = {
 						Transparency = 0.8,
 						Color3 = Color3.new(0.22353, 0.23137, 0.23922)
 					},
 					DropShadow = {
 						X = 0,
-						Y = 4 * Scale,
-						Blur = 8 * Scale,
+						Y = 4 * p1,
+						Blur = 8 * p1,
 						Color = { Transparency = 0.7, Color3 = Color3.new(0, 0, 0) }
 					},
 					BorderRadius = {
-						LeadingTop = 8 * Scale,
-						TrailingTop = 8 * Scale,
-						TrailingBottom = 8 * Scale,
-						LeadingBottom = 8 * Scale
+						LeadingTop = 8 * p1,
+						TrailingTop = 8 * p1,
+						TrailingBottom = 8 * p1,
+						LeadingBottom = 8 * p1
 					}
 				},
 				ContentTop = {
@@ -30,10 +27,10 @@ return function(Scale: number)
 				},
 				ContentBottom = {
 					Spacing = {
-						Top = 8 * Scale,
-						Trailing = 8 * Scale,
-						Bottom = 8 * Scale,
-						Leading = 8 * Scale
+						Top = 8 * p1,
+						Trailing = 8 * p1,
+						Bottom = 8 * p1,
+						Leading = 8 * p1
 					}
 				}
 			}
@@ -41,26 +38,26 @@ return function(Scale: number)
 		PlayerTileSmall = {
 			Base = {
 				Container = {
-					Gap = 8 * Scale,
+					Gap = 8 * p1,
 					Spacing = {
-						Top = 8 * Scale,
-						Trailing = 8 * Scale,
-						Bottom = 8 * Scale,
-						Leading = 8 * Scale
+						Top = 8 * p1,
+						Trailing = 8 * p1,
+						Bottom = 8 * p1,
+						Leading = 8 * p1
 					}
 				},
 				Image = {
 					BorderRadius = 9999,
-					Size = 96 * Scale,
+					Size = 96 * p1,
 					BackgroundColor = { Transparency = 0, Color3 = Color3.new(1, 1, 1) },
 					BorderColor = {
 						Transparency = 0.8,
 						Color3 = Color3.new(0.22353, 0.23137, 0.23922)
 					},
-					BorderWidth = 3 * Scale
+					BorderWidth = 3 * p1
 				},
 				Status = {
-					Size = 16 * Scale,
+					Size = 16 * p1,
 					BackgroundColor = {
 						Transparency = 0,
 						Color3 = Color3.new(0, 0.70588, 0.42745)
@@ -69,22 +66,22 @@ return function(Scale: number)
 						Transparency = 0,
 						Color3 = Color3.new(0.94902, 0.95686, 0.96078)
 					},
-					BorderWidth = 2.5 * Scale
+					BorderWidth = 2.5 * p1
 				},
 				Content = {
-					Gap = 2 * Scale,
+					Gap = 2 * p1,
 					Typography = {
 						LineHeight = 1.032,
 						LetterSpacing = 0.01,
 						Font = Enum.Font.BuilderSansMedium,
-						FontSize = 15.12 * Scale
+						FontSize = 15.12 * p1
 					},
 					ContentColor = {
 						Transparency = 0,
 						Color3 = Color3.new(0.22353, 0.23137, 0.23922)
 					}
 				},
-				Icon = { Size = 16 * Scale },
+				Icon = { Size = 16 * p1 },
 				Presence = {
 					ContentColor = {
 						Transparency = 0,
@@ -94,18 +91,18 @@ return function(Scale: number)
 			}
 		},
 		Facepile = {
-			Container = { Gap = 4 * Scale },
-			FaceGroup = { Gap = -6 * Scale },
+			Container = { Gap = 4 * p1 },
+			FaceGroup = { Gap = -6 * p1 },
 			Face = {
 				BorderRadius = 9999,
 				BackgroundColor = {
 					Transparency = 0,
 					Color3 = Color3.new(0.37647, 0.38039, 0.38431)
 				},
-				BorderWidth = 2 * Scale,
+				BorderWidth = 2 * p1,
 				BorderColor = { Transparency = 0, Color3 = Color3.new(1, 1, 1) },
-				Width = 16 * Scale,
-				Height = 16 * Scale
+				Width = 16 * p1,
+				Height = 16 * p1
 			},
 			Badge = {
 				BorderRadius = 9999,
@@ -113,17 +110,17 @@ return function(Scale: number)
 					Transparency = 0,
 					Color3 = Color3.new(0, 0.70588, 0.42745)
 				},
-				BorderWidth = 2 * Scale,
+				BorderWidth = 2 * p1,
 				BorderColor = { Transparency = 0, Color3 = Color3.new(1, 1, 1) },
-				Spacing = 4 * Scale,
-				Height = 16 * Scale,
-				MinWidth = 16 * Scale,
+				Spacing = 4 * p1,
+				Height = 16 * p1,
+				MinWidth = 16 * p1,
 				ContentColor = { Transparency = 0, Color3 = Color3.new(1, 1, 1) },
 				Typography = {
 					LineHeight = 1.111,
 					LetterSpacing = 0.01,
 					Font = Enum.Font.BuilderSansMedium,
-					FontSize = 12.6 * Scale
+					FontSize = 12.6 * p1
 				}
 			},
 			Label = {
@@ -132,7 +129,7 @@ return function(Scale: number)
 					LineHeight = 1.032,
 					LetterSpacing = 0,
 					Font = Enum.Font.BuilderSans,
-					FontSize = 15.12 * Scale
+					FontSize = 15.12 * p1
 				}
 			}
 		},
@@ -145,35 +142,35 @@ return function(Scale: number)
 				LeadingBottom = 9999
 			},
 			Spacing = {
-				Top = 8 * Scale,
-				Trailing = 12 * Scale,
-				Bottom = 8 * Scale,
-				Leading = 12 * Scale
+				Top = 8 * p1,
+				Trailing = 12 * p1,
+				Bottom = 8 * p1,
+				Leading = 12 * p1
 			},
-			Gap = 16 * Scale
+			Gap = 16 * p1
 		},
 		ControllerBarShortcut = {
 			Container = {
-				Gap = 4 * Scale,
+				Gap = 4 * p1,
 				ContentColor = {
 					Transparency = 0,
 					Color3 = Color3.new(0.22353, 0.23137, 0.23922)
 				}
 			},
-			Icon = { Size = 36 * Scale },
+			Icon = { Size = 36 * p1 },
 			Label = {
 				Typography = {
 					LineHeight = 1.032,
 					LetterSpacing = 0.01,
 					Font = Enum.Font.BuilderSansMedium,
-					FontSize = 15.12 * Scale
+					FontSize = 15.12 * p1
 				}
 			}
 		},
 		SelectionCursor = {
 			Inset = 0,
-			BorderWidth = 2 * Scale,
-			Offset = 6 * Scale,
+			BorderWidth = 2 * p1,
+			Offset = 6 * p1,
 			Gradient = {
 				Start = {
 					Transparency = 0,
@@ -186,7 +183,7 @@ return function(Scale: number)
 			}
 		},
 		StateLayer = {
-			Base = { BorderWidth = 1 * Scale },
+			Base = { BorderWidth = 1 * p1 },
 			Standard = {
 				Initialize = {
 					Color = { Transparency = 1, Color3 = Color3.new(0, 0, 0) }
@@ -284,7 +281,7 @@ return function(Scale: number)
 			Base = {
 				Container = {
 					BorderWidth = 0,
-					Height = 56 * Scale,
+					Height = 56 * p1,
 					ContentColor = {
 						Transparency = 0,
 						Color3 = Color3.new(0.22353, 0.23137, 0.23922)
@@ -303,17 +300,17 @@ return function(Scale: number)
 					Spacing = {
 						Top = 0,
 						Bottom = 0,
-						Trailing = 12 * Scale,
-						Leading = 12 * Scale
+						Trailing = 12 * p1,
+						Leading = 12 * p1
 					}
 				},
-				IconFrame = { Size = 32 * Scale },
+				IconFrame = { Size = 32 * p1 },
 				TextFrame = {
 					Spacing = {
 						Top = 0,
 						Bottom = 0,
-						Trailing = 12 * Scale,
-						Leading = 12 * Scale
+						Trailing = 12 * p1,
+						Leading = 12 * p1
 					}
 				},
 				Text = {
@@ -321,12 +318,12 @@ return function(Scale: number)
 						LineHeight = 1.111,
 						LetterSpacing = 0,
 						Font = Enum.Font.BuilderSansBold,
-						FontSize = 20.16 * Scale
+						FontSize = 20.16 * p1
 					}
 				},
-				CheckFrame = { Size = 32 * Scale }
+				CheckFrame = { Size = 32 * p1 }
 			},
-			Divider = { Container = { BorderWidth = 1 * Scale } },
+			Divider = { Container = { BorderWidth = 1 * p1 } },
 			Disabled = {
 				Container = {
 					ContentColor = {
@@ -337,55 +334,55 @@ return function(Scale: number)
 			},
 			HasRoundBottom = {
 				Container = {
-					BorderRadius = { BottomTrailing = 8 * Scale, BottomLeading = 8 * Scale }
+					BorderRadius = { BottomTrailing = 8 * p1, BottomLeading = 8 * p1 }
 				}
 			},
 			HasRoundTop = {
 				Container = {
-					BorderRadius = { TopLeading = 8 * Scale, TopTrailing = 8 * Scale }
+					BorderRadius = { TopLeading = 8 * p1, TopTrailing = 8 * p1 }
 				}
 			}
 		},
 		BaseMenu = {
-			BorderRadius = 8 * Scale,
+			BorderRadius = 8 * p1,
 			BackgroundColor = { Transparency = 0, Color3 = Color3.new(1, 1, 1) }
 		},
-		StatGroup = { Gap = 8 * Scale },
+		StatGroup = { Gap = 8 * p1 },
 		StatItem = {
 			Container = {
-				Gap = 2 * Scale,
+				Gap = 2 * p1,
 				ContentColor = { Transparency = 0.4, Color3 = Color3.new(0, 0, 0) }
 			},
-			Icon = { Size = 16 * Scale },
+			Icon = { Size = 16 * p1 },
 			Label = {
 				Typography = {
 					LineHeight = 1.032,
 					LetterSpacing = 0,
 					Font = Enum.Font.BuilderSans,
-					FontSize = 15.12 * Scale
+					FontSize = 15.12 * p1
 				}
 			}
 		},
 		MediaTile = {
-			Container = { BorderRadius = 8 * Scale },
-			Icon = { Size = 36 * Scale }
+			Container = { BorderRadius = 8 * p1 },
+			Icon = { Size = 36 * p1 }
 		},
 		StatWidget = {
 			Container = {
-				Gap = 8 * Scale,
+				Gap = 8 * p1,
 				ContentColor = {
 					Transparency = 0,
 					Color3 = Color3.new(0.22353, 0.23137, 0.23922)
 				}
 			},
-			Icon = { Size = 48 * Scale },
+			Icon = { Size = 48 * p1 },
 			DataGroup = { Gap = 0 },
 			Data = {
 				Typography = {
 					LineHeight = 1.032,
 					LetterSpacing = -0.01,
 					Font = Enum.Font.BuilderSansBold,
-					FontSize = 35.28 * Scale
+					FontSize = 35.28 * p1
 				}
 			},
 			Label = {
@@ -393,23 +390,23 @@ return function(Scale: number)
 					LineHeight = 1.111,
 					LetterSpacing = 0,
 					Font = Enum.Font.BuilderSansBold,
-					FontSize = 20.16 * Scale
+					FontSize = 20.16 * p1
 				}
 			}
 		},
 		RateCount = {
 			Container = {
-				Spacing = 8 * Scale,
-				Gap = 8 * Scale,
-				BorderRadius = 8 * Scale,
+				Spacing = 8 * p1,
+				Gap = 8 * p1,
+				BorderRadius = 8 * p1,
 				BackgroundColor = { Transparency = 0.7, Color3 = Color3.new(0, 0, 0) }
 			},
-			ButtonGroup = { Gap = 8 * Scale }
+			ButtonGroup = { Gap = 8 * p1 }
 		},
 		PlayerCount = {
 			Container = {
 				BorderRadius = 0,
-				Spacing = 8 * Scale,
+				Spacing = 8 * p1,
 				BackgroundColor = { Transparency = 1, Color3 = Color3.new(0, 0, 0) }
 			}
 		},
@@ -423,23 +420,14 @@ return function(Scale: number)
 						Color3 = Color3.new(0.22353, 0.23137, 0.23922)
 					}
 				},
-				Icon = { Size = 36 * Scale },
-				Track = {
-					Opacity = 0,
-					Spacing = { Top = 4 * Scale, Bottom = 4 * Scale }
-				}
+				Icon = { Size = 36 * p1 },
+				Track = { Opacity = 0, Spacing = { Top = 4 * p1, Bottom = 4 * p1 } }
 			},
-			Compact = {
-				Handle = { Width = 2 * Scale },
-				Track = { Width = 12 * Scale }
-			},
-			Wide = {
-				Handle = { Width = 8 * Scale },
-				Track = { Width = 16 * Scale }
-			},
+			Compact = { Handle = { Width = 2 * p1 }, Track = { Width = 12 * p1 } },
+			Wide = { Handle = { Width = 8 * p1 }, Track = { Width = 16 * p1 } },
 			Gamepad = {
-				Handle = { Width = 16 * Scale },
-				Track = { Width = 16 * Scale }
+				Handle = { Width = 16 * p1 },
+				Track = { Width = 16 * p1 }
 			}
 		},
 		TextField = {
@@ -450,15 +438,15 @@ return function(Scale: number)
 						Transparency = 0.8,
 						Color3 = Color3.new(0.22353, 0.23137, 0.23922)
 					},
-					BorderRadius = 8 * Scale,
+					BorderRadius = 8 * p1,
 					Typography = {
 						LineHeight = 1.111,
 						LetterSpacing = 0,
 						Font = Enum.Font.BuilderSans,
-						FontSize = 20.16 * Scale
+						FontSize = 20.16 * p1
 					},
-					Spacing = { Leading = 12 * Scale, Trailing = 12 * Scale },
-					Gap = 8 * Scale
+					Spacing = { Leading = 12 * p1, Trailing = 12 * p1 },
+					Gap = 8 * p1
 				},
 				PlaceholderText = {
 					ContentColor = { Transparency = 0.4, Color3 = Color3.new(0, 0, 0) }
@@ -471,7 +459,7 @@ return function(Scale: number)
 				},
 				IconLeading = {
 					ContentColor = { Transparency = 0.4, Color3 = Color3.new(0, 0, 0) },
-					Size = 16 * Scale
+					Size = 16 * p1
 				}
 			},
 			Error = {
@@ -491,13 +479,13 @@ return function(Scale: number)
 					LineHeight = 1.032,
 					LetterSpacing = 0,
 					Font = Enum.Font.BuilderSans,
-					FontSize = 15.12 * Scale
+					FontSize = 15.12 * p1
 				},
 				ContentColor = {
 					Transparency = 0,
 					Color3 = Color3.new(0.37647, 0.38039, 0.38431)
 				},
-				Spacing = { Bottom = 4 * Scale }
+				Spacing = { Bottom = 4 * p1 }
 			},
 			Disabled = { Opacity = 0.32 }
 		},
@@ -508,13 +496,13 @@ return function(Scale: number)
 					LineHeight = 1.111,
 					LetterSpacing = 0.01,
 					Font = Enum.Font.BuilderSansMedium,
-					FontSize = 12.6 * Scale
+					FontSize = 12.6 * p1
 				},
 				ContentColor = {
 					Transparency = 0,
 					Color3 = Color3.new(0.37647, 0.38039, 0.38431)
 				},
-				Padding = { Top = 4 * Scale }
+				Padding = { Top = 4 * p1 }
 			},
 			Error = {
 				ContentColor = {

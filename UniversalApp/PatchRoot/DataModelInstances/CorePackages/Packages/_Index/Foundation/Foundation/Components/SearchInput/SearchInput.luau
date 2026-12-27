@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local Foundation = script:FindFirstAncestor("Foundation")
+﻿local Foundation = script:FindFirstAncestor("Foundation")
 local Parent = Foundation.Parent
 local BuilderIconsModule = require(Parent.BuilderIcons)
 local ReactModule = require(Parent.React)
@@ -21,11 +18,11 @@ local InputSizeModule = require(Foundation.Enums.InputSize)
 local InputVariantModule = require(Foundation.Enums.InputVariant)
 local RadiusModule = require(Foundation.Enums.Radius)
 local SearchInputShapeModule = require(Foundation.Enums.SearchInputShape)
-local Map = {
+local config = {
 	[SearchInputShapeModule.Pill] = RadiusModule.Circle,
 	[SearchInputShapeModule.Box] = RadiusModule.None
 }
-local Data = {
+local config1 = {
 	hasClearButton = true,
 	testId = "--foundation-search-input",
 	size = InputSizeModule.Medium,
@@ -34,18 +31,11 @@ local Data = {
 }
 
 return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
-	-- upvalues: WithDefaultsModule (copy), Data (copy), UseTokensModule (copy), UseTextInputVariantsModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), InternalTextInputModule (copy), Map (copy), TranslatorModule (copy), IconModule (copy), BuilderIconsModule (copy)
-	local WithDefaultsModuleResult = WithDefaultsModule(p1, Data)
+	-- upvalues: WithDefaultsModule (copy), config1 (copy), UseTokensModule (copy), UseTextInputVariantsModule (copy), UseScaledValueModule (copy), ConstantsModule (copy), ReactModule (copy), ViewModule (copy), WithCommonPropsModule (copy), InternalTextInputModule (copy), config (copy), TranslatorModule (copy), IconModule (copy), BuilderIconsModule (copy)
+	local WithDefaultsModuleResult = WithDefaultsModule(p1, config1)
 	local UseTokensModuleResult = UseTokensModule()
 	local UseTextInputVariantsModuleResult = UseTextInputVariantsModule(UseTokensModuleResult, WithDefaultsModuleResult.size, WithDefaultsModuleResult.variant)
 	local UseScaledValueModuleResult = UseScaledValueModule(ConstantsModule.DEFAULT_INPUT_FIELD_WIDTH_PIXELS)
-	local UseMemoResult = ReactModule.useMemo(function(): UDim2
-		-- upvalues: UseTextInputVariantsModuleResult (copy), UseTokensModuleResult (copy)
-		return UDim2.fromOffset(0, (UseTextInputVariantsModuleResult.container.minHeight - UseTokensModuleResult.Stroke.Standard) / 2)
-	end, {
-		UseTextInputVariantsModuleResult.container.minHeight,
-		UseTokensModuleResult.Stroke.Standard
-	})
 	
 	return ReactModule.createElement(ViewModule, WithCommonPropsModule(WithDefaultsModuleResult, {
 		tag = "auto-y",
@@ -58,7 +48,7 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			hasClearButton = WithDefaultsModuleResult.hasClearButton,
 			text = WithDefaultsModuleResult.text,
 			size = WithDefaultsModuleResult.size,
-			radius = Map[WithDefaultsModuleResult.shape],
+			radius = config[WithDefaultsModuleResult.shape],
 			variant = WithDefaultsModuleResult.variant,
 			horizontalPadding = {
 				left = UseTextInputVariantsModuleResult.container.horizontalPadding,
@@ -70,7 +60,13 @@ return ReactModule.memo(ReactModule.forwardRef(function(p1, Ref)
 			placeholder = if WithDefaultsModuleResult.placeholder then WithDefaultsModuleResult.placeholder else TranslatorModule:FormatByKey("CommonUI.Controls.Action.Search"),
 			leadingElement = ReactModule.createElement(ViewModule, {
 				tag = "anchor-center-left auto-xy",
-				Position = UseMemoResult
+				Position = ReactModule.useMemo(function(): UDim2
+					-- upvalues: UseTextInputVariantsModuleResult (copy), UseTokensModuleResult (copy)
+					return UDim2.fromOffset(0, (UseTextInputVariantsModuleResult.container.minHeight - UseTokensModuleResult.Stroke.Standard) / 2)
+				end, {
+					UseTextInputVariantsModuleResult.container.minHeight,
+					UseTokensModuleResult.Stroke.Standard
+				})
 			}, {
 				Icon = ReactModule.createElement(IconModule, {
 					name = BuilderIconsModule.Icon.MagnifyingGlass,

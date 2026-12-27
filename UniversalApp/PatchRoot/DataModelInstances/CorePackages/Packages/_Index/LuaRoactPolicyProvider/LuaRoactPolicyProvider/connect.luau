@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.5ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local RoactModule = require(Parent.Roact)
 local CryoModule = require(Parent.Cryo)
 local LoggerModule = require(script.Parent.Logger)
@@ -11,8 +8,8 @@ local function mergePolicies(ReadResult, PresentationPolicy)
 	-- upvalues: CryoModule (copy)
 	local JoinResult = {}
 	
-	for _, Value in ipairs(PresentationPolicy) do
-		JoinResult = CryoModule.Dictionary.join(JoinResult, Value(ReadResult))
+	for _, value in ipairs(PresentationPolicy) do
+		JoinResult = CryoModule.Dictionary.join(JoinResult, value(ReadResult))
 	end
 	return JoinResult
 end
@@ -79,6 +76,8 @@ return function(p1)
 						NewResult:trace("Received policy update from MemStorageService")
 						p3.onPolicyChanged(p4)
 					end)
+					
+					return
 				end
 			end
 			

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 18.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local _ = require(Parent.util.Types)
 local ValidationEnumsModule = require(Parent.validationSystem.ValidationEnums)
 local ValidationModuleLoaderModule = require(Parent.validationSystem.ValidationModuleLoader)
@@ -28,7 +25,7 @@ local RunService = game:GetService("RunService")
 local AssetQualityService = game:GetService("AssetQualityService")
 game:DefineFastInt("FullValidationTelemetryThrottleHundrethsPercent", 10000)
 local RbxAnalyticsService = game:GetService("RbxAnalyticsService")
-local Data = {
+local config = {
 	eventName = "UgcFullValidationFinished",
 	description = "Report result of ugc validation suite",
 	links = "https://create.roblox.com/docs/art/validation-errors",
@@ -40,9 +37,9 @@ local GetFFlagDebugUGCValidationPrintNewStructureResultsModule = require(Parent.
 local GetFIntUGCValidationFetchQualityMaxRetryModule = require(Parent.flags.getFIntUGCValidationFetchQualityMaxRetry)
 local GetEngineFeatureEngineAssetQualityV2SummaryFromUrlModule = require(Parent.flags.getEngineFeatureEngineAssetQualityV2SummaryFromUrl)
 local GetFIntUGCValidationFetchQualityRetryDelayMsModule = require(Parent.flags.getFIntUGCValidationFetchQualityRetryDelayMs)
-local Set = { Publish = true, Backend = true, Internal = true }
-local Set1 = { InExpServer = true, InExpClient = true }
-local Data1 = {
+local config1 = { Publish = true, Backend = true, Internal = true }
+local config2 = { InExpServer = true, InExpClient = true }
+local config3 = {
 	Toolbox = ValidationEnumsModule.ConsumerEnv.Studio,
 	AutoSetup = ValidationEnumsModule.ConsumerEnv.Studio,
 	Publish = ValidationEnumsModule.ConsumerEnv.Backend,
@@ -52,39 +49,38 @@ local Data1 = {
 	InExpClient = ValidationEnumsModule.ConsumerEnv.IEC
 }
 local AssetQualityFetchStatus = ValidationEnumsModule.AssetQualityFetchStatus
-local Set2 = if GetEngineFeatureEngineDebugUGCValidationViaLocalRCCModule() then {
+local Config = if GetEngineFeatureEngineDebugUGCValidationViaLocalRCCModule() then {
 	[ValidationEnumsModule.ValidationModule.DescendantIdsAllowed] = true,
 	[ValidationEnumsModule.ValidationModule.DescendantIdsPublished] = true
 } else nil
 
 local function initRunVariables(Value, ConsumerConfig)
 	-- upvalues: ValidationModuleLoaderModule (copy), GetFFlagDebugUGCDisableAssetQualityChecksModule (copy), GetFFlagUGCValidateAQSRequiresOnlySummaryModule (copy), RecreateSceneFromEditablesModule (copy)
-	local Names = {}
-	local T = {}
-	local T1 = {}
+	local List = {}
+	local t = {}
+	local t1 = {}
 	local SkipModules = ConsumerConfig.skipModules
 	
-	for Name, AllModule in ValidationModuleLoaderModule.allModules do
-		if not SkipModules[Name] and (not GetFFlagDebugUGCDisableAssetQualityChecksModule() or not ConsumerConfig.skipAssetQualityChecks or not AllModule.isAssetQualityModule) and (table.find(AllModule.categories, Value) and (AllModule.fflag() or AllModule.shadowFlag())) then
-			local Inverted: boolean = AllModule.shadowFlag() and not AllModule.fflag()
-			
-			for _, Value1 in AllModule.requiredData do
-				T1[Value1] = true
+	for Name, allModule in ValidationModuleLoaderModule.allModules do
+		if not SkipModules[Name] and (not GetFFlagDebugUGCDisableAssetQualityChecksModule() or not ConsumerConfig.skipAssetQualityChecks or not allModule.isAssetQualityModule) and (table.find(allModule.categories, Value) and (allModule.fflag() or allModule.shadowFlag())) then
+			local Inverted: boolean = allModule.shadowFlag() and not allModule.fflag()
+			for _, value in allModule.requiredData do
+				t1[value] = true
 			end
-			for _, Value2 in AllModule.conditionalData do
-				T1[Value2] = true
+			for _, value1 in allModule.conditionalData do
+				t1[value1] = true
 			end
-			local IsAssetQualityModule = AllModule.isAssetQualityModule
+			local IsAssetQualityModule = allModule.isAssetQualityModule
 			
 			if IsAssetQualityModule then
-				table.insert(Names, Name)
+				table.insert(List, Name)
 			end
 			local Prereqs = {}
 			
-			for _, PrereqTest in AllModule.prereqTests do
-				Prereqs[PrereqTest] = true
+			for _, prereqTest in allModule.prereqTests do
+				Prereqs[prereqTest] = true
 			end
-			T[Name] = {
+			t[Name] = {
 				name = Name,
 				prereqs = Prereqs,
 				postreqs = {},
@@ -93,20 +89,20 @@ local function initRunVariables(Value, ConsumerConfig)
 			}
 		end
 	end
-	if GetFFlagUGCValidateAQSRequiresOnlySummaryModule() and #Names > 0 and ConsumerConfig.aqFetchStage == "scene" then
-		for _, Value3 in RecreateSceneFromEditablesModule.requiredData do
-			T1[Value3] = true
+	if GetFFlagUGCValidateAQSRequiresOnlySummaryModule() and #List > 0 and ConsumerConfig.aqFetchStage == "scene" then
+		for _, value2 in RecreateSceneFromEditablesModule.requiredData do
+			t1[value2] = true
 		end
 	end
-	for i, Value4 in T do
-		for i1, _ in Value4.prereqs do
-			if T[i1] == nil then
+	for i, value3 in t do
+		for i1, _ in value3.prereqs do
+			if t[i1] == nil then
 				error(string.format("%s is needed for %s to run, but is not an included test", i1, i))
 			end
-			table.insert(T[i1].postreqs, i)
+			table.insert(t[i1].postreqs, i)
 		end
 	end
-	return Names, T, T1
+	return List, t, t1
 end
 
 local function fetchQualityResults(p1, DesiredQualityChecks)
@@ -126,9 +122,9 @@ local function fetchQualityResults(p1, DesiredQualityChecks)
 		Success, FetchFailureReason = pcall(function()
 			-- upvalues: GetFFlagUGCValidateAQSRequiresOnlySummaryModule (upval), RecreateSceneFromEditablesModule (upval), p1 (copy), FetchAllDesiredDataModule (upval), ModelForGltfExport (ref), AssetQualityGltfFromInstanceAsync (ref), AssetQualityService (upval)
 			if GetFFlagUGCValidateAQSRequiresOnlySummaryModule() then
-				for _, Value in RecreateSceneFromEditablesModule.requiredData do
-					if p1[Value] == FetchAllDesiredDataModule.DATA_FETCH_FAILURE then
-						error(`Missing scene data: {Value}`)
+				for _, value in RecreateSceneFromEditablesModule.requiredData do
+					if p1[value] == FetchAllDesiredDataModule.DATA_FETCH_FAILURE then
+						error(`Missing scene data: {value}`)
 					end
 				end
 			end
@@ -199,131 +195,132 @@ local function fetchQualityResults(p1, DesiredQualityChecks)
 	end
 end
 
-local function getNextLayer(List, Enabled)
+local function getNextLayer(List, p2)
 	local List1 = {}
 	
-	for i, Value in List do
-		if next(Value.prereqs) == nil and (Enabled or not Value.isQuality) then
+	for i, value in List do
+		if next(value.prereqs) == nil and (p2 or not value.isQuality) then
 			table.insert(List1, i)
 		end
 	end
 	return List1
 end
 
-local function populateRelevantSourceStrings(p2)
+local function populateRelevantSourceStrings(p3)
 	-- upvalues: ErrorSourceStringsModule (copy)
-	local function capture(Text: string)
-		-- upvalues: ErrorSourceStringsModule (upval), p2 (copy)
+	local function _(Text: string)
+		-- upvalues: ErrorSourceStringsModule (upval), p3 (copy)
 		local v1 = Text:split(".")
 		local Value = ErrorSourceStringsModule.Values[v1[#v1]]
 		
 		if Value then
-			p2.relevantSourceStrings[Text] = Value
+			p3.relevantSourceStrings[Text] = Value
 		end
 	end
 	
-	for _, Value in p2.failureMap do
-		for _, Value2 in Value do
-			local FailureStringKey: string = Value2.failureStringKey
+	for _, value in p3.failureMap do
+		for _, value1 in value do
+			local FailureStringKey: string = value1.failureStringKey
 			local v1 = FailureStringKey:split(".")
-			local Value1 = ErrorSourceStringsModule.Values[v1[#v1]]
+			local Value = ErrorSourceStringsModule.Values[v1[#v1]]
 			
-			if Value1 then
-				p2.relevantSourceStrings[FailureStringKey] = Value1
+			if Value then
+				p3.relevantSourceStrings[FailureStringKey] = Value
 			end
 		end
 	end
-	for _, Value3 in p2.warningMap do
-		for _, Value5 in Value3 do
-			local FailureStringKey: string = Value5.failureStringKey
+	for _, value2 in p3.warningMap do
+		for _, value3 in value2 do
+			local FailureStringKey: string = value3.failureStringKey
 			local v2 = FailureStringKey:split(".")
-			local Value4 = ErrorSourceStringsModule.Values[v2[#v2]]
+			local Value = ErrorSourceStringsModule.Values[v2[#v2]]
 			
-			if Value4 then
-				p2.relevantSourceStrings[FailureStringKey] = Value4
+			if Value then
+				p3.relevantSourceStrings[FailureStringKey] = Value
 			end
 		end
 	end
 end
 
-local function getDebugLabel(p3) --[[ Line: 329 | Recovered 2 calls inlined by the compiler ]]
-	local UploadEnum = p3.uploadEnum
+local function _(p4)
+	local UploadEnum = p4.uploadEnum
 	
 	return if UploadEnum.assetType then UploadEnum.assetType.Name elseif UploadEnum.bundleType then UploadEnum.bundleType.Name else "?"
 end
 
-local function reportFullResult(p3, p4, ScaledClockTime)
-	-- upvalues: AssetQualityFetchStatus (copy), RbxAnalyticsService (copy), GetFFlagUGCValidationAllowFullVaasModule (copy), TelemetryService (copy), Data (copy), GetFFlagDebugUGCValidationPrintNewStructureResultsModule (copy), getDebugLabel (copy)
-	local IsNotFetchStatusMatch = p4.aqsFetchMetrics.fetchStatus ~= AssetQualityFetchStatus.assetQualityFetchNA
+local function reportFullResult(p4, p5, ScaledClockTime)
+	-- upvalues: AssetQualityFetchStatus (copy), RbxAnalyticsService (copy), GetFFlagUGCValidationAllowFullVaasModule (copy), TelemetryService (copy), config (copy), GetFFlagDebugUGCValidationPrintNewStructureResultsModule (copy)
+	local IsNotFetchStatusMatch = p5.aqsFetchMetrics.fetchStatus ~= AssetQualityFetchStatus.assetQualityFetchNA
 	local CustomFields = {
-		validationJobId = p4.jobId,
-		bundleJobId = p4.consumerConfig.telemetryBundleId,
-		rootInstanceId = p4.consumerConfig.telemetryRootId,
+		validationJobId = p5.jobId,
+		bundleJobId = p5.consumerConfig.telemetryBundleId,
+		rootInstanceId = p5.consumerConfig.telemetryRootId,
 		studioSid = RbxAnalyticsService:GetSessionId(),
 		clientId = RbxAnalyticsService:GetClientId(),
 		placeId = game.PlaceId,
-		validationSource = p4.consumerConfig.source,
-		assetType = p4.uploadEnum.assetType and p4.uploadEnum.assetType.Value or 0,
-		bundleType = p4.uploadEnum.bundleType and p4.uploadEnum.bundleType.Value or 0,
-		numFailures = p3.numFailures,
-		passed = p3.pass,
+		validationSource = p5.consumerConfig.source,
+		assetType = p5.uploadEnum.assetType and p5.uploadEnum.assetType.Value or 0,
+		bundleType = p5.uploadEnum.bundleType and p5.uploadEnum.bundleType.Value or 0,
+		numFailures = p4.numFailures,
+		passed = p4.pass,
 		durationMs = ScaledClockTime,
-		uploadCategory = p4.uploadCategory,
-		aqFetchStatus = p4.aqsFetchMetrics.fetchStatus,
-		aqFetchAttemptCount = IsNotFetchStatusMatch and p4.aqsFetchMetrics.fetchAttemptCount or 0,
-		aqFetchTimeMs = IsNotFetchStatusMatch and p4.aqsFetchMetrics.fetchTimeMs or 0,
-		aqFetchFailureReason = IsNotFetchStatusMatch and p4.aqsFetchMetrics.fetchFailureReason or "",
-		aqJobId = p4.aqsFetchMetrics.aqJobId or ""
+		uploadCategory = p5.uploadCategory,
+		aqFetchStatus = p5.aqsFetchMetrics.fetchStatus,
+		aqFetchAttemptCount = IsNotFetchStatusMatch and p5.aqsFetchMetrics.fetchAttemptCount or 0,
+		aqFetchTimeMs = IsNotFetchStatusMatch and p5.aqsFetchMetrics.fetchTimeMs or 0,
+		aqFetchFailureReason = IsNotFetchStatusMatch and p5.aqsFetchMetrics.fetchFailureReason or "",
+		aqJobId = p5.aqsFetchMetrics.aqJobId or ""
 	}
 	
 	if GetFFlagUGCValidationAllowFullVaasModule() then
-		CustomFields.isVaas = p4.consumerConfig.isVaaS or false
-		CustomFields.aqFetchStage = p4.consumerConfig.aqFetchStage
+		CustomFields.isVaas = p5.consumerConfig.isVaaS or false
+		CustomFields.aqFetchStage = p5.consumerConfig.aqFetchStage
 	end
-	TelemetryService:LogEvent(Data, { customFields = CustomFields })
+	TelemetryService:LogEvent(config, { customFields = CustomFields })
 	
 	if GetFFlagDebugUGCValidationPrintNewStructureResultsModule() then
-		print(string.format("==== %s Validation end ==== pass=%s numFailures=%d numWarnings=%d durationMs=%d", getDebugLabel(p4), tostring(p3.pass), p3.numFailures, p3.numWarnings, ScaledClockTime))
+		local UploadEnum = p5.uploadEnum
+		print(string.format("==== %s Validation end ==== pass=%s numFailures=%d numWarnings=%d durationMs=%d", if UploadEnum.assetType then UploadEnum.assetType.Name elseif UploadEnum.bundleType then UploadEnum.bundleType.Name else "?", tostring(p4.pass), p4.numFailures, p4.numWarnings, ScaledClockTime))
 		
-		for i, Value in p3.failureMap do
-			for _, Value1 in Value do
-				print(string.format("  FAIL %s: %s @ %s", i, Value1.failureStringKey, if Value1.instancePath == "" then "<root>" else Value1.instancePath))
+		for i, value in p4.failureMap do
+			for _, value1 in value do
+				print(string.format("  FAIL %s: %s @ %s", i, value1.failureStringKey, if value1.instancePath == "" then "<root>" else value1.instancePath))
 			end
 		end
-		print(p3)
+		print(p4)
 	end
 end
 
-local function updateResultData(p5, p6, p7, _, EnforceShadowValidations)
+local function updateResultData(p6, p7, p8, _, EnforceShadowValidations)
 	-- upvalues: ValidationEnumsModule (copy)
-	local ValidationEnum = p7.validationEnum
+	local ValidationEnum = p8.validationEnum
 	
-	if EnforceShadowValidations or not p6[ValidationEnum].isShadow then
-		p5.states[ValidationEnum] = p7.status
+	if EnforceShadowValidations or not p7[ValidationEnum].isShadow then
+		p6.states[ValidationEnum] = p8.status
 		
-		if p7.status ~= ValidationEnumsModule.Status.PASS then
-			p5.pass = false
-			p5.numFailures += math.max(1, #p7.failures)
+		if p8.status ~= ValidationEnumsModule.Status.PASS then
+			p6.pass = false
+			p6.numFailures += math.max(1, #p8.failures)
 		end
-		if #p7.failures > 0 then
-			p5.failureMap[ValidationEnum] = p7.failures
+		if #p8.failures > 0 then
+			p6.failureMap[ValidationEnum] = p8.failures
 		end
-		if #p7.warnings > 0 then
-			p5.warningMap[ValidationEnum] = p7.warnings
-			p5.numWarnings += #p7.warnings
+		if #p8.warnings > 0 then
+			p6.warningMap[ValidationEnum] = p8.warnings
+			p6.numWarnings += #p8.warnings
 		end
-		if p7.status == ValidationEnumsModule.Status.ERROR then
-			p5.ranIntoInternalError = true
+		if p8.status == ValidationEnumsModule.Status.ERROR then
+			p6.ranIntoInternalError = true
 		end
 	end
-	for _, Postreq in p6[ValidationEnum].postreqs do
-		p6[Postreq].prereqs[ValidationEnum] = nil
+	for _, postreq in p7[ValidationEnum].postreqs do
+		p7[postreq].prereqs[ValidationEnum] = nil
 	end
-	p6[ValidationEnum] = nil
+	p7[ValidationEnum] = nil
 end
 
 local function createConsumerConfigWithDefaults(Tbl)
-	-- upvalues: Set2 (copy), Data1 (copy), GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), GetEngineFeatureEngineAssetQualityV2SummaryFromUrlModule (copy)
+	-- upvalues: Config (copy), config3 (copy), GetFFlagUGCValidationAllowFullVaasModule (copy), ValidationEnumsModule (copy), GetEngineFeatureEngineAssetQualityV2SummaryFromUrlModule (copy)
 	local Copy = table.clone(Tbl)
 	
 	if Copy.enforceR15FolderStructure == nil then
@@ -340,17 +337,17 @@ local function createConsumerConfigWithDefaults(Tbl)
 	Copy.preloadedCurveAnimations = Copy.preloadedCurveAnimations or {}
 	Copy.skipModules = Copy.skipModules or {}
 	
-	if Set2 then
+	if Config then
 		Copy.skipModules = table.clone(Copy.skipModules)
 		
-		for i in Set2 do
+		for i in Config do
 			Copy.skipModules[i] = true
 		end
 	end
 	Copy.skipAssetQualityChecks = Copy.skipAssetQualityChecks or false
 	Copy.skipPhysicsDataReset = Copy.skipPhysicsDataReset or false
 	Copy.isVaaS = Copy.isVaaS or false
-	Copy.consumerEnv = Data1[Copy.source]
+	Copy.consumerEnv = config3[Copy.source]
 	assert(Copy.consumerEnv ~= nil, `unknown consumer source: {tostring(Copy.source)}`)
 	
 	if GetFFlagUGCValidationAllowFullVaasModule() and Copy.isVaaS then
@@ -376,29 +373,30 @@ local function createConsumerConfigWithDefaults(Tbl)
 	else
 		assert(Copy.aqFetchStage ~= "summaryUrl", "aqFetchStage \"summaryUrl\" requires EngineAssetQualityV2SummaryFromUrl")
 	end
-	assert((Copy.aqFetchStage == "scene") == (AqFetchData == ""), `aqFetchData/aqJobId/aqSummaryUrl (per stage) must be non-empty iff aqFetchStage is not "scene" (got stage="{Copy.aqFetchStage}")`)
+	assert(Copy.aqFetchStage == "scene" == (AqFetchData == ""), `aqFetchData/aqJobId/aqSummaryUrl (per stage) must be non-empty iff aqFetchStage is not "scene" (got stage="{Copy.aqFetchStage}")`)
 	
 	return Copy
 end
 
-local function runValidationOnRootInstance(p8)
-	-- upvalues: GetFFlagDebugUGCValidationPrintNewStructureResultsModule (copy), GetFFlagUGCValidationAllowFullVaasModule (copy), GetUploadCategoryModule (copy), initRunVariables (copy), AssetQualityFetchStatus (copy), GetEngineFeatureEngineAssetQualityV2SummaryFromUrlModule (copy), ValidationTestWrapperModule (copy), ValidationEnumsModule (copy), updateResultData (copy), populateRelevantSourceStrings (copy), reportFullResult (copy), FetchContentIdsModule (copy), ResetPhysicsDataModule (copy), Set (copy), FetchAllDesiredDataModule (copy), RunService (copy), fetchQualityResults (copy), getNextLayer (copy), Set1 (copy), getDebugLabel (copy)
+local function runValidationOnRootInstance(p9)
+	-- upvalues: GetFFlagDebugUGCValidationPrintNewStructureResultsModule (copy), GetFFlagUGCValidationAllowFullVaasModule (copy), GetUploadCategoryModule (copy), initRunVariables (copy), AssetQualityFetchStatus (copy), GetEngineFeatureEngineAssetQualityV2SummaryFromUrlModule (copy), ValidationTestWrapperModule (copy), ValidationEnumsModule (copy), updateResultData (copy), populateRelevantSourceStrings (copy), reportFullResult (copy), FetchContentIdsModule (copy), ResetPhysicsDataModule (copy), config1 (copy), FetchAllDesiredDataModule (copy), RunService (copy), fetchQualityResults (copy), getNextLayer (copy), config2 (copy)
 	local ClockTime = os.clock()
-	local RootInstance = p8.rootInstance
-	local AssetType = p8.uploadEnum.assetType
-	local BundleType = p8.uploadEnum.bundleType
-	local ConsumerConfig = p8.consumerConfig
+	local RootInstance = p9.rootInstance
+	local AssetType = p9.uploadEnum.assetType
+	local BundleType = p9.uploadEnum.bundleType
+	local ConsumerConfig = p9.consumerConfig
 	
 	if GetFFlagDebugUGCValidationPrintNewStructureResultsModule() then
-		print(string.format("==== %s Validation begin ==== jobId=%s source=%s", getDebugLabel(p8), p8.jobId, p8.consumerConfig.source))
+		local UploadEnum = p9.uploadEnum
+		print(string.format("==== %s Validation begin ==== jobId=%s source=%s", if UploadEnum.assetType then UploadEnum.assetType.Name elseif UploadEnum.bundleType then UploadEnum.bundleType.Name else "?", p9.jobId, p9.consumerConfig.source))
 	end
-	local Data = {
+	local config = {
 		pass = true,
 		numFailures = 0,
 		numWarnings = 0,
 		ranIntoInternalError = false,
 		aqJobId = "",
-		validationJobId = p8.jobId,
+		validationJobId = p9.jobId,
 		telemetryBundleId = if GetFFlagUGCValidationAllowFullVaasModule() then ConsumerConfig.telemetryBundleId else nil,
 		states = {},
 		failureMap = {},
@@ -407,68 +405,68 @@ local function runValidationOnRootInstance(p8)
 	}
 	local UploadCategoryModule = GetUploadCategoryModule(RootInstance, AssetType, BundleType)
 	local InitRunVariablesResult, InitRunVariablesResult2, InitRunVariablesResult3 = initRunVariables(UploadCategoryModule, ConsumerConfig)
-	p8.uploadCategory = UploadCategoryModule
-	p8.aqsFetchMetrics = {
+	p9.uploadCategory = UploadCategoryModule
+	p9.aqsFetchMetrics = {
 		fetchStatus = AssetQualityFetchStatus.assetQualityFetchNA,
 		aqJobId = if GetEngineFeatureEngineAssetQualityV2SummaryFromUrlModule() then ConsumerConfig.aqJobId elseif ConsumerConfig.aqFetchStage == "jobId" then ConsumerConfig.aqFetchData else nil
 	}
-	updateResultData(Data, InitRunVariablesResult2, ValidationTestWrapperModule(ValidationEnumsModule.ValidationModule.ExpectedRootSchema, p8, Data.states), p8.jobId, ConsumerConfig.enforceShadowValidations)
+	updateResultData(config, InitRunVariablesResult2, ValidationTestWrapperModule(ValidationEnumsModule.ValidationModule.ExpectedRootSchema, p9, config.states), p9.jobId, ConsumerConfig.enforceShadowValidations)
 	
-	if Data.states[ValidationEnumsModule.ValidationModule.ExpectedRootSchema] ~= ValidationEnumsModule.Status.PASS then
-		populateRelevantSourceStrings(Data)
-		Data.aqJobId = p8.aqsFetchMetrics.aqJobId or ""
-		reportFullResult(Data, p8, -1)
+	if config.states[ValidationEnumsModule.ValidationModule.ExpectedRootSchema] ~= ValidationEnumsModule.Status.PASS then
+		populateRelevantSourceStrings(config)
+		config.aqJobId = p9.aqsFetchMetrics.aqJobId or ""
+		reportFullResult(config, p9, -1)
 		
-		return Data
+		return config
 	end
 	local DescendantIdsPublished = ValidationEnumsModule.ValidationModule.DescendantIdsPublished
 	
 	if InitRunVariablesResult2[DescendantIdsPublished] then
-		p8.contentIds = FetchContentIdsModule.getData(p8)
-		updateResultData(Data, InitRunVariablesResult2, ValidationTestWrapperModule(DescendantIdsPublished, p8, Data.states), p8.jobId, ConsumerConfig.enforceShadowValidations)
-		local State = Data.states[DescendantIdsPublished]
+		p9.contentIds = FetchContentIdsModule.getData(p9)
+		updateResultData(config, InitRunVariablesResult2, ValidationTestWrapperModule(DescendantIdsPublished, p9, config.states), p9.jobId, ConsumerConfig.enforceShadowValidations)
+		local State = config.states[DescendantIdsPublished]
 		
 		if State ~= nil and State ~= ValidationEnumsModule.Status.PASS then
-			populateRelevantSourceStrings(Data)
-			Data.aqJobId = p8.aqsFetchMetrics.aqJobId or ""
-			reportFullResult(Data, p8, 1000 * (os.clock() - ClockTime))
+			populateRelevantSourceStrings(config)
+			config.aqJobId = p9.aqsFetchMetrics.aqJobId or ""
+			reportFullResult(config, p9, 1000 * (os.clock() - ClockTime))
 			
-			return Data
+			return config
 		end
 	end
-	if GetFFlagUGCValidationAllowFullVaasModule() and p8.consumerConfig.consumerEnv == ValidationEnumsModule.ConsumerEnv.Backend then
-		ResetPhysicsDataModule({ p8.rootInstance }, {
+	if GetFFlagUGCValidationAllowFullVaasModule() and p9.consumerConfig.consumerEnv == ValidationEnumsModule.ConsumerEnv.Backend then
+		ResetPhysicsDataModule({ p9.rootInstance }, {
 			isServer = true,
 			bypassFlags = {
-				skipPhysicsDataReset = p8.consumerConfig.skipPhysicsDataReset
+				skipPhysicsDataReset = p9.consumerConfig.skipPhysicsDataReset
 			}
 		})
 	end
-	local Entry = Set[ConsumerConfig.source] or ConsumerConfig.validationEnv == ValidationEnumsModule.ValidationEnv.Backend
-	FetchAllDesiredDataModule.storeDesiredData(p8, InitRunVariablesResult3)
+	local Entry = config1[ConsumerConfig.source] or ConsumerConfig.validationEnv == ValidationEnumsModule.ValidationEnv.Backend
+	FetchAllDesiredDataModule.storeDesiredData(p9, InitRunVariablesResult3)
 	
 	if #InitRunVariablesResult > 0 then
-		p8.aqsFetchMetrics.fetchStatus = AssetQualityFetchStatus.assetQualityFetchInProgress
+		p9.aqsFetchMetrics.fetchStatus = AssetQualityFetchStatus.assetQualityFetchInProgress
 		
 		if Entry then
 			RunService:Run()
-			fetchQualityResults(p8, InitRunVariablesResult)
+			fetchQualityResults(p9, InitRunVariablesResult)
 			RunService:Pause()
 		else
-			task.spawn(fetchQualityResults, p8, InitRunVariablesResult)
+			task.spawn(fetchQualityResults, p9, InitRunVariablesResult)
 		end
 	end
 	while next(InitRunVariablesResult2) ~= nil do
-		local IsFetchStatusMatch = p8.aqsFetchMetrics.fetchStatus == AssetQualityFetchStatus.assetQualityFetchInProgress
+		local IsFetchStatusMatch = p9.aqsFetchMetrics.fetchStatus == AssetQualityFetchStatus.assetQualityFetchInProgress
 		local NextLayer = getNextLayer(InitRunVariablesResult2, not IsFetchStatusMatch)
 		
 		if #NextLayer == 0 and not IsFetchStatusMatch then
 			error("Impossible to complete all layers")
 		end
-		for _, Value in NextLayer do
-			updateResultData(Data, InitRunVariablesResult2, ValidationTestWrapperModule(Value, p8, Data.states), p8.jobId, ConsumerConfig.enforceShadowValidations)
+		for _, value in NextLayer do
+			updateResultData(config, InitRunVariablesResult2, ValidationTestWrapperModule(value, p9, config.states), p9.jobId, ConsumerConfig.enforceShadowValidations)
 			
-			if Set1[ConsumerConfig.source] and not Entry then
+			if config2[ConsumerConfig.source] and not Entry then
 				task.wait()
 			end
 		end
@@ -476,71 +474,67 @@ local function runValidationOnRootInstance(p8)
 			task.wait()
 		end
 	end
-	populateRelevantSourceStrings(Data)
-	Data.aqJobId = p8.aqsFetchMetrics.aqJobId or ""
-	reportFullResult(Data, p8, 1000 * (os.clock() - ClockTime))
+	populateRelevantSourceStrings(config)
+	config.aqJobId = p9.aqsFetchMetrics.aqJobId or ""
+	reportFullResult(config, p9, 1000 * (os.clock() - ClockTime))
 	
-	return Data
+	return config
 end
 
-local function getRootInstance(Entry)
+local _ = function(Entry)
 	-- upvalues: ConstantsModule (copy)
 	if #Entry == 0 then
 		return nil
 	end
-	for _, Value in Entry do
-		if Value.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
-			return Value
+	for _, value in Entry do
+		if value.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
+			return value
 		end
 	end
 	return Entry[1]
 end
 
-local function findFolderByName(Entry, Name, p9)
-	for _, Value in Entry do
-		if Value.Name == Name then
-			return Value
+local _ = function(Entry, Name, p10)
+	for _, value in Entry do
+		if value.Name == Name then
+			return value
 		end
 	end
-	return if p9 then Entry[1] else nil
+	return if p10 then Entry[1] else nil
 end
 
-local function synthesizeRootFromFolders(EntrypointInput, R15ArtistIntent, Enabled)
+local function synthesizeRootFromFolders(EntrypointInput, R15ArtistIntent, p11)
 	local Folder = Instance.new("Folder")
-	local Object = nil
-	local Flag = nil
 	
-	for _, Value in EntrypointInput do
-		local AllSelectedInstances = Value.allSelectedInstances
-		Flag = false
+	for _, value in EntrypointInput do
+		local AllSelectedInstances = value.allSelectedInstances
+		local Object = nil
 		
-		for _, AllSelectedInstance in AllSelectedInstances do
-			if AllSelectedInstance.Name == R15ArtistIntent then
-				Object = AllSelectedInstance
-				Flag = true
-				break
-			end
-		end
-		if not Flag then
-			Object = if Enabled then AllSelectedInstances[1] else nil
-		end
-		if Object ~= nil then
-			if Object:IsA("Folder") or Object:IsA("Model") then
-				for _, Child in Object:GetChildren() do
-					Child:Clone().Parent = Folder
+		for _, allSelectedInstance in AllSelectedInstances do
+			if allSelectedInstance.Name == R15ArtistIntent then
+				Object = allSelectedInstance
+				if Object ~= nil then
+					if Object:IsA("Folder") or Object:IsA("Model") then
+						for _, child in Object:GetChildren() do
+							child:Clone().Parent = Folder
+						end
+					else
+						Object:Clone().Parent = Folder
+					end
 				end
 			else
-				Object:Clone().Parent = Folder
+				continue
 			end
 		end
+		Object = if p11 then AllSelectedInstances[1] else nil
 	end
 	return Folder
 end
 
 return {
-	ValidateAsset = function(Entry, AssetType, p10)
+	ValidateAsset = function(Entry, AssetType, p12)
 		-- upvalues: HttpService (copy), ConstantsModule (copy), GetEngineFeatureEngineUGCValidateInstanceTreesEquivalentModule (copy), createConsumerConfigWithDefaults (copy), runValidationOnRootInstance (copy)
-		local Data = {
+		local config = {
 			jobId = HttpService:GenerateGUID(),
 			entrypointInput = Entry
 		}
@@ -549,73 +543,64 @@ return {
 		if #Entry == 0 then
 			RootInstance = nil
 		else
-			local Flag = false
-			
-			for _, Value in Entry do
-				if Value.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
-					RootInstance = Value
-					Flag = true
-					break
+			for _, value in Entry do
+				if value.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
+					RootInstance = value
+				else
+					continue
 				end
 			end
-			if not Flag then
-				RootInstance = Entry[1]
-			end
+			RootInstance = Entry[1]
 		end
-		Data.rootInstance = RootInstance
+		config.rootInstance = RootInstance
 		local R15LegacyDuplicateRoot = nil
 		
 		if GetEngineFeatureEngineUGCValidateInstanceTreesEquivalentModule() then
 			local R15Fixed = ConstantsModule.FOLDER_NAMES.R15Fixed
 			R15LegacyDuplicateRoot = nil
 			
-			for _, Value in Entry do
-				if Value.Name == R15Fixed then
-					R15LegacyDuplicateRoot = Value
+			for _, value1 in Entry do
+				if value1.Name == R15Fixed then
+					R15LegacyDuplicateRoot = value1
 					break
 				end
 			end
 		else
 			R15LegacyDuplicateRoot = nil
 		end
-		Data.r15LegacyDuplicateRoot = R15LegacyDuplicateRoot
-		Data.uploadEnum = { assetType = AssetType }
-		Data.consumerConfig = createConsumerConfigWithDefaults(p10)
-		Data.hsrAssets = {}
+		config.r15LegacyDuplicateRoot = R15LegacyDuplicateRoot
+		config.uploadEnum = { assetType = AssetType }
+		config.consumerConfig = createConsumerConfigWithDefaults(p12)
+		config.hsrAssets = {}
 		
-		return (runValidationOnRootInstance(Data))
+		return (runValidationOnRootInstance(config))
 	end,
-	ValidateFinalizedBundle = function(EntrypointInput, BundleType, p11)
+	ValidateFinalizedBundle = function(EntrypointInput, BundleType, p13)
 		-- upvalues: GetFFlagDebugAllowHRDUploadOnBundleBackendModule (copy), R15plusUtilsModule (copy), ConstantsModule (copy), GetEngineFeatureEngineUGCValidateInstanceTreesEquivalentModule (copy), synthesizeRootFromFolders (copy), HttpService (copy), createConsumerConfigWithDefaults (copy), runValidationOnRootInstance (copy)
 		if GetFFlagDebugAllowHRDUploadOnBundleBackendModule() then
-			R15plusUtilsModule.setIsBackendBundleUpload(p11.source == "Publish" or p11.source == "Backend")
+			R15plusUtilsModule.setIsBackendBundleUpload(p13.source == "Publish" or p13.source == "Backend")
 		end
 		local R15LegacyDuplicateRoot = nil
 		local Model1 = nil
 		
 		if BundleType == Enum.BundleType.Animations then
 			local Model = Instance.new("Model")
-			local Object = nil
-			local Flag = nil
 			
-			for _, Value in EntrypointInput do
-				local AllSelectedInstances = Value.allSelectedInstances
+			for _, value in EntrypointInput do
+				local AllSelectedInstances = value.allSelectedInstances
+				local Object = nil
 				
 				if #AllSelectedInstances == 0 then
 					Object = nil
 				else
-					Flag = false
-					
-					for _, AllSelectedInstance in AllSelectedInstances do
-						if AllSelectedInstance.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
-							Object = AllSelectedInstance
-							Flag = true
-							break
+					for _, allSelectedInstance in AllSelectedInstances do
+						if allSelectedInstance.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
+							Object = allSelectedInstance
+						else
+							continue
 						end
 					end
-					if not Flag then
-						Object = AllSelectedInstances[1]
-					end
+					Object = AllSelectedInstances[1]
 				end
 				if Object ~= nil then
 					Object:Clone().Parent = Model
@@ -627,32 +612,27 @@ return {
 			R15LegacyDuplicateRoot = synthesizeRootFromFolders(EntrypointInput, ConstantsModule.FOLDER_NAMES.R15Fixed, true)
 		else
 			local Folder = Instance.new("Folder")
-			local Object = nil
-			local Flag1 = nil
 			
-			for _, Value1 in EntrypointInput do
-				local AllSelectedInstances = Value1.allSelectedInstances
+			for _, value1 in EntrypointInput do
+				local AllSelectedInstances = value1.allSelectedInstances
+				local Object = nil
 				
 				if #AllSelectedInstances == 0 then
 					Object = nil
 				else
-					Flag1 = false
-					
-					for _, AllSelectedInstance in AllSelectedInstances do
-						if AllSelectedInstance.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
-							Object = AllSelectedInstance
-							Flag1 = true
-							break
+					for _, allSelectedInstance1 in AllSelectedInstances do
+						if allSelectedInstance1.Name == ConstantsModule.FOLDER_NAMES.R15ArtistIntent then
+							Object = allSelectedInstance1
+						else
+							continue
 						end
 					end
-					if not Flag1 then
-						Object = AllSelectedInstances[1]
-					end
+					Object = AllSelectedInstances[1]
 				end
 				if Object ~= nil then
 					if Object:IsA("Folder") or Object:IsA("Model") then
-						for _, Child in Object:GetChildren() do
-							Child:Clone().Parent = Folder
+						for _, child in Object:GetChildren() do
+							child:Clone().Parent = Folder
 						end
 					else
 						Object:Clone().Parent = Folder
@@ -667,7 +647,7 @@ return {
 			rootInstance = Model1,
 			r15LegacyDuplicateRoot = R15LegacyDuplicateRoot,
 			uploadEnum = { bundleType = BundleType },
-			consumerConfig = createConsumerConfigWithDefaults(p11),
+			consumerConfig = createConsumerConfigWithDefaults(p13),
 			hsrAssets = {}
 		})
 		

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.1ms ]]
-
-local RunService = game:GetService("RunService")
+﻿local RunService = game:GetService("RunService")
 local StringSplitModule = require(script.Parent.StringSplit)
 
 function assertIsType(p1, ValueType, p2)
@@ -28,12 +25,12 @@ return function(p1, Callback)
 		assertIsType(Callback, "function", "listKeyMapper")
 	end
 	local IsFunction = type(Callback) == "function"
-	local T = {}
+	local t = {}
 	
 	if p1 and #p1 > 0 then
-		for _, Value in ipairs((StringSplitModule(p1, "[&;]"))) do
-			if Value and #Value > 0 then
-				local Unpacked, Unpacked2 = unpack(string.split(Value, "="))
+		for _, value in ipairs((StringSplitModule(p1, "[&;]"))) do
+			if value and #value > 0 then
+				local Unpacked, Unpacked2 = unpack(string.split(value, "="))
 				
 				if Unpacked2 == nil then
 					Unpacked2 = ""
@@ -42,31 +39,31 @@ return function(p1, Callback)
 				local UrlDecodeResult1 = urlDecode(Unpacked2)
 				
 				if IsFunction then
-					if T[UrlDecodeResult] == nil then
-						T[UrlDecodeResult] = UrlDecodeResult1
+					if t[UrlDecodeResult] == nil then
+						t[UrlDecodeResult] = UrlDecodeResult1
 					else
 						local CallbackResult = Callback(UrlDecodeResult)
 						
 						if CallbackResult == nil then
 							CallbackResult = UrlDecodeResult
 						end
-						if type(T[CallbackResult]) ~= "table" then
-							T[CallbackResult] = { T[UrlDecodeResult] }
+						if type(t[CallbackResult]) ~= "table" then
+							t[CallbackResult] = { t[UrlDecodeResult] }
 						end
-						table.insert(T[CallbackResult], UrlDecodeResult1)
+						table.insert(t[CallbackResult], UrlDecodeResult1)
 						
 						if UrlDecodeResult ~= CallbackResult then
-							T[UrlDecodeResult] = UrlDecodeResult1
+							t[UrlDecodeResult] = UrlDecodeResult1
 						end
 					end
 				else
-					if T[UrlDecodeResult] == nil then
-						T[UrlDecodeResult] = {}
+					if t[UrlDecodeResult] == nil then
+						t[UrlDecodeResult] = {}
 					end
-					table.insert(T[UrlDecodeResult], UrlDecodeResult1)
+					table.insert(t[UrlDecodeResult], UrlDecodeResult1)
 				end
 			end
 		end
 	end
-	return T
+	return t
 end

@@ -1,48 +1,45 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.1ms ]]
-
-local SymbolsModule = require(script.Parent.symbols)
+﻿local SymbolsModule = require(script.Parent.symbols)
 local IsAMagicMockModule = require(script.Parent.isAMagicMock)
-local Module = {}
-Module.__index = Module
+local SpyModule = {}
+SpyModule.__index = SpyModule
 
-function Module:__call(...)
+function SpyModule:__call(...)
 	return self.inner(...)
 end
 
-local T = {}
-setmetatable(T, { __mode = "kv" })
+local t = {}
+setmetatable(t, { __mode = "kv" })
 
-function Module.new(Callback)
-	-- upvalues: SymbolsModule (copy), Module (copy), T (copy)
-	local Map = { [SymbolsModule.isSpy] = true, [SymbolsModule.Calls] = {} }
-	setmetatable(Map, Module)
+function SpyModule.new(Callback)
+	-- upvalues: SymbolsModule (copy), SpyModule (copy), t (copy)
+	local config = { [SymbolsModule.isSpy] = true, [SymbolsModule.Calls] = {} }
+	setmetatable(config, SpyModule)
 	
 	local function Inner(...)
-		-- upvalues: Callback (copy), Map (copy), SymbolsModule (upval)
-		local Data = {
+		-- upvalues: Callback (copy), config (copy), SymbolsModule (upval)
+		local config1 = {
 			args = table.pack(...),
 			result = table.pack(Callback(...))
 		}
-		table.insert(Map[SymbolsModule.Calls], Data)
+		table.insert(config[SymbolsModule.Calls], config1)
 		
-		return table.unpack(Data.result)
+		return table.unpack(config1.result)
 	end
 	
-	Map.inner = Inner
-	T[Inner] = Map
+	config.inner = Inner
+	t[Inner] = config
 	
-	return Map, Inner
+	return config, Inner
 end
 
-function Module.lookup(p1)
-	-- upvalues: T (copy)
-	return T[p1]
+function SpyModule.lookup(p1)
+	-- upvalues: t (copy)
+	return t[p1]
 end
 
-function Module:is(): boolean
+function SpyModule:is(): boolean
 	-- upvalues: IsAMagicMockModule (copy), SymbolsModule (copy)
 	return not IsAMagicMockModule(self) and (type(self) == "table" and self[SymbolsModule.isSpy] ~= nil)
 end
 
-return Module
+return SpyModule

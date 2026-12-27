@@ -1,17 +1,14 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.8ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local RoduxModule = require(Parent1.Rodux)
 local LlamaModule = require(Parent1.llama)
 local RecommendationSourceCreatedModule = require(Parent.Actions.RecommendationSourceCreated)
 local _ = require(Parent.roduxFriendsTypes)
-local T = {}
+local t = {}
 
 return function(_)
-	-- upvalues: RoduxModule (copy), T (copy), RecommendationSourceCreatedModule (copy), LlamaModule (copy)
-	return RoduxModule.createReducer(T, {
+	-- upvalues: RoduxModule (copy), t (copy), RecommendationSourceCreatedModule (copy), LlamaModule (copy)
+	return RoduxModule.createReducer(t, {
 		[RecommendationSourceCreatedModule.name] = function(p1, p2)
 			-- upvalues: LlamaModule (upval)
 			return LlamaModule.Dictionary.join(p1, {

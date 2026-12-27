@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 5.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Array = require(Parent.Parent.LuauPolyfill).Array
 local NullModule = require(Parent.luaUtils.null)
 local IsNillishFunction = require(Parent.luaUtils.isNillish).isNillish
@@ -30,57 +27,57 @@ local Callback = nil
 
 local function GetVariableValues(p1, p2, p3, p4)
 	-- upvalues: CoerceVariableValues (ref), GraphQLError (copy)
-	local Errors = {}
+	local List = {}
 	local MaxErrors = if p4 == nil then nil else p4.maxErrors
 	local Success, Result = pcall(CoerceVariableValues, p1, p2, p3, function(p5)
-		-- upvalues: MaxErrors (ref), Errors (copy), GraphQLError (upval)
-		if MaxErrors ~= nil and MaxErrors <= #Errors then
+		-- upvalues: MaxErrors (ref), List (copy), GraphQLError (upval)
+		if MaxErrors ~= nil and MaxErrors <= #List then
 			error(GraphQLError.new("Too many errors processing variables, error limit reached. Execution aborted."))
 		end
-		table.insert(Errors, p5)
+		table.insert(List, p5)
 	end)
 	
 	if not Success then
-		table.insert(Errors, Result)
+		table.insert(List, Result)
 	end
-	return if #Errors == 0 then { coerced = Result } else { errors = Errors }
+	return if #List == 0 then { coerced = Result } else { errors = List }
 end
 
 CoerceVariableValues = function(p1, List, p2, Callback1: (any) -> ())
 	-- upvalues: TypeFromASTFunction (copy), IsInputTypeFunction (copy), PrintFunction (copy), GraphQLError (copy), Callback (ref), ValueFromASTFunction (copy), IsNonNullTypeFunction (copy), InspectFunction (copy), NullModule (copy), CoerceInputValueFunction (copy), PrintPathArrayFunction (copy)
-	local T = {}
+	local t = {}
 	
-	for _, Value1 in ipairs(List) do
-		local Value = Value1.variable.name.value
-		local TypeFromASTResult = TypeFromASTFunction(p1, Value1.type)
+	for _, value in ipairs(List) do
+		local Value = value.variable.name.value
+		local TypeFromASTResult = TypeFromASTFunction(p1, value.type)
 		
 		if not IsInputTypeFunction(TypeFromASTResult) then
-			Callback1(GraphQLError.new(("Variable \"$%s\" expected value of type \"%s\" which cannot be used as an input type."):format(Value, (PrintFunction(Value1.type))), Value1.type))
+			Callback1(GraphQLError.new(("Variable \"$%s\" expected value of type \"%s\" which cannot be used as an input type."):format(Value, (PrintFunction(value.type))), value.type))
 			continue
 		end
 		if Callback(p2, Value) then
 			local NullModule1 = p2[Value]
 			
 			if NullModule1 == NullModule and IsNonNullTypeFunction(TypeFromASTResult) then
-				Callback1(GraphQLError.new(("Variable \"$%s\" of non-null type \"%s\" must not be null."):format(Value, (InspectFunction(TypeFromASTResult))), Value1))
+				Callback1(GraphQLError.new(("Variable \"$%s\" of non-null type \"%s\" must not be null."):format(Value, (InspectFunction(TypeFromASTResult))), value))
 			else
-				T[Value] = CoerceInputValueFunction(NullModule1, TypeFromASTResult, function(p3, p4, p5)
-					-- upvalues: Value (copy), InspectFunction (upval), PrintPathArrayFunction (upval), Callback1 (copy), GraphQLError (upval), Value1 (copy)
+				t[Value] = CoerceInputValueFunction(NullModule1, TypeFromASTResult, function(p3, p4, p5)
+					-- upvalues: Value (copy), InspectFunction (upval), PrintPathArrayFunction (upval), Callback1 (copy), GraphQLError (upval), value (copy)
 					local Text = ("Variable \"$%s\" got invalid value "):format(Value) .. InspectFunction(p4)
 					
 					if #p3 > 0 then
 						Text ..= (" at \"%s%s\""):format(Value, PrintPathArrayFunction(p3))
 					end
-					Callback1(GraphQLError.new(Text .. "; " .. p5.message, Value1, nil, nil, nil, p5.originalError))
+					Callback1(GraphQLError.new(Text .. "; " .. p5.message, value, nil, nil, nil, p5.originalError))
 				end)
 			end
-		elseif Value1.defaultValue then
-			T[Value] = ValueFromASTFunction(Value1.defaultValue, TypeFromASTResult)
+		elseif value.defaultValue then
+			t[Value] = ValueFromASTFunction(value.defaultValue, TypeFromASTResult)
 		elseif IsNonNullTypeFunction(TypeFromASTResult) then
-			Callback1(GraphQLError.new(("Variable \"$%s\" of required type \"%s\" was not provided."):format(Value, (InspectFunction(TypeFromASTResult))), Value1))
+			Callback1(GraphQLError.new(("Variable \"$%s\" of required type \"%s\" was not provided."):format(Value, (InspectFunction(TypeFromASTResult))), value))
 		end
 	end
-	return T
+	return t
 end
 
 getArgumentValues = function(p3, FindResult, p4)
@@ -90,9 +87,9 @@ getArgumentValues = function(p3, FindResult, p4)
 		return p5.name.value
 	end)
 	
-	for _, Arg in ipairs(p3.args) do
-		local Name = Arg.name
-		local Type = Arg.type
+	for _, arg in ipairs(p3.args) do
+		local Name = arg.name
+		local Type = arg.type
 		local KeyMapResultEntry = KeyMapResult[Name]
 		
 		if KeyMapResultEntry then
@@ -105,10 +102,12 @@ getArgumentValues = function(p3, FindResult, p4)
 				if p4 ~= nil and Callback(p4, Value1) then
 					IsKindMatch = IsNillishFunction(p4[Value1])
 				else
-					if Arg.defaultValue ~= nil then
-						DefaultValues[Name] = Arg.defaultValue
+					if arg.defaultValue ~= nil then
+						DefaultValues[Name] = arg.defaultValue
+						continue
 					elseif IsNonNullTypeFunction(Type) then
 						error(GraphQLError.new(("Argument \"%s\" of required type \"%s\" "):format(Name, InspectFunction(Type)) .. ("was provided the variable \"$%s\" which was not provided a runtime value."):format(Value1), Value))
+						continue
 					end
 					continue
 				end
@@ -122,12 +121,10 @@ getArgumentValues = function(p3, FindResult, p4)
 				error(GraphQLError.new(("Argument \"%s\" has invalid value %s."):format(Name, PrintFunction(Value)), Value))
 			end
 			DefaultValues[Name] = ValueFromASTResult
-		else
-			if Arg.defaultValue ~= nil then
-				DefaultValues[Name] = Arg.defaultValue
-			elseif IsNonNullTypeFunction(Type) then
-				error(GraphQLError.new(("Argument \"%s\" of required type \"%s\" "):format(Name, InspectFunction(Type)) .. "was not provided.", FindResult))
-			end
+		elseif arg.defaultValue ~= nil then
+			DefaultValues[Name] = arg.defaultValue
+		elseif IsNonNullTypeFunction(Type) then
+			error(GraphQLError.new(("Argument \"%s\" of required type \"%s\" "):format(Name, InspectFunction(Type)) .. "was not provided.", FindResult))
 		end
 	end
 	return DefaultValues
@@ -147,10 +144,6 @@ return {
 			return p8.name.value == p5.name
 		end) else nil
 		
-		if FindResult then
-			return getArgumentValues(p5, FindResult, p7)
-		else
-			return nil
-		end
+		return if FindResult then getArgumentValues(p5, FindResult, p7) else nil
 	end
 }

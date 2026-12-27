@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.3ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -66,11 +63,7 @@ return {
 		local NodeToStringResult = nodeToString(p1)
 		local NodeToStringResult1 = nodeToString(p2)
 		
-		if typeof(Callback) == "function" then
-			return Callback(NodeToStringResult, NodeToStringResult1)
-		else
-			return if tostring(NodeToStringResult) < tostring(NodeToStringResult1) then -1 elseif tostring(NodeToStringResult1) < tostring(NodeToStringResult) then 1 else 0
-		end
+		return if typeof(Callback) == "function" then Callback(NodeToStringResult, NodeToStringResult1) elseif tostring(NodeToStringResult) < tostring(NodeToStringResult1) then -1 elseif tostring(NodeToStringResult1) < tostring(NodeToStringResult) then 1 else 0
 	end,
 	isSome = function(None): boolean
 		-- upvalues: Object (copy)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.6ms ]]
-
-local Parent = script.Parent.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local UseForwardRefFunction = require(Parent1.ReactUtils).useForwardRef
@@ -46,6 +43,8 @@ return function(p1, Callback, Current)
 					return nil
 				elseif Input.UserInputType == Enum.UserInputType.MouseButton1 then
 					UseMemoResult.events[ControlStateEventModule.PrimaryReleasedHover]()
+					
+					return
 				else
 					if Input.UserInputType == Enum.UserInputType.Touch or Input.KeyCode == Enum.KeyCode.ButtonA or Input.KeyCode == Enum.KeyCode.Return then
 						UseMemoResult.events[ControlStateEventModule.PrimaryReleased]()
@@ -56,6 +55,8 @@ return function(p1, Callback, Current)
 				-- upvalues: UseRefResult1 (upval), UseMemoResult (upval), ControlStateEventModule (upval)
 				if UseRefResult1.current then
 					UseMemoResult.events[ControlStateEventModule.SelectionGained]()
+					
+					return
 				else
 					return nil
 				end
@@ -64,6 +65,8 @@ return function(p1, Callback, Current)
 				-- upvalues: UseRefResult1 (upval), UseMemoResult (upval), ControlStateEventModule (upval)
 				if UseRefResult1.current then
 					UseMemoResult.events[ControlStateEventModule.SelectionLost]()
+					
+					return
 				else
 					return nil
 				end
@@ -73,6 +76,8 @@ return function(p1, Callback, Current)
 				if UseRefResult1.current then
 					UseRefResult2.current = true
 					UseMemoResult.events[ControlStateEventModule.PointerHover]()
+					
+					return
 				else
 					return nil
 				end
@@ -82,6 +87,8 @@ return function(p1, Callback, Current)
 				if UseRefResult1.current then
 					UseRefResult2.current = false
 					UseMemoResult.events[ControlStateEventModule.PointerHoverEnd]()
+					
+					return
 				else
 					return nil
 				end

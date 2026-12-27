@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 2.0ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local LuauPolyfillModule = require(Parent.LuauPolyfill)
 local Array = LuauPolyfillModule.Array
 local Boolean = LuauPolyfillModule.Boolean
@@ -35,16 +32,16 @@ local function transformInputValue(OfType, List, p1, p2)
 		return nil
 	end
 	local Fields = NullableType:getFields()
-	local T = {}
+	local t = {}
 	
 	for i in List do
 		local Field = Fields[tostring(i)]
 		
 		if Field ~= nil then
-			T[tostring(i)] = transformInputValue(Field.type, List[tostring(i)], Callback, Callback1)
+			t[tostring(i)] = transformInputValue(Field.type, List[tostring(i)], Callback, Callback1)
 		end
 	end
-	return if Callback1 == nil then T else Callback1(NullableType, T)
+	return if Callback1 == nil then t else Callback1(NullableType, t)
 end
 
 return {

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.1ms ]]
-
-local Array = require(script.Parent.Parent.Parent.LuauPolyfill).Array
+﻿local Array = require(script.Parent.Parent.Parent.LuauPolyfill).Array
 local DevAssertFunction = require(script.Parent.Parent.jsutils.devAssert).devAssert
 local _ = require(script.Parent.Parent.language.source)
 local _ = require(script.Parent.Parent.language.ast)
@@ -29,24 +26,24 @@ local function BuildASTSchema(p1, p2)
 	}, p1, p2)
 	
 	if ExtendSchemaImplResult.astNode == nil then
-		for _, Type in ipairs(ExtendSchemaImplResult.types) do
-			if Type.name == "Query" then
-				ExtendSchemaImplResult.query = Type
-			elseif Type.name == "Mutation" then
-				ExtendSchemaImplResult.mutation = Type
-			elseif Type.name == "Subscription" then
-				ExtendSchemaImplResult.subscription = Type
+		for _, _type in ipairs(ExtendSchemaImplResult.types) do
+			if _type.name == "Query" then
+				ExtendSchemaImplResult.query = _type
+			elseif _type.name == "Mutation" then
+				ExtendSchemaImplResult.mutation = _type
+			elseif _type.name == "Subscription" then
+				ExtendSchemaImplResult.subscription = _type
 			end
 		end
 	end
 	local Directives = ExtendSchemaImplResult.directives
 	
-	for _, SpecifiedDirective in ipairs(SpecifiedDirectives) do
+	for _, specifiedDirective in ipairs(SpecifiedDirectives) do
 		if Array.every(Directives, function(p3): boolean
-			-- upvalues: SpecifiedDirective (copy)
-			return p3.name ~= SpecifiedDirective.name
+			-- upvalues: specifiedDirective (copy)
+			return p3.name ~= specifiedDirective.name
 		end) then
-			table.insert(Directives, SpecifiedDirective)
+			table.insert(Directives, specifiedDirective)
 		end
 	end
 	return GraphQLSchema.new(ExtendSchemaImplResult)

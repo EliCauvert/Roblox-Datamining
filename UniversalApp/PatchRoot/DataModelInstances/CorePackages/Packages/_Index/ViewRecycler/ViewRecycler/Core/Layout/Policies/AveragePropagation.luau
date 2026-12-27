@@ -1,25 +1,22 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-return {
+﻿return {
 	new = function(p1)
-		local p2 = p1 or {}
-		local SampleInterval = p2.sampleInterval or 8
-		local DriftThreshold = p2.driftThreshold or 8
+		local P0 = p1 or {}
+		local SampleInterval = P0.sampleInterval or 8
+		local DriftThreshold = P0.driftThreshold or 8
 		local Count = 0
-		local InitialAverage = p2.initialAverage or 0
+		local InitialAverage = P0.initialAverage or 0
 		
 		return {
-			recordMeasurementAndShouldUpdateEstimates = function(p3): boolean
+			recordMeasurementAndShouldUpdateEstimates = function(p2): boolean
 				-- upvalues: Count (ref), SampleInterval (copy), InitialAverage (ref), DriftThreshold (copy)
 				Count += 1
 				
 				if Count < SampleInterval then
 					return false
-				elseif math.abs(p3 - InitialAverage) < DriftThreshold then
+				elseif math.abs(p2 - InitialAverage) < DriftThreshold then
 					return false
 				else
-					InitialAverage = p3
+					InitialAverage = p2
 					Count = 0
 					
 					return true

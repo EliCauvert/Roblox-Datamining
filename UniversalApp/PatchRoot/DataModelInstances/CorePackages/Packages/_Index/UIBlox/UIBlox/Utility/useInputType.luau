@@ -1,13 +1,10 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.3ms ]]
-
-local UserInputService = game:GetService("UserInputService")
+﻿local UserInputService = game:GetService("UserInputService")
 local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local InputTypeModule = require(Parent.Enums.InputType)
 local ReactModule = require(Parent1.React)
 local UseEventConnectionFunction = require(Parent1.ReactUtils).useEventConnection
-local Map = {
+local config = {
 	[Enum.UserInputType.Gamepad1] = InputTypeModule.Gamepad,
 	[Enum.UserInputType.Gamepad2] = InputTypeModule.Gamepad,
 	[Enum.UserInputType.Gamepad3] = InputTypeModule.Gamepad,
@@ -27,26 +24,26 @@ local Map = {
 }
 
 return function(p1)
-	-- upvalues: UserInputService (copy), Map (copy), ReactModule (copy), UseEventConnectionFunction (copy)
-	local p2 = p1 or UserInputService
+	-- upvalues: UserInputService (copy), config (copy), ReactModule (copy), UseEventConnectionFunction (copy)
+	local P0 = p1 or UserInputService
 	
-	local function getLastInputType() --[[ Line: 50 | Recovered 2 calls inlined by the compiler ]]
-		-- upvalues: p2 (copy), Map (upval)
-		return Map[p2:GetLastInputType()]
+	local function _()
+		-- upvalues: P0 (copy), config (upval)
+		return config[P0:GetLastInputType()]
 	end
 	
-	local UseStateResult, UseStateResult2 = ReactModule.useState(getLastInputType())
-	UseEventConnectionFunction(p2.LastInputTypeChanged, (ReactModule.useCallback(function(p3)
-		-- upvalues: Map (upval), UseStateResult2 (copy)
-		local Entry = Map[p3]
+	local UseStateResult, UseStateResult2 = ReactModule.useState(config[P0:GetLastInputType()])
+	UseEventConnectionFunction(P0.LastInputTypeChanged, (ReactModule.useCallback(function(p2)
+		-- upvalues: config (upval), UseStateResult2 (copy)
+		local Entry = config[p2]
 		
 		if Entry ~= nil then
 			UseStateResult2(Entry)
 		end
 	end)))
 	ReactModule.useEffect(function()
-		-- upvalues: UseStateResult2 (copy), p2 (copy), Map (upval), getLastInputType (copy)
-		UseStateResult2(getLastInputType())
+		-- upvalues: UseStateResult2 (copy), P0 (copy), config (upval)
+		UseStateResult2(config[P0:GetLastInputType()])
 	end, {})
 	
 	return UseStateResult

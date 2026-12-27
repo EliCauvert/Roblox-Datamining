@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local OtterModule = require(Parent.Otter)
 local RoactModule = require(Parent.Roact)
 local CryoModule = require(Parent.Cryo)
@@ -9,7 +6,7 @@ local TModule = require(Parent.t)
 local WithStyleModule = require(Parent.UIBlox.Core.Style.withStyle)
 local ModalBottomSheetButtonModule = require(script.Parent.ModalBottomSheetButton)
 local ModalBottomSheet = RoactModule.PureComponent:extend("ModalBottomSheet")
-local Config = { frequency = 4, dampingRatio = 1 }
+local config = { frequency = 4, dampingRatio = 1 }
 ModalBottomSheet.validateProps = TModule.strictInterface({
 	buttonModels = TModule.array(TModule.table),
 	screenWidth = TModule.number,
@@ -34,7 +31,7 @@ function ModalBottomSheet.init(p1)
 end
 
 function ModalBottomSheet.render(p1)
-	-- upvalues: CryoModule (copy), RoactModule (copy), ModalBottomSheetButtonModule (copy), WithStyleModule (copy), OtterModule (copy), Config (copy)
+	-- upvalues: CryoModule (copy), RoactModule (copy), ModalBottomSheetButtonModule (copy), WithStyleModule (copy), OtterModule (copy), config (copy)
 	local SheetContentXPosition = p1.props.sheetContentXPosition
 	local SheetContentXSize = p1.props.sheetContentXSize
 	p1.sheetHeight = #p1.props.buttonModels * 56
@@ -44,8 +41,8 @@ function ModalBottomSheet.render(p1)
 	end
 	local Elements = {}
 	
-	for LayoutOrder, ButtonModel in ipairs(p1.props.buttonModels) do
-		local JoinResult = CryoModule.Dictionary.join(ButtonModel, {
+	for LayoutOrder, buttonModel in ipairs(p1.props.buttonModels) do
+		Elements["button " .. LayoutOrder] = RoactModule.createElement(ModalBottomSheetButtonModule, (CryoModule.Dictionary.join(buttonModel, {
 			elementHeight = 56,
 			hasRoundTop = LayoutOrder == 1,
 			hasRoundBottom = LayoutOrder == #p1.props.buttonModels,
@@ -53,16 +50,15 @@ function ModalBottomSheet.render(p1)
 			showImage = p1.props.showImages,
 			LayoutOrder = LayoutOrder,
 			onActivatedAndDismissed = function(p2)
-				-- upvalues: ButtonModel (copy), p1 (copy)
-				if ButtonModel.onActivated then
-					ButtonModel.onActivated(p2)
+				-- upvalues: buttonModel (copy), p1 (copy)
+				if buttonModel.onActivated then
+					buttonModel.onActivated(p2)
 				end
-				if not ButtonModel.stayOnActivated then
+				if not buttonModel.stayOnActivated then
 					p1.props.onDismiss()
 				end
 			end
-		})
-		Elements["button " .. LayoutOrder] = RoactModule.createElement(ModalBottomSheetButtonModule, JoinResult)
+		})))
 	end
 	Elements.layout = RoactModule.createElement("UIListLayout", {
 		HorizontalAlignment = Enum.HorizontalAlignment.Center,
@@ -71,7 +67,7 @@ function ModalBottomSheet.render(p1)
 	})
 	
 	return WithStyleModule(function(p2)
-		-- upvalues: RoactModule (upval), p1 (copy), OtterModule (upval), Config (upval), SheetContentXSize (copy), SheetContentXPosition (copy), Elements (copy)
+		-- upvalues: RoactModule (upval), p1 (copy), OtterModule (upval), config (upval), SheetContentXSize (copy), SheetContentXPosition (copy), Elements (copy)
 		return RoactModule.createElement("Frame", {
 			BackgroundTransparency = 1,
 			BorderSizePixel = 0,
@@ -87,9 +83,9 @@ function ModalBottomSheet.render(p1)
 				Size = UDim2.new(1, 0, 1, 0),
 				Text = "",
 				[RoactModule.Event.Activated] = function()
-					-- upvalues: p1 (upval), OtterModule (upval), Config (upval)
+					-- upvalues: p1 (upval), OtterModule (upval), config (upval)
 					p1.active = false
-					p1.motor:setGoal(OtterModule.spring(0, Config))
+					p1.motor:setGoal(OtterModule.spring(0, config))
 				end
 			}),
 			SheetContent = RoactModule.createElement("ScrollingFrame", {
@@ -107,15 +103,15 @@ function ModalBottomSheet.render(p1)
 end
 
 function ModalBottomSheet.didMount(p2)
-	-- upvalues: OtterModule (copy), Config (copy)
+	-- upvalues: OtterModule (copy), config (copy)
 	local SheetContentXPosition = p2.props.sheetContentXPosition
-	p2.motor:onStep(function(Scale)
+	p2.motor:onStep(function(p3)
 		-- upvalues: p2 (copy), SheetContentXPosition (copy)
 		if p2.ref.current then
-			p2.ref.current.Position = UDim2.new(SheetContentXPosition.Scale, SheetContentXPosition.Offset, 1, -(p2.sheetHeight + p2.props.bottomGap) * Scale)
+			p2.ref.current.Position = UDim2.new(SheetContentXPosition.Scale, SheetContentXPosition.Offset, 1, -(p2.sheetHeight + p2.props.bottomGap) * p3)
 		end
 	end)
-	p2.motor:setGoal(OtterModule.spring(1, Config))
+	p2.motor:setGoal(OtterModule.spring(1, config))
 	p2.motor:onComplete(function()
 		-- upvalues: p2 (copy)
 		if not p2.active then

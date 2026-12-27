@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Graphing = script:FindFirstAncestor("Graphing")
+﻿local Graphing = script:FindFirstAncestor("Graphing")
 local ReactModule = require(Graphing.Parent.React)
 local _ = require(Graphing.Types)
 local CanvasContextModule = require(Graphing.CanvasContext)
@@ -29,132 +26,6 @@ function InputDetector(Frame: Frame)
 		end
 		return Vector2.new(X, Y)
 	end, { Frame.XSnap, Frame.YSnap })
-	local UseResult1 = ReactModule.useCallback(function(_, Input)
-		-- upvalues: UseResult (copy), UseContextResult (copy), UseStateResult2 (copy), Frame (copy), UseStateResult2_2 (copy), UseStateResult2_3 (copy)
-		local UseResultResult = UseResult(UseContextResult.mouseToPlot(Input.Position))
-		
-		if Input.UserInputType == Enum.UserInputType.MouseMovement then
-			UseStateResult2(true)
-			
-			if Frame.OnHoverStart then
-				Frame.OnHoverStart(UseContextResult.mouseToPlot(Input.Position), Input)
-			end
-		elseif Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-			UseStateResult2_2(false)
-			
-			if Frame.OnPress then
-				Frame.OnPress(UseResultResult, Input)
-			end
-		elseif Input.UserInputType == Enum.UserInputType.MouseButton2 then
-			UseStateResult2_3(false)
-			
-			if Frame.OnRightPress then
-				Frame.OnRightPress(UseResultResult, Input)
-			end
-		end
-	end, {
-		UseStateResult2, UseStateResult2_2, UseStateResult2_3, UseContextResult,
-		Frame.OnHoverStart, Frame.OnPress, Frame.OnRightPress, UseResult
-	})
-	local UseResult2 = ReactModule.useCallback(function(_, Input)
-		-- upvalues: Frame (copy), UseStateResult (copy), UseResult (copy), UseContextResult (copy)
-		if Frame.OnHoverMoved and UseStateResult and Input.UserInputType == Enum.UserInputType.MouseMovement then
-			Frame.OnHoverMoved(UseResult(UseContextResult.mouseToPlot(Input.Position)), Input)
-			
-			return
-		end
-		if Frame.OnScroll and Input.UserInputType == Enum.UserInputType.MouseWheel then
-			Frame.OnScroll(Input.Position.Z, Input)
-		end
-	end, {
-		UseStateResult,
-		UseContextResult,
-		Frame.OnHoverMoved,
-		Frame.OnScroll,
-		UseResult
-	})
-	local UseResult3 = ReactModule.useCallback(function(_, Input)
-		-- upvalues: UseResult (copy), UseContextResult (copy), UseStateResult2 (copy), Frame (copy), UseStateResult (copy), UseStateResult1 (copy), UseStateResult3 (copy)
-		local UseResultResult = UseResult(UseContextResult.mouseToPlot(Input.Position))
-		
-		if Input.UserInputType == Enum.UserInputType.MouseMovement then
-			UseStateResult2(false)
-			
-			if Frame.OnHoverEnded then
-				Frame.OnHoverEnded(UseResultResult, Input)
-			end
-		elseif Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
-			if Frame.OnRelease then
-				Frame.OnRelease(UseResultResult, Input)
-			end
-			if Frame.OnClick and UseStateResult and not UseStateResult1 then
-				Frame.OnClick(UseResultResult, Input)
-			end
-		elseif Input.UserInputType == Enum.UserInputType.MouseButton2 then
-			if Frame.OnRightRelease then
-				Frame.OnRightRelease(UseResultResult, Input)
-			end
-			if Frame.OnRightClick and UseStateResult and not UseStateResult3 then
-				Frame.OnRightClick(UseResultResult, Input)
-			end
-		end
-	end, {
-		UseStateResult2, UseStateResult, UseStateResult1, UseStateResult3,
-		UseContextResult, Frame.OnHoverEnded, Frame.OnClick, Frame.OnRightClick,
-		Frame.OnRelease, Frame.OnRightRelease, UseResult
-	})
-	local UseResult4 = ReactModule.useCallback(function(p1, p2)
-		-- upvalues: UseStateResult2_1 (copy), Frame (copy), UseContextResult (copy), UseStateResult2_4 (copy), UseResult (copy)
-		UseStateResult2_1(true)
-		local ZeroVector = Vector2.zero
-		local Parent = if p1.Parent then p1.Parent.Parent else nil
-		
-		if Parent and Parent:IsA("GuiObject") then
-			ZeroVector = Parent.AbsolutePosition + Parent.AbsoluteSize * (Frame.AnchorPoint or Parent.AnchorPoint)
-		end
-		local AbsToViewResultDelta = UseContextResult.absToView(p2) - UseContextResult.absToView(ZeroVector)
-		
-		if Frame.TreatMouseAsAnchor then
-			AbsToViewResultDelta = Vector2.zero
-		end
-		UseStateResult2_4(AbsToViewResultDelta)
-		
-		if Frame.OnDragStart then
-			local AbsToViewResultDelta1 = UseContextResult.absToView(p2) - AbsToViewResultDelta
-			Frame.OnDragStart(UseResult(UseContextResult.viewToPlot((Vector2.new(math.clamp(AbsToViewResultDelta1.X, 0, 1), (math.clamp(AbsToViewResultDelta1.Y, 0, 1)))))), p2)
-		end
-	end, {
-		UseContextResult, UseStateResult2_4, UseStateResult2_1, Frame.OnDragStart,
-		Frame.AnchorPoint, Frame.TreatMouseAsAnchor, UseResult
-	})
-	local UseResult5 = ReactModule.useCallback(function(_, p1)
-		-- upvalues: UseStateResult2_2 (copy), UseStateResult2_3 (copy), Frame (copy), UseContextResult (copy), UseStateResult4 (copy), UseResult (copy)
-		UseStateResult2_2(true)
-		UseStateResult2_3(true)
-		
-		if Frame.OnDragMoved then
-			local AbsToViewResultDelta = UseContextResult.absToView(p1) - UseStateResult4
-			Frame.OnDragMoved(UseResult(UseContextResult.viewToPlot((Vector2.new(math.clamp(AbsToViewResultDelta.X, 0, 1), (math.clamp(AbsToViewResultDelta.Y, 0, 1)))))), p1)
-		end
-	end, {
-		UseContextResult, UseStateResult2_2, UseStateResult2_3, UseStateResult4,
-		Frame.OnDragMoved, UseResult
-	})
-	local UseResult6 = ReactModule.useCallback(function(_, p1)
-		-- upvalues: UseStateResult2_1 (copy), Frame (copy), UseContextResult (copy), UseStateResult4 (copy), UseResult (copy)
-		UseStateResult2_1(false)
-		
-		if Frame.OnDragEnded then
-			local AbsToViewResultDelta = UseContextResult.absToView(p1) - UseStateResult4
-			Frame.OnDragEnded(UseResult(UseContextResult.viewToPlot((Vector2.new(math.clamp(AbsToViewResultDelta.X, 0, 1), (math.clamp(AbsToViewResultDelta.Y, 0, 1)))))), p1)
-		end
-	end, {
-		UseContextResult,
-		UseStateResult2_1,
-		Frame.OnDragEnded,
-		UseStateResult4,
-		UseResult
-	})
 	
 	return ReactModule.createElement("Frame", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
@@ -164,16 +35,140 @@ function InputDetector(Frame: Frame)
 		BackgroundColor3 = Frame.DebugColor3,
 		BorderSizePixel = 0,
 		ZIndex = Frame.ZIndex,
-		[ReactModule.Event.InputBegan] = UseResult1,
-		[ReactModule.Event.InputChanged] = UseResult2,
-		[ReactModule.Event.InputEnded] = UseResult3
+		[ReactModule.Event.InputBegan] = ReactModule.useCallback(function(_, Input)
+			-- upvalues: UseResult (copy), UseContextResult (copy), UseStateResult2 (copy), Frame (copy), UseStateResult2_2 (copy), UseStateResult2_3 (copy)
+			local UseResultResult = UseResult(UseContextResult.mouseToPlot(Input.Position))
+			
+			if Input.UserInputType == Enum.UserInputType.MouseMovement then
+				UseStateResult2(true)
+				
+				if Frame.OnHoverStart then
+					Frame.OnHoverStart(UseContextResult.mouseToPlot(Input.Position), Input)
+					
+					return
+				end
+			elseif Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
+				UseStateResult2_2(false)
+				
+				if Frame.OnPress then
+					Frame.OnPress(UseResultResult, Input)
+					
+					return
+				end
+			elseif Input.UserInputType == Enum.UserInputType.MouseButton2 then
+				UseStateResult2_3(false)
+				
+				if Frame.OnRightPress then
+					Frame.OnRightPress(UseResultResult, Input)
+				end
+			end
+		end, {
+			UseStateResult2, UseStateResult2_2, UseStateResult2_3, UseContextResult,
+			Frame.OnHoverStart, Frame.OnPress, Frame.OnRightPress, UseResult
+		}),
+		[ReactModule.Event.InputChanged] = ReactModule.useCallback(function(_, Input)
+			-- upvalues: Frame (copy), UseStateResult (copy), UseResult (copy), UseContextResult (copy)
+			if Frame.OnHoverMoved and UseStateResult and Input.UserInputType == Enum.UserInputType.MouseMovement then
+				Frame.OnHoverMoved(UseResult(UseContextResult.mouseToPlot(Input.Position)), Input)
+				
+				return
+			end
+			if Frame.OnScroll and Input.UserInputType == Enum.UserInputType.MouseWheel then
+				Frame.OnScroll(Input.Position.Z, Input)
+			end
+		end, {
+			UseStateResult,
+			UseContextResult,
+			Frame.OnHoverMoved,
+			Frame.OnScroll,
+			UseResult
+		}),
+		[ReactModule.Event.InputEnded] = ReactModule.useCallback(function(_, Input)
+			-- upvalues: UseResult (copy), UseContextResult (copy), UseStateResult2 (copy), Frame (copy), UseStateResult (copy), UseStateResult1 (copy), UseStateResult3 (copy)
+			local UseResultResult = UseResult(UseContextResult.mouseToPlot(Input.Position))
+			
+			if Input.UserInputType == Enum.UserInputType.MouseMovement then
+				UseStateResult2(false)
+				
+				if Frame.OnHoverEnded then
+					Frame.OnHoverEnded(UseResultResult, Input)
+					
+					return
+				end
+			elseif Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then
+				if Frame.OnRelease then
+					Frame.OnRelease(UseResultResult, Input)
+				end
+				if Frame.OnClick and UseStateResult and not UseStateResult1 then
+					Frame.OnClick(UseResultResult, Input)
+					
+					return
+				end
+			elseif Input.UserInputType == Enum.UserInputType.MouseButton2 then
+				if Frame.OnRightRelease then
+					Frame.OnRightRelease(UseResultResult, Input)
+				end
+				if Frame.OnRightClick and UseStateResult and not UseStateResult3 then
+					Frame.OnRightClick(UseResultResult, Input)
+				end
+			end
+		end, {
+			UseStateResult2, UseStateResult, UseStateResult1, UseStateResult3,
+			UseContextResult, Frame.OnHoverEnded, Frame.OnClick, Frame.OnRightClick,
+			Frame.OnRelease, Frame.OnRightRelease, UseResult
+		})
 	}, {
 		DragDetector = ReactModule.createElement("UIDragDetector", {
 			DragStyle = Enum.UIDragDetectorDragStyle.Scriptable,
 			ReferenceUIInstance = UseContextResult.getViewport(),
-			[ReactModule.Event.DragStart] = UseResult4,
-			[ReactModule.Event.DragContinue] = UseResult5,
-			[ReactModule.Event.DragEnd] = UseResult6
+			[ReactModule.Event.DragStart] = ReactModule.useCallback(function(p1, p2)
+				-- upvalues: UseStateResult2_1 (copy), Frame (copy), UseContextResult (copy), UseStateResult2_4 (copy), UseResult (copy)
+				UseStateResult2_1(true)
+				local ZeroVector = Vector2.zero
+				local Parent = if p1.Parent then p1.Parent.Parent else nil
+				
+				if Parent and Parent:IsA("GuiObject") then
+					ZeroVector = Parent.AbsolutePosition + Parent.AbsoluteSize * (Frame.AnchorPoint or Parent.AnchorPoint)
+				end
+				local ZeroVector1 = if Frame.TreatMouseAsAnchor then Vector2.zero else UseContextResult.absToView(p2) - UseContextResult.absToView(ZeroVector)
+				UseStateResult2_4(ZeroVector1)
+				
+				if Frame.OnDragStart then
+					local AbsToViewResultDelta = UseContextResult.absToView(p2) - ZeroVector1
+					Frame.OnDragStart(UseResult(UseContextResult.viewToPlot((Vector2.new(math.clamp(AbsToViewResultDelta.X, 0, 1), (math.clamp(AbsToViewResultDelta.Y, 0, 1)))))), p2)
+				end
+			end, {
+				UseContextResult, UseStateResult2_4, UseStateResult2_1, Frame.OnDragStart,
+				Frame.AnchorPoint, Frame.TreatMouseAsAnchor, UseResult
+			}),
+			[ReactModule.Event.DragContinue] = ReactModule.useCallback(function(_, p1)
+				-- upvalues: UseStateResult2_2 (copy), UseStateResult2_3 (copy), Frame (copy), UseContextResult (copy), UseStateResult4 (copy), UseResult (copy)
+				UseStateResult2_2(true)
+				UseStateResult2_3(true)
+				
+				if Frame.OnDragMoved then
+					local AbsToViewResultDelta = UseContextResult.absToView(p1) - UseStateResult4
+					Frame.OnDragMoved(UseResult(UseContextResult.viewToPlot((Vector2.new(math.clamp(AbsToViewResultDelta.X, 0, 1), (math.clamp(AbsToViewResultDelta.Y, 0, 1)))))), p1)
+				end
+			end, {
+				UseContextResult, UseStateResult2_2, UseStateResult2_3, UseStateResult4,
+				Frame.OnDragMoved, UseResult
+			}),
+			[ReactModule.Event.DragEnd] = ReactModule.useCallback(function(_, p1)
+				-- upvalues: UseStateResult2_1 (copy), Frame (copy), UseContextResult (copy), UseStateResult4 (copy), UseResult (copy)
+				UseStateResult2_1(false)
+				
+				if Frame.OnDragEnded then
+					local AbsToViewResultDelta = UseContextResult.absToView(p1) - UseStateResult4
+					Frame.OnDragEnded(UseResult(UseContextResult.viewToPlot((Vector2.new(math.clamp(AbsToViewResultDelta.X, 0, 1), (math.clamp(AbsToViewResultDelta.Y, 0, 1)))))), p1)
+				end
+			end, {
+				UseContextResult,
+				UseStateResult2_1,
+				Frame.OnDragEnded,
+				UseStateResult4,
+				UseResult
+			})
 		})
 	})
 end

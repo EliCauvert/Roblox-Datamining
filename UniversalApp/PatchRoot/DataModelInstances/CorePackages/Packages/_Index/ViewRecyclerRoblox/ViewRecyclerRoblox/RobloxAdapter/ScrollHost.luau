@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 23.8ms ]]
-
-local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
+﻿local FFlagViewRecyclerReact084 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact084
 local FFlagViewRecyclerReact08 = require(script:FindFirstAncestor("ViewRecyclerRoblox").Flags).FFlagViewRecyclerReact08
 local ViewRecyclerRoblox = script:FindFirstAncestor("ViewRecyclerRoblox")
 local ViewRecyclerModule = require(ViewRecyclerRoblox.Parent.ViewRecycler)
@@ -10,13 +7,13 @@ local UserInputService = game:GetService("UserInputService")
 local ScrollHostLifecyclePhaseModule = require(ViewRecyclerRoblox.RobloxAdapter.ScrollHostLifecyclePhase)
 local AxisMapModule = require(ViewRecyclerRoblox.RobloxAdapter.axisMap)
 
-local function normalizeScrollOffset(Value: number, ViewportLength, ContentLength): number --[[ Line: 62 | Recovered 2 calls inlined by the compiler ]]
-	return (math.clamp(Value, 0, (math.max(0, ContentLength - ViewportLength))))
+local function _(Value: number, p1, p2): number
+	return (math.clamp(Value, 0, (math.max(0, p2 - p1))))
 end
 
 return {
 	new = function(p1)
-		-- upvalues: ScrollHostLifecyclePhaseModule (copy), FFlagViewRecyclerReact084 (copy), FFlagViewRecyclerReact08 (copy), AxisMapModule (copy), ViewRecyclerModule (copy), RunService (copy), UserInputService (copy), normalizeScrollOffset (copy)
+		-- upvalues: ScrollHostLifecyclePhaseModule (copy), FFlagViewRecyclerReact084 (copy), FFlagViewRecyclerReact08 (copy), AxisMapModule (copy), ViewRecyclerModule (copy), RunService (copy), UserInputService (copy)
 		local GetCurrentFunction = p1.getCurrent
 		local Configuration = p1.getConfiguration()
 		local Axis = Configuration.axis
@@ -28,9 +25,9 @@ return {
 		local List = {}
 		local Count1 = 0
 		local ScrollOffset = nil
-		local v1 = nil
+		local ClampedValue = nil
 		local ScrollOffset1 = if FFlagViewRecyclerReact084 then nil else nil
-		local v2 = nil
+		local ClampedValue1 = nil
 		local CanvasOriginOffset = 0
 		local Count2 = 0
 		local HeartbeatConnection = nil
@@ -40,7 +37,7 @@ return {
 		local HeartbeatConnection1 = nil
 		local ScrollFrame1 = nil
 		local Axis1 = nil
-		local v3 = nil
+		local v1 = nil
 		local ViewportLength = nil
 		local HeartbeatConnection2 = nil
 		
@@ -48,31 +45,31 @@ return {
 			ViewportLength = nil
 			HeartbeatConnection2 = nil
 		end
-		local function sampleConfiguration()
+		local function _()
 			-- upvalues: Configuration (ref), p1 (copy)
 			Configuration = p1.getConfiguration()
 			
 			return Configuration
 		end
 		
-		local function resolveInstance(p2) --[[ Line: 118 | Recovered 1 call inlined by the compiler ]]
+		local _ = function(p2)
 			-- upvalues: p1 (copy)
 			return p2 or p1.getInstance()
 		end
 		
 		local function getViewportState(ScrollFrame)
-			-- upvalues: p1 (copy), Configuration (ref), AxisMapModule (upval), resolveInstance (copy)
-			local ResolveInstanceResult = resolveInstance(ScrollFrame)
+			-- upvalues: p1 (copy), Configuration (ref), AxisMapModule (upval)
+			local ScrollFrame1 = ScrollFrame or p1.getInstance()
 			
-			if ResolveInstanceResult == nil then
+			if ScrollFrame1 == nil then
 				return nil
 			else
 				local Axis = Configuration.axis
 				
 				return {
-					scrollOffset = AxisMapModule.mainOf(ResolveInstanceResult.CanvasPosition, Axis),
-					viewportLength = AxisMapModule.mainOf(ResolveInstanceResult.AbsoluteWindowSize, Axis),
-					crossAxisLength = AxisMapModule.crossOf(ResolveInstanceResult.AbsoluteWindowSize, Axis)
+					scrollOffset = AxisMapModule.mainOf(ScrollFrame1.CanvasPosition, Axis),
+					viewportLength = AxisMapModule.mainOf(ScrollFrame1.AbsoluteWindowSize, Axis),
+					crossAxisLength = AxisMapModule.crossOf(ScrollFrame1.AbsoluteWindowSize, Axis)
 				}
 			end
 		end
@@ -91,27 +88,27 @@ return {
 			end
 		end
 		
-		local function observeHostOffset(Programmatic, Offset) --[[ Line: 147 | Recovered 7 calls inlined by the compiler ]]
+		local _ = function(Kind, Offset)
 			-- upvalues: p1 (copy)
-			p1.observeScrollOffset({ kind = Programmatic, offset = Offset })
+			p1.observeScrollOffset({ kind = Kind, offset = Offset })
 		end
 		
-		local function getLogicalScrollOffset(ViewportState): number --[[ Line: 154 | Recovered 9 calls inlined by the compiler ]]
-			-- upvalues: CanvasOriginOffset (ref), GetCurrentFunction (copy), normalizeScrollOffset (upval)
-			return normalizeScrollOffset(ViewportState.scrollOffset - CanvasOriginOffset, ViewportState.viewportLength, GetCurrentFunction().contentLength)
+		local _ = function(ViewportState): number
+			-- upvalues: CanvasOriginOffset (ref), GetCurrentFunction (copy)
+			return (math.clamp(ViewportState.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - ViewportState.viewportLength))))
 		end
 		
-		local function notifyLogicalScrollOffset(Offset) --[[ Line: 162 | Recovered 9 calls inlined by the compiler ]]
-			-- upvalues: Configuration (ref), v2 (ref)
+		local _ = function(p2)
+			-- upvalues: Configuration (ref), ClampedValue1 (ref)
 			local OnScrollOffsetChangedFunction: (any) -> () = Configuration.onScrollOffsetChanged
 			
-			if OnScrollOffsetChangedFunction ~= nil and Offset ~= v2 then
-				OnScrollOffsetChangedFunction(Offset)
-				v2 = Offset
+			if OnScrollOffsetChangedFunction ~= nil and p2 ~= ClampedValue1 then
+				OnScrollOffsetChangedFunction(p2)
+				ClampedValue1 = p2
 			end
 		end
 		
-		local function setCanvasOriginOffset(Value, Enabled)
+		local _ = function(Value, Enabled)
 			-- upvalues: CanvasOriginOffset (ref), p1 (copy)
 			if CanvasOriginOffset == Value then return end
 			CanvasOriginOffset = Value
@@ -122,27 +119,35 @@ return {
 			end
 		end
 		
-		local function reportHostWrite(p2)
-			-- upvalues: CanvasOriginOffset (ref), GetCurrentFunction (copy), ViewRecyclerModule (upval), p1 (copy), ScrollOffset (ref), v1 (ref), FFlagViewRecyclerReact084 (upval), ScrollOffset1 (ref), Configuration (ref), v2 (ref), notifyLogicalScrollOffset (copy), observeHostOffset (copy), getLogicalScrollOffset (copy)
-			local LogicalScrollOffset: number = getLogicalScrollOffset(p2)
-			observeHostOffset(ViewRecyclerModule.ScrollObservationKind.Programmatic, LogicalScrollOffset)
-			ScrollOffset = p2.scrollOffset
-			v1 = LogicalScrollOffset
+		local _ = function(ViewportState)
+			-- upvalues: CanvasOriginOffset (ref), GetCurrentFunction (copy), ViewRecyclerModule (upval), p1 (copy), ScrollOffset (ref), ClampedValue (ref), FFlagViewRecyclerReact084 (upval), ScrollOffset1 (ref), Configuration (ref), ClampedValue1 (ref)
+			local ClampedValue2 = math.clamp(ViewportState.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - ViewportState.viewportLength)))
+			p1.observeScrollOffset({
+				kind = ViewRecyclerModule.ScrollObservationKind.Programmatic,
+				offset = ClampedValue2
+			})
+			ScrollOffset = ViewportState.scrollOffset
+			ClampedValue = ClampedValue2
 			
 			if FFlagViewRecyclerReact084 then
-				ScrollOffset1 = p2.scrollOffset
-				notifyLogicalScrollOffset(LogicalScrollOffset)
+				ScrollOffset1 = ViewportState.scrollOffset
+				local OnScrollOffsetChangedFunction: (any) -> () = Configuration.onScrollOffsetChanged
+				
+				if OnScrollOffsetChangedFunction ~= nil and ClampedValue2 ~= ClampedValue1 then
+					OnScrollOffsetChangedFunction(ClampedValue2)
+					ClampedValue1 = ClampedValue2
+				end
 			end
 		end
 		
 		local function publishCanvas(): number
-			-- upvalues: GetCurrentFunction (copy), CanvasOriginOffset (ref), p1 (copy), ScrollFrame1 (ref), Axis1 (ref), Configuration (ref), v3 (ref), Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), AxisMapModule (upval), Count1 (ref), getViewportState (copy), setHostScrollOffset (copy), ViewRecyclerModule (upval), ScrollOffset (ref), v1 (ref), FFlagViewRecyclerReact084 (upval), ScrollOffset1 (ref), v2 (ref), notifyLogicalScrollOffset (copy), observeHostOffset (copy), getLogicalScrollOffset (copy), normalizeScrollOffset (upval)
+			-- upvalues: GetCurrentFunction (copy), CanvasOriginOffset (ref), p1 (copy), ScrollFrame1 (ref), Axis1 (ref), Configuration (ref), v1 (ref), Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), AxisMapModule (upval), Count1 (ref), getViewportState (copy), setHostScrollOffset (copy), ViewRecyclerModule (upval), ScrollOffset (ref), ClampedValue (ref), FFlagViewRecyclerReact084 (upval), ScrollOffset1 (ref), ClampedValue1 (ref)
 			local Largest = math.max(0, GetCurrentFunction().contentLength + CanvasOriginOffset)
 			local _Instance = p1.getInstance()
 			
 			if _Instance ~= nil then
 				local IsAxisMatch: boolean = ScrollFrame1 == _Instance and Axis1 == Configuration.axis
-				local Largest1 = if IsAxisMatch then v3 else nil
+				local Largest1 = if IsAxisMatch then v1 else nil
 				
 				if Largest1 == Largest then
 					return Largest
@@ -158,23 +163,31 @@ return {
 						_Instance.CanvasSize = AxisMapModule.canvasSizeFor(Largest, Configuration.axis)
 						
 						if ViewportState ~= nil then
-							local NormalizeScrollOffsetResult: number = normalizeScrollOffset(ViewportState.scrollOffset, ViewportState.viewportLength, Largest)
+							local ClampedValue2 = math.clamp(ViewportState.scrollOffset, 0, (math.max(0, Largest - ViewportState.viewportLength)))
 							
-							if NormalizeScrollOffsetResult ~= ViewportState.scrollOffset then
-								setHostScrollOffset(NormalizeScrollOffsetResult)
-								local Data = {
-									scrollOffset = NormalizeScrollOffsetResult,
+							if ClampedValue2 ~= ViewportState.scrollOffset then
+								setHostScrollOffset(ClampedValue2)
+								local config = {
+									scrollOffset = ClampedValue2,
 									viewportLength = ViewportState.viewportLength,
 									crossAxisLength = ViewportState.crossAxisLength
 								}
-								local LogicalScrollOffset: number = getLogicalScrollOffset(Data)
-								observeHostOffset(ViewRecyclerModule.ScrollObservationKind.Programmatic, LogicalScrollOffset)
-								ScrollOffset = Data.scrollOffset
-								v1 = LogicalScrollOffset
+								local ClampedValue3 = math.clamp(config.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - config.viewportLength)))
+								p1.observeScrollOffset({
+									kind = ViewRecyclerModule.ScrollObservationKind.Programmatic,
+									offset = ClampedValue3
+								})
+								ScrollOffset = config.scrollOffset
+								ClampedValue = ClampedValue3
 								
 								if FFlagViewRecyclerReact084 then
-									ScrollOffset1 = Data.scrollOffset
-									notifyLogicalScrollOffset(LogicalScrollOffset)
+									ScrollOffset1 = config.scrollOffset
+									local OnScrollOffsetChangedFunction: (any) -> () = Configuration.onScrollOffsetChanged
+									
+									if OnScrollOffsetChangedFunction ~= nil and ClampedValue3 ~= ClampedValue1 then
+										OnScrollOffsetChangedFunction(ClampedValue3)
+										ClampedValue1 = ClampedValue3
+									end
 								end
 							end
 						end
@@ -185,7 +198,7 @@ return {
 				end
 				ScrollFrame1 = _Instance
 				Axis1 = Configuration.axis
-				v3 = Largest
+				v1 = Largest
 			end
 			return Largest
 		end
@@ -196,29 +209,37 @@ return {
 			p1.setViewportSize(ViewportState.viewportLength, ViewportState.crossAxisLength)
 		end else nil
 		
-		local function applyProgrammaticScrollOffset(ScrollOffset2)
-			-- upvalues: Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), Count1 (ref), setHostScrollOffset (copy), p1 (copy), getViewportState (copy), CanvasOriginOffset (ref), GetCurrentFunction (copy), ViewRecyclerModule (upval), ScrollOffset (ref), v1 (ref), FFlagViewRecyclerReact084 (upval), ScrollOffset1 (ref), Configuration (ref), v2 (ref), notifyLogicalScrollOffset (copy), observeHostOffset (copy), getLogicalScrollOffset (copy)
+		local function applyProgrammaticScrollOffset(ClampedValue2)
+			-- upvalues: Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), Count1 (ref), setHostScrollOffset (copy), p1 (copy), getViewportState (copy), CanvasOriginOffset (ref), GetCurrentFunction (copy), ViewRecyclerModule (upval), ScrollOffset (ref), ClampedValue (ref), FFlagViewRecyclerReact084 (upval), ScrollOffset1 (ref), Configuration (ref), ClampedValue1 (ref)
 			if Disconnected ~= ScrollHostLifecyclePhaseModule.Synchronized then return end
-			assert(ScrollOffset2 == ScrollOffset2 and (ScrollOffset2 ~= math.huge and ScrollOffset2 ~= -math.huge), "ScrollHost: invalid offset")
+			assert(ClampedValue2 == ClampedValue2 and (ClampedValue2 ~= 1e999 and ClampedValue2 ~= -1e999), "ScrollHost: invalid offset")
 			Count1 += 1
-			setHostScrollOffset(ScrollOffset2)
+			setHostScrollOffset(ClampedValue2)
 			local ViewportState = getViewportState((p1.getInstance()))
 			
 			if ViewportState ~= nil then
-				local LogicalScrollOffset: number = getLogicalScrollOffset(ViewportState)
-				observeHostOffset(ViewRecyclerModule.ScrollObservationKind.Programmatic, LogicalScrollOffset)
+				local ClampedValue3 = math.clamp(ViewportState.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - ViewportState.viewportLength)))
+				p1.observeScrollOffset({
+					kind = ViewRecyclerModule.ScrollObservationKind.Programmatic,
+					offset = ClampedValue3
+				})
 				ScrollOffset = ViewportState.scrollOffset
-				v1 = LogicalScrollOffset
+				ClampedValue = ClampedValue3
 				
 				if FFlagViewRecyclerReact084 then
 					ScrollOffset1 = ViewportState.scrollOffset
-					notifyLogicalScrollOffset(LogicalScrollOffset)
+					local OnScrollOffsetChangedFunction: (any) -> () = Configuration.onScrollOffsetChanged
+					
+					if OnScrollOffsetChangedFunction ~= nil and ClampedValue3 ~= ClampedValue1 then
+						OnScrollOffsetChangedFunction(ClampedValue3)
+						ClampedValue1 = ClampedValue3
+					end
 				end
 			end
 			Count1 -= 1
 		end
 		
-		local function stopIdleObservation() --[[ Line: 265 | Recovered 3 calls inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: HeartbeatConnection (ref), Count2 (ref)
 			if HeartbeatConnection ~= nil then
 				HeartbeatConnection:Disconnect()
@@ -227,7 +248,7 @@ return {
 			Count2 = 0
 		end
 		
-		local function stopRecentHostScroll() --[[ Line: 273 | Recovered 2 calls inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: Flag (ref), HeartbeatConnection1 (ref)
 			Flag = false
 			
@@ -272,29 +293,34 @@ return {
 				end
 			end
 		end
-		local function markRecentHostScroll()
-			-- upvalues: Flag (ref), Count3 (ref), HeartbeatConnection1 (ref), RunService (upval), stopRecentHostScroll (copy)
+		local _ = function()
+			-- upvalues: Flag (ref), Count3 (ref), HeartbeatConnection1 (ref), RunService (upval)
 			Flag = true
 			Count3 = 0
 			
 			if HeartbeatConnection1 == nil then
 				HeartbeatConnection1 = RunService.Heartbeat:Connect(function()
-					-- upvalues: Count3 (upval), Flag (upval), HeartbeatConnection1 (upval), stopRecentHostScroll (upval)
+					-- upvalues: Count3 (upval), Flag (upval), HeartbeatConnection1 (upval)
 					Count3 += 1
 					
 					if Count3 >= 2 then
-						stopRecentHostScroll()
+						Flag = false
+						
+						if HeartbeatConnection1 ~= nil then
+							HeartbeatConnection1:Disconnect()
+							HeartbeatConnection1 = nil
+						end
 					end
 				end)
 			end
 		end
 		
-		local function getScrollVelocity(ScrollingFrame)
+		local _ = function(ScrollingFrame)
 			-- upvalues: AxisMapModule (upval), Configuration (ref)
 			return AxisMapModule.mainOf(ScrollingFrame:GetScrollVelocity(), Configuration.axis)
 		end
 		
-		local function isHostScrolling() --[[ Line: 327 | Recovered 2 calls inlined by the compiler ]]
+		local _ = function()
 			-- upvalues: Tbl (copy), p1 (copy), AxisMapModule (upval), Configuration (ref), Flag (ref)
 			if next(Tbl) == nil then
 				local _Instance = p1.getInstance()
@@ -305,7 +331,7 @@ return {
 			end
 		end
 		
-		local function isAtLeadingScrollBoundary(): boolean --[[ Line: 341 | Recovered 1 call inlined by the compiler ]]
+		local _ = function(): boolean
 			-- upvalues: p1 (copy), AxisMapModule (upval), Configuration (ref)
 			local _Instance = p1.getInstance()
 			
@@ -313,14 +339,20 @@ return {
 		end
 		
 		local function settleCanvasOriginOffset(ScrollOffset)
-			-- upvalues: CanvasOriginOffset (ref), HeartbeatConnection (ref), Count2 (ref), getViewportState (copy), GetCurrentFunction (copy), p1 (copy), applyProgrammaticScrollOffset (copy), publishCanvas (copy), Configuration (ref), v2 (ref), notifyLogicalScrollOffset (copy), stopIdleObservation (copy), getLogicalScrollOffset (copy)
+			-- upvalues: CanvasOriginOffset (ref), HeartbeatConnection (ref), Count2 (ref), getViewportState (copy), GetCurrentFunction (copy), p1 (copy), applyProgrammaticScrollOffset (copy), publishCanvas (copy), Configuration (ref), ClampedValue1 (ref)
 			if CanvasOriginOffset == 0 then
-				stopIdleObservation()
+				if HeartbeatConnection ~= nil then
+					HeartbeatConnection:Disconnect()
+					HeartbeatConnection = nil
+				end
+				Count2 = 0
+				
+				return
 			else
 				local ViewportState = getViewportState(nil)
 				
 				if ViewportState == nil then return end
-				local ScrollOffset1 = ScrollOffset or getLogicalScrollOffset(ViewportState)
+				local ScrollOffset1 = ScrollOffset or math.clamp(ViewportState.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - ViewportState.viewportLength)))
 				local IsCanvasOriginOffsetAbove = CanvasOriginOffset > 0
 				
 				if CanvasOriginOffset ~= 0 then
@@ -338,18 +370,33 @@ return {
 					publishCanvas()
 					applyProgrammaticScrollOffset(ScrollOffset1)
 				end
-				notifyLogicalScrollOffset(ScrollOffset1)
-				stopIdleObservation()
+				local OnScrollOffsetChangedFunction: (any) -> () = Configuration.onScrollOffsetChanged
+				
+				if OnScrollOffsetChangedFunction ~= nil and ScrollOffset1 ~= ClampedValue1 then
+					OnScrollOffsetChangedFunction(ScrollOffset1)
+					ClampedValue1 = ScrollOffset1
+				end
+				if HeartbeatConnection ~= nil then
+					HeartbeatConnection:Disconnect()
+					HeartbeatConnection = nil
+				end
+				Count2 = 0
 			end
 		end
 		
-		local function observeUntilIdle()
-			-- upvalues: HeartbeatConnection (ref), CanvasOriginOffset (ref), RunService (upval), Tbl (copy), p1 (copy), AxisMapModule (upval), Configuration (ref), Flag (ref), Count2 (ref), settleCanvasOriginOffset (copy), isHostScrolling (copy)
+		local _ = function()
+			-- upvalues: HeartbeatConnection (ref), CanvasOriginOffset (ref), RunService (upval), Tbl (copy), p1 (copy), AxisMapModule (upval), Configuration (ref), Flag (ref), Count2 (ref), settleCanvasOriginOffset (copy)
 			if HeartbeatConnection == nil and CanvasOriginOffset ~= 0 then
 				HeartbeatConnection = RunService.Heartbeat:Connect(function()
-					-- upvalues: Tbl (upval), p1 (upval), AxisMapModule (upval), Configuration (upval), Flag (upval), Count2 (upval), settleCanvasOriginOffset (upval), isHostScrolling (upval)
-					local v4 = isHostScrolling()
-					if v4 then
+					-- upvalues: Tbl (upval), p1 (upval), AxisMapModule (upval), Configuration (upval), Flag (upval), Count2 (upval), settleCanvasOriginOffset (upval)
+					local IsMagnitudeAbove = nil
+					if next(Tbl) == nil then
+						local _Instance = p1.getInstance()
+						IsMagnitudeAbove = _Instance ~= nil and (math.abs((AxisMapModule.mainOf(_Instance:GetScrollVelocity(), Configuration.axis))) >= 0.5 or Flag)
+					else
+						IsMagnitudeAbove = true
+					end
+					if IsMagnitudeAbove then
 						Count2 = 0
 						
 						return
@@ -360,16 +407,27 @@ return {
 						settleCanvasOriginOffset(nil)
 					end
 				end)
+				
+				return
 			end
 		end
 		
 		local function disconnectHost()
-			-- upvalues: FFlagViewRecyclerReact084 (upval), Callback (ref), HeartbeatConnection (ref), Count2 (ref), Flag (ref), HeartbeatConnection1 (ref), List (copy), Tbl (copy), ScrollFrame (ref), CanvasSize (ref), FFlagViewRecyclerReact08 (upval), ScrollFrame1 (ref), Axis1 (ref), v3 (ref), ViewportLength (ref), ScrollOffset (ref), v1 (ref), ScrollOffset1 (ref), v2 (ref), CanvasOriginOffset (ref), p1 (copy), stopIdleObservation (copy), stopRecentHostScroll (copy)
+			-- upvalues: FFlagViewRecyclerReact084 (upval), Callback (ref), HeartbeatConnection (ref), Count2 (ref), Flag (ref), HeartbeatConnection1 (ref), List (copy), Tbl (copy), ScrollFrame (ref), CanvasSize (ref), FFlagViewRecyclerReact08 (upval), ScrollFrame1 (ref), Axis1 (ref), v1 (ref), ViewportLength (ref), ScrollOffset (ref), ClampedValue (ref), ScrollOffset1 (ref), ClampedValue1 (ref), CanvasOriginOffset (ref), p1 (copy)
 			if FFlagViewRecyclerReact084 then
 				Callback()
 			end
-			stopIdleObservation()
-			stopRecentHostScroll()
+			if HeartbeatConnection ~= nil then
+				HeartbeatConnection:Disconnect()
+				HeartbeatConnection = nil
+			end
+			Count2 = 0
+			Flag = false
+			
+			if HeartbeatConnection1 ~= nil then
+				HeartbeatConnection1:Disconnect()
+				HeartbeatConnection1 = nil
+			end
 			for _, Connection in List do
 				Connection:Disconnect()
 			end
@@ -404,18 +462,18 @@ return {
 			ScrollFrame = nil
 			ScrollFrame1 = nil
 			Axis1 = nil
-			v3 = nil
+			v1 = nil
 			
 			if FFlagViewRecyclerReact084 then
 				ViewportLength = nil
 			end
 			ScrollOffset = nil
-			v1 = nil
+			ClampedValue = nil
 			
 			if FFlagViewRecyclerReact084 then
 				ScrollOffset1 = nil
 			end
-			v2 = nil
+			ClampedValue1 = nil
 			
 			if CanvasOriginOffset == 0 then return end
 			CanvasOriginOffset = 0
@@ -427,7 +485,7 @@ return {
 		end
 		
 		local function synchronizeViewport(ScrollFrame)
-			-- upvalues: Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), getViewportState (copy), FFlagViewRecyclerReact084 (upval), PublishViewportSize (ref), p1 (copy), FFlagViewRecyclerReact08 (upval), Count1 (ref), CanvasOriginOffset (ref), GetCurrentFunction (copy), ViewRecyclerModule (upval), ScrollOffset (ref), v1 (ref), ScrollOffset1 (ref), Configuration (ref), v2 (ref), notifyLogicalScrollOffset (copy), observeHostOffset (copy), getLogicalScrollOffset (copy)
+			-- upvalues: Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), getViewportState (copy), FFlagViewRecyclerReact084 (upval), PublishViewportSize (ref), p1 (copy), FFlagViewRecyclerReact08 (upval), Count1 (ref), CanvasOriginOffset (ref), GetCurrentFunction (copy), ViewRecyclerModule (upval), ScrollOffset (ref), ClampedValue (ref), ScrollOffset1 (ref), Configuration (ref), ClampedValue1 (ref)
 			if Disconnected ~= ScrollHostLifecyclePhaseModule.Synchronized then return end
 			local ViewportState = getViewportState(ScrollFrame)
 			
@@ -445,14 +503,22 @@ return {
 						if ViewportState2 ~= nil then
 							ViewportState = ViewportState2
 						end
-						local LogicalScrollOffset: number = getLogicalScrollOffset(ViewportState)
-						observeHostOffset(ViewRecyclerModule.ScrollObservationKind.Programmatic, LogicalScrollOffset)
+						local ClampedValue2 = math.clamp(ViewportState.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - ViewportState.viewportLength)))
+						p1.observeScrollOffset({
+							kind = ViewRecyclerModule.ScrollObservationKind.Programmatic,
+							offset = ClampedValue2
+						})
 						ScrollOffset = ViewportState.scrollOffset
-						v1 = LogicalScrollOffset
+						ClampedValue = ClampedValue2
 						
 						if FFlagViewRecyclerReact084 then
 							ScrollOffset1 = ViewportState.scrollOffset
-							notifyLogicalScrollOffset(LogicalScrollOffset)
+							local OnScrollOffsetChangedFunction: (any) -> () = Configuration.onScrollOffsetChanged
+							
+							if OnScrollOffsetChangedFunction ~= nil and ClampedValue2 ~= ClampedValue1 then
+								OnScrollOffsetChangedFunction(ClampedValue2)
+								ClampedValue1 = ClampedValue2
+							end
 						end
 					else
 						ViewportState = ViewportState1
@@ -467,14 +533,22 @@ return {
 						ViewportState = ViewportState3
 					end
 				end
-				local LogicalScrollOffset: number = getLogicalScrollOffset(ViewportState)
-				observeHostOffset(ViewRecyclerModule.ScrollObservationKind.Programmatic, LogicalScrollOffset)
+				local ClampedValue3 = math.clamp(ViewportState.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - ViewportState.viewportLength)))
+				p1.observeScrollOffset({
+					kind = ViewRecyclerModule.ScrollObservationKind.Programmatic,
+					offset = ClampedValue3
+				})
 				ScrollOffset = ViewportState.scrollOffset
-				v1 = LogicalScrollOffset
+				ClampedValue = ClampedValue3
 				
 				if FFlagViewRecyclerReact084 then
 					ScrollOffset1 = ViewportState.scrollOffset
-					notifyLogicalScrollOffset(LogicalScrollOffset)
+					local OnScrollOffsetChangedFunction1: (any) -> () = Configuration.onScrollOffsetChanged
+					
+					if OnScrollOffsetChangedFunction1 ~= nil and ClampedValue3 ~= ClampedValue1 then
+						OnScrollOffsetChangedFunction1(ClampedValue3)
+						ClampedValue1 = ClampedValue3
+					end
 				end
 			end
 			local OnViewportChangedFunction: (any) -> () = Configuration.onViewportChanged
@@ -485,12 +559,12 @@ return {
 		end
 		
 		local function synchronizeScrollOffset(ScrollFrame, Enabled)
-			-- upvalues: Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), getViewportState (copy), CanvasOriginOffset (ref), GetCurrentFunction (copy), FFlagViewRecyclerReact084 (upval), ScrollOffset1 (ref), Count1 (ref), ScrollOffset (ref), ViewportLength (ref), AxisMapModule (upval), Configuration (ref), PublishViewportSize (ref), ViewRecyclerModule (upval), p1 (copy), v1 (ref), v2 (ref), setHostScrollOffset (copy), Flag (ref), Count3 (ref), HeartbeatConnection1 (ref), RunService (upval), Count2 (ref), settleCanvasOriginOffset (copy), notifyLogicalScrollOffset (copy), observeHostOffset (copy), getLogicalScrollOffset (copy)
+			-- upvalues: Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), getViewportState (copy), CanvasOriginOffset (ref), GetCurrentFunction (copy), FFlagViewRecyclerReact084 (upval), ScrollOffset1 (ref), Count1 (ref), ScrollOffset (ref), ViewportLength (ref), AxisMapModule (upval), Configuration (ref), PublishViewportSize (ref), ViewRecyclerModule (upval), p1 (copy), ClampedValue (ref), ClampedValue1 (ref), setHostScrollOffset (copy), Flag (ref), Count3 (ref), HeartbeatConnection1 (ref), RunService (upval), Count2 (ref), settleCanvasOriginOffset (copy)
 			if Disconnected ~= ScrollHostLifecyclePhaseModule.Synchronized then return end
 			local ViewportState = getViewportState(ScrollFrame)
 			
 			if ViewportState == nil then return end
-			local LogicalScrollOffset: number = getLogicalScrollOffset(ViewportState)
+			local ClampedValue2 = math.clamp(ViewportState.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - ViewportState.viewportLength)))
 			
 			if FFlagViewRecyclerReact084 then
 				ScrollOffset1 = ViewportState.scrollOffset
@@ -509,20 +583,28 @@ return {
 				
 				if IsCountMatch and ViewportLength1 ~= nil and ViewportState.viewportLength ~= ViewportLength1 then
 					local Largest = math.max(0, AxisMapModule.mainOf(ScrollFrame.AbsoluteCanvasSize, Configuration.axis) - ViewportState.viewportLength)
-					local IsAbsoluteScrollOffsetBelow: boolean = ViewportLength1 < ViewportState.viewportLength and math.abs(ViewportState.scrollOffset - Largest) < 0.5
+					local IsMagnitudeBelow: boolean = ViewportLength1 < ViewportState.viewportLength and math.abs(ViewportState.scrollOffset - Largest) < 0.5
 					local ScrollOffsetDelta = ViewportState.scrollOffset - CanvasOriginOffset
 					PublishViewportSize(ViewportState)
 					ViewportState = getViewportState(ScrollFrame) or ViewportState
 					
-					if IsAbsoluteScrollOffsetBelow then
-						local LogicalScrollOffset1: number = getLogicalScrollOffset(ViewportState)
-						observeHostOffset(ViewRecyclerModule.ScrollObservationKind.Programmatic, LogicalScrollOffset1)
+					if IsMagnitudeBelow then
+						local ClampedValue3 = math.clamp(ViewportState.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - ViewportState.viewportLength)))
+						p1.observeScrollOffset({
+							kind = ViewRecyclerModule.ScrollObservationKind.Programmatic,
+							offset = ClampedValue3
+						})
 						ScrollOffset = ViewportState.scrollOffset
-						v1 = LogicalScrollOffset1
+						ClampedValue = ClampedValue3
 						
 						if FFlagViewRecyclerReact084 then
 							ScrollOffset1 = ViewportState.scrollOffset
-							notifyLogicalScrollOffset(LogicalScrollOffset1)
+							local OnScrollOffsetChangedFunction1: (any) -> () = Configuration.onScrollOffsetChanged
+							
+							if OnScrollOffsetChangedFunction1 ~= nil and ClampedValue3 ~= ClampedValue1 then
+								OnScrollOffsetChangedFunction1(ClampedValue3)
+								ClampedValue1 = ClampedValue3
+							end
 						end
 						IsCountMatch = false
 					elseif ViewportState.scrollOffset ~= ScrollOffsetDelta + CanvasOriginOffset then
@@ -532,7 +614,7 @@ return {
 						ViewportState = getViewportState(ScrollFrame) or ViewportState
 						ScrollOffset = ViewportState.scrollOffset
 					end
-					LogicalScrollOffset = getLogicalScrollOffset(ViewportState)
+					ClampedValue2 = math.clamp(ViewportState.scrollOffset - CanvasOriginOffset, 0, (math.max(0, GetCurrentFunction().contentLength - ViewportState.viewportLength)))
 				end
 			end
 			if IsCountMatch and Enabled == true then
@@ -545,14 +627,22 @@ return {
 						Count3 += 1
 						
 						if Count3 >= 2 then
-							stopRecentHostScroll()
+							Flag = false
+							
+							if HeartbeatConnection1 ~= nil then
+								HeartbeatConnection1:Disconnect()
+								HeartbeatConnection1 = nil
+							end
 						end
 					end)
 				end
 			end
-			if IsCountMatch and LogicalScrollOffset ~= v1 then
-				observeHostOffset(ViewRecyclerModule.ScrollObservationKind.User, LogicalScrollOffset)
-				v1 = LogicalScrollOffset
+			if IsCountMatch and ClampedValue2 ~= ClampedValue then
+				p1.observeScrollOffset({
+					kind = ViewRecyclerModule.ScrollObservationKind.User,
+					offset = ClampedValue2
+				})
+				ClampedValue = ClampedValue2
 			end
 			if IsCountMatch and CanvasOriginOffset ~= 0 then
 				Count2 = 0
@@ -561,15 +651,20 @@ return {
 					settleCanvasOriginOffset(nil)
 				end
 			end
-			notifyLogicalScrollOffset(LogicalScrollOffset)
+			local OnScrollOffsetChangedFunction: (any) -> () = Configuration.onScrollOffsetChanged
+			
+			if OnScrollOffsetChangedFunction ~= nil and ClampedValue2 ~= ClampedValue1 then
+				OnScrollOffsetChangedFunction(ClampedValue2)
+				ClampedValue1 = ClampedValue2
+			end
 		end
 		
-		local function isPointerInput(Input): boolean --[[ Line: 566 | Recovered 2 calls inlined by the compiler ]]
+		local _ = function(Input): boolean
 			return Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1
 		end
 		
 		local function connectHost(ScrollFrame1)
-			-- upvalues: ScrollFrame (ref), disconnectHost (copy), FFlagViewRecyclerReact084 (upval), CanvasSize (ref), FFlagViewRecyclerReact08 (upval), List (copy), Configuration (ref), p1 (copy), publishCanvas (copy), synchronizeViewport (copy), synchronizeScrollOffset (copy), RunService (upval), Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), AxisMapModule (upval), ScrollOffset1 (ref), Tbl (copy), Callback (ref), UserInputService (upval), isPointerInput (copy)
+			-- upvalues: ScrollFrame (ref), disconnectHost (copy), FFlagViewRecyclerReact084 (upval), CanvasSize (ref), FFlagViewRecyclerReact08 (upval), List (copy), Configuration (ref), p1 (copy), publishCanvas (copy), synchronizeViewport (copy), synchronizeScrollOffset (copy), RunService (upval), Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), AxisMapModule (upval), ScrollOffset1 (ref), Tbl (copy), Callback (ref), UserInputService (upval)
 			if ScrollFrame == ScrollFrame1 then return end
 			disconnectHost()
 			ScrollFrame = ScrollFrame1
@@ -598,16 +693,16 @@ return {
 					synchronizeScrollOffset(ScrollFrame1, true)
 				end
 			end else function(Input)
-				-- upvalues: Tbl (upval), isPointerInput (upval)
-				if isPointerInput(Input) then
+				-- upvalues: Tbl (upval)
+				if Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1 then
 					Tbl[Input] = true
 				end
 			end))
 			
 			if FFlagViewRecyclerReact084 then
 				table.insert(List, ScrollFrame1.InputBegan:Connect(function(Input)
-					-- upvalues: Tbl (upval), Callback (upval), isPointerInput (upval)
-					if isPointerInput(Input) then
+					-- upvalues: Tbl (upval), Callback (upval)
+					if Input.UserInputType == Enum.UserInputType.Touch or Input.UserInputType == Enum.UserInputType.MouseButton1 then
 						Tbl[Input] = true
 						Callback()
 					end
@@ -700,7 +795,7 @@ return {
 				end
 			end,
 			applyRecord = function(p2, Callback: () -> ())
-				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback1 (ref), Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), Configuration (ref), p1 (copy), CanvasOriginOffset (ref), Tbl (copy), AxisMapModule (upval), Flag (ref), publishCanvas (copy), Count2 (ref), HeartbeatConnection (ref), RunService (upval), settleCanvasOriginOffset (copy), v1 (ref), v2 (ref), applyProgrammaticScrollOffset (copy), notifyLogicalScrollOffset (copy), isHostScrolling (copy), isAtLeadingScrollBoundary (copy)
+				-- upvalues: FFlagViewRecyclerReact084 (upval), Callback1 (ref), Disconnected (ref), ScrollHostLifecyclePhaseModule (upval), Configuration (ref), p1 (copy), CanvasOriginOffset (ref), Tbl (copy), AxisMapModule (upval), Flag (ref), publishCanvas (copy), Count2 (ref), HeartbeatConnection (ref), RunService (upval), settleCanvasOriginOffset (copy), ClampedValue (ref), ClampedValue1 (ref), applyProgrammaticScrollOffset (copy)
 				if FFlagViewRecyclerReact084 then
 					Callback1(p2)
 				end
@@ -712,31 +807,31 @@ return {
 				Configuration = p1.getConfiguration()
 				local ScrollCorrection = p2.scrollCorrection
 				local ScrollOffset = if p2.scrollPositionChanged then p2.scrollState.scrollOffset else nil
-				local Flag1 = false
-				local v4 = nil
-				
-				if ScrollCorrection == 0 then
-					v4 = false
-					
-					if CanvasOriginOffset ~= 0 then
-						Flag1 = true
+				local IsMagnitudeAbove = nil
+				repeat
+					if ScrollCorrection == 0 then
+						IsMagnitudeAbove = false
+						
+						if CanvasOriginOffset == 0 then break end
 					end
-				else
-					Flag1 = true
-				end
-				if Flag1 then
-					v4 = isHostScrolling()
-				end
+					if next(Tbl) ~= nil then
+						IsMagnitudeAbove = true
+						break
+					end
+					local _Instance = p1.getInstance()
+					IsMagnitudeAbove = _Instance ~= nil and (math.abs((AxisMapModule.mainOf(_Instance:GetScrollVelocity(), Configuration.axis))) >= 0.5 or Flag)
+				until true
 				local ScrollPositionFollowsCorrection = false
 				
 				if ScrollCorrection ~= 0 then
 					ScrollPositionFollowsCorrection = p2.scrollPositionFollowsCorrection
 					
 					if ScrollPositionFollowsCorrection then
-						ScrollPositionFollowsCorrection = v4
+						ScrollPositionFollowsCorrection = IsMagnitudeAbove
 						
 						if ScrollPositionFollowsCorrection then
-							ScrollPositionFollowsCorrection = not isAtLeadingScrollBoundary()
+							local _Instance = p1.getInstance()
+							ScrollPositionFollowsCorrection = not (_Instance ~= nil and AxisMapModule.mainOf(_Instance.CanvasPosition, Configuration.axis) <= 0.5)
 						end
 					end
 				end
@@ -760,8 +855,14 @@ return {
 					if HeartbeatConnection == nil and CanvasOriginOffset ~= 0 then
 						HeartbeatConnection = RunService.Heartbeat:Connect(function()
 							-- upvalues: Tbl (upval), p1 (upval), AxisMapModule (upval), Configuration (upval), Flag (upval), Count2 (upval), settleCanvasOriginOffset (upval)
-							local v5 = isHostScrolling()
-							if v5 then
+							local IsMagnitudeAbove = nil
+							if next(Tbl) == nil then
+								local _Instance = p1.getInstance()
+								IsMagnitudeAbove = _Instance ~= nil and (math.abs((AxisMapModule.mainOf(_Instance:GetScrollVelocity(), Configuration.axis))) >= 0.5 or Flag)
+							else
+								IsMagnitudeAbove = true
+							end
+							if IsMagnitudeAbove then
 								Count2 = 0
 								
 								return
@@ -774,13 +875,18 @@ return {
 						end)
 					end
 					if ScrollOffset ~= nil then
-						v1 = ScrollOffset
-						notifyLogicalScrollOffset(ScrollOffset)
+						ClampedValue = ScrollOffset
+						local OnScrollOffsetChangedFunction: (any) -> () = Configuration.onScrollOffsetChanged
+						
+						if OnScrollOffsetChangedFunction ~= nil and ScrollOffset ~= ClampedValue1 then
+							OnScrollOffsetChangedFunction(ScrollOffset)
+							ClampedValue1 = ScrollOffset
+						end
 					end
 				else
 					Callback()
 					
-					if CanvasOriginOffset == 0 or ScrollOffset == nil and v4 then
+					if CanvasOriginOffset == 0 or ScrollOffset == nil and IsMagnitudeAbove then
 						if p2.scrollPositionChanged or p2.contentLengthChanged then
 							publishCanvas()
 						end

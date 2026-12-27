@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 3.2ms ]]
-
-local DateTimeCalendarViewUtilitiesModule = require(script.Parent.DateTimeCalendarViewUtilities)
+﻿local DateTimeCalendarViewUtilitiesModule = require(script.Parent.DateTimeCalendarViewUtilities)
 local DateTimePickerRangeBandRoleModule = require(script:FindFirstAncestor("Foundation").Enums.DateTimePickerRangeBandRole)
 local DateTimeRangeSelectionUtilitiesModule = require(script.Parent.DateTimeRangeSelectionUtilities)
 local DateTimeUtilitiesModule = require(script.Parent.Parent.DateTimeUtilities)
@@ -9,9 +6,9 @@ local DateTimeUtilitiesModule = require(script.Parent.Parent.DateTimeUtilities)
 local function isDaySelected(p1, Entry, p2): boolean
 	-- upvalues: DateTimeUtilitiesModule (copy)
 	local LocalTime = DateTimeUtilitiesModule.toLocalTime(p1)
-	
-	for _, Value in if p2 then Entry elseif Entry[1] == nil then {} else { Entry[1] } do
-		if Value.Day == LocalTime.Day and Value.Month == LocalTime.Month and Value.Year == LocalTime.Year then
+	local Entry1 = if p2 then Entry elseif Entry[1] == nil then {} else { Entry[1] }
+	for _, value in Entry1 do
+		if value.Day == LocalTime.Day and value.Month == LocalTime.Month and value.Year == LocalTime.Year then
 			return true
 		end
 	end
@@ -26,8 +23,8 @@ local function getRangeBand(p3, Entry, p4, Enabled)
 	if not p4 or not Entry1 or not Entry2 then
 		return nil, nil, nil
 	end
-	local Data = { startDate = Entry1, endDate = Entry2 }
-	local RangeDayBounds, RangeDayBounds2 = DateTimeCalendarViewUtilitiesModule.getRangeDayBounds(Data)
+	local config = { startDate = Entry1, endDate = Entry2 }
+	local RangeDayBounds, RangeDayBounds2 = DateTimeCalendarViewUtilitiesModule.getRangeDayBounds(config)
 	
 	if RangeDayBounds == RangeDayBounds2 then
 		return nil, nil, nil
@@ -36,19 +33,19 @@ local function getRangeBand(p3, Entry, p4, Enabled)
 	local IsEnabled = Enabled ~= false
 	
 	local function fullCellBand()
-		-- upvalues: DateTimeCalendarViewUtilitiesModule (upval), p3 (copy), Data (copy), DateTimePickerRangeBandRoleModule (upval)
-		return nil, nil, DateTimeCalendarViewUtilitiesModule.getRangeBandRadiusTag(p3, Data, DateTimePickerRangeBandRoleModule.Full)
+		-- upvalues: DateTimeCalendarViewUtilitiesModule (upval), p3 (copy), config (copy), DateTimePickerRangeBandRoleModule (upval)
+		return nil, nil, DateTimeCalendarViewUtilitiesModule.getRangeBandRadiusTag(p3, config, DateTimePickerRangeBandRoleModule.Full)
 	end
 	
 	if RoundToStartOfDayResult == RangeDayBounds then
 		if IsEnabled then
-			return UDim2.fromScale(0.5, 0), UDim2.fromScale(0.5, 1), DateTimeCalendarViewUtilitiesModule.getRangeBandRadiusTag(p3, Data, DateTimePickerRangeBandRoleModule.Start)
+			return UDim2.fromScale(0.5, 0), UDim2.fromScale(0.5, 1), DateTimeCalendarViewUtilitiesModule.getRangeBandRadiusTag(p3, config, DateTimePickerRangeBandRoleModule.Start)
 		else
 			return fullCellBand()
 		end
 	elseif RoundToStartOfDayResult == RangeDayBounds2 then
 		if IsEnabled then
-			return UDim2.fromScale(0, 0), UDim2.fromScale(0.5, 1), DateTimeCalendarViewUtilitiesModule.getRangeBandRadiusTag(p3, Data, DateTimePickerRangeBandRoleModule.End)
+			return UDim2.fromScale(0, 0), UDim2.fromScale(0.5, 1), DateTimeCalendarViewUtilitiesModule.getRangeBandRadiusTag(p3, config, DateTimePickerRangeBandRoleModule.End)
 		else
 			return fullCellBand()
 		end
@@ -77,13 +74,7 @@ return {
 	getRangeBand = getRangeBand,
 	isDayHighlighted = function(p3, Entry, p4)
 		-- upvalues: DateTimeUtilitiesModule (copy)
-		if not p4 then
-			return false
-		elseif Entry[1] and Entry[2] then
-			return DateTimeUtilitiesModule.isDateWithinRange(p3, { startDate = Entry[1], endDate = Entry[2] })
-		else
-			return false
-		end
+		return if p4 and (Entry[1] and Entry[2]) then DateTimeUtilitiesModule.isDateWithinRange(p3, { startDate = Entry[1], endDate = Entry[2] }) else false
 	end,
 	isDaySelectable = function(p3, p4)
 		-- upvalues: DateTimeUtilitiesModule (copy)
@@ -92,12 +83,6 @@ return {
 	isDaySelected = isDaySelected,
 	resolveHighlightDates = function(Entry, p3)
 		-- upvalues: DateTimeRangeSelectionUtilitiesModule (copy)
-		if not Entry or not Entry[1] then
-			return Entry or {}
-		elseif Entry[2] or not p3 then
-			return Entry
-		else
-			return DateTimeRangeSelectionUtilitiesModule.selectRangeEndpoint(Entry, p3)
-		end
+		return if Entry and Entry[1] then if Entry[2] or not p3 then Entry else DateTimeRangeSelectionUtilitiesModule.selectRangeEndpoint(Entry, p3) else Entry or {}
 	end
 }

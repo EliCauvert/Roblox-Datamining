@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 1.6ms ]]
-
-local Parent = script.Parent.Parent
+﻿local Parent = script.Parent.Parent
 local Parent1 = Parent.Parent
 local ReactModule = require(Parent1.React)
 local ReactUtilsModule = require(Parent1.ReactUtils)
@@ -19,12 +16,12 @@ end
 
 function mountComponentTimes(p1, p2, p3)
 	-- upvalues: MockStyleComponentModule (copy), BenchmarkFunction (copy), RenderFunction (copy)
-	local T = {}
+	local t = {}
 	
 	for i = 1, p2 do
-		T[i] = p1
+		t[i] = p1
 	end
-	local MockStyleComponentModuleResult = MockStyleComponentModule(T)
+	local MockStyleComponentModuleResult = MockStyleComponentModule(t)
 	BenchmarkFunction(`Mount {p3} {p2} times`, function()
 		-- upvalues: RenderFunction (upval), MockStyleComponentModuleResult (copy)
 		RenderFunction(MockStyleComponentModuleResult):unmount()
@@ -36,8 +33,8 @@ function AutoScrollingFrame(p4)
 	return ReactModule.createElement("ScrollingFrame", {
 		Size = UDim2.fromOffset(100, 100),
 		CanvasSize = UDim2.fromOffset(100, 0),
-		CanvasPosition = ReactUtilsModule.useClock():map(function(Scale: number): Vector2
-			return Vector2.new(0, Scale * 10000)
+		CanvasPosition = ReactUtilsModule.useClock():map(function(p5: number): Vector2
+			return Vector2.new(0, p5 * 10000)
 		end),
 		AutomaticCanvasSize = Enum.AutomaticSize.Y
 	}, p4.children)

@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 4.9ms ]]
-
-local Parent = script.Parent.Parent.Parent
+﻿local Parent = script.Parent.Parent.Parent
 local Parent1 = Parent.Parent
 local Parent2 = Parent1.Parent
 local UIBloxConfigModule = require(Parent1.UIBloxConfig)
@@ -16,13 +13,13 @@ local GenericTextLabelModule = require(Parent1.Core.Text.GenericTextLabel.Generi
 local KeyLabelModule = require(Parent.Menu.KeyLabel.KeyLabel)
 local ProgressIconAnimatedModule = require(script.Parent.ProgressIconAnimated)
 local _ = require(script.Parent.Types)
-local Data = {
+local config = {
 	iconLabelGap = 6,
 	actionTextSpacingLeading = 12,
 	size = UDim2.fromOffset(0, 0),
 	automaticSize = Enum.AutomaticSize.XY
 }
-local AnimationConfig = {
+local config1 = {
 	hasProgress = false,
 	animationTriggerTime = 0.3,
 	animationKeyHoldingTime = 1.5,
@@ -40,16 +37,16 @@ local function renderIcon(p1, p2)
 	local Icon = ItemProps.icon
 	local X = nil
 	local IsEnumItem = typeof(Icon) == "EnumItem"
-	local Enabled: boolean = typeof(Icon) == "table" and #Icon > 0
+	local v1: boolean = typeof(Icon) == "table" and #Icon > 0
 	
-	if IsEnumItem or Enabled then
+	if IsEnumItem or v1 then
 		X = Enum.AutomaticSize.X
 	end
 	local Element = nil
 	if IsEnumItem then
 		Element = ReactModule.createElement(KeyLabelModule, { iconThemeKey = "IconEmphasis", keyCode = Icon })
-	elseif Enabled then
-		local Data = {
+	elseif v1 then
+		local config = {
 			Layout = ReactModule.createElement("UIListLayout", {
 				SortOrder = Enum.SortOrder.LayoutOrder,
 				FillDirection = Enum.FillDirection.Horizontal,
@@ -58,7 +55,7 @@ local function renderIcon(p1, p2)
 		}
 		
 		for LayoutOrder1, KeyCode in Icon do
-			Data["KeyLabel" .. LayoutOrder1] = ReactModule.createElement(KeyLabelModule, {
+			config["KeyLabel" .. LayoutOrder1] = ReactModule.createElement(KeyLabelModule, {
 				iconThemeKey = "IconEmphasis",
 				keyCode = KeyCode,
 				LayoutOrder = LayoutOrder1
@@ -68,7 +65,7 @@ local function renderIcon(p1, p2)
 			BackgroundTransparency = 1,
 			Size = UDim2.fromScale(0, 0),
 			AutomaticSize = Enum.AutomaticSize.XY
-		}, Data)
+		}, config)
 	else
 		Element = ReactModule.createElement(ImageSetComponentModule.Label, {
 			BackgroundTransparency = 1,
@@ -91,9 +88,9 @@ local function renderIcon(p1, p2)
 end
 
 return function(p3)
-	-- upvalues: Object (copy), Data (copy), AnimationConfig (copy), UseStyleModule (copy), FoundationModule (copy), ReactModule (copy), UIBloxConfigModule (copy), GenericTextLabelModule (copy), renderIcon (copy)
-	local AssignResult = Object.assign({}, Data, p3)
-	local AssignResult1 = Object.assign({}, AnimationConfig, AssignResult.publicProps)
+	-- upvalues: Object (copy), config (copy), config1 (copy), UseStyleModule (copy), FoundationModule (copy), ReactModule (copy), UIBloxConfigModule (copy), GenericTextLabelModule (copy), renderIcon (copy)
+	local AssignResult = Object.assign({}, config, p3)
+	local AssignResult1 = Object.assign({}, config1, AssignResult.publicProps)
 	local UseStyleModuleResult = UseStyleModule()
 	local UseTokensResult = FoundationModule.Hooks.useTokens()
 	

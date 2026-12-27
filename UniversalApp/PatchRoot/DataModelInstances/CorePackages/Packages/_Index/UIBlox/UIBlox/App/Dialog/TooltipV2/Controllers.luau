@@ -1,7 +1,4 @@
-﻿-- [[ lunaux-decompiler.dev | v1.4.9 | discord.gg/2mJUD4XDDT ]]
--- [[ Luau version 14 | Types version 3 | took 0.7ms ]]
-
-local Parent = script.Parent
+﻿local Parent = script.Parent
 local Parent1 = Parent.Parent.Parent.Parent.Parent
 local ReactModule = require(Parent1.React)
 local LuauPolyfillModule = require(Parent1.LuauPolyfill)
@@ -9,7 +6,7 @@ local _ = require(Parent.Types)
 local TooltipControllerModule = require(Parent.TooltipController)
 local HoverControllerModule = require(Parent.HoverController)
 
-local function createControllerFunction(p1)
+local function _(p1)
 	-- upvalues: LuauPolyfillModule (copy), ReactModule (copy)
 	return function(TooltipProps, p2, RenderTriggerPoint)
 		-- upvalues: LuauPolyfillModule (upval), ReactModule (upval), p1 (copy)
